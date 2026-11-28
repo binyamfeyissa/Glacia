@@ -6,10 +6,14 @@ import { NATIVE_COMPONENTS } from "../data/platform-components";
 import { COMPONENTS_DATA } from "../data/components-data";
 
 // The category order used by both platforms' component lists, filtered at
-// render time to the categories a platform actually has — so a category
-// rename can never silently empty a platform's list (the native list used to
-// filter by hardcoded categories that matched none of its entries, and
-// rendered no component links at all).
+// render time to the categories a platform actually has. This list MUST cover
+// every category either catalogue uses: the sidebar only renders categories
+// named here, so a category missing from this list silently drops its
+// components — that is how the 16 "Charts" web components went missing from
+// the /web sidebar, and how the native list once rendered no links at all.
+// Any category a catalogue uses that is not listed here is still appended
+// below (in catalogue order) by the fallback in DocsSidebar, so a new
+// category can never silently vanish again.
 const CATEGORY_ORDER = [
   "Buttons & Actions",
   "Text & Forms",
@@ -17,6 +21,7 @@ const CATEGORY_ORDER = [
   "Navigation & Layout",
   "Popups & Menus",
   "Chat & AI",
+  "Charts",
 ] as const;
 
 export function DocsSidebar({
@@ -37,9 +42,15 @@ export function DocsSidebar({
     platform === "web"
       ? COMPONENTS_DATA.map((c) => ({ slug: c.slug, name: c.name, category: c.category }))
       : NATIVE_COMPONENTS.map((c) => ({ slug: c.slug, name: c.name, category: c.category }));
-  const categories = CATEGORY_ORDER.filter((category) =>
-    entries.some((e) => e.category === category),
-  );
+  const categories = [
+    ...CATEGORY_ORDER.filter((category) => entries.some((e) => e.category === category)),
+    // Fallback: any category a catalogue uses that CATEGORY_ORDER does not
+    // name yet still lists, in catalogue order — a new category must never
+    // silently drop its components from the sidebar.
+    ...[...new Set(entries.map((e) => e.category))].filter(
+      (category) => !(CATEGORY_ORDER as readonly string[]).includes(category),
+    ),
+  ];
 
   return (
     <nav className="docs-side-nav" aria-label={`${PLATFORMS[platform].label} documentation`}>
