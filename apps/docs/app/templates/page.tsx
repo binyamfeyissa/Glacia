@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { CheckIcon, ShieldIcon, SparkIcon } from "../../components/icons";
 
-import { TEMPLATES, shotPath } from "../../data/templates";
+import { TEMPLATES, thumbnailPath } from "../../data/templates";
 
 const FILTERS = ["All", "Free", "Web", "Mobile"] as const;
 
@@ -70,7 +70,7 @@ export default function TemplatesPage() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 className="template-thumb"
-                src={shotPath(template, 1)}
+                src={thumbnailPath(template)}
                 alt={`${template.name} preview`}
                 loading="lazy"
                 decoding="async"

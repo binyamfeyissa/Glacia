@@ -156,6 +156,11 @@ export function shotPath(t: TemplateItem, n: number): string {
   return `/template-shots/${t.shotId ?? t.id}/${n}.jpg`;
 }
 
+/** List-page thumbnail: the image-background shot (shot 5). */
+export function thumbnailPath(t: TemplateItem): string {
+  return shotPath(t, 5);
+}
+
 /** Label for a gallery shot: 1–3 dark, 4 light, 5 image background. */
 export function shotLabel(n: number): string {
   if (n === 4) return "Light";
