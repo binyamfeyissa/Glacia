@@ -116,6 +116,7 @@ function FakeLiquidGlassView(props: any) {
     tint,
     tintColor,
     style,
+    containerStyle,
     accessibilityRole,
     accessibilityLabel,
     accessibilityValue,
@@ -143,7 +144,18 @@ function FakeLiquidGlassView(props: any) {
       "data-effect": effect,
       "data-interactive": String(interactive),
       "data-tint": resolvedTint ?? "",
-      style: typeof style === "object" ? { ...style } : undefined,
+      // The engine wraps children in an inner View styled by containerStyle:
+      // the fake surfaces it so a test can assert a row Glass forwards its
+      // child layout to that wrapper instead of stacking children vertically.
+      ...(containerStyle ? { "data-container-style": JSON.stringify(containerStyle) } : {}),
+      // Array styles flatten the way React Native flattens them; spreading
+      // an array into an object hands React DOM numeric style keys it chokes on.
+      style:
+        typeof style === "object"
+          ? Array.isArray(style)
+            ? Object.assign({}, ...style.filter(Boolean))
+            : { ...style }
+          : undefined,
       ...a11y,
       ...rest,
     },
@@ -159,6 +171,11 @@ import {
   Chip,
   Progress,
   Button,
+  Tabs,
+  Select,
+  Toggle,
+  ToggleGroup,
+  Dialog,
 } from "../src";
 
 /** Any small node, so an overlay panel has content through both branches. */
@@ -363,6 +380,96 @@ describe("Progress — the track is glass", () => {
 
     const fallback = onFallback(<Progress value={40} />);
     expect(fallback.container.querySelector('[aria-valuenow="40"]')).toBeTruthy();
+  });
+});
+
+describe("Glass containerStyle — a row Glass lays its children out in a row on the engine branch", () => {
+  // The engine wraps a Glass's children in an inner View whose style is
+  // containerStyle (column by default). GlassView must forward the
+  // child-layout props there, or a row Glass stacks its children vertically
+  // on iOS 26+ while the fallback (children direct in the surface) lays
+  // them out as written. Tabs rendered its rail vertically and Select put
+  // its chevron on a second line; Chip (static), Toggle, ToggleGroup and
+  // Dialog's gap had the same cause.
+  const containerStyleOf = (rendered: any, selector = `[${NATIVE_ATTR}]`) => {
+    const node = rendered.container.querySelector(selector);
+    expect(node).toBeTruthy();
+    const raw = node!.getAttribute("data-container-style");
+    expect(raw).toBeTruthy();
+    return JSON.parse(raw!);
+  };
+
+  it("Tabs: the rail forwards flexDirection row to the engine's content wrapper", () => {
+    const native = onNativeGlass(
+      <Tabs items={[{ id: "a", label: "A" }, { id: "b", label: "B" }]} testID="tabs" />,
+    );
+    expect(containerStyleOf(native, '[data-testid="tabs"]').flexDirection).toBe("row");
+    native.unmount();
+
+    // The fallback needs no containerStyle: its children sit direct in the surface.
+    const fallback = onFallback(
+      <Tabs items={[{ id: "a", label: "A" }, { id: "b", label: "B" }]} testID="tabs" />,
+    );
+    expect(
+      fallback.container
+        .querySelector('[data-testid="tabs"]')!
+        .getAttribute("data-container-style"),
+    ).toBeNull();
+  });
+
+  it("Select: the trigger forwards row + space-between, so the chevron stays on the label's line", () => {
+    const native = onNativeGlass(
+      <Select
+        options={[{ value: "a", label: "Alpha" }]}
+        value="a"
+        accessibilityLabel="Pick one"
+      />,
+    );
+    const style = containerStyleOf(native);
+    expect(style.flexDirection).toBe("row");
+    expect(style.justifyContent).toBe("space-between");
+    native.unmount();
+  });
+
+  it("Chip (static), Toggle and ToggleGroup forward row + gap", () => {
+    const chip = onNativeGlass(<Chip label="Tag" />);
+    expect(containerStyleOf(chip).flexDirection).toBe("row");
+    expect(containerStyleOf(chip).gap).toBe(6);
+    chip.unmount();
+
+    const toggle = onNativeGlass(<Toggle accessibilityLabel="Airplane mode">Label</Toggle>);
+    expect(containerStyleOf(toggle).flexDirection).toBe("row");
+    toggle.unmount();
+
+    const group = onNativeGlass(
+      <ToggleGroup
+        items={[{ value: "a", label: "A" }]}
+        accessibilityLabel="Group"
+      />,
+    );
+    expect(containerStyleOf(group).flexDirection).toBe("row");
+    group.unmount();
+  });
+
+  it("Dialog forwards gap, so its sections keep their spacing on the engine branch", () => {
+    const native = onNativeGlass(
+      <Dialog open title="Title" testID="dialog">
+        <ThemeProbe />
+      </Dialog>,
+    );
+    expect(containerStyleOf(native, '[data-testid="dialog"]').gap).toBe(10);
+    native.unmount();
+  });
+
+  it("a Glass with no child-layout style passes no containerStyle", () => {
+    const native = onNativeGlass(<Progress value={40} testID="progress" />);
+    // Progress's testID sits on the wrapper, not the Glass — the Glass is
+    // the native-glass node. It carries justifyContent center, which IS a
+    // child-layout prop — so it forwards exactly that and nothing else.
+    expect(containerStyleOf(native)).toEqual({
+      justifyContent: "center",
+    });
+    native.unmount();
   });
 });
 

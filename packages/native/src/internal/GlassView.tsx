@@ -51,7 +51,13 @@ export interface NativeGlassProps {
 let cachedRouter: ReturnType<typeof defaultRouter> | null = null;
 
 function router(): ReturnType<typeof defaultRouter> {
-  if (cachedRouter === null) cachedRouter = defaultRouter();
+  // A supported decision is final — the engine's capability flag is a
+  // constant of the installed build. An unsupported one is re-read on
+  // every call instead of being memoised: a first read that raced the
+  // native module (or a transient load failure) must not poison the
+  // process into the fallback forever. The re-read is a cached `require`
+  // plus a pure function, so it costs nothing on the fallback branch.
+  if (cachedRouter === null || !cachedRouter.supported) cachedRouter = defaultRouter();
   return cachedRouter;
 }
 
@@ -80,7 +86,8 @@ export function glassCapabilities(): GlassCapabilities {
   return { supported: decision.supported, native: decision.native === true };
 }
 
-/** Whether this build renders Apple's glass. */
+/** Whether this build renders Apple's glass. Snapshot taken at import time —
+ * a live verdict must come from glassCapabilities() / getGlassDiagnostics(). */
 export const isGlassSupported = defaultRouter().supported;
 
 /** Merges a style prop into one object; a function style is not resolvable here. */
@@ -130,6 +137,47 @@ function resolveCornerRadius(
 }
 
 /**
+ * The style props that arrange a view's *children* (as opposed to the props
+ * that size or place the view itself: flex, padding, borderRadius, transform,
+ * position, backgroundColor, overflow — those stay on the outer view only).
+ *
+ * The engine's `LiquidGlassView` wraps its children in an inner View whose
+ * style is `containerStyle` (column by default), so a `flexDirection: "row"`
+ * on the Glass itself only arranges the native view's single child — the
+ * wrapper — and the real children stack vertically inside it. That is the
+ * Tabs rail rendering vertically and the Select chevron dropping to a second
+ * line on iOS 26+, while the fallback (children direct in the surface) lays
+ * them out as written. These props also ride on the wrapper, so both
+ * branches lay the children out identically. Padding deliberately stays
+ * out: Yoga already insets the wrapper by the outer view's padding, so
+ * passing it again would double it.
+ */
+const CONTENT_LAYOUT_KEYS = [
+  "flexDirection",
+  "flexWrap",
+  "justifyContent",
+  "alignItems",
+  "alignContent",
+  "gap",
+  "rowGap",
+  "columnGap",
+] as const;
+
+/** Picks the child-layout props out of a style, if it carries any. */
+function resolveContainerStyle(style: StyleProp<ViewStyle>): ViewStyle | undefined {
+  const flat = flattenStyle(style);
+  let out: ViewStyle | undefined;
+  for (const key of CONTENT_LAYOUT_KEYS) {
+    const value = (flat as any)[key];
+    if (value !== undefined) {
+      out ??= {};
+      (out as any)[key] = value;
+    }
+  }
+  return out;
+}
+
+/**
  * Platform Glass View — the single place a glass surface is chosen:
  * - iOS 26+: Real `UIGlassEffect` via the vendored engine's native view
  * - iOS 16.4–25: the engine's Metal renderer over a captured backdrop
@@ -155,6 +203,11 @@ export const GlassView = forwardRef<any, NativeGlassProps>(function GlassView(
     style,
     children,
     isDark: isDarkProp,
+    // Engine-only props: destructured out here so they never ride in ...props
+    // onto the fallback's host View (or anywhere else) — the engine branch
+    // passes them explicitly below, the fallback never sees them.
+    containerStyle: explicitContainerStyle,
+    cornerRadius: explicitCornerRadius,
     ...props
   },
   ref,
@@ -168,15 +221,22 @@ export const GlassView = forwardRef<any, NativeGlassProps>(function GlassView(
   // content renders bare in both.
   const bare = effect === "none";
 
+  // The engine's shader, content clip and border all refract with the
+  // `cornerRadius` prop (default 0 = rectangle). Pass the radius the style
+  // already paints, so the glass and the container share one shape. An
+  // explicit `cornerRadius` prop from the caller wins.
+  const cornerRadius = explicitCornerRadius ?? resolveCornerRadius(style);
+  // The engine wraps its children in an inner View (containerStyle,
+  // column by default): the child-layout props the style carries must
+  // ride on that wrapper, or a row of children stacks vertically on the
+  // engine branch while the fallback lays it out as written. An explicit
+  // `containerStyle` prop from the caller wins.
+  const containerStyle = explicitContainerStyle ?? resolveContainerStyle(style);
+
   if (!bare && decision.supported && decision.LiquidGlassView) {
     const LiquidGlassView = decision.LiquidGlassView;
     const variant = effect === "clear" ? "clear" : "regular";
     const glow = pressed === undefined ? props.glow : { progress: pressed ? 1 : 0, lens: true };
-    // The engine's shader, content clip and border all refract with the
-    // `cornerRadius` prop (default 0 = rectangle). Pass the radius the style
-    // already paints, so the glass and the container share one shape. An
-    // explicit `cornerRadius` prop from the caller wins.
-    const cornerRadius = (props as any).cornerRadius ?? resolveCornerRadius(style);
 
     // The engine owns the material; Glacia's own surface parameters stop at
     // the branch. Everything else (accessibility contract, provider pairing,
@@ -190,6 +250,7 @@ export const GlassView = forwardRef<any, NativeGlassProps>(function GlassView(
         interactive={interactive}
         glow={glow}
         cornerRadius={cornerRadius}
+        containerStyle={containerStyle}
         style={style}
         testID={testID}
         children={children}

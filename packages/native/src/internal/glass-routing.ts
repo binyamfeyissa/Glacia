@@ -14,6 +14,29 @@
 // unchanged; only its source moved.
 
 declare const require: any;
+declare const __DEV__: boolean | undefined;
+
+/** Warned once per process: a dev-only signal, never production noise. */
+let warnedEngineLoadFailed = false;
+
+/**
+ * Warns once (dev only) when the engine module cannot even be loaded.
+ * A load failure used to be completely silent — every component fell back
+ * to the flat material with nothing in the log to say why — so the next
+ * device test can now see which link broke instead of guessing.
+ */
+function warnEngineLoadFailed(error: unknown) {
+  if (warnedEngineLoadFailed) return;
+  warnedEngineLoadFailed = true;
+  if (typeof __DEV__ !== "undefined" && __DEV__) {
+    console.warn(
+      "[glacia-native] Liquid glass engine could not be loaded — rendering the fallback material. " +
+        "On a device this usually means the native module (ExpoLiquidGlass) is not registered; " +
+        "check that expo-module.config.json is in the published files and the app was prebuilt after installing this version.",
+      error,
+    );
+  }
+}
 
 /**
  * The vendored engine's glass module, as the parts Glacia switches on.
@@ -121,8 +144,11 @@ function requireEngineModule(): any | null {
     // (UnknownModuleError at launch).
     const module = require("../engine");
     return module ?? null;
-  } catch {
+  } catch (error) {
     // The engine (or its native module) is not resolvable here: unsupported.
+    // Warn once in dev — a silent catch here used to send every component
+    // to the fallback with no trace of why.
+    warnEngineLoadFailed(error);
     return null;
   }
 }
@@ -139,6 +165,41 @@ export function loadLiquidGlass(): LiquidGlassModule | null {
     return module as LiquidGlassModule;
   }
   return null;
+}
+
+/**
+ * The routing verdict, with the raw facts behind it — for a device test to
+ * read when the glass does not show. `engineLoaded` false means the
+ * `require("../engine")` itself failed (see the dev warning); `hasView`
+ * true with `supportsGlass` false means the module loaded but the native
+ * module did not report a renderer (not registered, or below every tier).
+ */
+export interface GlassDiagnostics {
+  /** Whether `require("../engine")` returned a module at all. */
+  engineLoaded: boolean;
+  /** Whether any glass renderer can mount (the `supported` verdict). */
+  supported: boolean;
+  /** Whether Apple's own `UIGlassEffect` is the active tier (iOS 26+). */
+  native: boolean;
+  /** Whether the engine exports its glass view. */
+  hasView: boolean;
+  /** The engine's own mount gate, as the native module reported it. */
+  supportsGlass: boolean | undefined;
+  /** Whether Apple's material exists, as the native module reported it. */
+  supportsNativeGlass: boolean | undefined;
+}
+
+export function getGlassDiagnostics(): GlassDiagnostics {
+  const module = requireEngineModule() as LiquidGlassModule | null;
+  const decision = routerFor(module);
+  return {
+    engineLoaded: module != null,
+    supported: decision.supported,
+    native: decision.native === true,
+    hasView: Boolean(module?.LiquidGlassView),
+    supportsGlass: module?.supportsGlass,
+    supportsNativeGlass: module?.supportsNativeGlass,
+  };
 }
 
 /**
@@ -236,11 +297,17 @@ export function loadBackdropScope(module?: LiquidGlassModule | null): any | null
   if (cachedBackdropScope !== undefined) return cachedBackdropScope;
   const capabilities = readCapabilities();
   const engine = requireEngineModule() as any;
-  cachedBackdropScope =
+  const scope =
     capabilities.supported && !capabilities.native
       ? engine?.NativeGlassBackdropView ?? null
       : null;
-  return cachedBackdropScope;
+  // Only a real scope is cached: a null verdict (unsupported, or the native
+  // tier) is recomputed on the next call instead of being memoised forever,
+  // so a first read that raced the native module must not poison the process.
+  // The recompute is a cached require plus a pure function, so it costs
+  // nothing on the non-Metal tiers.
+  if (scope != null) cachedBackdropScope = scope;
+  return scope;
 }
 
 /** Clears the memoised backdrop route. Tests call this after flipping the module. */

@@ -64,7 +64,7 @@ const LiquidGlassToastBase: React.FC<ILiquidGlassToastProps> = ({
       shown.value = withSpring(1, GLOW_SPRING);
       return;
     }
-    shown.value = withSpring(0, VALUE_SPRING, (finished) => {
+    shown.value = withSpring(0, VALUE_SPRING, (finished?: boolean) => {
       if (finished) runOnJS(unmount)();
     });
   }, [shown, unmount, visible]);

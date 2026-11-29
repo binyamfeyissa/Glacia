@@ -84,7 +84,7 @@ const LiquidGlassSheetBase: React.FC<ILiquidGlassSheetProps> = ({
       y.value = withSpring(0, PANEL_SPRING);
       return;
     }
-    y.value = withSpring(height, VALUE_SPRING, (finished) => {
+    y.value = withSpring(height, VALUE_SPRING, (finished?: boolean) => {
       if (finished) runOnJS(unmount)();
     });
   }, [height, unmount, visible, y]);

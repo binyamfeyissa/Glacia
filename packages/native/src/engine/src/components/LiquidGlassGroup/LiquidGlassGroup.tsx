@@ -122,7 +122,7 @@ const LiquidGlassGroupBase: React.FC<ILiquidGlassGroupProps> = ({
   const unregister = useCallback(
     (slot: number): void => {
       setMembers((list) => list.filter((m) => m.slot !== slot));
-      rects.modify((list) => {
+      rects.modify((list: (IGlassGroupRect | undefined)[]) => {
         "worklet";
         list[slot] = undefined;
         return list;
@@ -135,7 +135,7 @@ const LiquidGlassGroupBase: React.FC<ILiquidGlassGroupProps> = ({
   // same stale array otherwise and the last one wins — see LiquidGlassMorphGroup.
   const setRect = useCallback(
     (slot: number, rect: IGlassGroupRect): void => {
-      rects.modify((list) => {
+      rects.modify((list: (IGlassGroupRect | undefined)[]) => {
         "worklet";
         list[slot] = rect;
         return list;

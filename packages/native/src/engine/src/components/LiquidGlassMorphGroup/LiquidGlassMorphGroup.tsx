@@ -304,7 +304,7 @@ const LiquidGlassMorphGroupBase: React.FC<ILiquidGlassMorphGroupProps> = ({
       // setter only schedules the write, and the getter hands back the last value the UI thread
       // published, so the three onLayout calls of one commit each start from the same stale array
       // and the last one wins — the dragged pill then has no rect and no target, ever.
-      rects.modify((list) => {
+      rects.modify((list: (IRect | undefined)[]) => {
         "worklet";
         list[index] = rect;
         return list;

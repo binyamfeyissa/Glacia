@@ -5,8 +5,10 @@ export {
   supportsNativeGlass,
   readCapabilities,
   loadEngineControl,
+  getGlassDiagnostics,
   ENGINE_CONTROL_NAMES,
   type GlassCapabilities,
+  type GlassDiagnostics,
 } from "./internal/glass-routing";
 export type { SurfaceProfile } from "./internal/material";
 export { GlassContainer, type NativeGlassContainerProps } from "./internal/GlassContainer";

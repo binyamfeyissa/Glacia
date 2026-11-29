@@ -12,9 +12,9 @@
     "declarationDir": "lib/typescript",
     "outDir": "lib/module"
   },
-  "include": ["src"],
-  // The vendored glass engine (src/engine) ships as source for Metro and is
-  // consumed through the runtime module loader; it is built by the engine's own
-  // toolchain, so it is not part of this package's compilation output.
-  "exclude": ["src/engine"]
+  "include": ["src"]
+  // The vendored glass engine (src/engine) ships as source for Metro AND
+  // is compiled into lib/ here: a lib build without it leaves
+  // `require("../engine")` pointing at nothing, so every non-Metro
+  // consumer (main/module entry) would silently take the fallback forever.
 }
