@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { existsSync } from "fs";
+import { existsSync, readdirSync } from "fs";
 import path from "path";
 import {
   TEMPLATES,
@@ -43,6 +43,22 @@ function existingShots(t: TemplateItem): number[] {
   return out;
 }
 
+/** Every-page screenshots for web templates (checked at build time). */
+function existingPages(t: TemplateItem): string[] {
+  if (t.platform !== "Web") return [];
+  const dir = path.join(process.cwd(), "public", "template-shots", t.shotId ?? t.id, "pages");
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir)
+    .filter((f) => f.endsWith(".jpg"))
+    .sort((a, b) => (a === "home.jpg" ? -1 : b === "home.jpg" ? 1 : a.localeCompare(b)));
+}
+
+/** "my-learning.jpg" -> "My learning". */
+function pageLabel(file: string): string {
+  const name = file.replace(/\.jpg$/, "").replace(/-/g, " ");
+  return name.charAt(0).toUpperCase() + name.slice(1);
+}
+
 const INCLUDED = [
   "Full source code (TypeScript) — the complete app, not a mockup",
   "Every screen shown in the screenshots, working end to end",
@@ -61,6 +77,7 @@ export default async function TemplateDetailPage({
   const t = getTemplate(id);
   if (!t) notFound();
   const shots = existingShots(t);
+  const pages = existingPages(t);
 
   return (
     <div className="templates-page template-detail-page">
@@ -140,6 +157,42 @@ export default async function TemplateDetailPage({
             Screenshots filmed on a real phone — the same screens with the full
             Liquid Glass engine.
           </p>
+        )}
+
+        {pages.length > 0 && (
+          <section className="template-all-pages">
+            <h2>
+              All pages <span className="template-all-pages-count">({pages.length})</span>
+            </h2>
+            <p className="template-all-pages-note">
+              Every page of the template, captured in the browser.
+            </p>
+            <div
+              className="template-all-pages-grid"
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
+                gap: 24,
+                marginTop: 16,
+              }}
+            >
+              {pages.map((f) => (
+                <figure key={f} style={{ margin: 0 }}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={`/template-shots/${t.shotId ?? t.id}/pages/${f}`}
+                    alt={`${t.name} — ${pageLabel(f)} page`}
+                    loading="lazy"
+                    decoding="async"
+                    style={{ maxWidth: "100%", display: "block" }}
+                  />
+                  <figcaption style={{ fontSize: "12.5px", color: "var(--text-3)", marginTop: 6 }}>
+                    {pageLabel(f)}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
         )}
 
         <section className="template-detail-cols">

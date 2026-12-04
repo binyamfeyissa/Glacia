@@ -144,10 +144,21 @@ export function shotPath(t: TemplateItem, n: number): string {
   return `/template-shots/${t.shotId ?? t.id}/${n}.jpg`;
 }
 
-/** List-page thumbnail: the promo mockup for mobile templates, the
- * image-background shot (shot 5) for web templates. */
+/** Web templates with a promo thumbnail in /template-thumbs/ (owner's web
+ * tmp.zip, Dec 2026). The other 7 web templates have no promo thumb and
+ * keep shot 5 as their list-card thumbnail. */
+const WEB_THUMB_IDS = new Set([
+  "academy", "admin-core", "admin-suite", "ai-console", "auth-kit", "care",
+  "commerce-admin", "crm", "desk", "docs", "enterprise", "exchange", "files",
+  "finance-web", "people", "pricing-billing", "projects", "studio",
+]);
+
+/** List-page thumbnail: the promo mockup for mobile templates and for the
+ * 18 web templates with one, the image-background shot (shot 5) for the
+ * other 7 web templates. */
 export function thumbnailPath(t: TemplateItem): string {
   if (t.platform === "Mobile") return `/template-thumbs/${t.shotId ?? t.id}.jpg`;
+  if (WEB_THUMB_IDS.has(t.id)) return `/template-thumbs/${t.shotId ?? t.id}.jpg`;
   return shotPath(t, 5);
 }
 
