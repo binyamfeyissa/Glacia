@@ -24,13 +24,13 @@ export default function TemplatesPage() {
           <h1 className="templates-title">Full apps, built with Glacia.</h1>
           <p className="templates-subtitle">
             Every template is a real, runnable app assembled from the same Glacia components
-            documented on this site — no mockups, no placeholder screens. All 49 templates
+            documented on this site — no mockups, no placeholder screens. All 47 templates
             are built and verified; the store opens at launch.
           </p>
           <div className="templates-meta-badges">
             <span className="meta-badge">
               <CheckIcon width={14} height={14} />
-              5 free templates at launch
+              3 free templates at launch
             </span>
             <span className="meta-badge">
               <CheckIcon width={14} height={14} />
@@ -121,7 +121,7 @@ export default function TemplatesPage() {
         <div className="faq-item">
           <h4>When does the store open?</h4>
           <p>
-            At the Glacia launch, with the five free templates ready to download and the
+            At the Glacia launch, with the three free templates ready to download and the
             full paid catalogue — 22 web and 22 mobile templates — on sale.
           </p>
         </div>

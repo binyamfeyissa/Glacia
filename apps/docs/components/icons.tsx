@@ -21,6 +21,7 @@ import Shield01Icon from "@hugeicons/core-free-icons/Shield01Icon";
 import CodeIconData from "@hugeicons/core-free-icons/CodeIcon";
 import GridIconData from "@hugeicons/core-free-icons/GridIcon";
 import FavouriteIcon from "@hugeicons/core-free-icons/FavouriteIcon";
+import StarIconData from "@hugeicons/core-free-icons/StarIcon";
 import Upload01Icon from "@hugeicons/core-free-icons/Upload01Icon";
 import MoreVerticalIconData from "@hugeicons/core-free-icons/MoreVerticalIcon";
 
@@ -66,6 +67,7 @@ export const PhoneIcon = makeIcon(SmartPhone01Icon);
 export const ShieldIcon = makeIcon(Shield01Icon);
 export const CodeIcon = makeIcon(CodeIconData);
 export const GridIcon = makeIcon(GridIconData);
+export const StarIcon = makeIcon(StarIconData);
 
 /** Heart with a filled "liked" state (fills red, as the old glyph did). */
 export function HeartIcon({ filled = false, width, height, strokeWidth, ...props }: IconProps & { filled?: boolean }) {

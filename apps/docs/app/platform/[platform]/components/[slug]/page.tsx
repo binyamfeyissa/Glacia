@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { existsSync } from "fs";
+import path from "path";
 
 import { ComponentPreview } from "../../../../../components/component-preview";
 import { ComponentDemo } from "../../../../../components/demos";
@@ -47,6 +49,12 @@ export async function generateMetadata({
     description: component.description,
     path,
   });
+}
+
+/** Screen recording for a native component, when one was filmed on a real phone. */
+function componentVideoSrc(slug: string): string | undefined {
+  const p = path.join(process.cwd(), "public", "component-videos", `${slug}.mp4`);
+  return existsSync(p) ? `/component-videos/${slug}.mp4` : undefined;
 }
 
 export default async function PlatformComponentPage({
@@ -209,7 +217,7 @@ export default async function PlatformComponentPage({
         ]}
       />
       <ComponentPreview name={component.name} slug={component.slug} code={component.codeSnippet}>
-        <DevicePreview name={component.name} />
+        <DevicePreview name={component.name} videoSrc={componentVideoSrc(component.slug)} />
       </ComponentPreview>
 
       <section className="docs-section">

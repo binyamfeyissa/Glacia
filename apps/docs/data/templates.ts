@@ -25,7 +25,7 @@ export interface TemplateItem {
 }
 
 export const TEMPLATES: TemplateItem[] = [
-  // The five free templates — deliberately minimal, built first.
+  // The three free templates — deliberately minimal, built first.
   {
     id: "auth-kit", name: "Auth Kit", tagline: "Sign in, sign up, and account recovery for the web",
     description: "The front door of the Admin Core dashboard: login, registration, password reset, and verification screens in Liquid Glass.",
@@ -43,18 +43,6 @@ export const TEMPLATES: TemplateItem[] = [
     description: "Hero, features, and call-to-action sections with real Liquid Glass surfaces — the fastest way to feel the library.",
     platform: "Web", kind: "Free", screens: "4 sections", price: 0,
     features: ["Eight marketing sections, all interactive", "Component showcase tabs with real components", "Pricing switch that actually reprices the plans", "Validated invite form", "Real Glacia surfaces throughout — no mockups"],
-  },
-  {
-    id: "onboarding-flow", name: "Onboarding Flow", tagline: "First-run walkthrough screens for React Native",
-    description: "Swipeable intro screens with glass cards and a clean finish into sign-in. The screen set every app rebuilds by hand.",
-    platform: "Mobile", kind: "Free", screens: "5 screens", price: 0,
-    features: ["Four-screen swipeable pager", "Skip, Next and progress that all work", "Finish screen with validated email capture", "Runs on iOS, Android and web via Expo", "Glass cards over a photo backdrop"],
-  },
-  {
-    id: "profile-settings", name: "Profile + Settings", tagline: "Profile, edit, notifications, and appearance for mobile",
-    description: "The settings stack nobody enjoys building: profile, edit profile, notification preferences, and appearance, in glass.",
-    platform: "Mobile", kind: "Free", screens: "6 screens", price: 0,
-    features: ["Six screens: profile, edit, notifications, appearance, security, about", "Glacia's own TabBar as the tab bar", "Working toggles, pickers and forms", "Light and dark appearance switching", "Expo Router navigation throughout"],
   },
   // Paid web catalogue.
   { id: "admin-core", name: "Glacia Admin Core", tagline: "SaaS analytics dashboard", description: "The flagship web dashboard: overview, analytics, users, and settings as a full routed Next.js app.", platform: "Web", kind: "Paid", screens: "14 screens", price: 8, checkoutUrl: "https://test.checkout.dodopayments.com/buy/pdt_0NsYxV4Q20pLDwrKwxGIm",
@@ -156,9 +144,52 @@ export function shotPath(t: TemplateItem, n: number): string {
   return `/template-shots/${t.shotId ?? t.id}/${n}.jpg`;
 }
 
-/** List-page thumbnail: the image-background shot (shot 5). */
+/** List-page thumbnail: the promo mockup for mobile templates, the
+ * image-background shot (shot 5) for web templates. */
 export function thumbnailPath(t: TemplateItem): string {
+  if (t.platform === "Mobile") return `/template-thumbs/${t.shotId ?? t.id}.jpg`;
   return shotPath(t, 5);
+}
+
+/**
+ * Screen names for the five real-phone shots of each paid mobile template
+ * (filmed Dec 2026; see the per-template picks in the shots report). The old
+ * Dark 1/2/3, Light, Image labels do not match reality — nearly every shot
+ * is dark — so mobile shots are labelled by the screen they show.
+ */
+export const MOBILE_SHOT_LABELS: Record<string, [string, string, string, string, string]> = {
+  bank: ["Home", "Accounts", "Cards", "Profile", "Activity"],
+  calm: ["Home", "Sleep", "Progress", "Library", "Sleep (scrolled)"],
+  cast: ["Home", "Discover", "Podcast detail", "Now playing", "Profile"],
+  chat: ["Chats", "Calls", "Contacts", "Conversation", "Voice call"],
+  date: ["Discover", "Matches", "Conversation", "Likes you", "Profile edit"],
+  fit: ["Today", "Workouts", "Goals", "Activity", "Profile"],
+  food: ["Home", "Search", "Orders", "Profile", "Cart"],
+  "food-fleet": ["Today", "Jobs", "Delivery detail", "Job offer", "Active delivery"],
+  grocery: ["Home", "Aisles", "Shopping lists", "Orders", "Dairy & Eggs"],
+  health: ["Today", "Trends", "Habits", "Profile", "Habits (light)"],
+  homes: ["Home", "Search results", "Saved", "Home detail", "Book a viewing"],
+  jobs: ["Home", "Search", "Job detail", "Application status", "Applications"],
+  learn: ["Home", "Discover", "My Learning", "Profile", "Course detail"],
+  news: ["Top", "For You", "Bookmarks", "Article", "Morning Briefing"],
+  ride: ["Home", "Destination picker", "Activity", "Profile", "Home (light)"],
+  shop: ["Home", "Shop grid", "Product detail", "Shop categories", "Orders"],
+  social: ["Feed", "Post detail", "Messages", "Explore", "Activity"],
+  spend: ["Home", "History", "Budgets", "Insights", "Profile"],
+  stream: ["Home", "Browse", "My List", "Profile", "Title detail"],
+  travel: ["Explore", "Saved", "Messages", "Profile", "Stay detail"],
+  tunes: ["Home", "Playlist detail", "Search", "Your Library", "Playlist detail (light)"],
+  wallet: ["Portfolio", "Activity", "Add money", "Send money", "Portfolio (light)"],
+};
+
+/** Label for a gallery shot: screen name for mobile templates, the Dark /
+ * Light / Image scheme for web templates. */
+export function shotLabelFor(t: TemplateItem, n: number): string {
+  if (t.platform === "Mobile") {
+    const labels = MOBILE_SHOT_LABELS[t.shotId ?? t.id];
+    if (labels && labels[n - 1]) return labels[n - 1];
+  }
+  return shotLabel(n);
 }
 
 /** Label for a gallery shot: 1–3 dark, 4 light, 5 image background. */

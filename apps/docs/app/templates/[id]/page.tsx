@@ -5,7 +5,7 @@ import path from "path";
 import {
   TEMPLATES,
   getTemplate,
-  shotLabel,
+  shotLabelFor,
   shotPath,
   stackLine,
   type TemplateItem,
@@ -122,14 +122,14 @@ export default async function TemplateDetailPage({
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={shotPath(t, n)}
-                  alt={`${t.name} screenshot ${n} (${shotLabel(n)})`}
+                  alt={`${t.name} screenshot ${n} (${shotLabelFor(t, n)})`}
                   loading={n === 1 ? "eager" : "lazy"}
                   decoding="async"
                   fetchPriority={n === 1 ? "high" : undefined}
                   style={{ maxWidth: "100%" }}
                 />
                 <figcaption style={{ fontSize: "12.5px", color: "var(--text-3)", marginTop: 6 }}>
-                  {shotLabel(n)}
+                  {shotLabelFor(t, n)}
                 </figcaption>
               </figure>
             ))}
@@ -137,8 +137,8 @@ export default async function TemplateDetailPage({
         )}
         {t.platform === "Mobile" && (
           <p className="template-shots-note">
-            Screenshots are taken from the app&apos;s web preview. On a real phone the same
-            screens render with the full Liquid Glass engine.
+            Screenshots filmed on a real phone — the same screens with the full
+            Liquid Glass engine.
           </p>
         )}
 

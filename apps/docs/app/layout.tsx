@@ -5,6 +5,7 @@ import { SiteStructuredData } from "../components/structured-data";
 import { Header } from "../components/header";
 import { Footer } from "../components/footer";
 import { GlassDials } from "../components/glass-dials";
+import { StarPrompt } from "../components/star-prompt";
 
 export const metadata: Metadata = {
   title: {
@@ -94,6 +95,7 @@ export default function RootLayout({
         <Header />
         <main className="site-main">{children}</main>
         <Footer />
+        <StarPrompt />
         <GlassDials />
       </body>
     </html>

@@ -4364,7 +4364,7 @@ html {
     0 2px 8px rgb(0 0 0 / 0.24);
 }
 
-/* The nav labels are short, so the five items stay one row even on a phone. */
+/* The nav labels are short, so the four items stay one row even on a phone. */
 @media (max-width: 520px) {
   .bottom-tabbar-inner {
     --gl-tab-width: 62px;
@@ -4382,6 +4382,60 @@ html {
 /* Nothing should sit under the floating bar. */
 body {
   padding-bottom: 150px;
+}
+
+/* Star prompt: a small glass card from the library itself, fixed at the
+   bottom-right on desktop, raised above the Glass Optics button. On a phone
+   it sits above the floating tab bar. */
+.star-prompt {
+  position: fixed;
+  right: 20px;
+  bottom: 84px;
+  z-index: 70;
+  width: min(340px, calc(100vw - 28px));
+}
+
+.star-prompt-card {
+  position: relative;
+  padding: 16px;
+}
+
+.star-prompt-text {
+  margin: 0;
+  padding-right: 20px;
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.star-prompt-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.star-prompt-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-3);
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .star-prompt {
+    right: 14px;
+    left: 14px;
+    bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+  }
 }
 
 @media (max-width: 860px) {
@@ -6587,6 +6641,18 @@ body {
   padding: 26px 16px 20px;
   text-align: center;
   color: #eef3fb;
+}
+.device-preview-screen.has-video {
+  padding: 0;
+  overflow: hidden;
+}
+.device-preview-screen.has-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 540 / 1168;
+  object-fit: cover;
+  border-radius: 24px;
 }
 .device-preview-name {
   display: block;

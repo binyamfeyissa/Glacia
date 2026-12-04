@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type AnchorHTMLAttributes } from "react";
 import {
   Dialog,
   DialogContent,
@@ -27,6 +27,7 @@ import {
   CodeIcon,
   HomeIcon,
   TemplateIcon,
+  StarIcon,
 } from "./icons";
 import { GlaciaMark } from "./glacia-mark";
 
@@ -64,8 +65,38 @@ const NAV = [
 
 // The nav is the library's own NavigationTabs, so the site's primary
 // navigation is the same component developers install.
-const toNavigationItems = () =>
-  NAV.map((item) => ({ value: item.id, label: item.label, icon: item.icon, href: item.href }));
+// The bottom tab bar drops Blocks and Build Report (both pages stay live and
+// reachable from the mobile menu and search) and ends with a GitHub Star
+// button instead; the other three keep their order.
+const toNavigationItems = () => [
+  ...NAV.filter((item) => item.id !== "blocks" && item.id !== "build-report").map((item) => ({
+    value: item.id,
+    label: item.label,
+    icon: item.icon,
+    href: item.href,
+  })),
+  {
+    value: "github-star",
+    label: "GitHub Star",
+    icon: <StarIcon width={14} height={14} />,
+    href: "https://github.com/binyamfeyissa/glacia",
+  },
+];
+
+/**
+ * Link renderer for the bottom tab bar: internal destinations use Next's
+ * Link, external ones open in a new tab so a tap on GitHub Star never
+ * navigates the visitor away from the site.
+ */
+function NavLink({
+  href,
+  ...props
+}: AnchorHTMLAttributes<HTMLAnchorElement> & { href?: string }) {
+  if (href && /^https?:\/\//.test(href)) {
+    return <a href={href} target="_blank" rel="noreferrer" {...props} />;
+  }
+  return <Link href={href ?? "/"} {...props} />;
+}
 
 export function Header() {
   const pathname = usePathname();
@@ -253,7 +284,7 @@ export function Header() {
           aria-label="Main"
           items={toNavigationItems()}
           value={activeNav}
-          link={Link}
+          link={NavLink}
         />
       </div>
     </>
