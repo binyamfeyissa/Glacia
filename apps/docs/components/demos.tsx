@@ -402,7 +402,7 @@ export function ComponentDemo({ slug }: { slug: string }) {
       return (
         <div className="flex flex-wrap gap-2 items-center justify-center">
           <Badge variant="default">Liquid Glass</Badge>
-          <Badge variant="secondary">Wave 1</Badge>
+          <Badge variant="secondary">New</Badge>
           <Badge variant="destructive">Critical</Badge>
           <Badge variant="outline">Verified</Badge>
         </div>

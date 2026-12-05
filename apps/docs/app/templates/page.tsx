@@ -78,9 +78,6 @@ export default function TemplatesPage() {
               <div className="template-card-body">
                 <div className="template-title-row">
                   <h2 className="template-name">{template.name}</h2>
-                  <div className="template-price-pill">
-                    {template.kind === "Free" ? "Free" : `$${template.price}`}
-                  </div>
                 </div>
                 <p className="template-tagline">{template.tagline}</p>
                 <p className="template-desc">{template.description}</p>
@@ -113,10 +110,6 @@ export default function TemplatesPage() {
             Unlimited personal and commercial projects of your own. The one rule: do not
             redistribute or resell the template itself.
           </p>
-        </div>
-        <div className="faq-item">
-          <h4>What if it is not for me?</h4>
-          <p>Every paid template carries a 14-day refund, no questions asked.</p>
         </div>
         <div className="faq-item">
           <h4>When does the store open?</h4>

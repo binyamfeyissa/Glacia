@@ -14,7 +14,6 @@ import {
 import { BLOCKS } from "../data/blocks-data";
 import { platformFromPathname, type Platform } from "../data/platforms";
 import { ThemeToggle } from "./theme-toggle";
-import { PlatformSwitcher } from "./platform-switcher";
 import { buildSearchIndex, useSearch, SearchResults } from "./search-index";
 import {
   ArrowUpRightIcon,
@@ -35,9 +34,9 @@ const NAV = [
   { id: "overview", href: "/", label: "Overview", icon: <HomeIcon width={14} height={14} /> },
   {
     id: "components",
-    href: "/components/button",
+    href: "/platform/web/components",
     label: "Components",
-    match: "/components",
+    match: "/platform",
     icon: <GridIcon width={14} height={14} />,
   },
   {
@@ -153,7 +152,6 @@ export function Header() {
         </div>
 
         <div className="header-actions">
-          <PlatformSwitcher className="header-platform-switch" />
           <button
             type="button"
             className="search-trigger"

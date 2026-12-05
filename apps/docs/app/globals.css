@@ -6654,6 +6654,16 @@ body {
   object-fit: cover;
   border-radius: 24px;
 }
+/* The recording on its own: no phone frame, no notch — just the video with
+   its rounded corners, the same width the phone frame used to take. */
+.device-preview-video {
+  display: block;
+  width: 230px;
+  height: auto;
+  aspect-ratio: 540 / 1168;
+  object-fit: cover;
+  border-radius: 24px;
+}
 .device-preview-name {
   display: block;
   font-size: 17px;
@@ -6698,9 +6708,9 @@ a.template-card {
 .template-thumb {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: top center;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  object-position: center;
   background: #0b1120;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -6820,6 +6830,13 @@ a.template-card {
   width: auto;
   max-width: 300px;
   flex: 1 1 220px;
+}
+
+/* Web detail pages show the featured shots in two columns. */
+.template-shots-web {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
 }
 
 .template-shots-note {

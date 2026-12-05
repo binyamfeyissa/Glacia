@@ -11,7 +11,7 @@ import {
   type TemplateItem,
 } from "../../../data/templates";
 import { pageMetadata } from "../../../lib/seo";
-import { CheckIcon, ShieldIcon } from "../../../components/icons";
+import { CheckIcon } from "../../../components/icons";
 
 export function generateStaticParams() {
   return TEMPLATES.map((t) => ({ id: t.id }));
@@ -113,9 +113,6 @@ export default async function TemplateDetailPage({
             </p>
             <ul className="template-buy-points">
               <li>
-                <ShieldIcon width={16} height={16} /> 14-day money-back guarantee
-              </li>
-              <li>
                 <CheckIcon width={16} height={16} /> Unlimited projects license
               </li>
               <li>
@@ -124,6 +121,35 @@ export default async function TemplateDetailPage({
             </ul>
           </aside>
         </header>
+
+        <section className="template-detail-cols">
+          <div>
+            <h2>What&apos;s inside</h2>
+            <ul className="template-detail-features">
+              {t.features.map((f) => (
+                <li key={f}>
+                  <span className="feature-check">
+                    <CheckIcon width={15} height={15} />
+                  </span>
+                  {f}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2>What you get</h2>
+            <ul className="template-detail-features">
+              {INCLUDED.map((f) => (
+                <li key={f}>
+                  <span className="feature-check">
+                    <CheckIcon width={15} height={15} />
+                  </span>
+                  {f}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
 
         {shots.length > 0 && (
           <section className={`template-shots template-shots-${t.platform.toLowerCase()}`}>
@@ -161,17 +187,11 @@ export default async function TemplateDetailPage({
 
         {pages.length > 0 && (
           <section className="template-all-pages">
-            <h2>
-              All pages <span className="template-all-pages-count">({pages.length})</span>
-            </h2>
-            <p className="template-all-pages-note">
-              Every page of the template, captured in the browser.
-            </p>
             <div
               className="template-all-pages-grid"
               style={{
                 display: "grid",
-                gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
+                gridTemplateColumns: "repeat(2, 1fr)",
                 gap: 24,
                 marginTop: 16,
               }}
@@ -195,34 +215,6 @@ export default async function TemplateDetailPage({
           </section>
         )}
 
-        <section className="template-detail-cols">
-          <div>
-            <h2>What&apos;s inside</h2>
-            <ul className="template-detail-features">
-              {t.features.map((f) => (
-                <li key={f}>
-                  <span className="feature-check">
-                    <CheckIcon width={15} height={15} />
-                  </span>
-                  {f}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h2>What you get</h2>
-            <ul className="template-detail-features">
-              {INCLUDED.map((f) => (
-                <li key={f}>
-                  <span className="feature-check">
-                    <CheckIcon width={15} height={15} />
-                  </span>
-                  {f}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
       </div>
     </div>
   );

@@ -290,7 +290,7 @@ export default function HomePage() {
           <div className="section-head-copy">
             <p className="eyebrow">Full catalog</p>
             <h2 className="section-title">
-              All {COMPONENTS_DATA.length} components across Waves 1, 2, 3 &amp; 4.
+              All {COMPONENTS_DATA.length} components.
             </h2>
           </div>
         </div>

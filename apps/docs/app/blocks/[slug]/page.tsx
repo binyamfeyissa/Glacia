@@ -63,7 +63,7 @@ export default async function BlockPage({ params }: { params: Promise<{ slug: st
 
         <div className="block-head-top" style={{ marginTop: 18 }}>
           <div>
-            <p className="docs-kicker">Glacia block · Wave 1</p>
+            <p className="docs-kicker">Glacia block</p>
             <h1 className="block-title">{block.title}</h1>
             <p className="block-desc">{block.description}</p>
           </div>

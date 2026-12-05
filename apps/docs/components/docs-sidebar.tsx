@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { DOC_GROUPS, docSections } from "../data/doc-nav";
 import { PLATFORMS, platformHref, type Platform } from "../data/platforms";
+import { PlatformSwitcher } from "./platform-switcher";
 import { NATIVE_COMPONENTS } from "../data/platform-components";
 import { COMPONENTS_DATA } from "../data/components-data";
 
@@ -54,6 +55,9 @@ export function DocsSidebar({
 
   return (
     <nav className="docs-side-nav" aria-label={`${PLATFORMS[platform].label} documentation`}>
+      <div style={{ marginBottom: 16 }}>
+        <PlatformSwitcher />
+      </div>
       {DOC_GROUPS.map((group) => {
         const items = sections.filter((s) => s.group === group.id);
         if (items.length === 0) return null;

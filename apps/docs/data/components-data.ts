@@ -12,7 +12,6 @@ export interface ComponentMeta {
   category: "Buttons & Actions" | "Text & Forms" | "Showing Things" | "Navigation & Layout" | "Popups & Menus" | "Chat & AI" | "Charts";
   appleStatus: "Apple-faithful" | "Glacia extension";
   nativeStatus: "Yes" | "Web only" | "Web first";
-  wave: 1 | 2 | 3 | 4 | 5;
   props: PropItem[];
   codeSnippet: string;
 }
@@ -25,7 +24,6 @@ export const COMPONENTS_DATA: ComponentMeta[] = [
     category: "Showing Things",
     appleStatus: "Apple-faithful",
     nativeStatus: "Yes",
-    wave: 1,
     props: [
       { name: "effect", type: "'regular' | 'clear' | 'none'", default: "'regular'", description: "The liquid glass material style (regular is frosted; clear is transparent)." },
       { name: "tintColor", type: "string", description: "Custom background tint color applied to the glass substrate." },
@@ -48,7 +46,6 @@ export default function GlassDemo() {
     category: "Buttons & Actions",
     appleStatus: "Apple-faithful",
     nativeStatus: "Yes",
-    wave: 1,
     props: [
       { name: "variant", type: "'glass' | 'filled' | 'ghost'", default: "'glass'", description: "Visual hierarchy variant." },
       { name: "size", type: "'sm' | 'md' | 'lg'", default: "'md'", description: "Size preset controlling height and padding." },
@@ -75,7 +72,6 @@ export default function ButtonDemo() {
     category: "Text & Forms",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web only",
-    wave: 1,
     props: [
       { name: "variant", type: "'h1' | 'h2' | 'h3' | 'h4' | 'p' | 'lead' | 'large' | 'small' | 'muted' | 'code' | 'blockquote'", default: "'p'", description: "Typography scale variant." },
       { name: "as", type: "ElementType", description: "Custom underlying HTML element tag." },
@@ -99,7 +95,6 @@ export default function TextDemo() {
     category: "Text & Forms",
     appleStatus: "Glacia extension",
     nativeStatus: "Yes",
-    wave: 1,
     props: [
       { name: "value", type: "string", description: "Controlled input value." },
       { name: "defaultValue", type: "string", description: "Initial value for uncontrolled usage." },
@@ -120,7 +115,6 @@ export default function InputDemo() {
     category: "Text & Forms",
     appleStatus: "Glacia extension",
     nativeStatus: "Yes",
-    wave: 1,
     props: [
       { name: "error", type: "boolean", default: "false", description: "Displays error highlight." },
       { name: "disabled", type: "boolean", default: "false", description: "Disables typing." },
@@ -138,7 +132,6 @@ export default function TextareaDemo() {
     category: "Text & Forms",
     appleStatus: "Apple-faithful",
     nativeStatus: "Yes",
-    wave: 1,
     props: [
       { name: "htmlFor", type: "string", description: "ID of the target input element." },
     ],
@@ -160,7 +153,6 @@ export default function LabelDemo() {
     category: "Showing Things",
     appleStatus: "Glacia extension",
     nativeStatus: "Yes",
-    wave: 1,
     props: [
       { name: "variant", type: "'glass' | 'clear'", default: "'glass'", description: "Glass opacity style." },
     ],
@@ -190,7 +182,6 @@ export default function CardDemo() {
     category: "Showing Things",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web only",
-    wave: 1,
     props: [
       { name: "variant", type: "'default' | 'secondary' | 'destructive' | 'outline'", default: "'default'", description: "Color and border appearance." },
     ],
@@ -213,7 +204,6 @@ export default function BadgeDemo() {
     category: "Showing Things",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web only",
-    wave: 1,
     props: [
       { name: "src", type: "string", description: "Image source URL." },
       { name: "alt", type: "string", description: "Image accessibility description." },
@@ -236,7 +226,6 @@ export default function AvatarDemo() {
     category: "Showing Things",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web first",
-    wave: 1,
     props: [
       { name: "orientation", type: "'horizontal' | 'vertical'", default: "'horizontal'", description: "Layout axis of the divider." },
     ],
@@ -259,7 +248,6 @@ export default function SeparatorDemo() {
     category: "Showing Things",
     appleStatus: "Glacia extension",
     nativeStatus: "Web first",
-    wave: 1,
     props: [],
     codeSnippet: `import { Skeleton } from "glacia";
 
@@ -282,7 +270,6 @@ export default function SkeletonDemo() {
     category: "Showing Things",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web only",
-    wave: 1,
     props: [
       { name: "size", type: "'sm' | 'md' | 'lg'", default: "'md'", description: "Size preset." },
     ],
@@ -299,7 +286,6 @@ export default function SpinnerDemo() {
     category: "Showing Things",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web only",
-    wave: 1,
     props: [
       { name: "value", type: "number", description: "Progress percentage between 0 and 100." },
     ],
@@ -316,7 +302,6 @@ export default function ProgressDemo() {
     category: "Text & Forms",
     appleStatus: "Apple-faithful",
     nativeStatus: "Yes",
-    wave: 1,
     props: [
       { name: "checked", type: "boolean", description: "Controlled switch state." },
       { name: "defaultChecked", type: "boolean", default: "false", description: "Uncontrolled initial state." },
@@ -335,7 +320,6 @@ export default function SwitchDemo() {
     category: "Text & Forms",
     appleStatus: "Apple-faithful",
     nativeStatus: "Yes",
-    wave: 1,
     props: [
       { name: "value", type: "number", description: "Controlled slider position." },
       { name: "min", type: "number", default: "0", description: "Minimum range bound." },
@@ -355,7 +339,6 @@ export default function SliderDemo() {
     category: "Text & Forms",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web first",
-    wave: 1,
     props: [
       { name: "placeholder", type: "string", default: "'Search...'", description: "Hint text displayed inside field." },
     ],
@@ -372,7 +355,6 @@ export default function SearchFieldDemo() {
     category: "Text & Forms",
     appleStatus: "Glacia extension",
     nativeStatus: "Yes",
-    wave: 1,
     props: [
       { name: "checked", type: "boolean", description: "Controlled check status." },
     ],
@@ -394,7 +376,6 @@ export default function CheckboxDemo() {
     category: "Text & Forms",
     appleStatus: "Glacia extension",
     nativeStatus: "Yes",
-    wave: 1,
     props: [
       { name: "defaultValue", type: "string", description: "Initial selected option value." },
     ],
@@ -422,7 +403,6 @@ export default function RadioGroupDemo() {
     category: "Text & Forms",
     appleStatus: "Apple-faithful",
     nativeStatus: "Yes",
-    wave: 1,
     props: [
       { name: "defaultValue", type: "string", description: "Initially selected item." },
     ],
@@ -450,7 +430,6 @@ export default function SelectDemo() {
     category: "Navigation & Layout",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web first",
-    wave: 1,
     props: [
       { name: "defaultValue", type: "string", description: "Initial active tab value." },
     ],
@@ -478,7 +457,6 @@ export default function TabsDemo() {
     category: "Navigation & Layout",
     appleStatus: "Apple-faithful",
     nativeStatus: "Yes",
-    wave: 1,
     props: [
       { name: "items", type: "SegmentedControlItem[]", description: "Array of choice items with keys and labels." },
       { name: "value", type: "string", description: "Controlled selection key." },
@@ -505,7 +483,6 @@ export default function SegmentedDemo() {
     category: "Navigation & Layout",
     appleStatus: "Apple-faithful",
     nativeStatus: "Yes",
-    wave: 1,
     props: [
       { name: "items", type: "TabBarItem[]", description: "List of tab destinations with label and optional icon." },
     ],
@@ -531,7 +508,6 @@ export default function TabBarDemo() {
     category: "Navigation & Layout",
     appleStatus: "Glacia extension",
     nativeStatus: "Web first",
-    wave: 1,
     props: [
       { name: "type", type: "'single' | 'multiple'", default: "'single'", description: "Whether one or multiple panels can stay open." },
     ],
@@ -559,7 +535,6 @@ export default function AccordionDemo() {
     category: "Popups & Menus",
     appleStatus: "Apple-faithful",
     nativeStatus: "Yes",
-    wave: 1,
     props: [
       { name: "open", type: "boolean", description: "Controlled modal open state." },
     ],
@@ -592,7 +567,6 @@ export default function DialogDemo() {
     category: "Popups & Menus",
     appleStatus: "Apple-faithful",
     nativeStatus: "Yes",
-    wave: 1,
     props: [],
     codeSnippet: `import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogAction, AlertDialogCancel, Button } from "glacia";
 
@@ -623,7 +597,6 @@ export default function AlertDialogDemo() {
     category: "Popups & Menus",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web first",
-    wave: 1,
     props: [
       { name: "sideOffset", type: "number", default: "6", description: "Distance between trigger and content in pixels." },
     ],
@@ -650,7 +623,6 @@ export default function PopoverDemo() {
     category: "Popups & Menus",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web first",
-    wave: 1,
     props: [],
     codeSnippet: `import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, Button } from "glacia";
 
@@ -677,7 +649,6 @@ export default function DropdownDemo() {
     category: "Popups & Menus",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web first",
-    wave: 1,
     props: [
       { name: "items", type: "MenuEntry[]", description: "Array of menu entries." },
     ],
@@ -704,7 +675,6 @@ export default function MenuDemo() {
     category: "Popups & Menus",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web only",
-    wave: 1,
     props: [
       { name: "delayDuration", type: "number", default: "700", description: "Hover delay before rendering tooltip." },
     ],
@@ -730,7 +700,6 @@ export default function TooltipDemo() {
     category: "Popups & Menus",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web only",
-    wave: 1,
     props: [
       { name: "position", type: "string", default: "'bottom-right'", description: "Screen corner or edge position." },
     ],
@@ -757,7 +726,6 @@ export default function SonnerDemo() {
     category: "Navigation & Layout",
     appleStatus: "Glacia extension",
     nativeStatus: "Yes",
-    wave: 1,
     props: [],
     codeSnippet: `import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "glacia";
 
@@ -789,7 +757,6 @@ export default function TableDemo() {
     category: "Navigation & Layout",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web first",
-    wave: 1,
     props: [
       { name: "defaultOpen", type: "boolean", default: "true", description: "Initial sidebar expanded state." },
     ],
@@ -817,7 +784,6 @@ export default function SidebarDemo() {
     category: "Navigation & Layout",
     appleStatus: "Apple-faithful",
     nativeStatus: "Yes",
-    wave: 1,
     props: [],
     codeSnippet: `import { ScrollArea } from "glacia";
 
@@ -842,7 +808,6 @@ export default function ScrollAreaDemo() {
     category: "Buttons & Actions",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web first",
-    wave: 2,
     props: [
       { name: "orientation", type: "'horizontal' | 'vertical'", default: "'horizontal'", description: "Layout axis of buttons in the group." },
       { name: "variant", type: "'segmented' | 'attached' | 'ghost'", default: "'segmented'", description: "Border and glass container styling." },
@@ -868,7 +833,6 @@ export default function ButtonGroupDemo() {
     category: "Buttons & Actions",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web first",
-    wave: 2,
     props: [
       { name: "pressed", type: "boolean", description: "Controlled pressed state." },
       { name: "defaultPressed", type: "boolean", default: "false", description: "Uncontrolled initial pressed state." },
@@ -892,7 +856,6 @@ export default function ToggleDemo() {
     category: "Text & Forms",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web first",
-    wave: 2,
     props: [
       { name: "size", type: "'sm' | 'md' | 'lg'", default: "'md'", description: "Size of composite group." },
       { name: "disabled", type: "boolean", default: "false", description: "Disables inputs and addons." }
@@ -918,7 +881,6 @@ export default function InputGroupDemo() {
     category: "Text & Forms",
     appleStatus: "Apple-faithful",
     nativeStatus: "Yes",
-    wave: 2,
     props: [
       { name: "label", type: "ReactNode", description: "Primary label text." },
       { name: "required", type: "boolean", default: "false", description: "Shows required indicator." },
@@ -943,7 +905,6 @@ export default function FieldDemo() {
     category: "Text & Forms",
     appleStatus: "Glacia extension",
     nativeStatus: "Web first",
-    wave: 2,
     props: [
       { name: "disabled", type: "boolean", default: "false", description: "Disables all child inputs." }
     ],
@@ -967,7 +928,6 @@ export default function FormDemo() {
     category: "Text & Forms",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web first",
-    wave: 2,
     props: [
       { name: "options", type: "ComboboxOption[]", description: "List of items with value, label, and icon." },
       { name: "value", type: "string", description: "Controlled value." },
@@ -992,7 +952,6 @@ export default function ComboboxDemo() {
     category: "Text & Forms",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web first",
-    wave: 2,
     props: [
       { name: "selected", type: "Date", description: "Selected date." },
       { name: "onSelect", type: "(date: Date) => void", description: "Date change handler." }
@@ -1010,7 +969,6 @@ export default function CalendarDemo() {
     category: "Showing Things",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web first",
-    wave: 2,
     props: [
       { name: "data", type: "ChartDataPoint[]", description: "Array of { label, value } points." },
       { name: "type", type: "'bar' | 'line' | 'area'", default: "'bar'", description: "Chart visualization type." },
@@ -1039,7 +997,6 @@ export default function ChartDemo() {
     category: "Showing Things",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web first",
-    wave: 2,
     props: [
       { name: "title", type: "string", description: "Headline text." },
       { name: "description", type: "string", description: "Explanatory note." },
@@ -1066,7 +1023,6 @@ export default function EmptyDemo() {
     category: "Showing Things",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web first",
-    wave: 2,
     props: [
       { name: "title", type: "ReactNode", description: "Primary title." },
       { name: "description", type: "ReactNode", description: "Secondary detail text." },
@@ -1096,7 +1052,6 @@ export default function ItemDemo() {
     category: "Popups & Menus",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web only",
-    wave: 2,
     props: [
       { name: "align", type: "'center' | 'start' | 'end'", default: "'center'", description: "Popover alignment relative to trigger." }
     ],
@@ -1126,7 +1081,6 @@ export default function HoverCardDemo() {
     category: "Popups & Menus",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web only",
-    wave: 2,
     props: [],
     codeSnippet: `import { ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuShortcut } from "glacia";
 
@@ -1153,7 +1107,6 @@ export default function ContextMenuDemo() {
     category: "Popups & Menus",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web first",
-    wave: 2,
     props: [],
     codeSnippet: `import { Drawer, DrawerTrigger, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription, Button } from "glacia";
 
@@ -1180,7 +1133,6 @@ export default function DrawerDemo() {
     category: "Popups & Menus",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web first",
-    wave: 2,
     props: [
       { name: "side", type: "'top' | 'bottom' | 'left' | 'right'", default: "'right'", description: "Slide-in entry side." }
     ],
@@ -1209,7 +1161,6 @@ export default function SheetDemo() {
     category: "Popups & Menus",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web first",
-    wave: 2,
     props: [
       { name: "variant", type: "'default' | 'destructive' | 'success'", default: "'default'", description: "Accent styling." }
     ],
@@ -1236,7 +1187,6 @@ export default function ToastDemo() {
     category: "Navigation & Layout",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web first",
-    wave: 2,
     props: [],
     codeSnippet: `import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbSeparator, BreadcrumbPage } from "glacia";
 
@@ -1261,7 +1211,6 @@ export default function BreadcrumbDemo() {
     category: "Navigation & Layout",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web only",
-    wave: 2,
     props: [],
     codeSnippet: `import { NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent } from "glacia";
 
@@ -1288,7 +1237,6 @@ export default function NavigationMenuDemo() {
     category: "Navigation & Layout",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web first",
-    wave: 2,
     props: [],
     codeSnippet: `import { Pagination, PaginationContent, PaginationItem, PaginationPrevious, PaginationLink, PaginationNext } from "glacia";
 
@@ -1312,7 +1260,6 @@ export default function PaginationDemo() {
     category: "Navigation & Layout",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web first",
-    wave: 2,
     props: [
       { name: "defaultOpen", type: "boolean", default: "false", description: "Initial open state." }
     ],
@@ -1338,7 +1285,6 @@ export default function CollapsibleDemo() {
     category: "Navigation & Layout",
     appleStatus: "Glacia extension",
     nativeStatus: "Web first",
-    wave: 2,
     props: [
       { name: "data", type: "Record<string, any>[]", description: "Array of data records." },
       { name: "columns", type: "DataTableColumn[]", description: "Column definitions with headers and keys." },
@@ -1370,7 +1316,6 @@ export default function DataTableDemo() {
     category: "Buttons & Actions",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web first",
-    wave: 3,
     props: [
       { name: "type", type: "'single' | 'multiple'", default: "'single'", description: "Whether one or multiple items can be selected." },
       { name: "variant", type: "'glass' | 'outline' | 'ghost'", default: "'glass'", description: "Visual glass style." },
@@ -1397,7 +1342,6 @@ export default function ToggleGroupDemo() {
     category: "Text & Forms",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web first",
-    wave: 3,
     props: [
       { name: "maxLength", type: "number", default: "6", description: "Total number of code digits." },
       { name: "value", type: "string", description: "Controlled input value." },
@@ -1431,7 +1375,6 @@ export default function InputOTPDemo() {
     category: "Popups & Menus",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web first",
-    wave: 3,
     props: [
       { name: "children", type: "ReactNode", description: "Command palette items, inputs, and groups." }
     ],
@@ -1459,7 +1402,6 @@ export default function CommandDemo() {
     category: "Showing Things",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web first",
-    wave: 3,
     props: [
       { name: "defaultIndex", type: "number", default: "0", description: "Initial active slide index." }
     ],
@@ -1487,7 +1429,6 @@ export default function CarouselDemo() {
     category: "Showing Things",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web only",
-    wave: 3,
     props: [
       { name: "size", type: "'sm' | 'md' | 'lg'", default: "'md'", description: "Keycap dimension size." }
     ],
@@ -1509,7 +1450,6 @@ export default function KbdDemo() {
     category: "Showing Things",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web only",
-    wave: 3,
     props: [
       { name: "code", type: "string", description: "Source code to display." },
       { name: "filename", type: "string", description: "Optional filename header." },
@@ -1535,7 +1475,6 @@ export default function CodeBlockDemo() {
     category: "Showing Things",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web first",
-    wave: 3,
     props: [
       { name: "color", type: "'blue' | 'green' | 'orange' | 'red' | 'purple'", default: "'blue'", description: "Pin marker accent color." },
       { name: "label", type: "ReactNode", description: "Floating label caption." },
@@ -1559,7 +1498,6 @@ export default function MarkerDemo() {
     category: "Popups & Menus",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web only",
-    wave: 3,
     props: [
       { name: "children", type: "ReactNode", description: "Menubar menus and triggers." }
     ],
@@ -1595,7 +1533,6 @@ export default function MenubarDemo() {
     category: "Chat & AI",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web first",
-    wave: 3,
     props: [
       { name: "role", type: "'user' | 'assistant' | 'system'", default: "'user'", description: "Message sender role." }
     ],
@@ -1628,7 +1565,6 @@ export default function MessageDemo() {
     category: "Chat & AI",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web first",
-    wave: 3,
     props: [
       { name: "side", type: "'user' | 'assistant' | 'system'", default: "'assistant'", description: "Who the bubble belongs to; sets its side and fill." },
       { name: "variant", type: "'glass' | 'solid' | 'gradient'", default: "'glass'", description: "The material the bubble is drawn in." },
@@ -1658,7 +1594,6 @@ export default function BubbleDemo() {
     category: "Chat & AI",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web first",
-    wave: 3,
     props: [
       { name: "autoScroll", type: "boolean", default: "true", description: "Auto-scrolls to bottom on new messages." }
     ],
@@ -1669,7 +1604,7 @@ export default function MessageScrollerDemo() {
     <MessageScroller className="h-64">
       <MessageDateDivider>Today 9:41 AM</MessageDateDivider>
       <Message role="assistant"><MessageBubble>How can I help you?</MessageBubble></Message>
-      <Message role="user"><MessageBubble>Build Wave 3!</MessageBubble></Message>
+      <Message role="user"><MessageBubble>Build it!</MessageBubble></Message>
     </MessageScroller>
   );
 }`
@@ -1681,7 +1616,6 @@ export default function MessageScrollerDemo() {
     category: "Chat & AI",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web first",
-    wave: 3,
     props: [
       { name: "name", type: "string", description: "File name with extension." },
       { name: "size", type: "string", description: "Human-readable file size." },
@@ -1706,7 +1640,6 @@ export default function AttachmentDemo() {
     category: "Chat & AI",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web first",
-    wave: 3,
     props: [
       { name: "currentStep", type: "number", default: "1", description: "Active step index." },
       { name: "totalSteps", type: "number", default: "3", description: "Total steps count." },
@@ -1732,7 +1665,6 @@ export default function QuestionnaireDemo() {
     category: "Navigation & Layout",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web first",
-    wave: 3,
     props: [
       { name: "dir", type: "'ltr' | 'rtl'", description: "Text and layout reading direction." }
     ],
@@ -1757,7 +1689,6 @@ export default function DirectionDemo() {
     category: "Popups & Menus",
     appleStatus: "Apple-faithful",
     nativeStatus: "Yes",
-    wave: 4,
     props: [
       { name: "items", type: "ActionSheetItem[]", description: "The options. Each has label, onPress, and optional destructive / disabled." },
       { name: "cancelLabel", type: "string", default: "'Cancel'", description: "Text for the cancel button." },
@@ -1788,7 +1719,6 @@ export default function ActionSheetDemo() {
     category: "Text & Forms",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web first",
-    wave: 4,
     props: [
       { name: "value", type: "string", description: "The selected colour as a hex string." },
       { name: "onChange", type: "(colour: string) => void", description: "Called when a swatch or hex is committed." }
@@ -1808,7 +1738,6 @@ export default function ColorPickerDemo() {
     category: "Showing Things",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web first",
-    wave: 4,
     props: [
       { name: "header", type: "string", description: "Section caption above the rows." },
       { name: "ListItem.leading", type: "ReactNode", description: "Icon or avatar at the start of a row." },
@@ -1835,7 +1764,6 @@ export default function ListDemo() {
     category: "Navigation & Layout",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web first",
-    wave: 4,
     props: [
       { name: "count", type: "number", description: "How many dots to show." },
       { name: "index", type: "number", description: "The active dot, 0-based." },
@@ -1858,7 +1786,6 @@ export default function PageControlDemo() {
     category: "Buttons & Actions",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web first",
-    wave: 4,
     props: [
       { name: "label", type: "string", description: "The text shown on the button." },
       { name: "items", type: "{ label: string; onPress: () => void }[]", description: "The menu choices." },
@@ -1886,7 +1813,6 @@ export default function PopupButtonDemo() {
     category: "Text & Forms",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web first",
-    wave: 4,
     props: [
       { name: "value", type: "number", description: "Current value." },
       { name: "onValueChange", type: "(value: number) => void", description: "Called with the new value." },
@@ -1910,7 +1836,6 @@ export default function StepperDemo() {
     category: "Text & Forms",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web first",
-    wave: 4,
     props: [
       { name: "value", type: "string", description: "The time, as 'h:MM AM' or 'HH:MM'." },
       { name: "onChange", type: "(time: string) => void", description: "Called when a column settles." },
@@ -1931,7 +1856,6 @@ export default function TimePickerDemo() {
     category: "Navigation & Layout",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web first",
-    wave: 4,
     props: [
       { name: "items", type: "ToolbarItem[]", description: "Each has icon, label, onPress, and optional active / disabled." },
       { name: "aria-label", type: "string", description: "Accessible name for the toolbar." }
@@ -1959,7 +1883,6 @@ export default function ToolbarDemo() {
     category: "Showing Things",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web first",
-    wave: 4,
     props: [
       { name: "size", type: "'sm' | 'md' | 'lg'", default: "'md'", description: "Widget footprint." },
       { name: "leading", type: "ReactNode", description: "Content in the top-left corner." },
@@ -1983,7 +1906,6 @@ export default function WidgetDemo() {
     category: "Charts",
     appleStatus: "Glacia extension",
     nativeStatus: "Yes",
-    wave: 3,
     props: [
       { name: "labels", type: "string[]", description: "One label per data point along the x axis." },
       { name: "series", type: "LineSeries[]", description: "Series to draw. Each has a name, values and optional colour." },
@@ -2007,7 +1929,6 @@ export default function WidgetDemo() {
     category: "Charts",
     appleStatus: "Glacia extension",
     nativeStatus: "Yes",
-    wave: 3,
     props: [
       { name: "labels", type: "string[]", description: "One label per data point." },
       { name: "series", type: "LineSeries[]", description: "The series to fill." },
@@ -2029,7 +1950,6 @@ export default function WidgetDemo() {
     category: "Charts",
     appleStatus: "Glacia extension",
     nativeStatus: "Yes",
-    wave: 3,
     props: [
       { name: "labels", type: "string[]", description: "One label per data point." },
       { name: "series", type: "MirrorAreaSeries", description: "An above series and a below series sharing one axis." },
@@ -2051,7 +1971,6 @@ export default function WidgetDemo() {
     category: "Charts",
     appleStatus: "Glacia extension",
     nativeStatus: "Yes",
-    wave: 3,
     props: [
       { name: "labels", type: "string[]", description: "One label per category." },
       { name: "series", type: "BarSeries[]", description: "One series per set of bars." },
@@ -2074,7 +1993,6 @@ export default function WidgetDemo() {
     category: "Charts",
     appleStatus: "Glacia extension",
     nativeStatus: "Yes",
-    wave: 3,
     props: [
       { name: "data", type: "Slice[]", description: "Slices with a label, value and optional colour." },
       { name: "size", type: "number", default: "200", description: "Diameter in pixels." },
@@ -2097,7 +2015,6 @@ export default function WidgetDemo() {
     category: "Charts",
     appleStatus: "Glacia extension",
     nativeStatus: "Yes",
-    wave: 3,
     props: [
       { name: "axes", type: "string[]", description: "Axis names. At least three are required." },
       { name: "series", type: "RadarSeries[]", description: "Series with one value per axis." },
@@ -2119,7 +2036,6 @@ export default function WidgetDemo() {
     category: "Charts",
     appleStatus: "Glacia extension",
     nativeStatus: "Yes",
-    wave: 3,
     props: [
       { name: "rows", type: "string[]", description: "Row labels, top to bottom." },
       { name: "columns", type: "string[]", description: "Column labels, left to right." },
@@ -2143,7 +2059,6 @@ export default function WidgetDemo() {
     category: "Charts",
     appleStatus: "Glacia extension",
     nativeStatus: "Yes",
-    wave: 3,
     props: [
       { name: "points", type: "HexPoint[]", description: "Points placed on a hex grid by column and row." },
       { name: "radius", type: "number", default: "14", description: "Hexagon radius in pixels." },
@@ -2162,7 +2077,6 @@ export default function WidgetDemo() {
     category: "Charts",
     appleStatus: "Glacia extension",
     nativeStatus: "Yes",
-    wave: 3,
     props: [
       { name: "stages", type: "FunnelStage[]", description: "Stages in order, widest first." },
       { name: "stageHeight", type: "number", default: "44", description: "Height of each stage bar in pixels." },
@@ -2186,7 +2100,6 @@ export default function WidgetDemo() {
     category: "Charts",
     appleStatus: "Glacia extension",
     nativeStatus: "Yes",
-    wave: 3,
     props: [
       { name: "steps", type: "WaterfallStep[]", description: "Steps with a positive or negative value, or marked as a total." },
       { name: "height", type: "number", default: "240", description: "Height of the plot in pixels." },
@@ -2212,7 +2125,6 @@ export default function WidgetDemo() {
     category: "Charts",
     appleStatus: "Glacia extension",
     nativeStatus: "Yes",
-    wave: 3,
     props: [
       { name: "candles", type: "Candle[]", description: "Candles in chronological order." },
       { name: "height", type: "number", default: "260", description: "Height of the plot in pixels." },
@@ -2232,7 +2144,6 @@ export default function WidgetDemo() {
     category: "Charts",
     appleStatus: "Glacia extension",
     nativeStatus: "Yes",
-    wave: 3,
     props: [
       { name: "labels", type: "string[]", description: "One label per period." },
       { name: "series", type: "BumpSeries[]", description: "Series with a rank per period. 1 is the top." },
@@ -2256,7 +2167,6 @@ export default function WidgetDemo() {
     category: "Charts",
     appleStatus: "Glacia extension",
     nativeStatus: "Yes",
-    wave: 3,
     props: [
       { name: "segments", type: "PolarSegment[]", description: "Segments with a label and value." },
       { name: "size", type: "number", default: "240", description: "Diameter in pixels." },
@@ -2275,7 +2185,6 @@ export default function WidgetDemo() {
     category: "Charts",
     appleStatus: "Glacia extension",
     nativeStatus: "Yes",
-    wave: 3,
     props: [
       { name: "initialValues", type: "number[]", description: "Starting samples, oldest first." },
       { name: "window", type: "number", default: "40", description: "How many samples to keep in view." },
@@ -2295,7 +2204,6 @@ export default function WidgetDemo() {
     category: "Charts",
     appleStatus: "Glacia extension",
     nativeStatus: "Yes",
-    wave: 3,
     props: [
       { name: "marks", type: "PlotMark[]", description: "Marks with a category and value." },
       { name: "categories", type: "string[]", description: "Category order. Defaults to first-seen order." },
@@ -2316,7 +2224,6 @@ export default function WidgetDemo() {
     category: "Chat & AI",
     appleStatus: "Glacia extension",
     nativeStatus: "Web only",
-    wave: 4,
     props: [
       { name: "lines", type: "number", default: "3", description: "How many placeholder lines to draw." },
       { name: "label", type: "string", default: "Loading content", description: "Announced to assistive technology." },
@@ -2332,7 +2239,6 @@ export default function WidgetDemo() {
     category: "Chat & AI",
     appleStatus: "Glacia extension",
     nativeStatus: "Yes",
-    wave: 4,
     props: [
       { name: "title", type: "string", default: "Plan", description: "Heading above the steps." },
       { name: "steps", type: "PlanStep[]", description: "Steps with an id, title, optional detail and status." },
@@ -2353,7 +2259,6 @@ export default function WidgetDemo() {
     category: "Chat & AI",
     appleStatus: "Glacia extension",
     nativeStatus: "Yes",
-    wave: 4,
     props: [
       { name: "text", type: "string", description: "The full response text." },
       { name: "revealed", type: "number", description: "How many characters to show. Omit to show all." },
@@ -2370,7 +2275,6 @@ export default function WidgetDemo() {
     category: "Chat & AI",
     appleStatus: "Glacia extension",
     nativeStatus: "Yes",
-    wave: 4,
     props: [
       { name: "items", type: "AIPanelNavItem[]", description: "Items with an id, label and optional count." },
       { name: "activeId", type: "string", description: "Controlled selection." },
@@ -2390,7 +2294,6 @@ export default function WidgetDemo() {
     category: "Chat & AI",
     appleStatus: "Glacia extension",
     nativeStatus: "Yes",
-    wave: 4,
     props: [
       { name: "value", type: "string", description: "Controlled value." },
       { name: "onValueChange", type: "(value: string) => void", description: "Called as the user types." },
@@ -2409,7 +2312,6 @@ export default function WidgetDemo() {
     category: "Buttons & Actions",
     appleStatus: "Glacia extension",
     nativeStatus: "Web only",
-    wave: 5,
     props: [
       { name: "icon", type: "ReactNode", description: "The icon. Required; IconButton never has a visible label." },
       { name: "aria-label", type: "string", description: "Accessible name. Required, since there is no visible label." },
@@ -2437,7 +2339,6 @@ export default function IconButtonDemo() {
     category: "Showing Things",
     appleStatus: "Glacia extension",
     nativeStatus: "Web only",
-    wave: 5,
     props: [
       { name: "tone", type: "'info' | 'success' | 'warning' | 'danger'", default: "'info'", description: "Accent tone; info uses --gl-fill, success --gl-on, danger --gl-destructive, warning the kit's #ff9f0a." },
       { name: "icon", type: "ReactNode", description: "Icon shown in the tinted plate. Omit for a text-only banner." },
@@ -2468,7 +2369,6 @@ export default function BannerDemo() {
     category: "Navigation & Layout",
     appleStatus: "Glacia extension",
     nativeStatus: "Web only",
-    wave: 5,
     props: [
       { name: "value", type: "BackdropValue | null", description: "The selected backdrop ('dark' | 'light' | 'image'), or null for none." },
       { name: "defaultValue", type: "BackdropValue | null", description: "Uncontrolled initial backdrop." },
@@ -2494,7 +2394,6 @@ export default function BackdropSwitcherDemo() {
     category: "Showing Things",
     appleStatus: "Glacia extension",
     nativeStatus: "Web only",
-    wave: 5,
     props: [
       { name: "href", type: "string", description: "Destination. Required: a card that goes nowhere is a Card, not a link." },
       { name: "variant", type: "'glass' | 'clear'", default: "'glass'", description: "Glass opacity style, as on Card." },
@@ -2519,7 +2418,6 @@ export default function LinkCardDemo() {
     category: "Showing Things",
     appleStatus: "Glacia extension",
     nativeStatus: "Web only",
-    wave: 5,
     props: [
       { name: "media", type: "ReactNode", description: "Media shown flush at the top of the card: an image, video or element." },
       { name: "title", type: "string", description: "Primary headline, below the media." },
@@ -2547,7 +2445,6 @@ export default function CoverPlateDemo() {
     category: "Buttons & Actions",
     appleStatus: "Glacia extension",
     nativeStatus: "Web only",
-    wave: 5,
     props: [
       { name: "label", type: "string", default: "'Search'", description: "Label shown in the trigger." },
       { name: "shortcut", type: "string", default: "'⌘K'", description: "Keyboard hint shown in a Kbd badge." },
@@ -2568,7 +2465,6 @@ export default function SearchTriggerDemo() {
     category: "Showing Things",
     appleStatus: "Glacia extension",
     nativeStatus: "Web only",
-    wave: 5,
     props: [
       { name: "items", type: "FolderTreeItemData[]", description: "Nested items to render." },
       { name: "selectedId", type: "string", default: "—", description: "Controlled id of the selected item." },
@@ -2603,7 +2499,6 @@ export default function FolderTreeDemo() {
     category: "Showing Things",
     appleStatus: "Glacia extension",
     nativeStatus: "Web only",
-    wave: 5,
     props: [
       { name: "icon", type: "ReactNode", description: "Leading icon, shown in the icon plate when no thumb is given." },
       { name: "thumb", type: "ReactNode", description: "Thumbnail shown above the name. Wins over `icon`." },
@@ -2634,7 +2529,6 @@ export default function FileTileDemo() {
     category: "Showing Things",
     appleStatus: "Glacia extension",
     nativeStatus: "Web only",
-    wave: 5,
     props: [
       { name: "label", type: "ReactNode", description: "Primary label, e.g. \"Drop files here\"." },
       { name: "description", type: "ReactNode", description: "Secondary description, e.g. \"or click to browse\"." },
@@ -2664,7 +2558,6 @@ export default function DropzoneDemo() {
     category: "Showing Things",
     appleStatus: "Glacia extension",
     nativeStatus: "Web only",
-    wave: 5,
     props: [
       { name: "segments", type: "StorageMeterSegment[]", description: "Stacked segments. Their widths are `value / total`." },
       { name: "total", type: "number", description: "Total capacity, in the same units as the segment values." },
@@ -2691,7 +2584,6 @@ export default function StorageMeterDemo() {
     category: "Navigation & Layout",
     appleStatus: "Glacia extension",
     nativeStatus: "Web only",
-    wave: 5,
     props: [
       { name: "columns", type: "KanbanColumnData[]", description: "Columns to render. When omitted, render `KanbanColumn` children." },
       { name: "onSelectCard", type: "(id: string, card: KanbanCardData) => void", description: "Called when a card is selected. Columns mode only — with KanbanColumn children, pass onSelect to each KanbanCard directly." },
@@ -2721,7 +2613,6 @@ export default function KanbanDemo() {
     category: "Navigation & Layout",
     appleStatus: "Glacia extension",
     nativeStatus: "Web only",
-    wave: 5,
     props: [
       { name: "rows", type: "GanttRowData[]", description: "Rows to render." },
       { name: "variant", type: "'timeline' | 'workload'", default: "'timeline'", description: "`timeline` puts a row's bars on one lane; `workload` stacks each bar on its own lane." },
@@ -2748,7 +2639,6 @@ export default function GanttDemo() {
     category: "Charts",
     appleStatus: "Glacia extension",
     nativeStatus: "Web only",
-    wave: 5,
     props: [
       { name: "segments", type: "UptimeSegment[]", description: "One segment per day, oldest first." },
       { name: "overall", type: "number", description: "Overall uptime percentage. When omitted it is computed from the segments." },
@@ -2776,7 +2666,6 @@ export default function UptimeStripDemo() {
     category: "Showing Things",
     appleStatus: "Glacia extension",
     nativeStatus: "Web only",
-    wave: 5,
     props: [
       { name: "icon", type: "ReactNode", description: "Coin icon or logo." },
       { name: "iconTint", type: "string", description: "Background tint colour for the icon squircle badge (copies Item's iconTint)." },
@@ -2807,7 +2696,6 @@ export default function CoinTileDemo() {
     category: "Showing Things",
     appleStatus: "Glacia extension",
     nativeStatus: "Web only",
-    wave: 5,
     props: [
       { name: "label", type: "ReactNode", description: "Primary label, e.g. the service or the slot name." },
       { name: "time", type: "ReactNode", description: "Time shown under the label, e.g. \"09:30\"." },
@@ -2831,7 +2719,6 @@ export default function SlotCellDemo() {
     category: "Showing Things",
     appleStatus: "Glacia extension",
     nativeStatus: "Web only",
-    wave: 5,
     props: [
       { name: "index", type: "number", description: "Lesson number shown in the leading badge (1-based)." },
       { name: "title", type: "ReactNode", description: "Lesson title." },
@@ -2859,7 +2746,6 @@ export default function LessonListRowDemo() {
     category: "Showing Things",
     appleStatus: "Glacia extension",
     nativeStatus: "Web only",
-    wave: 5,
     props: [
       { name: "date", type: "Date", description: "The date to show. Day numeral, month and weekday are derived from it." },
       { name: "day", type: "number | string", description: "Day numeral override, e.g. 25. Defaults to the date's day." },
@@ -2880,7 +2766,6 @@ export default function DateBlockDemo() {
     category: "Navigation & Layout",
     appleStatus: "Glacia extension",
     nativeStatus: "Web only",
-    wave: 5,
     props: [
       { name: "items", type: "TimelineItem[]", description: "Events in order, top to bottom." },
     ],
@@ -2905,7 +2790,6 @@ export default function TimelineDemo() {
     category: "Navigation & Layout",
     appleStatus: "Glacia extension",
     nativeStatus: "Web only",
-    wave: 5,
     props: [
       { name: "nodes", type: "OrgChartNodeData[]", description: "Top-level nodes (usually one root)." },
     ],
@@ -2932,7 +2816,6 @@ export default function OrgChartDemo() {
     category: "Showing Things",
     appleStatus: "Glacia extension",
     nativeStatus: "Web only",
-    wave: 5,
     props: [
       { name: "icon", type: "ReactNode", default: "—", description: "Icon or illustration displayed in the glass squircle badge." },
       { name: "title", type: "string", default: "—", description: "Primary headline confirming the success. Required." },
@@ -2961,7 +2844,6 @@ export default function SuccessStateDemo() {
     category: "Chat & AI",
     appleStatus: "Glacia extension",
     nativeStatus: "Web only",
-    wave: 5,
     props: [
       { name: "author", type: "ReactNode", default: "—", description: "Who wrote this entry (name or richer header content). Required." },
       { name: "avatar", type: "ReactNode", default: "—", description: "Avatar content (initials, icon, or image) shown before the author." },

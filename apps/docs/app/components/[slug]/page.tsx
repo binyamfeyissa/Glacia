@@ -134,7 +134,6 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
               <span className={`status-dot ${component.nativeStatus === "Yes" ? "ok" : "muted"}`} />
               React Native · {component.nativeStatus}
             </span>
-            <span className="meta-pill">Wave {component.wave}</span>
           </div>
         </header>
 
