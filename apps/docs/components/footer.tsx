@@ -12,6 +12,15 @@ const COLUMNS = [
     ],
   },
   {
+    title: "Legal",
+    links: [
+      { label: "Terms of Service", href: "/terms" },
+      { label: "Privacy Policy", href: "/privacy" },
+      { label: "Refund Policy", href: "/refund" },
+      { label: "Contact", href: "/contact" },
+    ],
+  },
+  {
     title: "Install",
     links: [
       { label: "npm install glacia", href: "/#install" },

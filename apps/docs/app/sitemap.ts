@@ -51,6 +51,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/", 1, "weekly"),
     entry("/templates", 0.8, "monthly"),
     entry("/guides", 0.8, "weekly"),
+    entry("/terms", 0.5, "monthly"),
+    entry("/privacy", 0.5, "monthly"),
+    entry("/refund", 0.5, "monthly"),
+    entry("/contact", 0.5, "monthly"),
   ];
 
   for (const platform of ["web", "mobile"] as const) {
