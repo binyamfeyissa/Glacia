@@ -2414,10 +2414,19 @@ html {
 }
 
 /* Head variant on platform pages, where the head also holds the
-   PlatformSwitcher. The 16px bottom padding replaces the inline
-   marginBottom: 16 on the switcher wrapper. */
+   PlatformSwitcher. Stacked, not side by side: the back link gets its own
+   row and the switcher sits below it, full width of the sidebar. The 16px
+   bottom padding replaces the inline marginBottom: 16 on the switcher
+   wrapper. */
 .docs-side-head--switch {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   padding-bottom: 16px;
+}
+
+.docs-side-head--switch .docs-side-back {
+  margin-bottom: 12px;
 }
 
 /* The scroll container: a flex child of the sticky column. It takes the
