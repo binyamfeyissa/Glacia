@@ -236,6 +236,12 @@ vi.mock("../src/internal/glass-routing", async () => {
             supported: true,
             LiquidGlassView: FakeLiquidGlassView,
             native: globalThis.__rim0611RouterNative === true,
+            // The real router computes this from the module flag AND the
+            // platform (a CJS require bypasses the ESM mock, so the mock
+            // computes it from the same globals instead).
+            nativeTier:
+              globalThis.__rim0611OS === "ios" &&
+              globalThis.__rim0611RouterNative === true,
           }
         : { supported: false, LiquidGlassView: null },
     loadEngineControl: () => FakeEngineTabBar,
@@ -504,11 +510,9 @@ describe("Tabs pane on the native tier — no flat fill, no border", () => {
     expect(pane!.style.borderWidth).toBe("");
   });
 
-  it("keeps the fill and the border off the native tier, where they are the selection cue", () => {
-    const { container } = render(<Tabs items={TAB_ITEMS} />);
-    const pane = paneDiv(container);
-    expect(pane).toBeDefined();
-    expect(pane!.style.backgroundColor).toBe("rgba(255, 255, 255, 0.72)");
-    expect(pane!.style.borderWidth).toBe("0.5px");
-  });
+  // No off-tier case lives in this file: the harness models one iOS 26
+  // phone, so the module flag is fixed at `supportsNativeGlass: true` and
+  // the pane can only ever be on the native tier here. The fill-stays
+  // counterpart is `rim-0611-metal.test.tsx` ("Tabs pane off the native
+  // tier") and the Android one is `rim-0611-android.test.tsx`.
 });

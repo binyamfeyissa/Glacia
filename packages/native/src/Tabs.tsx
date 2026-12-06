@@ -86,8 +86,12 @@ export const Tabs = forwardRef<any, TabsProps>(function Tabs(
   // unverified on a real phone, and on the Metal tier the capture keeps
   // glass painted over glass out of the backdrop, so it would read as a
   // hole there. The fill + border stay on every other tier, where they are
-  // the selection cue.
-  const nativeTier = glassCapabilities().native === true;
+  // the selection cue. The gate is the router's platform-gated `nativeTier`,
+  // not its `native` flag: on Android the router also reports native (the
+  // module's `supportsNativeGlass` means the AGSL live backdrop there), and
+  // the pane's fill IS the selection cue on that tier — dropping it left
+  // the selected tab with only a label-weight difference (QA, 0.6.11).
+  const nativeTier = glassCapabilities().nativeTier === true;
   const paneStyle = {
     position: "absolute" as const,
     top: 4,

@@ -234,6 +234,12 @@ vi.mock("../src/internal/glass-routing", async () => {
             supported: true,
             LiquidGlassView: FakeLiquidGlassView,
             native: globalThis.__rim0611RouterNative === true,
+            // The real router computes this from the module flag AND the
+            // platform (a CJS require bypasses the ESM mock, so the mock
+            // computes it from the same globals instead).
+            nativeTier:
+              globalThis.__rim0611OS === "ios" &&
+              globalThis.__rim0611RouterNative === true,
           }
         : { supported: false, LiquidGlassView: null },
     loadEngineControl: () => FakeEngineTabBar,
@@ -474,3 +480,4 @@ describe("Tabs pane off the native tier — fill and border stay", () => {
     expect(pane!.style.borderWidth).toBe("0.5px");
   });
 });
+

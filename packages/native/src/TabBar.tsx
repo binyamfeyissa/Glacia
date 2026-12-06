@@ -220,7 +220,12 @@ export const TabBar = forwardRef<any, TabBarProps>(function TabBar(
   // refraction zone, and flattens the bend into a solid band (the bar rim
   // on the palm photo). Passing `undefined` is safe off that tier too: the
   // engine re-applies its own default wash there, so the bar keeps its body
-  // on Metal/AGSL/fallback. The wash stays only when the template theme is
+  // on Metal/AGSL/fallback. The gate is the router's platform-gated
+  // `nativeTier`, not its `native` flag: on Android the router also reports
+  // native (the module's `supportsNativeGlass` means the AGSL live backdrop
+  // there), so the explicit template-resolved wash stays there instead of
+  // `undefined` — the engine default would follow the phone's scheme, not
+  // the template's (QA, 0.6.11). The wash stays only when the template theme is
   // KNOWN to disagree with the phone's scheme — the same guard GlassView
   // hardened in 0.6.10, because a tintless native effect follows the PHONE,
   // not the template, and a light template on a dark phone would otherwise
@@ -230,7 +235,7 @@ export const TabBar = forwardRef<any, TabBarProps>(function TabBar(
   const osScheme = typeof useColorScheme === "function" ? useColorScheme() : null;
   const osAgrees = osScheme == null || (osScheme === "dark") === isDark;
   const barTint =
-    capabilities.native && osAgrees
+    capabilities.nativeTier === true && osAgrees
       ? undefined
       : isDark
         ? "rgba(18,18,18,0.4)"
