@@ -47,7 +47,7 @@ const QUOTES: { handle: string; text: string }[] = [
   },
   {
     handle: "@emma_builds",
-    text: "Every primitive, alive. My homepage finally demos itself.",
+    text: "The glass feels real. My whole site finally looks like the product it sells.",
   },
 ];
 

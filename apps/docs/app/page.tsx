@@ -4,7 +4,6 @@ import { ComponentThumb } from "../components/component-thumb";
 import { InstallCommand } from "../components/install-command";
 import { HeroWaves } from "../components/gradient-waves";
 import { StackMarquee } from "../components/stack-marquee";
-import { AliveOrbit } from "../components/alive-orbit";
 import { WholeSites } from "../components/whole-sites";
 import { LovedByDevelopers } from "../components/loved-by-developers";
 import {
@@ -203,8 +202,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Every primitive, alive — the components, looping their signature moves. */}
-      <AliveOrbit />
 
       {/* Full catalog */}
       <section className="section section-spaced">

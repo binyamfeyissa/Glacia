@@ -132,25 +132,6 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="footer-wordmark" aria-hidden="true">
-        <svg viewBox="0 0 1200 190" role="presentation">
-          <defs>
-            <linearGradient id="footer-wordmark-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" className="footer-wordmark-stop-a" stopColor="#5227FF" />
-              <stop offset="100%" className="footer-wordmark-stop-b" stopColor="#FF9FFC" />
-            </linearGradient>
-          </defs>
-          <text
-            x="50%"
-            y="150"
-            textAnchor="middle"
-            className="footer-wordmark-text"
-            fill="url(#footer-wordmark-gradient)"
-          >
-            Glacia
-          </text>
-        </svg>
-      </div>
     </footer>
   );
 }

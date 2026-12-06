@@ -4025,7 +4025,7 @@ html {
 
 .hero-backdrop {
   position: absolute;
-  inset: 0 0 -18% 0;
+  inset: 50% 0 -18% 0;
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
@@ -4040,13 +4040,12 @@ html {
   background: linear-gradient(
     to bottom,
     transparent 0%,
-    transparent 46%,
-    color-mix(in srgb, var(--bg) 62%, transparent) 72%,
-    var(--bg) 92%,
+    transparent 62%,
+    color-mix(in srgb, var(--bg) 62%, transparent) 84%,
     var(--bg) 100%
   );
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
 }
 
 .hero-waves .hero-inner {
@@ -4067,7 +4066,7 @@ html {
   }
 
   .hero-backdrop {
-    inset: 0 0 -12% 0;
+    inset: 50% 0 -12% 0;
   }
 }
 
@@ -6417,285 +6416,6 @@ body {
 }
 
 /* ==========================================================================
-   "Every primitive, alive." — orbit section (modelled on animate-ui.com)
-   ========================================================================== */
-
-.alive-orbit {
-  position: relative;
-  height: 300vh;
-  margin-top: 96px;
-}
-
-.alive-sticky {
-  position: sticky;
-  top: 80px;
-  display: flex;
-  height: calc(100dvh - 5rem);
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.alive-headings {
-  position: absolute;
-  top: 8px;
-  left: 50%;
-  z-index: 40;
-  transform: translateX(-50%);
-  text-align: center;
-  pointer-events: none;
-}
-
-.alive-heading {
-  margin: 0;
-  font-size: clamp(30px, 4.4vw, 52px);
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: 1.05;
-  text-wrap: balance;
-  white-space: nowrap;
-}
-
-.alive-heading-2 {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.alive-stage {
-  position: relative;
-  width: 1200px;
-  height: 780px;
-  flex: none;
-  transform-origin: center;
-}
-
-.alive-glow {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 480px;
-  height: 480px;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: radial-gradient(
-    closest-side,
-    rgb(139 92 246 / 0.28),
-    rgb(232 121 249 / 0.12),
-    transparent
-  );
-  filter: blur(48px);
-}
-
-.alive-logo {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  z-index: 5;
-  margin: -100px 0 0 -100px;
-  filter: drop-shadow(0 30px 60px rgb(0 0 0 / 0.25));
-  will-change: transform, opacity;
-}
-
-.alive-card {
-  position: absolute;
-  width: 300px;
-  height: 188px;
-  will-change: transform, opacity, filter;
-}
-
-.alive-card-inner {
-  height: 100%;
-  padding: 1px;
-  border-radius: 12px;
-  background: var(--line-2);
-}
-
-.alive-card-inner > * {
-  height: 100%;
-}
-
-.alive-card-label {
-  position: absolute;
-  top: 12px;
-  left: 16px;
-  z-index: 2;
-  color: var(--text-3);
-  font-size: 12px;
-  font-weight: 500;
-}
-
-.alive-card-demo {
-  display: flex;
-  height: 100%;
-  align-items: center;
-  justify-content: center;
-  padding: 28px 16px 16px;
-  border-radius: 11px;
-  background: var(--surface);
-  overflow: hidden;
-}
-
-.alive-card.is-hovered .alive-card-inner {
-  outline: 1px solid var(--line-2);
-}
-
-.alive-demo-rows {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  width: 100%;
-  max-width: 220px;
-}
-
-.alive-demo-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: 13px;
-  font-weight: 500;
-}
-
-.alive-tabs {
-  width: 100%;
-  max-width: 250px;
-}
-
-.alive-tab-text {
-  padding-top: 8px;
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--text-2);
-}
-
-.alive-slider {
-  width: 100%;
-  max-width: 240px;
-}
-
-.alive-slider-head {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 10px;
-  font-size: 12px;
-  color: var(--text-2);
-}
-
-.alive-slider-head span:last-child {
-  font-family: var(--font-mono);
-  color: var(--text);
-}
-
-.alive-slider-state {
-  display: block;
-  margin-top: 8px;
-  font-size: 11px;
-  color: var(--text-3);
-}
-
-.alive-slider.is-pressed .alive-slider-state {
-  color: var(--text-2);
-}
-
-.alive-progress {
-  width: 100%;
-  max-width: 240px;
-}
-
-.alive-btn-pressed {
-  transform: scale(0.96);
-}
-
-@keyframes alive-pop {
-  from {
-    transform: scale(0.7);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
-}
-
-.alive-badge-pop {
-  display: inline-block;
-  animation: alive-pop 240ms var(--ease) both;
-}
-
-.alive-avatar {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-}
-
-.alive-avatar-wrap {
-  position: relative;
-  display: inline-block;
-}
-
-.alive-presence {
-  position: absolute;
-  right: -1px;
-  bottom: 1px;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  border: 2px solid var(--surface);
-  animation: alive-pulse 1.6s ease-in-out infinite;
-}
-
-@keyframes alive-pulse {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgb(34 197 94 / 0.35);
-  }
-  50% {
-    box-shadow: 0 0 0 5px transparent;
-  }
-}
-
-.alive-status {
-  font-size: 12px;
-  color: var(--text-2);
-}
-
-/* Fallback: stacked grid (small screens + reduced motion). */
-.alive-fallback {
-  max-width: 1000px;
-  margin: 96px auto 0;
-  padding: 0 24px;
-}
-
-.alive-fallback-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 16px;
-  margin-top: 32px;
-}
-
-@media (min-width: 640px) {
-  .alive-fallback-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 768px) {
-  .alive-fallback-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-.alive-fallback-grid .alive-card {
-  position: relative;
-  width: auto;
-  height: 208px;
-}
-
-/* ==========================================================================
    "Whole sites, made from the same pieces." (modelled on nexus-ui.com)
    ========================================================================== */
 
@@ -7281,28 +7001,6 @@ body {
   opacity: 0.55;
 }
 
-/* Bottom art: giant "Glacia" wordmark filling the footer's lower area.
-   Violet → pink Dusk gradient; bottom edge fades out. */
-.footer-wordmark {
-  max-width: var(--page);
-  margin: 16px auto 0;
-  line-height: 0;
-}
-
-.footer-wordmark svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
-}
-
-.footer-wordmark-text {
-  font-family: var(--font-sans);
-  font-size: 190px;
-  font-weight: 700;
-  letter-spacing: -0.04em;
-}
 
 /* --- Footer: light theme -------------------------------------------------- */
 /* Card #f6f6f7, ink #221d29; wordmark gradient deepened so it still reads. */
@@ -7337,13 +7035,6 @@ body {
   border-top-color: rgb(0 0 0 / 0.08);
 }
 
-[data-theme="light"] .footer-wordmark-stop-a {
-  stop-color: #6d28d9;
-}
-
-[data-theme="light"] .footer-wordmark-stop-b {
-  stop-color: #db2777;
-}
 
 /* --- Footer: responsive --------------------------------------------------- */
 
