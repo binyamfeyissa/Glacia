@@ -4,7 +4,7 @@ import type { StyleProp, ViewStyle } from "react-native";
 import { Glass } from "./Glass";
 import { colors, radii } from "./internal/tokens";
 import { primitives } from "./internal/primitives";
-import { useIsDark, useSpring } from "./internal/motion";
+import { useIsDark, useSpring, lensSlideOutputRange } from "./internal/motion";
 
 export interface TabItem {
   /** Stable identifier for the tab. */
@@ -112,7 +112,7 @@ export const Tabs = forwardRef<any, TabsProps>(function Tabs(
               {
                 translateX: slide.interpolate({
                   inputRange: [0, Math.max(count - 1, 1)],
-                  outputRange: ["0%", `${((count - 1) * 100) / count}%`],
+                  outputRange: lensSlideOutputRange(count),
                 }),
               },
             ],
@@ -121,7 +121,13 @@ export const Tabs = forwardRef<any, TabsProps>(function Tabs(
       ) : (
         <View
           pointerEvents="none"
-          style={{ ...paneStyle, left: `${(activeIndex * 100) / count}%` }}
+          // Keep the 4pt inset from `paneStyle` and slide with a translate:
+          // a translate percentage is of the pane's own width, so the slot
+          // offset is `activeIndex * 100%` — the same form the animated
+          // branch uses. Overwriting `left` with a rail percentage sat the
+          // pane 4pt left of its animated position, flush to the rail edge
+          // at index 0.
+          style={{ ...paneStyle, transform: [{ translateX: `${activeIndex * 100}%` }] }}
         />
       )}
 

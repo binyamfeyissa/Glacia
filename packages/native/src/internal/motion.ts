@@ -29,6 +29,39 @@ export function useIsDark(isDark?: boolean): boolean {
 export type SpringName = keyof typeof springs;
 
 /**
+ * Where a one-slot-wide lens sits for `index` of `count` equal slots.
+ *
+ * The 0.6.3-era "% slide math" bug, pinned here so it cannot come back: a
+ * percentage `translateX` in React Native is relative to the element's OWN
+ * width — not the rail's. The lens is exactly one slot wide, so sliding to
+ * slot `index` is `index * 100%` of the lens's own width. The old formula
+ * divided by `count` a second time (`(count - 1) * 100 / count %`), which put
+ * the lens at `index / count` of the way across the rail: for 3 tabs the 3rd
+ * tab's lens sat between the 1st and 2nd, and for a 4-tab bar the 2nd tab's
+ * lens sat a quarter-slot past the 1st. Tabs, TabBar and SegmentedControl all
+ * carried the same formula, so they share this one.
+ *
+ * A `left` percentage, by contrast, IS relative to the rail — so the
+ * non-animated fallback positions the lens with this same fraction of the
+ * rail's width, not with the translate percentage below.
+ */
+export function lensSlotLeftPercent(index: number, count: number): number {
+  const safe = Math.max(count, 1);
+  const clamped = Math.max(0, Math.min(index, safe - 1));
+  return (clamped * 100) / safe;
+}
+
+/**
+ * The `translateX` output range for a lens animated by a spring over slot
+ * indices `0 .. count - 1`. The input is the slot index; the output is a
+ * percentage of the lens's own width, so the last slot is `(count - 1) * 100%`
+ * — the full travel — not `(count - 1) * 100 / count %`.
+ */
+export function lensSlideOutputRange(count: number): [string, string] {
+  return ["0%", `${(Math.max(count, 1) - 1) * 100}%`];
+}
+
+/**
  * A value that springs towards `target` whenever it changes.
  *
  * Returns the `Animated.Value` to put in a style, plus whether motion is real

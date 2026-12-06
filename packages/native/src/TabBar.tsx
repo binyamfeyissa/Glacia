@@ -7,7 +7,7 @@ import { glassCapabilities } from "./internal/GlassView";
 import { Glass } from "./Glass";
 import { colors, radii } from "./internal/tokens";
 import { primitives } from "./internal/primitives";
-import { useIsDark, useSpring } from "./internal/motion";
+import { useIsDark, useSpring, lensSlideOutputRange } from "./internal/motion";
 import { hapticSelection } from "./internal/haptics";
 import { LensRim, lensShadow } from "./internal/lens";
 
@@ -141,11 +141,15 @@ export const TabBar = forwardRef<any, TabBarProps>(function TabBar(
         {...props}
       >
         {animated ? (
-          <Animated.View pointerEvents="none" style={{ ...indicatorStyle, transform: [{ translateX: offset.interpolate({ inputRange: [0, Math.max(count - 1, 1)], outputRange: [0, `${((count - 1) * 100) / count}%`] }) }] }}>
+          <Animated.View pointerEvents="none" style={{ ...indicatorStyle, transform: [{ translateX: offset.interpolate({ inputRange: [0, Math.max(count - 1, 1)], outputRange: lensSlideOutputRange(count) }) }] }}>
             <LensRim radius={radii.pill} isDark={isDark} />
           </Animated.View>
         ) : (
-          <View pointerEvents="none" style={{ ...indicatorStyle, left: `${(activeIndex * 100) / count}%` }}>
+          // Keep the 4pt inset from `indicatorStyle` and slide with a
+          // translate — the same form the animated branch uses. Overwriting
+          // `left` with a rail percentage sat the indicator 4pt left of its
+          // animated position, flush to the rail edge at index 0.
+          <View pointerEvents="none" style={{ ...indicatorStyle, transform: [{ translateX: `${activeIndex * 100}%` }] }}>
             <LensRim radius={radii.pill} isDark={isDark} />
           </View>
         )}

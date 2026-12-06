@@ -87,7 +87,11 @@ export function Toggle({
           flexDirection: "row",
           alignItems: "center",
           gap: 6,
-          backgroundColor: pressed && variant === "ghost" ? theme.wash : undefined,
+          // A pressed toggle must read as pressed at a glance: a filled accent
+          // pill with white text, not just a heavier weight. Bold-only was
+          // invisible on device (IMG_6790: B / I unchanged when pressed).
+          // The ghost variant keeps its bare glass but takes the same fill.
+          backgroundColor: pressed ? theme.fill : undefined,
         }}
       >
         {icon ? <View>{icon}</View> : null}
@@ -97,7 +101,7 @@ export function Toggle({
               {
                 fontSize: FONT[size],
                 fontWeight: pressed ? "600" : "500",
-                color: theme.foreground,
+                color: pressed ? theme.onTint : theme.foreground,
               },
               textStyle,
             ]}

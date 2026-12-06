@@ -107,7 +107,11 @@ export function ToggleGroup({
                 flexDirection: "row",
                 alignItems: "center",
                 gap: 6,
-                backgroundColor: selected ? theme.glassActive : undefined,
+                // The active item takes the blue accent fill with white text;
+                // inactive items stay neutral glass. Bold text plus a grey
+                // wash was too subtle to read as a selection on device — the
+                // owner asked for blue.
+                backgroundColor: selected ? theme.fill : undefined,
               }}
             >
               {item.icon ? <View>{item.icon}</View> : null}
@@ -115,7 +119,7 @@ export function ToggleGroup({
                 style={{
                   ...typeScale.caption,
                   fontWeight: selected ? "700" : "500",
-                  color: theme.foreground,
+                  color: selected ? theme.onTint : theme.foreground,
                 }}
               >
                 {item.label ?? item.value}

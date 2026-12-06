@@ -138,10 +138,13 @@ describe("new components use the token system", () => {
   it("marks selected states with the shared lens or the shared tint", () => {
     // The library marks selection one way; a new colour for it would be drift.
     // A lens (`SelectedLens`, which paints `glassActive` plus the rim) and the
-    // bare token are the two accepted forms: either is the same selection
-    // language, and neither invents a colour.
+    // bare token are the accepted forms: either is the same selection
+    // language, and neither invents a colour. So is the shared accent fill
+    // (`theme.fill`): ToggleGroup's selected item takes the blue accent
+    // because the grey wash alone was too subtle to read as a selection on
+    // device (0.6.10) — the fill is the library's own blue, not a new colour.
     const selectors = ["Chip.tsx", "ToggleGroup.tsx", "SegmentedControl.tsx", "TabBar.tsx"];
-    const usingActive = selectors.filter((file) => /glassActive|SelectedLens/.test(code(file)));
+    const usingActive = selectors.filter((file) => /glassActive|SelectedLens|theme\.fill/.test(code(file)));
     expect(usingActive.length).toBe(selectors.length);
   });
 });

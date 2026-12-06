@@ -10,6 +10,25 @@
 //
 // Each test fails on the old code (engine receives `tint: undefined`).
 
+// The OS scheme is a per-test global, read at call time like the other
+// flags below. It is driven through a `primitives` mock, not a
+// `react-native` mock: the primitives resolver reads `react-native` with a
+// CJS `require`, which bypasses `vi.mock` (and the real package's Flow
+// sources cannot even load in this runner), so a `react-native` mock can
+// never set the scheme a rendered component sees. The mock below delegates
+// to the real resolver for everything else — the DOM stand-ins are
+// untouched — and only swaps the scheme hook.
+vi.mock("../src/internal/primitives", async () => {
+  const actual = await vi.importActual<any>("../src/internal/primitives");
+  return {
+    ...actual,
+    primitives: () => ({
+      ...actual.primitives(),
+      useColorScheme: () => globalThis.__glaciaOsScheme ?? null,
+    }),
+  };
+});
+
 import { render } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createElement } from "react";
@@ -29,11 +48,17 @@ declare global {
   // eslint-disable-next-line no-var
   var __glaciaThemeTintSupported: boolean;
   // eslint-disable-next-line no-var
+  var __glaciaThemeTintNative: boolean;
+  // eslint-disable-next-line no-var
+  var __glaciaOsScheme: "light" | "dark" | null;
+  // eslint-disable-next-line no-var
   var __lastEngineCardProps: any;
   // eslint-disable-next-line no-var
   var __lastEngineGlassProps: any;
 }
 globalThis.__glaciaThemeTintSupported = false;
+globalThis.__glaciaThemeTintNative = false;
+globalThis.__glaciaOsScheme = null;
 globalThis.__lastEngineCardProps = null;
 globalThis.__lastEngineGlassProps = null;
 
@@ -56,7 +81,11 @@ vi.mock("../src/internal/glass-routing", async () => {
     ...actual,
     defaultRouter: () =>
       globalThis.__glaciaThemeTintSupported
-        ? { supported: true, LiquidGlassView: FakeLiquidGlassView }
+        ? {
+            supported: true,
+            LiquidGlassView: FakeLiquidGlassView,
+            native: globalThis.__glaciaThemeTintNative === true,
+          }
         : { supported: false, LiquidGlassView: null },
     loadEngineControl: () => FakeEngineCard,
   };
@@ -64,6 +93,8 @@ vi.mock("../src/internal/glass-routing", async () => {
 
 beforeEach(() => {
   globalThis.__glaciaThemeTintSupported = true;
+  globalThis.__glaciaThemeTintNative = false;
+  globalThis.__glaciaOsScheme = null;
   globalThis.__lastEngineCardProps = null;
   globalThis.__lastEngineGlassProps = null;
   resetGlassRouter();
@@ -129,5 +160,56 @@ describe("Glass — the engine gets the theme tint", () => {
       </Glass>,
     );
     expect(globalThis.__lastEngineGlassProps.tint).toBe("rgba(0, 0, 255, 0.5)");
+  });
+});
+
+describe("Glass on the native tier (0.6.10) — Apple's material is the body", () => {
+  it("passes no wash when the caller gave no tint: the 60% fallback wash flattened the glass into a solid band (IMG_6784)", () => {
+    globalThis.__glaciaThemeTintNative = true;
+    resetGlassRouter();
+    render(
+      <Glass isDark testID="g">
+        x
+      </Glass>,
+    );
+    expect(globalThis.__lastEngineGlassProps).not.toBeNull();
+    expect(globalThis.__lastEngineGlassProps.tint).toBeUndefined();
+  });
+
+  it("still lets an explicit tintColor win on the native tier", () => {
+    globalThis.__glaciaThemeTintNative = true;
+    resetGlassRouter();
+    render(
+      <Glass isDark={false} tintColor="rgba(0, 0, 255, 0.5)" testID="g">
+        x
+      </Glass>,
+    );
+    expect(globalThis.__lastEngineGlassProps.tint).toBe("rgba(0, 0, 255, 0.5)");
+  });
+
+  it("keeps the light wash when the template is light but the phone is dark: a tintless native effect would follow the OS, not the template", () => {
+    globalThis.__glaciaThemeTintNative = true;
+    globalThis.__glaciaOsScheme = "dark";
+    resetGlassRouter();
+    render(
+      <Glass isDark={false} testID="g">
+        x
+      </Glass>,
+    );
+    expect(globalThis.__lastEngineGlassProps).not.toBeNull();
+    expect(globalThis.__lastEngineGlassProps.tint).toBe("rgba(255, 255, 255, 0.6)");
+  });
+
+  it("keeps the dark wash when the template is dark but the phone is light", () => {
+    globalThis.__glaciaThemeTintNative = true;
+    globalThis.__glaciaOsScheme = "light";
+    resetGlassRouter();
+    render(
+      <Glass isDark testID="g">
+        x
+      </Glass>,
+    );
+    expect(globalThis.__lastEngineGlassProps).not.toBeNull();
+    expect(globalThis.__lastEngineGlassProps.tint).toBe("rgba(40, 40, 40, 0.62)");
   });
 });

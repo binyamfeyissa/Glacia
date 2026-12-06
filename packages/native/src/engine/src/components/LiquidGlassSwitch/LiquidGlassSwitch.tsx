@@ -239,6 +239,19 @@ const LiquidGlassSwitchBase: React.FC<ILiquidGlassSwitchProps> = ({
             // The reference's `rememberCombinedBackdrop(backdrop, scaled(trackBackdrop))`: the
             // screen, then the *shrunk* copy of the track — never the track at its real size.
             // 0.6.7: no fill child — the thumb is glass alone, so the lens is visible at rest.
+            //
+            // 0.6.10: `variant="clear"`. On iOS 26 the thumb is Apple's own
+            // `UIGlassEffect`, and the `metal` recipe above never reaches it — the
+            // native path reads only `variant` and `tint`. The default `.regular`
+            // style carries Apple's own dark-mode wash, which painted the bright
+            // green track ~40% darker through the thumb (IMG_6783: track
+            // (103, 205, 102), thumb (62, 121, 64) — a uniform 0.6x). `.clear`
+            // is Apple's no-scrim style: the track refracts through at full
+            // brightness, which is the clear glass the thumb is meant to be.
+            // Below iOS 26 this changes nothing: the Metal renderer resolves
+            // every field the variant defaults would supply from the thumb's
+            // own metal (frost 0, light 0, no tint), so the recipe is identical.
+            variant="clear"
             providerId={[providerId ?? "default", copyLayerId]}
             cornerRadius={SWITCH_THUMB_HEIGHT / 2}
             cornerStyle="continuous"
