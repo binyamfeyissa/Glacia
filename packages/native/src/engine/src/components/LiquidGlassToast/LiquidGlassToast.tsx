@@ -1,6 +1,6 @@
 import * as React from "react";
 import { memo, useCallback, useEffect, useRef, useState } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import Animated, {
   runOnJS,
   useAnimatedStyle,
@@ -19,7 +19,7 @@ import {
   TOAST_TRAVEL,
   VALUE_SPRING,
 } from "../../constants";
-import { LiquidGlassView } from "../../core";
+import { isNativeGlassTier, LiquidGlassView, supportsNativeGlass } from "../../core";
 import type { ILiquidGlassToastProps } from "../../interfaces";
 import { useGlassUITheme } from "../../theme";
 
@@ -48,6 +48,13 @@ const LiquidGlassToastBase: React.FC<ILiquidGlassToastProps> = ({
   textStyle,
 }: ILiquidGlassToastProps): React.ReactElement | null => {
   const { colors } = useGlassUITheme();
+  // 0.6.11: on Apple's native glass (iOS 26+) the library's default wash
+  // sits over `UIGlassEffect` and flattens its edge refraction into a solid
+  // band — the same bar-rim fault as the TabBar. An explicit `tint` still
+  // wins on every tier; the default wash stays on Metal/AGSL/fallback,
+  // where it IS the body.
+  const nativeTier = isNativeGlassTier(Platform.OS, supportsNativeGlass);
+  const toastTint = tint ?? (nativeTier ? undefined : colors.tabBarSurface);
   // Mounted while visible, and through the exit after that — the spring's completion unmounts.
   const [rendered, setRendered] = useState(visible);
   if (visible && !rendered) setRendered(true);
@@ -116,7 +123,7 @@ const LiquidGlassToastBase: React.FC<ILiquidGlassToastProps> = ({
             providerId={providerId}
             cornerRadius={TOAST_HEIGHT / 2}
             cornerStyle="continuous"
-            tint={tint ?? colors.tabBarSurface}
+            tint={toastTint}
             metal={metal ?? GLASS_TOAST_METAL}
             style={styles.glass}
             containerStyle={styles.content}

@@ -1,9 +1,9 @@
 import * as React from "react";
 import { memo } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { Platform, StyleSheet, Text, View } from "react-native";
 
 import { GLASS_BUTTON_METAL, TOOLBAR_HEIGHT } from "../../constants";
-import { LiquidGlassView } from "../../core";
+import { isNativeGlassTier, LiquidGlassView, supportsNativeGlass } from "../../core";
 import type { ILiquidGlassToolbarProps } from "../../interfaces";
 import { useGlassUITheme } from "../../theme";
 import { LiquidGlassGroup } from "../LiquidGlassGroup/LiquidGlassGroup";
@@ -41,6 +41,14 @@ const LiquidGlassToolbarBase: React.FC<ILiquidGlassToolbarProps> = ({
 }: ILiquidGlassToolbarProps): React.ReactElement => {
   const { colors } = useGlassUITheme();
 
+  // 0.6.11: on Apple's native glass (iOS 26+) the library's default wash
+  // sits over `UIGlassEffect` and flattens its edge refraction into a solid
+  // band — the same bar-rim fault as the TabBar. An explicit `tint` still
+  // wins on every tier; the default wash stays on Metal/AGSL/fallback,
+  // where it IS the body.
+  const nativeTier = isNativeGlassTier(Platform.OS, supportsNativeGlass);
+  const capsuleTint = tint ?? (nativeTier ? undefined : colors.tabBarSurface);
+
   const titleNode =
     typeof title === "string" ? (
       <LiquidGlassView
@@ -48,7 +56,7 @@ const LiquidGlassToolbarBase: React.FC<ILiquidGlassToolbarProps> = ({
         providerId={providerId}
         cornerRadius={height / 2}
         cornerStyle="continuous"
-        tint={tint ?? colors.tabBarSurface}
+        tint={capsuleTint}
         metal={metal ?? GLASS_BUTTON_METAL}
         style={{ height }}
         containerStyle={styles.titleCapsule}

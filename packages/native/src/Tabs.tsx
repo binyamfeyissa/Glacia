@@ -2,6 +2,7 @@ import { forwardRef, useState, type ReactNode } from "react";
 import type { StyleProp, ViewStyle } from "react-native";
 
 import { Glass } from "./Glass";
+import { glassCapabilities } from "./internal/GlassView";
 import { colors, radii } from "./internal/tokens";
 import { primitives } from "./internal/primitives";
 import { useIsDark, useSpring, lensSlideOutputRange } from "./internal/motion";
@@ -72,6 +73,21 @@ export const Tabs = forwardRef<any, TabsProps>(function Tabs(
   const itemWidth = `${100 / count}%`;
 
   // The selection is a lens, not a fill: a lifted pane on the rail.
+  //
+  // 0.6.11: on the native tier (Apple's `UIGlassEffect`, iOS 26+) the pane
+  // carries NO flat fill and NO border. The rail itself is glass with no
+  // wash since 0.6.10, and a frame pulled from the owner's photo-mode Tabs
+  // recording shows its edge is soft — the pane is the solid part: its
+  // 0.72-white fill + 0.5 border read as a crisp white chip with a drawn
+  // edge. Dropping both lets the rail's refraction show through the
+  // selection, and the selected tab stays legible on label weight (600)
+  // and colour (foreground vs muted) alone. A `Glass` pane was considered
+  // and rejected: nested glass inside the rail's own glass view is
+  // unverified on a real phone, and on the Metal tier the capture keeps
+  // glass painted over glass out of the backdrop, so it would read as a
+  // hole there. The fill + border stay on every other tier, where they are
+  // the selection cue.
+  const nativeTier = glassCapabilities().native === true;
   const paneStyle = {
     position: "absolute" as const,
     top: 4,
@@ -79,9 +95,13 @@ export const Tabs = forwardRef<any, TabsProps>(function Tabs(
     left: 4,
     width: itemWidth,
     borderRadius: radii.pill,
-    backgroundColor: isDark ? "rgba(255,255,255,0.16)" : "rgba(255,255,255,0.72)",
-    borderWidth: 0.5,
-    borderColor: themeColors.edge,
+    ...(nativeTier
+      ? {}
+      : {
+          backgroundColor: isDark ? "rgba(255,255,255,0.16)" : "rgba(255,255,255,0.72)",
+          borderWidth: 0.5,
+          borderColor: themeColors.edge,
+        }),
   };
 
   return (

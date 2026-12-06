@@ -9,6 +9,7 @@ export { NativeGlassBackdropView } from "../views";
 export {
   supportsNativeGlass,
   supportsGlass,
+  isNativeGlassTier,
   setGlassDebugLogging,
   setGlassHdrEnabled,
   getGlassHdrStatus,

@@ -31,4 +31,30 @@ const supportsGlass: boolean =
   (ExpoLiquidGlassModule?.supportsGlass ??
     ExpoLiquidGlassModule?.supportsNativeGlass) === true;
 
-export { supportsNativeGlass, supportsGlass };
+/**
+ * Whether the active renderer is Apple's own `UIGlassEffect` (iOS 26+) — the
+ * tier where the library's flat wash must go, because it sits OVER the
+ * effect, including over its edge refraction zone, and flattens the bend
+ * into a solid band (0.6.11 rim diagnosis: the bar rim and the TabBar pill
+ * stroke are both this wash, not the glass).
+ *
+ * `supportsNativeGlass` alone is NOT this question: on Android it is true
+ * from API 29, where it means the AGSL live backdrop, and there the wash IS
+ * the body — it must stay. The platform gate is what separates Apple's
+ * material from the AGSL tier. Same predicate the button/group/morph
+ * components already inline as `Platform.OS === "ios" && supportsNativeGlass`;
+ * a function so both branches are exercisable in tests without a device.
+ *
+ * It deliberately does NOT check `renderer="metal"`: a view that forces the
+ * Metal renderer never mounts native glass, and its caller — the
+ * SegmentedControl thumb — keeps its wash as the Metal body. Callers that
+ * force a renderer must not use this to drop theirs.
+ */
+function isNativeGlassTier(
+  platformOs: string | undefined,
+  supportsNative: boolean | undefined,
+): boolean {
+  return platformOs === "ios" && supportsNative === true;
+}
+
+export { supportsNativeGlass, supportsGlass, isNativeGlassTier };

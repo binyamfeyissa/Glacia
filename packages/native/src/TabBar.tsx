@@ -78,7 +78,7 @@ export const TabBar = forwardRef<any, TabBarProps>(function TabBar(
 ) {
   const isDark = useIsDark(isDarkProp);
   const themeColors = isDark ? colors.dark : colors.light;
-  const { View, Pressable, Text: RNText, Animated } = primitives();
+  const { View, Pressable, Text: RNText, Animated, useColorScheme } = primitives();
   const capabilities = glassCapabilities();
   const EngineTabBar = loadEngineControl("TabBar");
 
@@ -214,7 +214,27 @@ export const TabBar = forwardRef<any, TabBarProps>(function TabBar(
   // (its `useGlassUITheme` follows the phone's OS scheme, so a light-mode
   // template on a dark phone would get a dark bar — the same class of bug
   // the Card/Glass theme fix addresses).
-  const barTint = isDark ? "rgba(18,18,18,0.4)" : "rgba(250,250,250,0.42)";
+  //
+  // 0.6.11: on the native tier (Apple's `UIGlassEffect`, iOS 26+) the wash
+  // is NOT passed at all — it sits over the effect, including over its edge
+  // refraction zone, and flattens the bend into a solid band (the bar rim
+  // on the palm photo). Passing `undefined` is safe off that tier too: the
+  // engine re-applies its own default wash there, so the bar keeps its body
+  // on Metal/AGSL/fallback. The wash stays only when the template theme is
+  // KNOWN to disagree with the phone's scheme — the same guard GlassView
+  // hardened in 0.6.10, because a tintless native effect follows the PHONE,
+  // not the template, and a light template on a dark phone would otherwise
+  // get a dark bar. An unknown OS scheme (tests, runtimes without
+  // `useColorScheme`) counts as agreement, so the no-wash path stays the
+  // default.
+  const osScheme = typeof useColorScheme === "function" ? useColorScheme() : null;
+  const osAgrees = osScheme == null || (osScheme === "dark") === isDark;
+  const barTint =
+    capabilities.native && osAgrees
+      ? undefined
+      : isDark
+        ? "rgba(18,18,18,0.4)"
+        : "rgba(250,250,250,0.42)";
   return (
     <EngineTabBarComponent
       tabs={tabs}

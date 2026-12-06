@@ -1,14 +1,14 @@
 import * as React from "react";
 import { memo, useCallback, useEffect } from "react";
 import type { LayoutChangeEvent } from "react-native";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import Animated, {
   useAnimatedProps,
   useSharedValue,
   withSpring,
 } from "react-native-reanimated";
 import type { GlassMetalOptions } from "../../core";
-import { LiquidGlassView } from "../../core";
+import { isNativeGlassTier, LiquidGlassView, supportsNativeGlass } from "../../core";
 
 import {
   ABSOLUTE_FILL,
@@ -52,6 +52,18 @@ const LiquidGlassSegmentedControlBase: React.FC<
 }: ILiquidGlassSegmentedControlProps): React.ReactElement => {
   const { colors } = useGlassUITheme();
   const count = Math.max(segments.length, 1);
+
+  // 0.6.11: the track shares the TabBar's bar-rim fault — its default wash
+  // sits over `UIGlassEffect` on iOS 26+ and flattens the edge refraction
+  // into a solid band. An explicit `tint` still wins on every tier; the
+  // default wash stays on Metal/AGSL/fallback, where it IS the body.
+  // The THUMB is deliberately untouched: it passes `renderer="metal"`, so
+  // it never mounts native glass (Swift `shouldUseNativeGlass` returns
+  // false for `.metal`), and on the Metal renderer its wash is the body —
+  // the traveller/droplet liquid animation is a shader feature native
+  // glass cannot do. Its `metal` border is already width 0.
+  const nativeTier = isNativeGlassTier(Platform.OS, supportsNativeGlass);
+  const trackTint = tint ?? (nativeTier ? undefined : colors.tabBarSurface);
 
   const trackWidth = useSharedValue(0);
   const fromIdx = useSharedValue(selectedIndex);
@@ -144,7 +156,7 @@ const LiquidGlassSegmentedControlBase: React.FC<
         providerId={providerId}
         cornerRadius={height / 2}
         cornerStyle="continuous"
-        tint={tint ?? colors.tabBarSurface}
+        tint={trackTint}
         metal={GLASS_BAR_METAL}
         style={StyleSheet.absoluteFill}
       />

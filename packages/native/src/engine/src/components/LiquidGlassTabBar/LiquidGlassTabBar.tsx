@@ -59,7 +59,12 @@ import {
   TAB_VELOCITY_DIVISOR,
 } from "../../constants";
 import type { GlassMetalOptions } from "../../core";
-import { LiquidGlassProvider, LiquidGlassView } from "../../core";
+import {
+  isNativeGlassTier,
+  LiquidGlassProvider,
+  LiquidGlassView,
+  supportsNativeGlass,
+} from "../../core";
 import {
   useAdaptiveGlass,
   useDampedDrag,
@@ -128,6 +133,16 @@ const PILL_WASH_ALPHA = 0.03;
  * is not a hole in the bar) and the lens shows through.
  */
 const CUTOUT_REST_FILL = 0.3;
+
+/**
+ * 0.6.11: whether this build renders Apple's own `UIGlassEffect` (iOS 26+) rather than the
+ * Metal/AGSL renderer. On that tier the library's flat wash must go: it sits OVER the effect,
+ * including over its edge refraction zone, and flattens the bend into a solid band — the bar
+ * rim on the palm photo, and the drawn stroke around the active pill (two cutout washes clipped
+ * to the capsule). On Metal/AGSL the wash IS the body, so it stays there. The platform gate is
+ * what keeps Android's AGSL tier washed: `supportsNativeGlass` is true there too.
+ */
+const NATIVE_TIER = isNativeGlassTier(Platform.OS, supportsNativeGlass);
 
 /** The recipe with its `tint` removed — the tab bar paints that beneath the glyphs itself. */
 const withoutTint = (metal: GlassMetalOptions): GlassMetalOptions => {
@@ -344,13 +359,21 @@ const LiquidGlassTabBarBase: React.FC<ILiquidGlassTabBarProps> = ({
   const isClear = variant === "clear";
   const surfaceTint =
     tint ?? (isClear ? colors.tabBarSurfaceClear : colors.tabBarSurface);
+  // 0.6.11: on the native tier the bar's glass gets no wash at all — an
+  // explicit `tint` still wins on every tier, but the library's own default
+  // wash is dropped there, so Apple's edge can refract. The default stays
+  // on Metal/AGSL/fallback, where it IS the body. `surfaceTint` above is
+  // kept for the soft-cutout fills, which are gated by opacity instead.
+  const barTint = NATIVE_TIER ? tint : surfaceTint;
   const resolvedBarMetal = useMemo<GlassMetalOptions>(() => {
     if (barMetal != null) return barMetal;
     const base = isClear ? GLASS_BAR_CLEAR_METAL : GLASS_BAR_METAL;
     return blurRadius == null ? base : { ...base, blurRadius };
   }, [barMetal, blurRadius, isClear]);
-  // The two washes the adaptive crossfade runs between; an explicit `tint` pins it.
-  const adaptiveTint = adaptive && tint == null;
+  // The two washes the adaptive crossfade runs between; an explicit `tint` pins it. Never on
+  // the native tier (0.6.11): the crossfade would re-apply the wash through the animated props,
+  // over Apple's glass, after `barTint` just dropped it.
+  const adaptiveTint = adaptive && tint == null && !NATIVE_TIER;
   const lightSurface = isClear
     ? GLASS_UI_PALETTE.light.tabBarSurfaceClear
     : GLASS_UI_PALETTE.light.tabBarSurface;
@@ -643,7 +666,10 @@ const LiquidGlassTabBarBase: React.FC<ILiquidGlassTabBarProps> = ({
     ],
   }));
   const cutoutFillStyle = useAnimatedStyle(() => ({
-    opacity: CUTOUT_REST_FILL * (1 - drag.pressProgress.value),
+    // 0.6.11: no wash over the pill's glass on the native tier — the two
+    // cutout fills' hard clip boundary at the capsule edge is the drawn
+    // stroke around the active pill. The pill is pure Apple glass there.
+    opacity: NATIVE_TIER ? 0 : CUTOUT_REST_FILL * (1 - drag.pressProgress.value),
   }));
   // The bar's wash inside the soft cutout: the window capture the pill reads there excludes
   // every glass view, so without this the resting pill is a hole in the bar's wash. It fades with
@@ -654,7 +680,9 @@ const LiquidGlassTabBarBase: React.FC<ILiquidGlassTabBarProps> = ({
   // device. At 30% the pill keeps a hint of the wash (so it is not a hole in the bar) and the
   // lens shows through.
   const cutoutWashStyle = useAnimatedStyle(() => ({
-    opacity: CUTOUT_REST_FILL * (1 - drag.pressProgress.value),
+    // 0.6.11: same as `cutoutFillStyle` — the bar's wash inside the soft
+    // cutout is the other half of the pill stroke on the native tier.
+    opacity: NATIVE_TIER ? 0 : CUTOUT_REST_FILL * (1 - drag.pressProgress.value),
   }));
 
   const handleLayout = (event: LayoutChangeEvent): void => {
@@ -688,7 +716,7 @@ const LiquidGlassTabBarBase: React.FC<ILiquidGlassTabBarProps> = ({
         providerId={providerId}
         cornerRadius={height / 2}
         cornerStyle="continuous"
-        tint={surfaceTint}
+        tint={barTint}
         metal={resolvedBarMetal}
         {...(adaptive ? adaptiveGlass.glassProps : null)}
         animatedProps={barGlowProps}
@@ -731,7 +759,7 @@ const LiquidGlassTabBarBase: React.FC<ILiquidGlassTabBarProps> = ({
                 providerId={providerId}
                 cornerRadius={height / 2}
                 cornerStyle="continuous"
-                tint={surfaceTint}
+                tint={barTint}
                 metal={resolvedBarMetal}
                 animatedProps={accentProps}
                 style={[styles.clone, cloneStyle]}
