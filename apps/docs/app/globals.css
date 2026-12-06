@@ -1091,67 +1091,32 @@ html {
   text-wrap: balance;
 }
 
-/* The headline is the glass. Each word is a translucent frosted pane: the hero
-   backdrop reads through the letterforms, a pale highlight rides the left and
-   upper edges, and a soft shadow sits on the right edge — the same lit-from-
-   above reading as Apple's Lock Screen clock, but driven by the type itself. */
-.hero-title-glass {
+/* The headline is plain text over the waves — no glass effect on the type
+   itself. A soft shadow keeps it legible where a bright crest passes behind. */
+.hero-waves .hero-title {
+  color: var(--text);
+  text-shadow: 0 2px 32px rgb(6 10 22 / 0.45);
+}
+
+[data-theme="light"] .hero-waves .hero-title {
+  text-shadow: 0 1px 24px rgb(255 255 255 / 0.8);
+}
+
+/* GradientWaves (React Bits) container + canvas. The canvas is WebGL; if it
+   cannot start, the hero keeps its page background behind the copy. */
+.gradient-waves-container {
   position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
 }
 
-.hero-word {
-  position: relative;
-  display: inline-block;
-  color: rgb(214 228 236 / 0.62);
-  text-shadow:
-    /* left/upper rim light */
-    -1px -1px 0 rgb(214 245 255 / 0.34),
-    -1px 0 1px rgb(198 238 255 / 0.26),
-    /* right/below shadow, so the stroke has real depth */
-    1px 1px 0 rgb(0 12 20 / 0.42),
-    0 2px 10px rgb(0 10 18 / 0.30);
-  /* Note: backdrop-filter has no effect on inline text, so the translucency is
-     carried by the alpha in `color` and the rim/shadow text-shadows instead. */
-}
-
-/* The accent line picks up the cooler, bluer light in the reference. */
-.hero-word-accent {
-  color: rgb(196 226 246 / 0.66);
-  text-shadow:
-    -1px -1px 0 rgb(206 244 255 / 0.40),
-    -1px 0 1px rgb(190 235 255 / 0.30),
-    1px 1px 0 rgb(0 10 22 / 0.44),
-    0 2px 12px rgb(0 8 20 / 0.32);
-}
-
-[data-theme="light"] .hero-word {
-  color: rgb(58 78 100 / 0.66);
-  text-shadow:
-    -1px -1px 0 rgb(255 255 255 / 0.85),
-    -1px 0 1px rgb(255 255 255 / 0.6),
-    1px 1px 0 rgb(24 40 62 / 0.16),
-    0 2px 8px rgb(20 36 60 / 0.12);
-}
-
-[data-theme="light"] .hero-word-accent {
-  color: rgb(40 62 96 / 0.70);
-  text-shadow:
-    -1px -1px 0 rgb(255 255 255 / 0.9),
-    -1px 0 1px rgb(255 255 255 / 0.65),
-    1px 1px 0 rgb(20 36 60 / 0.18),
-    0 2px 10px rgb(18 32 56 / 0.14);
-}
-
-/* Higher-contrast fallback for browsers without alpha-mixed text shadows. */
-@media (prefers-contrast: more) {
-  .hero-word {
-    color: rgb(234 243 249 / 0.95);
-    text-shadow: 0 1px 2px rgb(0 10 18 / 0.7);
-  }
-  .hero-word-accent {
-    color: rgb(226 240 252 / 0.96);
-    text-shadow: 0 1px 2px rgb(0 8 20 / 0.7);
-  }
+.gradient-waves-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .hero-sub {
@@ -2411,186 +2376,9 @@ html {
   height: 15px;
 }
 
-/* ==========================================================================
-   CTA
-   ========================================================================== */
 
-.cta {
-  position: relative;
-  overflow: hidden;
-  padding: 64px 32px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-xl);
-  background:
-    radial-gradient(60% 120% at 50% -20%, rgb(111 214 255 / 0.16), transparent 70%),
-    var(--bg-soft);
-  text-align: center;
-}
 
-.cta::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgb(255 255 255 / 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(255 255 255 / 0.03) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(60% 80% at 50% 0%, #000, transparent);
-  -webkit-mask-image: radial-gradient(60% 80% at 50% 0%, #000, transparent);
-  pointer-events: none;
-}
 
-.cta > * {
-  position: relative;
-}
-
-.cta h2 {
-  max-width: 640px;
-  margin: 0 auto 14px;
-  font-size: clamp(32px, 4.2vw, 50px);
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: 1.04;
-  text-wrap: balance;
-}
-
-.cta p {
-  max-width: 520px;
-  margin: 0 auto 28px;
-  color: var(--text-2);
-  font-size: 14.5px;
-  line-height: 1.65;
-}
-
-.cta .install {
-  margin: 0 auto;
-}
-
-.cta .installer,
-.cta .installer-panel {
-  text-align: left;
-}
-
-.cta-links {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-  margin-top: 22px;
-  color: var(--text-3);
-  font-size: 12px;
-}
-
-.cta-links a {
-  color: var(--text-2);
-  text-decoration: none;
-}
-
-.cta-links a:hover {
-  color: var(--text);
-}
-
-/* ==========================================================================
-   Footer
-   ========================================================================== */
-
-.site-footer {
-  margin-top: 120px;
-  border-top: 1px solid var(--line);
-  background: linear-gradient(180deg, transparent, rgb(0 0 0 / 0.16));
-}
-
-.footer-inner {
-  max-width: var(--page);
-  margin: 0 auto;
-  padding: 56px 24px 28px;
-}
-
-.footer-top {
-  display: flex;
-  justify-content: space-between;
-  gap: 64px;
-}
-
-.footer-brand {
-  max-width: 300px;
-}
-
-.footer-brand .brand {
-  margin-bottom: 16px;
-}
-
-.footer-tagline {
-  margin: 0 0 14px;
-  color: var(--text-2);
-  font-size: 13px;
-  line-height: 1.65;
-}
-
-.footer-license {
-  color: var(--text-3);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.06em;
-}
-
-.footer-columns {
-  display: flex;
-  gap: 56px;
-}
-
-.footer-column {
-  display: flex;
-  flex-direction: column;
-}
-
-.footer-column h3 {
-  margin: 0 0 12px;
-  color: var(--text-3);
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  font-weight: 500;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-}
-
-.footer-link {
-  margin: 5px 0;
-  color: var(--text-2);
-  font-size: 12.5px;
-  text-decoration: none;
-  transition: color 150ms var(--ease);
-}
-
-.footer-link:hover {
-  color: var(--text);
-}
-
-.footer-bottom {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 32px;
-  margin-top: 48px;
-  padding-top: 20px;
-  border-top: 1px solid var(--line);
-  color: var(--text-3);
-  font-size: 11px;
-}
-
-.footer-bottom p {
-  max-width: 680px;
-  margin: 0;
-  line-height: 1.6;
-}
-
-.footer-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  flex: none;
-  white-space: nowrap;
-}
 
 /* ==========================================================================
    Docs layout
@@ -2605,14 +2393,47 @@ html {
   gap: 56px;
 }
 
-.docs-side-inner {
+/* The aside itself is the sticky flex column: top sits exactly under the
+   60px sticky header, height fills to the viewport bottom (animate-ui-style
+   docs sidebar — the sidebar's bottom touches the screen bottom). */
+.docs-side {
   position: sticky;
-  top: 92px;
-  max-height: calc(100vh - 116px);
+  top: 60px;
+  height: calc(100vh - 60px);
+  height: calc(100dvh - 60px);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* Pinned, non-scrolling head: back link + PlatformSwitcher. Sits above the
+   scroll container as a flex sibling, so it never scrolls away. */
+.docs-side-head {
+  flex: none;
+  padding: 2px 8px 0 0;
+}
+
+/* Head variant on platform pages, where the head also holds the
+   PlatformSwitcher. The 16px bottom padding replaces the inline
+   marginBottom: 16 on the switcher wrapper. */
+.docs-side-head--switch {
+  padding-bottom: 16px;
+}
+
+/* The scroll container: a flex child of the sticky column. It takes the
+   remaining height, scrolls independently of the page, hides its scrollbar,
+   and leaves 72px of bottom padding (desktop) so the last nav item clears
+   the viewport bottom. */
+.docs-side-inner {
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
-  padding: 2px 8px 24px 0;
-  scrollbar-width: thin;
-  scrollbar-color: var(--line-2) transparent;
+  padding: 0 8px 72px 0;
+  scrollbar-width: none;
+}
+
+.docs-side-inner::-webkit-scrollbar {
+  display: none;
 }
 
 .docs-side-back {
@@ -3846,7 +3667,7 @@ html {
     padding-top: 28px;
   }
 
-  .docs-side-inner {
+  .docs-side {
     display: none;
   }
 
@@ -3878,10 +3699,6 @@ html {
     grid-template-columns: 1fr;
   }
 
-  .footer-top {
-    flex-direction: column;
-    gap: 40px;
-  }
 }
 
 @media (max-width: 860px) {
@@ -3972,9 +3789,6 @@ html {
     margin-top: 92px;
   }
 
-  .site-footer {
-    margin-top: 92px;
-  }
 }
 
 @media (max-width: 680px) {
@@ -4148,20 +3962,8 @@ html {
     font-size: 30px;
   }
 
-  .cta {
-    padding: 48px 20px;
-  }
 
-  .footer-columns {
-    flex-wrap: wrap;
-    gap: 32px 48px;
-  }
 
-  .footer-bottom {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 14px;
-  }
 
   .block-stage-body {
     padding: 10px;
@@ -4214,7 +4016,7 @@ html {
 
 /* The hero is the page's own surface, not a banner sitting inside it: the
    section runs full width and the picture bleeds to every edge. */
-.hero-tahoe {
+.hero-waves {
   max-width: none;
   margin: 0;
   padding: 128px 24px 0;
@@ -4229,63 +4031,9 @@ html {
   pointer-events: none;
 }
 
-.hero-backdrop picture,
-.hero-backdrop img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 32%;
-}
-
-/* A very slow drift, so the scene reads as alive without pulling the eye. */
-@media (prefers-reduced-motion: no-preference) {
-  .hero-backdrop img {
-    animation: hero-drift 46s ease-in-out infinite alternate;
-    transform-origin: 50% 35%;
-  }
-
-  @keyframes hero-drift {
-    from {
-      transform: scale(1.06) translate3d(-0.6%, 0.4%, 0);
-    }
-    to {
-      transform: scale(1.12) translate3d(0.8%, -0.6%, 0);
-    }
-  }
-}
-
-/* Deepens the top and bottom so the nav and the copy both keep contrast. */
-.hero-backdrop-tint {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(120% 80% at 50% 0%, rgb(6 10 22 / 0.72) 0%, transparent 60%),
-    linear-gradient(
-      to bottom,
-      rgb(6 10 22 / 0.66) 0%,
-      rgb(6 10 22 / 0.28) 38%,
-      rgb(6 10 22 / 0.52) 74%,
-      var(--bg) 100%
-    );
-}
-
-[data-theme="light"] .hero-backdrop-tint {
-  background:
-    radial-gradient(120% 80% at 50% 0%, rgb(255 255 255 / 0.5) 0%, transparent 60%),
-    linear-gradient(
-      to bottom,
-      rgb(250 250 252 / 0.4) 0%,
-      rgb(250 250 252 / 0.56) 44%,
-      rgb(250 250 252 / 0.86) 78%,
-      var(--bg) 100%
-    );
-}
-
-/* The seam. The picture is masked away over the last stretch of the section
+/* The seam. The waves are masked away over the last stretch of the section
    and what is left fades into the page background, so the next section grows
-   out of the image instead of starting under a ruled line. */
+   out of the waves instead of starting under a ruled line. */
 .hero-backdrop-veil {
   position: absolute;
   inset: 0;
@@ -4301,27 +4049,20 @@ html {
   mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%);
 }
 
-.hero-tahoe .hero-inner {
+.hero-waves .hero-inner {
   max-width: 900px;
 }
 
-.hero-tahoe .hero-eyebrow,
-.hero-tahoe .hero-sub {
+.hero-waves .hero-sub {
   text-shadow: 0 1px 24px rgb(6 10 22 / 0.55);
 }
 
-.hero-tahoe .hero-title {
-  text-shadow: 0 2px 40px rgb(6 10 22 / 0.5);
-}
-
-[data-theme="light"] .hero-tahoe .hero-eyebrow,
-[data-theme="light"] .hero-tahoe .hero-sub,
-[data-theme="light"] .hero-tahoe .hero-title {
+[data-theme="light"] .hero-waves .hero-sub {
   text-shadow: 0 1px 20px rgb(255 255 255 / 0.7);
 }
 
 @media (max-width: 860px) {
-  .hero-tahoe {
+  .hero-waves {
     padding: 108px 18px 0;
   }
 
@@ -5248,21 +4989,6 @@ body {
   margin: 0 auto;
 }
 
-.templates-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 14px;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(12px);
-  font-size: 11.5px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  color: var(--text-2);
-  margin-bottom: 24px;
-}
 
 .templates-title {
   font-size: clamp(38px, 5.5vw, 68px);
@@ -5288,97 +5014,12 @@ body {
   margin: 0 auto 28px;
 }
 
-.templates-meta-badges {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-}
 
-.meta-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12.5px;
-  font-weight: 500;
-  color: #38bdf8;
-  background: rgba(56, 189, 248, 0.08);
-  border: 1px solid rgba(56, 189, 248, 0.22);
-  padding: 6px 14px;
-  border-radius: 9999px;
-  backdrop-filter: blur(8px);
-}
 
-.templates-filter-wrap {
-  display: flex;
-  justify-content: center;
-  margin: 32px 0 44px;
-}
 
-.templates-filters {
-  display: inline-flex;
-  gap: 6px;
-  padding: 5px;
-  border-radius: 9999px;
-  background: rgba(18, 24, 38, 0.65);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  backdrop-filter: blur(16px);
-  flex-wrap: wrap;
-  justify-content: center;
-}
 
-.filter-btn {
-  background: none;
-  border: none;
-  font-size: 13px;
-  font-weight: 500;
-  padding: 7px 16px;
-  border-radius: 9999px;
-  color: var(--text-2);
-  cursor: pointer;
-  transition: all 160ms ease;
-}
 
-.filter-btn.active,
-.filter-btn:hover {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.1);
-}
 
-.filter-btn.active {
-  background: rgba(56, 189, 248, 0.22);
-  color: #38bdf8;
-}
-
-/* Template Cards Grid */
-.templates-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-  gap: 28px;
-}
-
-.template-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  background: rgba(18, 24, 38, 0.65);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: 0 12px 36px -8px rgba(0, 0, 0, 0.35);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  /* Below-the-fold cards skip rendering (including their backdrop blur)
-     until scrolled near — the templates page has 49 of these. */
-  content-visibility: auto;
-  contain-intrinsic-size: auto 480px;
-  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), border-color 220ms ease;
-}
-
-.template-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(56, 189, 248, 0.35);
-}
 
 .template-preview-window {
   position: relative;
@@ -5542,81 +5183,13 @@ body {
   width: 80%;
 }
 
-.template-badge {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  background: linear-gradient(135deg, #38bdf8, #818cf8);
-  color: #fff;
-  font-size: 10px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  padding: 3px 8px;
-  border-radius: 9999px;
-  box-shadow: 0 2px 8px rgba(56, 189, 248, 0.4);
-}
 
-.template-pages-pill {
-  position: absolute;
-  bottom: 12px;
-  right: 12px;
-  background: rgba(0, 0, 0, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(8px);
-  color: #fff;
-  font-size: 10.5px;
-  font-weight: 600;
-  padding: 3px 9px;
-  border-radius: 9999px;
-}
 
-.template-card-body {
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
 
-.template-title-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: 6px;
-}
 
-.template-name {
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: #fff;
-  margin: 0;
-}
 
-.template-price-pill {
-  font-size: 16px;
-  font-weight: 700;
-  font-family: var(--font-mono);
-  color: #38bdf8;
-  background: rgba(56, 189, 248, 0.12);
-  border: 1px solid rgba(56, 189, 248, 0.28);
-  padding: 3px 10px;
-  border-radius: 9999px;
-}
 
-.template-tagline {
-  font-size: 13.5px;
-  font-weight: 500;
-  color: #a5f3fc;
-  margin: 0 0 10px;
-}
 
-.template-desc {
-  font-size: 13px;
-  line-height: 1.55;
-  color: var(--text-2);
-  margin: 0 0 18px;
-}
 
 .template-features {
   display: flex;
@@ -5646,9 +5219,6 @@ body {
   height: 15px;
 }
 
-.template-pages-preview {
-  margin-bottom: 22px;
-}
 
 .pages-label {
   display: block;
@@ -5681,20 +5251,7 @@ body {
   border-color: rgba(56, 189, 248, 0.2);
 }
 
-.template-card-actions {
-  display: flex;
-  gap: 10px;
-  margin-top: auto;
-}
 
-.buy-btn {
-  flex: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px 16px;
-  border-radius: 10px;
-}
 
 .buy-price {
   background: rgba(255, 255, 255, 0.2);
@@ -5704,11 +5261,6 @@ body {
   font-family: var(--font-mono);
 }
 
-.preview-btn {
-  flex: 0 0 auto;
-  border-radius: 10px;
-  font-size: 12.5px;
-}
 
 /* Modal styles */
 .modal-backdrop {
@@ -6579,11 +6131,6 @@ body {
   font-size: 16px;
   line-height: 1.6;
 }
-.templates-grid-section {
-  max-width: var(--page);
-  margin: 0 auto;
-  padding: 8px 24px 24px;
-}
 .templates-faq {
   max-width: 760px;
   margin: 0 auto;
@@ -6699,21 +6246,7 @@ body {
 }
 
 /* Template thumbnails + detail pages (added 2026-11-22) */
-a.template-card {
-  text-decoration: none;
-  color: inherit;
-  cursor: pointer;
-}
 
-.template-thumb {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: contain;
-  object-position: center;
-  background: #0b1120;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
 
 .template-detail-inner {
   max-width: 1120px;
@@ -6881,4 +6414,1102 @@ a.template-card {
   display: flex;
   gap: 9px;
   align-items: flex-start;
+}
+
+/* ==========================================================================
+   "Every primitive, alive." — orbit section (modelled on animate-ui.com)
+   ========================================================================== */
+
+.alive-orbit {
+  position: relative;
+  height: 300vh;
+  margin-top: 96px;
+}
+
+.alive-sticky {
+  position: sticky;
+  top: 80px;
+  display: flex;
+  height: calc(100dvh - 5rem);
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.alive-headings {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  z-index: 40;
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none;
+}
+
+.alive-heading {
+  margin: 0;
+  font-size: clamp(30px, 4.4vw, 52px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  text-wrap: balance;
+  white-space: nowrap;
+}
+
+.alive-heading-2 {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.alive-stage {
+  position: relative;
+  width: 1200px;
+  height: 780px;
+  flex: none;
+  transform-origin: center;
+}
+
+.alive-glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 480px;
+  height: 480px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgb(139 92 246 / 0.28),
+    rgb(232 121 249 / 0.12),
+    transparent
+  );
+  filter: blur(48px);
+}
+
+.alive-logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 5;
+  margin: -100px 0 0 -100px;
+  filter: drop-shadow(0 30px 60px rgb(0 0 0 / 0.25));
+  will-change: transform, opacity;
+}
+
+.alive-card {
+  position: absolute;
+  width: 300px;
+  height: 188px;
+  will-change: transform, opacity, filter;
+}
+
+.alive-card-inner {
+  height: 100%;
+  padding: 1px;
+  border-radius: 12px;
+  background: var(--line-2);
+}
+
+.alive-card-inner > * {
+  height: 100%;
+}
+
+.alive-card-label {
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  z-index: 2;
+  color: var(--text-3);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.alive-card-demo {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 16px 16px;
+  border-radius: 11px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.alive-card.is-hovered .alive-card-inner {
+  outline: 1px solid var(--line-2);
+}
+
+.alive-demo-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 220px;
+}
+
+.alive-demo-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.alive-tabs {
+  width: 100%;
+  max-width: 250px;
+}
+
+.alive-tab-text {
+  padding-top: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.alive-slider {
+  width: 100%;
+  max-width: 240px;
+}
+
+.alive-slider-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 12px;
+  color: var(--text-2);
+}
+
+.alive-slider-head span:last-child {
+  font-family: var(--font-mono);
+  color: var(--text);
+}
+
+.alive-slider-state {
+  display: block;
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+.alive-slider.is-pressed .alive-slider-state {
+  color: var(--text-2);
+}
+
+.alive-progress {
+  width: 100%;
+  max-width: 240px;
+}
+
+.alive-btn-pressed {
+  transform: scale(0.96);
+}
+
+@keyframes alive-pop {
+  from {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.alive-badge-pop {
+  display: inline-block;
+  animation: alive-pop 240ms var(--ease) both;
+}
+
+.alive-avatar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.alive-avatar-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.alive-presence {
+  position: absolute;
+  right: -1px;
+  bottom: 1px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--surface);
+  animation: alive-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes alive-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(34 197 94 / 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 5px transparent;
+  }
+}
+
+.alive-status {
+  font-size: 12px;
+  color: var(--text-2);
+}
+
+/* Fallback: stacked grid (small screens + reduced motion). */
+.alive-fallback {
+  max-width: 1000px;
+  margin: 96px auto 0;
+  padding: 0 24px;
+}
+
+.alive-fallback-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+@media (min-width: 640px) {
+  .alive-fallback-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  .alive-fallback-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.alive-fallback-grid .alive-card {
+  position: relative;
+  width: auto;
+  height: 208px;
+}
+
+/* ==========================================================================
+   "Whole sites, made from the same pieces." (modelled on nexus-ui.com)
+   ========================================================================== */
+
+.whole-sites {
+  overflow: hidden;
+}
+
+.whole-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  max-width: 1152px;
+  margin: 0 auto;
+}
+
+.whole-head-copy {
+  max-width: 560px;
+}
+
+.whole-cta {
+  flex: none;
+}
+
+.whole-rows {
+  margin-top: 48px;
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.whole-row {
+  display: flex;
+  width: max-content;
+  gap: 20px;
+  will-change: transform;
+}
+
+.whole-row + .whole-row {
+  margin-top: 20px;
+}
+
+.whole-card {
+  display: block;
+  width: 280px;
+  flex: none;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.35);
+  text-decoration: none;
+}
+
+@media (min-width: 640px) {
+  .whole-card {
+    width: 420px;
+  }
+}
+
+.whole-card-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 700ms ease;
+}
+
+.whole-card:hover .whole-card-img {
+  transform: scale(1.04);
+}
+
+.whole-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+}
+
+.whole-card-name {
+  overflow: hidden;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.whole-card-cat {
+  flex: none;
+  color: var(--text-3);
+  font-size: 13px;
+}
+
+@media (max-width: 860px) {
+  .whole-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ==========================================================================
+   "Loved by developers" (modelled on reactbits.dev)
+   ========================================================================== */
+
+.loved-section {
+  padding: 80px 0 100px;
+  overflow: hidden;
+  background: #120f17;
+}
+
+[data-theme="light"] .loved-section {
+  background: #f4f2f6;
+}
+
+.loved-inner {
+  max-width: 1324px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.loved-title {
+  margin: 0 0 40px;
+  color: #f4f0f8;
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+[data-theme="light"] .loved-title {
+  color: #221d29;
+}
+
+.loved-cols {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  height: 380px;
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 80%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 80%, transparent);
+}
+
+@media (min-width: 640px) {
+  .loved-cols {
+    grid-template-columns: repeat(2, 1fr);
+    height: 440px;
+  }
+
+  .loved-col:nth-child(3) {
+    display: none;
+  }
+}
+
+@media (min-width: 960px) {
+  .loved-cols {
+    grid-template-columns: repeat(3, 1fr);
+    height: 540px;
+  }
+
+  .loved-col:nth-child(3) {
+    display: block;
+  }
+}
+
+.loved-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .loved-col-up {
+    animation: loved-scroll-up 35s linear infinite;
+  }
+
+  .loved-col-down {
+    animation: loved-scroll-down 35s linear infinite;
+  }
+
+  @keyframes loved-scroll-up {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(-33.333%);
+    }
+  }
+
+  @keyframes loved-scroll-down {
+    from {
+      transform: translateY(-33.333%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+}
+
+.loved-set {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.loved-card {
+  padding: 16px;
+  border-radius: 16px;
+  background: rgb(24 20 31 / 0.55);
+  transition: background 160ms ease, transform 120ms ease;
+}
+
+[data-theme="light"] .loved-card {
+  background: rgb(255 255 255 / 0.72);
+  border: 1px solid rgb(34 29 41 / 0.08);
+}
+
+.loved-card:hover {
+  background: rgb(24 20 31 / 0.8);
+}
+
+[data-theme="light"] .loved-card:hover {
+  background: rgb(255 255 255 / 0.95);
+}
+
+.loved-card:active {
+  transform: scale(0.98);
+}
+
+.loved-card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.loved-avatar {
+  display: inline-grid;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #5227ff, #ff9ffc);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.loved-handle {
+  color: rgb(244 240 248 / 0.5);
+  font-size: 13px;
+}
+
+[data-theme="light"] .loved-handle {
+  color: rgb(34 29 41 / 0.55);
+}
+
+.loved-x {
+  margin-left: auto;
+  color: rgb(244 240 248 / 0.5);
+  line-height: 0;
+}
+
+.loved-card:hover .loved-x {
+  color: rgb(244 240 248 / 0.9);
+}
+
+.loved-quote {
+  margin: 0;
+  color: rgb(244 240 248 / 0.78);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+[data-theme="light"] .loved-quote {
+  color: rgb(34 29 41 / 0.85);
+}
+
+/* ==========================================================================
+   Templates LIST page — magicui-style 1-column stacked list (2026-12-06)
+   ========================================================================== */
+
+/* ==========================================================================
+   Templates LIST page — magicui-style 1-column stacked list (2026-12-06)
+   --------------------------------------------------------------------------
+   SCRATCH FILE. globals.css is owned by another agent: copy these rules
+   into app/globals.css (after the "Templates Showcase Page Styles" block)
+   and delete the old rules listed at the bottom of this file.
+   Class names are new (tpl-*) so nothing here touches the detail page
+   (/templates/[id]), which keeps .templates-page, .templates-title,
+   .templates-subtitle, .page-chip, .template-detail-*, .template-buy-*.
+   Reuses the global .btn / .btn-primary / .btn-glass button styles and the
+   theme vars --text, --text-2, --text-3, --line, --line-2, --surface, --ease.
+   ========================================================================== */
+
+/* List wrapper: single column, max-w-2xl (42rem). Replaces
+   .templates-grid-section. */
+.tpl-list {
+  display: flex;
+  flex-direction: column;
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 8px 24px 24px;
+}
+
+/* One entry: 1 column stacked; text above media. Replaces .templates-grid
+   (multi-column grid) and .template-card (card chrome). */
+.tpl-entry {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  padding: 56px 0;
+  border-top: 1px solid var(--line);
+}
+
+.tpl-entry:first-child {
+  border-top: none;
+}
+
+/* Text column: vertically centred on xl. Replaces .template-card-body. */
+.tpl-entry-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+}
+
+/* Eyebrow: plain semibold text in Glacia accent blue, NOT a pill.
+   Replaces .templates-eyebrow (hero badge pill). */
+.tpl-eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #38bdf8;
+  margin: 0 0 12px;
+}
+
+/* Name: 3xl, sm: 4xl, semibold, tracking-tight. Replaces .template-name
+   (20px) and .template-title-row. */
+.tpl-name {
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--text);
+  margin: 0 0 12px;
+}
+
+@media (min-width: 640px) {
+  .tpl-name {
+    font-size: 36px;
+  }
+}
+
+/* Description: muted, medium weight. Replaces .template-tagline and
+   .template-desc (13px). */
+.tpl-desc {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--text-2);
+  margin: 0 0 16px;
+}
+
+/* Meta line: plain text, NOT a badge or chip. Replaces
+   .template-pages-preview / .pages-chips / .page-chip (list-page use) and
+   .template-price-pill. NOTE: .page-chip itself stays in globals.css — the
+   detail page still uses it. */
+.tpl-meta {
+  font-size: 13.5px;
+  color: var(--text-3);
+  margin: 0 0 24px;
+}
+
+/* Buttons row: primary buy/free + outline view. Replaces
+   .template-card-actions / .buy-btn / .preview-btn; the buttons themselves
+   reuse the global .btn .btn-primary and .btn .btn-glass classes. */
+.tpl-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+/* Tech-icon tooltip buttons row. */
+.tpl-stack {
+  display: flex;
+  gap: 8px;
+}
+
+.tpl-stack-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text-2);
+  cursor: default;
+  transition:
+    color 180ms var(--ease),
+    border-color 180ms var(--ease);
+}
+
+.tpl-stack-mark:hover {
+  color: var(--text);
+  border-color: var(--line-2);
+}
+
+/* Media: large thumbnail, 16/10, cover, top-anchored; hover zooms to 1.04
+   over 700ms. Replaces .template-thumb (4/3, contain, centred). */
+.tpl-media {
+  display: block;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: #0b1120;
+}
+
+.tpl-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 700ms var(--ease);
+}
+
+.tpl-media:hover .tpl-thumb,
+.tpl-media:focus-visible .tpl-thumb {
+  transform: scale(1.04);
+}
+
+/* xl: 5-column split — text spans 2 (vertically centred), media spans 3.
+   The list container widens past max-w-2xl only at this breakpoint. */
+@media (min-width: 1280px) {
+  .tpl-list {
+    max-width: 1120px;
+  }
+
+  .tpl-entry {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 48px;
+    align-items: center;
+  }
+
+  .tpl-entry-text {
+    grid-column: span 2;
+  }
+
+  .tpl-media {
+    grid-column: span 3;
+  }
+}
+
+/* ==========================================================================
+   Footer + "Build something people remember." CTA — reactbits.dev restyle
+   ========================================================================== */
+
+/* ==========================================================================
+   Footer + "Build something people remember." CTA — reactbits.dev restyle
+   Scratch file for the 2026-12-06 redesign round. Paste into
+   apps/docs/app/globals.css, replacing the rules listed at the bottom.
+   Do NOT paste the old .site-footer / .cta blocks back in.
+   ========================================================================== */
+
+/* --- Footer: full-width dark shell -------------------------------------- */
+
+.site-footer {
+  margin-top: 120px;
+  padding: 24px 24px 0;
+  background: #120f17;
+}
+
+/* Rounded card inside the footer (reactbits: bg #17141d, radius 24px,
+   hairline inset ring). */
+.footer-card {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 48px 48px 36px;
+  border-radius: 24px;
+  background: #17141d;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+}
+
+/* Top grid: brand | nav (1fr / auto). */
+.footer-top {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 48px 64px;
+}
+
+.footer-brand {
+  max-width: 300px;
+}
+
+.footer-brand .brand {
+  margin-bottom: 16px;
+}
+
+.footer-tagline {
+  margin: 0 0 14px;
+  color: #96909f;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.footer-license {
+  color: #96909f;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+}
+
+/* Nav: 4 groups (Library / Install / Community / Credits), each
+   max-content wide, gap 40–80px. */
+.footer-columns {
+  display: grid;
+  grid-template-columns: repeat(4, max-content);
+  gap: 40px 64px;
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-column h3 {
+  margin: 0 0 12px;
+  color: #f4f0f8;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.footer-link {
+  margin: 5px 0;
+  color: #96909f;
+  font-size: 13px;
+  text-decoration: none;
+  transition: color 150ms var(--ease);
+}
+
+.footer-link:hover {
+  color: #f4f0f8;
+}
+
+/* Legal row: bottom-left, items separated by "·". */
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 0;
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid rgb(255 255 255 / 0.06);
+  color: #96909f;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.footer-legal a {
+  color: #96909f;
+  text-decoration: none;
+  transition: color 150ms var(--ease);
+}
+
+.footer-legal a:hover {
+  color: #f4f0f8;
+}
+
+.footer-legal-sep {
+  margin: 0 10px;
+  opacity: 0.55;
+}
+
+/* Bottom art: giant "Glacia" wordmark filling the footer's lower area.
+   Violet → pink Dusk gradient; bottom edge fades out. */
+.footer-wordmark {
+  max-width: var(--page);
+  margin: 16px auto 0;
+  line-height: 0;
+}
+
+.footer-wordmark svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+}
+
+.footer-wordmark-text {
+  font-family: var(--font-sans);
+  font-size: 190px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+/* --- Footer: light theme -------------------------------------------------- */
+/* Card #f6f6f7, ink #221d29; wordmark gradient deepened so it still reads. */
+
+[data-theme="light"] .site-footer {
+  background: #ffffff;
+}
+
+[data-theme="light"] .footer-card {
+  background: #f6f6f7;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06);
+}
+
+[data-theme="light"] .footer-column h3 {
+  color: #221d29;
+}
+
+[data-theme="light"] .footer-tagline,
+[data-theme="light"] .footer-license,
+[data-theme="light"] .footer-link,
+[data-theme="light"] .footer-legal,
+[data-theme="light"] .footer-legal a {
+  color: #6f6a78;
+}
+
+[data-theme="light"] .footer-link:hover,
+[data-theme="light"] .footer-legal a:hover {
+  color: #221d29;
+}
+
+[data-theme="light"] .footer-legal {
+  border-top-color: rgb(0 0 0 / 0.08);
+}
+
+[data-theme="light"] .footer-wordmark-stop-a {
+  stop-color: #6d28d9;
+}
+
+[data-theme="light"] .footer-wordmark-stop-b {
+  stop-color: #db2777;
+}
+
+/* --- Footer: responsive --------------------------------------------------- */
+
+@media (max-width: 860px) {
+  .site-footer {
+    padding: 16px 16px 0;
+  }
+
+  .footer-card {
+    padding: 36px 24px 28px;
+    border-radius: 20px;
+  }
+
+  .footer-top {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 680px) {
+  /* 4 groups → 2 × 2 (reactbits stacks to 3 equal columns; Glacia has 4). */
+  .footer-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+  }
+
+  .footer-legal {
+    margin-top: 32px;
+  }
+}
+
+/* ==========================================================================
+   CTA — "Build something people remember." (replaces the old .cta section)
+   Dark card #0e0b13 (white in light theme), radius 18px, 6px outer margin,
+   hairline inset ring, GradientWaves (Dusk, tilt 58) behind the text.
+   ========================================================================== */
+
+.cta-remember {
+  position: relative;
+  overflow: hidden;
+  margin: 6px;
+  padding: clamp(80px, 7.5vw, 104px) 24px clamp(120px, 11vw, 156px);
+  border-radius: 18px;
+  background: #0e0b13;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  text-align: center;
+}
+
+/* Waves cover the card full-bleed, stretched 1.18× wide, and fade
+   vertically — visible at the top, dissolving into the dark card behind
+   the text. */
+.cta-remember-waves {
+  position: absolute;
+  inset: 0;
+  transform: scaleX(1.18);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 88%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 88%);
+  pointer-events: none;
+}
+
+.cta-remember-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cta-remember h2 {
+  max-width: 640px;
+  margin: 0 0 16px;
+  color: #ffffff;
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 500;
+  letter-spacing: -2px;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.cta-remember p {
+  max-width: 44ch;
+  margin: 0 0 32px;
+  color: rgb(255 255 255 / 0.65);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.cta-remember-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.cta-remember-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 11px 22px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform 180ms var(--ease),
+    background-color 180ms var(--ease),
+    border-color 180ms var(--ease),
+    color 180ms var(--ease);
+}
+
+.cta-remember-btn:hover {
+  transform: translateY(-1px);
+}
+
+.cta-remember-btn:active {
+  transform: scale(0.97);
+}
+
+.cta-remember-btn-primary {
+  background: #ffffff;
+  color: #0e0b13;
+}
+
+.cta-remember-btn-ghost {
+  background: rgb(255 255 255 / 0.08);
+  border-color: rgb(255 255 255 / 0.12);
+  color: #ffffff;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.cta-remember-btn-ghost:hover {
+  background: rgb(255 255 255 / 0.14);
+}
+
+/* --- CTA: light theme (white card, dark text/buttons) --------------------- */
+
+[data-theme="light"] .cta-remember {
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
+}
+
+[data-theme="light"] .cta-remember h2 {
+  color: #18181b;
+}
+
+[data-theme="light"] .cta-remember p {
+  color: rgb(24 24 27 / 0.65);
+}
+
+[data-theme="light"] .cta-remember-btn-primary {
+  background: #18181b;
+  color: #ffffff;
+}
+
+[data-theme="light"] .cta-remember-btn-ghost {
+  background: rgb(24 24 27 / 0.06);
+  border-color: rgb(24 24 27 / 0.1);
+  color: #18181b;
+}
+
+[data-theme="light"] .cta-remember-btn-ghost:hover {
+  background: rgb(24 24 27 / 0.1);
 }

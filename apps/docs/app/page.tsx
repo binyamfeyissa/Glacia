@@ -1,18 +1,19 @@
 import Link from "next/link";
 import { COMPONENTS_DATA } from "../data/components-data";
 import { ComponentThumb } from "../components/component-thumb";
-import { InstallCommand, InstallPicker } from "../components/install-command";
-import { MaterialLab } from "../components/material-lab";
+import { InstallCommand } from "../components/install-command";
+import { HeroWaves } from "../components/gradient-waves";
 import { StackMarquee } from "../components/stack-marquee";
+import { AliveOrbit } from "../components/alive-orbit";
+import { WholeSites } from "../components/whole-sites";
+import { LovedByDevelopers } from "../components/loved-by-developers";
 import {
   ArrowRightIcon,
   ArrowUpRightIcon,
   CodeIcon,
-  GridIcon,
   LayersIcon,
   PhoneIcon,
   ShieldIcon,
-  SparkIcon,
 } from "../components/icons";
 
 const FEATURED = [
@@ -59,57 +60,6 @@ const FEATURES = [
   },
 ] as const;
 
-const PLATFORM_ROWS = [
-  {
-    icon: GridIcon,
-    platform: "Chromium — Chrome, Edge, Arc, Brave",
-    refraction: "Full SVG refraction",
-    fallback: "No fallback needed",
-    refStatus: "ok",
-    fallbackStatus: "muted",
-  },
-  {
-    icon: GridIcon,
-    platform: "Safari — macOS & iOS",
-    refraction: "Frosted material",
-    fallback: "Layer 1 blur, rim light, depth",
-    refStatus: "warn",
-    fallbackStatus: "ok",
-  },
-  {
-    icon: GridIcon,
-    platform: "Firefox",
-    refraction: "Frosted material",
-    fallback: "Layer 1 blur, rim light, depth",
-    refStatus: "warn",
-    fallbackStatus: "ok",
-  },
-  {
-    icon: PhoneIcon,
-    platform: "iOS 26+ — React Native",
-    refraction: "Native UIGlassEffect",
-    fallback: "No fallback needed",
-    refStatus: "ok",
-    fallbackStatus: "muted",
-  },
-  {
-    icon: PhoneIcon,
-    platform: "iOS < 26 & Android",
-    refraction: "Tinted surface",
-    fallback: "Identical geometry, zero shift",
-    refStatus: "muted",
-    fallbackStatus: "ok",
-  },
-  {
-    icon: SparkIcon,
-    platform: "Expo Go",
-    refraction: "Tinted surface",
-    fallback: "Static view + dev notice",
-    refStatus: "muted",
-    fallbackStatus: "ok",
-  },
-];
-
 export default function HomePage() {
   const featured = FEATURED.map((slug) => COMPONENTS_DATA.find((c) => c.slug === slug)).filter(
     (component): component is (typeof COMPONENTS_DATA)[number] => Boolean(component),
@@ -118,33 +68,21 @@ export default function HomePage() {
   return (
     <div>
       {/* Hero */}
-      <section className="hero hero-tahoe">
+      <section className="hero hero-waves">
         <div className="hero-backdrop" aria-hidden="true">
-          {/* The attached Tahoe scene, kept as the hero's whole surface rather
-              than a banner: it bleeds past the section and masks out into the
-              page below, so there is no hard edge to see. */}
-          <picture>
-            <source srcSet="/hero/tahoe-dark.jpg" type="image/jpeg" />
-            <img
-              src="/hero/tahoe-dark.png"
-              alt=""
-              aria-hidden="true"
-              decoding="async"
-              fetchPriority="high"
-            />
-          </picture>
-          <span className="hero-backdrop-tint" />
+          {/* React Bits GradientWaves (Dusk preset, theme-aware): the hero's
+              whole surface is the animated waves — no photo, no glass text. */}
+          <HeroWaves />
           <span className="hero-backdrop-veil" />
         </div>
 
         <div className="hero-inner">
 
 
-          <h1 className="hero-title hero-title-glass">
-            <span className="hero-word">Liquid</span>{" "}
-            <span className="hero-word">glass,</span>
+          <h1 className="hero-title">
+            Liquid glass,
             <br />
-            <span className="hero-word hero-word-accent">engineered.</span>
+            engineered.
           </h1>
 
           <p className="hero-sub">
@@ -157,8 +95,8 @@ export default function HomePage() {
               Explore {COMPONENTS_DATA.length} components
               <ArrowRightIcon className="arrow" />
             </Link>
-            <a href="#material" className="btn btn-glass">
-              See the material
+            <a href="#components" className="btn btn-glass">
+              See the components
             </a>
             <a
               href="https://github.com/binyamfeyissa/Glacia"
@@ -198,25 +136,6 @@ export default function HomePage() {
         <div className="ecosystem-card">
           <StackMarquee />
         </div>
-      </section>
-
-      {/* Material lab */}
-      <section className="lab-section" id="material">
-        <div className="section-head">
-          <div className="section-head-copy">
-
-            <h2 className="section-title">Glass that behaves like glass.</h2>
-            <p className="section-desc">
-              Move between surfaces and watch the same components hold their legibility, contrast,
-              and edge light. Every surface here is full CSS — the glass is doing the work.
-            </p>
-          </div>
-          <Link href="/components/glass" className="section-link">
-            Glass primitive
-            <ArrowRightIcon />
-          </Link>
-        </div>
-        <MaterialLab />
       </section>
 
       {/* Features */}
@@ -284,6 +203,9 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Every primitive, alive — the components, looping their signature moves. */}
+      <AliveOrbit />
+
       {/* Full catalog */}
       <section className="section section-spaced">
         <div className="section-head">
@@ -324,174 +246,34 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Blocks */}
-      <section className="section section-spaced">
-        <div className="section-head">
-          <div className="section-head-copy">
-            <p className="eyebrow">
-              <span className="eyebrow-dot" />
-              Blocks
-            </p>
-            <h2 className="section-title">Assembled, not just individual parts.</h2>
-            <p className="section-desc">
-              Ten production-ready screens that show the system working together — with real state,
-              real tables, and real glass.
-            </p>
-          </div>
-        </div>
+      <WholeSites />
 
-        <div className="block-grid">
-          <Link href="/blocks/dashboard" className="block-card">
-            <div className="block-card-stage">
-              <div className="mock mock-dash">
-                <div className="mock-side">
-                  <div className="mock-brand" />
-                  <div className="mock-side-line active" />
-                  <div className="mock-side-line" />
-                  <div className="mock-side-line" />
-                  <div className="mock-side-line" />
-                </div>
-                <div className="mock-main">
-                  <div className="mock-topbar">
-                    <div className="mock-title" />
-                    <div className="mock-pill accent" />
-                  </div>
-                  <div className="mock-stats">
-                    <div className="mock-stat">
-                      <i />
-                      <b />
-                    </div>
-                    <div className="mock-stat">
-                      <i />
-                      <b />
-                    </div>
-                    <div className="mock-stat">
-                      <i />
-                      <b />
-                    </div>
-                  </div>
-                  <div className="mock-chart">
-                    {[46, 68, 54, 82, 94, 70, 88, 100, 74, 86].map((height, index) => (
-                      <span className="mock-bar" style={{ height: `${height}%` }} key={index} />
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="block-card-copy">
-              <div>
-                <h3>Admin dashboard</h3>
-                <p>
-                  A floating sidebar, live metrics, chart flow, and an orders table that holds up at
-                  every breakpoint.
-                </p>
-                <div className="block-card-tags">
-                  <span className="block-tag">Sidebar</span>
-                  <span className="block-tag">Table</span>
-                  <span className="block-tag">Card</span>
-                </div>
-              </div>
-              <ArrowUpRightIcon width={16} height={16} className="mock-block-arrow" />
-            </div>
-          </Link>
+      <LovedByDevelopers />
 
-          <Link href="/blocks/login" className="block-card">
-            <div className="block-card-stage">
-              <div className="mock mock-login">
-                <div className="mock-login-card">
-                  <div className="mock-logo" />
-                  <div className="mock-login-line wide" />
-                  <div className="mock-login-line" />
-                  <div className="mock-input" />
-                  <div className="mock-input" />
-                  <div className="mock-submit" />
-                </div>
-              </div>
-            </div>
-            <div className="block-card-copy">
-              <div>
-                <h3>Login page</h3>
-                <p>
-                  A complete authentication screen with email, password, remember-me, and OAuth
-                  providers — centered or split.
-                </p>
-                <div className="block-card-tags">
-                  <span className="block-tag">Input</span>
-                  <span className="block-tag">Checkbox</span>
-                  <span className="block-tag">Button</span>
-                </div>
-              </div>
-              <ArrowUpRightIcon width={16} height={16} className="mock-block-arrow" />
-            </div>
-          </Link>
-        </div>
-      </section>
-
-      {/* Platform matrix */}
-      <section className="section section-spaced">
-        <div className="section-head">
-          <div className="section-head-copy">
-            <p className="eyebrow">Compatibility</p>
-            <h2 className="section-title">Honest about every surface.</h2>
-            <p className="section-desc">
-              Refraction is real where the platform allows it and gracefully degrades where it
-              doesn&apos;t. No hidden gaps, no broken layouts.
-            </p>
-          </div>
-        </div>
-
-        <div className="matrix">
-          <div className="matrix-head">
-            <span>Platform</span>
-            <span>Refraction</span>
-            <span>Fallback</span>
-          </div>
-          {PLATFORM_ROWS.map((row) => {
-            const Icon = row.icon;
-            return (
-              <div className="matrix-row" key={row.platform}>
-                <span className="matrix-platform">
-                  <span className="platform-mark">
-                    <Icon />
-                  </span>
-                  {row.platform}
-                </span>
-                <span className="matrix-cell">
-                  <span className={`status-dot ${row.refStatus}`} />
-                  {row.refraction}
-                </span>
-                <span className="matrix-cell">
-                  <span className={`status-dot ${row.fallbackStatus}`} />
-                  {row.fallback}
-                </span>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* CTA */}
+      {/* CTA — "Build something people remember." (reactbits.dev) */}
       <section className="section section-spaced" id="packages">
-        <div className="cta">
-          <p className="eyebrow">
-            <span className="eyebrow-dot" />
-            Start here
-          </p>
-          <h2>Ship glass in an afternoon.</h2>
-          <p>
-            Pick the package that matches your platform — web components, React Native glass, or just
-            the tokens — and copy the exact command. Prefer to own the source? Every component can be
-            copied into your project instead.
-          </p>
-          <InstallPicker />
-          <div className="cta-links">
-            <Link href="/components/button">Read the docs</Link>
-            <span>·</span>
-            <a href="https://github.com/binyamfeyissa/Glacia" target="_blank" rel="noreferrer">
-              View on GitHub
-            </a>
-            <span>·</span>
-            <Link href="/build-report">Build report</Link>
+        <div className="cta-remember">
+          <div className="cta-remember-waves" aria-hidden="true">
+            <HeroWaves tilt={58} />
+          </div>
+          <div className="cta-remember-content">
+            <h2>Build something people remember.</h2>
+            <p>
+              Start with the free library. When you need the full apps, templates and tools to
+              ship it, the Glacia store is ready.
+            </p>
+            <div className="cta-remember-actions">
+              <Link href="/templates" className="cta-remember-btn cta-remember-btn-primary">
+                Browse templates
+                <ArrowRightIcon />
+              </Link>
+              <Link
+                href="/components/button"
+                className="cta-remember-btn cta-remember-btn-ghost"
+              >
+                Explore components
+              </Link>
+            </div>
           </div>
         </div>
       </section>

@@ -63,7 +63,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
   return (
     <div className="docs-shell">
       <aside className="docs-side">
-        <DocsSidebarScroll storageKey="components">
+        <div className="docs-side-head">
           <Link href="/components/button" className="docs-side-back">
             <ArrowRightIcon
               width={12}
@@ -72,7 +72,8 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
             />
             All components
           </Link>
-
+        </div>
+        <DocsSidebarScroll storageKey="components">
           {CATEGORY_ORDER.map((category) => {
             const items = COMPONENTS_DATA.filter((item) => item.category === category);
             return (

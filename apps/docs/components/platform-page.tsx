@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 
 import { DocsMobileNav, DocsSidebarScroll } from "./docs-sidebar-state";
 import { DocsSidebar } from "./docs-sidebar";
+import { PlatformSwitcher } from "./platform-switcher";
 import { PLATFORMS, platformHref, type Platform } from "../data/platforms";
 
 export interface PlatformPageProps {
@@ -37,11 +38,19 @@ export function PlatformPage({
   return (
     <div className="docs-shell">
       <aside className="docs-side">
-        <DocsSidebarScroll storageKey={`platform:${platform}`}>
+        <div className="docs-side-head docs-side-head--switch">
           <Link href={platformHref(platform)} className="docs-side-back">
             {meta.label} docs
           </Link>
-          <DocsSidebar platform={platform} current={current} activeComponent={activeComponent} />
+          <PlatformSwitcher />
+        </div>
+        <DocsSidebarScroll storageKey={`platform:${platform}`}>
+          <DocsSidebar
+            platform={platform}
+            current={current}
+            activeComponent={activeComponent}
+            hideSwitcher
+          />
         </DocsSidebarScroll>
       </aside>
 

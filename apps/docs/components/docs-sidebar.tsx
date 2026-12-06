@@ -29,11 +29,18 @@ export function DocsSidebar({
   platform,
   current,
   activeComponent,
+  hideSwitcher = false,
 }: {
   platform: Platform;
   current: string;
   /** Slug of the component page being viewed, so its sub-link is marked active. */
   activeComponent?: string;
+  /**
+   * Hide the built-in PlatformSwitcher. The desktop docs frame renders the
+   * switcher in the pinned sidebar head instead, so the nav list can scroll
+   * on its own. Default off, so the mobile drawer keeps its switcher.
+   */
+  hideSwitcher?: boolean;
 }) {
   const sections = docSections(platform);
 
@@ -55,9 +62,11 @@ export function DocsSidebar({
 
   return (
     <nav className="docs-side-nav" aria-label={`${PLATFORMS[platform].label} documentation`}>
-      <div style={{ marginBottom: 16 }}>
-        <PlatformSwitcher />
-      </div>
+      {!hideSwitcher && (
+        <div style={{ marginBottom: 16 }}>
+          <PlatformSwitcher />
+        </div>
+      )}
       {DOC_GROUPS.map((group) => {
         const items = sections.filter((s) => s.group === group.id);
         if (items.length === 0) return null;
