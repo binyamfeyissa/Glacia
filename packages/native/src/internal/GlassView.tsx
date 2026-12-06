@@ -84,7 +84,11 @@ export function glassDecision(): GlassRouter {
  */
 export function glassCapabilities(): GlassCapabilities {
   const decision = router();
-  return { supported: decision.supported, native: decision.native === true };
+  return {
+    supported: decision.supported,
+    native: decision.native === true,
+    nativeTier: decision.nativeTier === true,
+  };
 }
 
 /** Whether this build renders Apple's glass. Snapshot taken at import time —

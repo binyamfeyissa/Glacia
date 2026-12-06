@@ -96,6 +96,38 @@ export interface GlassRouter {
    * can still be read as a tier.
    */
   native?: boolean;
+  /**
+   * True when the active tier is Apple's own `UIGlassEffect` (iOS 26+) AND
+   * the device is actually an iPhone — the gate the 0.6.11 rim fix switches
+   * on. `native` alone is NOT this question: on Android the module also
+   * reports `supportsNativeGlass` (there it means the AGSL live backdrop),
+   * so `native` is true on Android API 29+ and a fix that switched on it
+   * would drop the wash — which IS the body on AGSL — there, losing the
+   * Tabs selection pane and the TabBar wash (QA, 0.6.11). Optional like
+   * `native`, for the same reason.
+   */
+  nativeTier?: boolean;
+}
+
+/**
+ * The device's platform, read the way this package always reads native
+ * modules: a runtime `require`, never a static import — react-native ships
+ * Flow-typed sources a plain JS bundler and the jsdom test environment
+ * cannot parse (see primitives.ts). Where React Native is absent the
+ * require throws and the answer is undefined, which reads as "not the
+ * native tier" — the safe direction, and the one the fallback floor
+ * already takes. On a device the require succeeds and the OS is real.
+ * (A CJS require bypasses vitest's ESM `vi.mock`, so a mocked Platform is
+ * invisible here — tests that need a platform drive it through the mocked
+ * router instead. See rim-0611-native/metal/android.test.tsx.)
+ */
+function platformOS(): string | undefined {
+  if (typeof require !== "function") return undefined;
+  try {
+    return require("react-native")?.Platform?.OS as string | undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 /**
@@ -122,6 +154,7 @@ export function routerFor(module: LiquidGlassModule | null | undefined): GlassRo
     LiquidGlassProvider: provider,
     LiquidGlassStack: stack,
     native: module?.supportsNativeGlass === true,
+    nativeTier: module?.supportsNativeGlass === true && platformOS() === "ios",
   };
 }
 
@@ -210,6 +243,12 @@ export interface GlassCapabilities {
   supported: boolean;
   /** Whether Apple's own `UIGlassEffect` exists — iOS 26+ only. */
   native: boolean;
+  /**
+   * Whether the active tier is Apple's own `UIGlassEffect` on an iPhone —
+   * the platform-gated form of `native` (see `GlassRouter.nativeTier`).
+   * False on Android even though `native` is true there.
+   */
+  nativeTier: boolean;
 }
 
 /** Reads the capability verdicts from an explicit module, or from the engine. */
@@ -220,7 +259,8 @@ export function readCapabilities(module?: LiquidGlassModule | null): GlassCapabi
     Boolean(resolved.LiquidGlassView) &&
     (resolved.supportsGlass ?? resolved.isLiquidGlassSupported ?? false) === true;
   const native = resolved?.supportsNativeGlass === true;
-  return { supported, native };
+  const nativeTier = native && platformOS() === "ios";
+  return { supported, native, nativeTier };
 }
 
 /**

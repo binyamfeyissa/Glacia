@@ -132,7 +132,15 @@ describe("real engine module through the real routing decision", () => {
     expect(decision.supported).toBe(true);
     expect(decision.native).toBe(true);
     expect(decision.LiquidGlassView).toBe(engine.LiquidGlassView);
-    expect(routing.readCapabilities(engine)).toEqual({ supported: true, native: true });
+    expect(routing.readCapabilities(engine)).toEqual({
+      supported: true,
+      native: true,
+      // No platform is visible here: platformOS() reads it through a CJS
+      // require, which bypasses this file's ESM react-native mock — so the
+      // gated tier reads false. The iOS-true case is covered by the mocked
+      // router in rim-0611-native.test.tsx.
+      nativeTier: false,
+    });
   });
 
   it("a native module that reports no renderer routes everything to the fallback", async () => {
@@ -142,7 +150,7 @@ describe("real engine module through the real routing decision", () => {
     const routing: any = await import("../src/internal/glass-routing");
     const oldIos = { ...engine, supportsGlass: false, supportsNativeGlass: false };
     expect(routing.routerFor(oldIos).supported).toBe(false);
-    expect(routing.readCapabilities(oldIos)).toEqual({ supported: false, native: false });
+    expect(routing.readCapabilities(oldIos)).toEqual({ supported: false, native: false, nativeTier: false });
   });
 
   it("support claimed without the view still falls back instead of crashing", async () => {
