@@ -154,14 +154,7 @@ export default async function TemplateDetailPage({
         {shots.length > 0 && (
           <section className={`template-shots template-shots-${t.platform.toLowerCase()}`}>
             {shots.map((n) => (
-              <figure
-                key={n}
-                style={
-                  t.platform === "Mobile"
-                    ? { margin: 0, flex: "1 1 220px", maxWidth: 300 }
-                    : { margin: 0 }
-                }
-              >
+              <figure key={n} style={{ margin: 0 }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={shotPath(t, n)}

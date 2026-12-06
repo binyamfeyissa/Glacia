@@ -6821,15 +6821,15 @@ a.template-card {
   box-shadow: 0 16px 44px -12px rgba(0, 0, 0, 0.45);
 }
 
+/* Mobile detail pages show the featured shots in two columns. */
 .template-shots-mobile {
-  flex-direction: row;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
 }
 
 .template-shots-mobile img {
-  width: auto;
-  max-width: 300px;
-  flex: 1 1 220px;
+  width: 100%;
 }
 
 /* Web detail pages show the featured shots in two columns. */
