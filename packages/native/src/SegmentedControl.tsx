@@ -6,7 +6,7 @@ import { glassCapabilities } from "./internal/GlassView";
 import { Glass } from "./Glass";
 import { colors, radii } from "./internal/tokens";
 import { primitives } from "./internal/primitives";
-import { useIsDark, useSpring } from "./internal/motion";
+import { useIsDark, useSpring, lensSlideOutputRange } from "./internal/motion";
 import { hapticSelection } from "./internal/haptics";
 import { LensRim, lensShadow } from "./internal/lens";
 
@@ -76,9 +76,12 @@ export const SegmentedControl = forwardRef<any, SegmentedControlProps>(function 
   const pillTranslate = animated
     ? slide.interpolate({
         inputRange: [0, Math.max(count - 1, 1)],
-        outputRange: ["0%", `${((count - 1) * 100) / count}%`],
+        outputRange: lensSlideOutputRange(count),
       })
-    : `${(selected * 100) / count}%`;
+    : // A translate percentage is of the pill's own width, and the pill is one
+      // segment wide — so the static position is `selected * 100%`, not the
+      // rail fraction. See lensSlideOutputRange.
+      `${selected * 100}%`;
 
   if (EngineSegmentedControl && capabilities.supported) {
     const EngineSegmentedControlComponent = EngineSegmentedControl;
@@ -150,13 +153,20 @@ export const SegmentedControl = forwardRef<any, SegmentedControlProps>(function 
           style={{
             position: "absolute",
             top: 3,
-            left: `${3 + (selected * 100) / count}%`,
+            left: 3,
             width: pillWidth,
             height: height - 6,
             borderRadius: (height - 6) / 2,
             backgroundColor: themeColors.glassActive,
             borderWidth: 0.5,
             borderColor: themeColors.edge,
+            // Keep the 3pt inset and slide with a translate: a translate
+            // percentage is of the pill's own width, so the slot offset is
+            // `selected * 100%` — the same form the animated branch uses.
+            // Overwriting `left` with a rail percentage sat the pill 3pt
+            // left of its animated position, flush to the rail edge at
+            // index 0.
+            transform: [{ translateX: `${selected * 100}%` }],
             ...lensShadow(isDark),
           }}
           pointerEvents="none"

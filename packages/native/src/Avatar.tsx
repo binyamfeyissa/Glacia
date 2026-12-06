@@ -42,9 +42,22 @@ export function Avatar({
   const [failed, setFailed] = useState(false);
   const dimension = controlSizes.swatch[size === "sm" ? "sm" : size === "lg" ? "lg" : "md"];
   const label = name ? `Avatar of ${name}` : "Avatar";
+  // The status dot's diameter, scaled with the avatar: a quarter of the
+  // circle, never smaller than 9pt, with a 2pt ring in the glass colour so it
+  // reads against the ring rather than melting into it.
+  const dotSize = Math.max(9, dimension * 0.26);
 
   return (
-    <View testID={testID} style={{ alignSelf: "flex-start" }}>
+    // The outer view is the positioning context for the dot: it is exactly
+    // the circle's size, so `right: 0, bottom: 0` puts the dot's centre on
+    // the ring at the bottom-right diagonal, half overlapping the edge.
+    //
+    // The dot used to live inside the Glass, where it anchored to the inner
+    // content wrapper instead — the wrapper sizes to the initials, so the dot
+    // landed in the middle of the circle, on top of the text (IMG_6782).
+    // Glass children must never be positioned against the circle; only this
+    // outer view knows the circle's box.
+    <View testID={testID} style={{ alignSelf: "flex-start", width: dimension, height: dimension }}>
       <Glass
         effect="regular"
         surface="control"
@@ -77,14 +90,15 @@ export function Avatar({
           {initialsOf(name ?? "?")}
         </RNText>
       )}
+      </Glass>
       {status ? (
         <View
           style={{
             position: "absolute",
             right: 0,
             bottom: 0,
-            width: Math.max(9, dimension * 0.26),
-            height: Math.max(9, dimension * 0.26),
+            width: dotSize,
+            height: dotSize,
             borderRadius: dimension,
             borderWidth: 2,
             borderColor: theme.glassSolid,
@@ -93,7 +107,6 @@ export function Avatar({
           }}
         />
       ) : null}
-      </Glass>
     </View>
   );
 }

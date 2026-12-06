@@ -17,7 +17,11 @@ export const Textarea = forwardRef<any, TextareaProps>(function Textarea(
   { rows = 4, style, minLines, ...props },
   ref,
 ) {
-  const own = { textAlignVertical: "top" as const, minHeight: 22 * rows + 20 };
+  // Only the minimum height lives on the container: `textAlignVertical`
+  // used to sit here too, but a container style never reaches the TextInput
+  // — Input sets it on the field itself now, which is what top-aligns the
+  // text (and the engine's own input hardcodes "center" without it).
+  const own = { minHeight: 22 * rows + 20 };
   const flat = Array.isArray(style)
     ? Object.assign({}, own, ...style.filter(Boolean))
     : Object.assign({}, own, style ?? {});

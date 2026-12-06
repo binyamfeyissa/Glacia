@@ -121,7 +121,13 @@ export const Switch = forwardRef<any, SwitchProps>(function Switch(
             width: 40,
             height: thumbHeight,
             borderRadius: thumbHeight / 2,
-            backgroundColor: themeColors.onTint,
+            // Clear glass, not a solid pill: the track's colour shows through
+            // the thumb (a near-transparent wash plus a hairline rim), the
+            // way the engine thumb reads on device. A solid white thumb hid
+            // the track entirely; a dark fill is what the owner reported.
+            backgroundColor: themeColors.wash,
+            borderWidth: 0.5,
+            borderColor: themeColors.edge,
             transform: [{ translateX: value ? travel : 0 }],
           }}
         />

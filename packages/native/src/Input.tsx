@@ -127,12 +127,37 @@ export const Input = forwardRef<any, InputProps>(function Input(
 
   const resolvedHeight = height ?? heights[size];
 
+  // Multiline auto-grow: the field grows with its content instead of
+  // scrolling inside a fixed box. The native event reports the text height;
+  // the frame adds 10pt of breathing room top and bottom (the row padding
+  // below), and never shrinks under the rows-derived minimum (Textarea's
+  // `minHeight`, or 84pt for a bare multiline Input).
+  const [contentHeight, setContentHeight] = useState(0);
+  const handleContentSizeChange = (event: any) => {
+    if (!multiline) return;
+    const next = event?.nativeEvent?.contentSize?.height;
+    if (typeof next === "number" && next > 0 && next !== contentHeight) {
+      setContentHeight(next);
+    }
+  };
+  const grownHeight =
+    multiline && contentHeight > 0 ? contentHeight + 20 : undefined;
+
   const fieldStyle: TextStyle = {
     flex: 1,
     paddingVertical: multiline ? 0 : height_padding(size),
     paddingHorizontal: 0,
     fontSize: fontSizes[size],
     color: theme.foreground,
+    // The text sits at the TOP of a multiline field. This is the style the
+    // TextInput itself reads: the old code put `textAlignVertical: "top"`
+    // on the field's outer container (Textarea's style), where it does
+    // nothing — the engine's own input hardcodes "center", and the fallback
+    // wraps the input in a centred view — so the text rendered vertically
+    // centred in the box (IMG_6789). `alignSelf: "stretch"` fills the row's
+    // height so the top alignment is against the box, not a centred input.
+    textAlignVertical: multiline ? "top" : "center",
+    alignSelf: multiline ? "stretch" : undefined,
   };
 
   // ------------------------------------------------------------------
@@ -156,11 +181,15 @@ export const Input = forwardRef<any, InputProps>(function Input(
           borderColor: invalid ? theme.destructive : undefined,
           opacity: disabled ? 0.5 : 1,
           ...(style as ViewStyle),
+          // Auto-grow: once the content is taller than the rows minimum, the
+          // box grows with it. `height` and the `minHeight` from `style`
+          // above are separate props, so the taller of the two wins.
+          ...(grownHeight ? { height: grownHeight } : {}),
         }}
         testID={testID}
       >
         {prefix}
-        <View style={{ flex: 1, justifyContent: "center" }}>
+        <View style={{ flex: 1, justifyContent: multiline ? "flex-start" : "center" }}>
           {showPlaceholder && (
             <Text
               style={{
@@ -193,6 +222,7 @@ export const Input = forwardRef<any, InputProps>(function Input(
             onSubmitEditing={onSubmitEditing}
             onFocus={onFocus}
             onBlur={onBlur}
+            onContentSizeChange={handleContentSizeChange}
             accessibilityLabel={accessibilityLabel ?? placeholder}
             accessibilityState={{ disabled: !isEditable }}
             style={fieldStyle}
@@ -204,7 +234,7 @@ export const Input = forwardRef<any, InputProps>(function Input(
   }
 
   const EngineInputComponent = EngineInput;
-  const capsuleHeight = resolvedHeight;
+  const capsuleHeight = grownHeight ?? resolvedHeight;
   return (
     <EngineInputComponent
       value={value}
@@ -225,6 +255,7 @@ export const Input = forwardRef<any, InputProps>(function Input(
       onSubmitEditing={onSubmitEditing}
       onFocus={onFocus}
       onBlur={onBlur}
+      onContentSizeChange={handleContentSizeChange}
       maxLength={maxLength}
       editable={isEditable}
       height={capsuleHeight}
@@ -236,7 +267,10 @@ export const Input = forwardRef<any, InputProps>(function Input(
       focusRing={focusRing}
       accentColor={accentColor}
       style={style}
-      contentStyle={undefined}
+      // The engine row has no vertical padding of its own; a multiline field
+      // needs the same 10pt top and bottom the fallback carries, so the first
+      // line does not touch the glass edge once the input stretches.
+      contentStyle={multiline ? { paddingVertical: 10 } : undefined}
       inputStyle={fieldStyle}
       testID={testID}
     />

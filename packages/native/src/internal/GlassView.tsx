@@ -5,6 +5,7 @@ import { FallbackGlassView } from "./fallback";
 import { defaultRouter, type GlassRouter, type GlassCapabilities } from "./glass-routing";
 import type { SurfaceProfile } from "./material";
 import { useIsDark } from "./motion";
+import { primitives } from "./primitives";
 import { colors } from "./tokens";
 
 export interface NativeGlassProps {
@@ -216,6 +217,12 @@ export const GlassView = forwardRef<any, NativeGlassProps>(function GlassView(
   const themeColors = isDark ? colors.dark : colors.light;
   const decision = router();
 
+  // The phone's own scheme, read the same way `useIsDark` reads it. Needed
+  // below: a native `UIGlassEffect` with no tint follows the PHONE, not the
+  // template, so the no-wash path is only safe when the two agree.
+  const { useColorScheme } = primitives();
+  const osScheme = typeof useColorScheme === "function" ? useColorScheme() : null;
+
   // A deliberate "no surface here" (a ghost button) never mounts a material:
   // the engine has no none-variant and the fallback paints nothing, so the
   // content renders bare in both.
@@ -238,6 +245,34 @@ export const GlassView = forwardRef<any, NativeGlassProps>(function GlassView(
     const variant = effect === "clear" ? "clear" : "regular";
     const glow = pressed === undefined ? props.glow : { progress: pressed ? 1 : 0, lens: true };
 
+    // The default tint is the fallback floor's wash — 60–62% opaque — and
+    // on the native tier it reaches Apple's effect as `tintColor`, where a
+    // wash that heavy flattens the glass into a solid band: the refracted
+    // backdrop is ~60% hidden behind flat grey, so the rim shows no bent
+    // background and no dispersion. Measured on device (IMG_6784): the Tabs
+    // rail over the photo reads as flat grey (brightness 32) while the
+    // TabBar beside it, wearing an explicit 40% wash, still bends the
+    // fronds. Apple's own material is the body on iOS 26, so the native
+    // tier passes no wash at all when the caller did not ask for one — the
+    // backdrop bends through with Apple's own edge dispersion. The
+    // Metal/AGSL tiers keep the wash: their shader needs it as the surface
+    // body, and no device evidence says otherwise there. An explicit
+    // tintColor always wins, on every tier.
+    //
+    // Hardening (0.6.10 review): a tintless native effect follows the
+    // PHONE's scheme, not the template's, so no wash is only safe when the
+    // resolved theme agrees with the known OS scheme. A light template on a
+    // dark phone — exactly the Dark/Light/Photo mode the owner demos —
+    // would otherwise get OS-dark glass under light content (the same bug
+    // class TabBar's own comment names: "a light-mode template on a dark
+    // phone would get a dark bar"). When the schemes are known to disagree
+    // the wash stays, carrying the template's theme. An unknown OS scheme
+    // (null — tests, and runtimes without `useColorScheme`) is treated as
+    // agreement, so the no-wash path stays the default.
+    const osAgrees = osScheme == null || (osScheme === "dark") === isDark;
+    const tint =
+      tintColor ?? (decision.native === true && osAgrees ? undefined : themeColors.glass);
+
     // The engine owns the material; Glacia's own surface parameters stop at
     // the branch. Everything else (accessibility contract, provider pairing,
     // the adaptive sensor, an externally driven press) rides through.
@@ -246,7 +281,7 @@ export const GlassView = forwardRef<any, NativeGlassProps>(function GlassView(
         {...props}
         ref={ref}
         variant={variant}
-        tint={tintColor ?? themeColors.glass}
+        tint={tint}
         interactive={interactive}
         glow={glow}
         cornerRadius={cornerRadius}

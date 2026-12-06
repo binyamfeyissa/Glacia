@@ -527,12 +527,23 @@ function transformToCss(entries: any): string | undefined {
     if (!entry || typeof entry !== "object") continue;
     for (const [key, raw] of Object.entries(entry)) {
       const value = typeof (raw as any)?.__getValue === "function" ? (raw as any).__getValue() : raw;
-      if (typeof value !== "number") continue;
-      if (key === "translateX") parts.push(`translateX(${value}px)`);
-      else if (key === "translateY") parts.push(`translateY(${value}px)`);
-      else if (key === "scale") parts.push(`scale(${value})`);
-      else if (key === "rotate") parts.push(`rotate(${value}deg)`);
-      else if (key === "rotateZ") parts.push(`rotateZ(${value}deg)`);
+      if (typeof value === "number") {
+        if (key === "translateX") parts.push(`translateX(${value}px)`);
+        else if (key === "translateY") parts.push(`translateY(${value}px)`);
+        else if (key === "scale") parts.push(`scale(${value})`);
+        else if (key === "rotate") parts.push(`rotate(${value}deg)`);
+        else if (key === "rotateZ") parts.push(`rotateZ(${value}deg)`);
+      } else if (
+        typeof value === "string" &&
+        (key === "translateX" || key === "translateY")
+      ) {
+        // A percentage translate is of the element's own width in React
+        // Native AND in CSS, so it passes through unchanged. The old code
+        // dropped every non-number here, which silently hid percentage
+        // slides in the web preview (a lens that slides on device sat still
+        // in the preview) and made them unassertable in tests.
+        parts.push(`${key}(${value})`);
+      }
     }
   }
   return parts.length > 0 ? parts.join(" ") : undefined;
