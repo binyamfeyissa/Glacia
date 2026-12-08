@@ -3995,7 +3995,9 @@ html {
   }
 
   .docs-title {
-    font-size: 36px;
+    /* Long unbreakable titles (SegmentedControl) must fit a phone: scale
+       with the viewport instead of a fixed size, keeping 40px at 680px. */
+    font-size: clamp(28px, 8.5vw, 40px);
   }
 
   .docs-section {
