@@ -180,15 +180,7 @@ export default async function TemplateDetailPage({
 
         {pages.length > 0 && (
           <section className="template-all-pages">
-            <div
-              className="template-all-pages-grid"
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(2, 1fr)",
-                gap: 24,
-                marginTop: 16,
-              }}
-            >
+            <div className="template-all-pages-grid">
               {pages.map((f) => (
                 <figure key={f} style={{ margin: 0 }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}

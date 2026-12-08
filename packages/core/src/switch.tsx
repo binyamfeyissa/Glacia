@@ -23,6 +23,11 @@ export interface SwitchProps
 
 // How far the thumb travels across the 60px track.
 const TRAVEL = 57.9 * 0.375;
+// A tap's finger drifts a few pixels; only a move past this is a drag.
+// It matches the vertical-scroll threshold below, and sits inside the
+// browser's own tap slop (clicks still arrive past 14px), so a tap the
+// browser counts is never read here as a drag to the side it started on.
+const TAP_SLOP = 10;
 const unit = (value: number) => Math.min(1, Math.max(0, value));
 
 // Lifted, the thumb is a lens. As in Aave's switch, it shows the track drawn
@@ -141,8 +146,11 @@ export const Switch: ForwardRefExoticComponent<SwitchProps & RefAttributes<HTMLB
       const dx = event.clientX - gesture.x;
       const dy = Math.abs(event.clientY - gesture.y);
       // A quick vertical swipe is a scroll; once held, the switch keeps it.
+      // Settle without toggling, but do NOT swallow the click: if the
+      // browser still delivers one, the gesture was a tap with vertical
+      // drift, not a scroll — a real scroll fires pointercancel, and that
+      // path still suppresses the tap.
       if (!held(gesture.at, gesture.moved) && dy > 10 && dy > Math.abs(dx) + 4) {
-        ignoreClick = true;
         return settle();
       }
       if (!gesture.moved && Math.abs(dx) < 4) return;
@@ -156,11 +164,17 @@ export const Switch: ForwardRefExoticComponent<SwitchProps & RefAttributes<HTMLB
     const up = (event: PointerEvent) => {
       if (event.pointerId !== gesture?.id) return;
       ignoreClick = true;
-      const { from, x, moved, box } = gesture;
-      const value = from + (event.clientX - x) / latest.current.travel;
+      const { from, x, y, moved, box } = gesture;
+      const dx = event.clientX - x;
+      const dy = event.clientY - y;
+      const value = from + dx / latest.current.travel;
       // A drag lands where it's let go; a tap only counts on the switch.
       const near = event.clientY >= box.top - 24 && event.clientY <= box.bottom + 24;
-      settle(moved ? value > 0.5 : near ? !latest.current.checked : undefined);
+      // A tap's finger drifts: below the tap slop it is still a tap, even
+      // if the drift already marked the gesture moved. Reading it as a drag
+      // made a tap land on the side it started on and never toggle.
+      const tap = Math.max(Math.abs(dx), Math.abs(dy)) <= TAP_SLOP;
+      settle(tap || !moved ? (near ? !latest.current.checked : undefined) : value > 0.5);
     };
 
     const keep = (event: TouchEvent) => {

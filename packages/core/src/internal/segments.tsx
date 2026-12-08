@@ -273,14 +273,26 @@ function attach(
     if (event.type === "pointerup" && (moved || near)) {
       // Activate taps and drags at release, before settling. Waiting for the
       // browser's click briefly sends the lens back toward the old selection.
-      suppressClick = true;
+      //
+      // Link tabs navigate on the browser's own click, not the programmatic
+      // one: a programmatic .click() on a Next.js Link does not reliably
+      // navigate (a tap's native click is then suppressed while suppressClick
+      // is set, so the tap is eaten — the bottom nav sometimes did nothing).
+      // Button tabs still get only the programmatic click, with the native
+      // click suppressed to avoid a double activation. A link tab gets both:
+      // the programmatic click (immediate) and the native click left
+      // unsuppressed as a backup (a second push to the same URL is a no-op),
+      // so a tap navigates even when the programmatic click does not.
+      const target = tabs[index];
+      const isLink = target instanceof HTMLAnchorElement;
+      suppressClick = !isLink;
       // React may commit a controlled selection after the click handler. Use
       // its new value, or settle back if the consumer declines the change.
       settleFrame = requestAnimationFrame(() => {
         settleFrame = 0;
         settle();
       });
-      tabs[index]?.click();
+      target?.click();
     } else {
       suppressClick = moved;
       settle();

@@ -55,7 +55,15 @@ export function PlatformPage({
       </aside>
 
       <article className="docs-main">
-        <DocsMobileNav storageKey={`platform:${platform}`} summary={`Browse ${meta.label} docs`}>
+        {/* On a component detail page the sidebar is the component list: it
+            starts collapsed behind a "Components" dropdown and only opens on
+            tap. Other docs pages keep the "Browse … docs" label and remember
+            the open state. */}
+        <DocsMobileNav
+          storageKey={`platform:${platform}`}
+          summary={activeComponent ? "Components" : `Browse ${meta.label} docs`}
+          rememberOpen={!activeComponent}
+        >
           <DocsSidebar platform={platform} current={current} activeComponent={activeComponent} />
         </DocsMobileNav>
 

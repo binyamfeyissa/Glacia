@@ -1,6 +1,7 @@
 import {
   forwardRef,
   useCallback,
+  useEffect,
   useRef,
   useState,
   type ForwardRefExoticComponent,
@@ -123,8 +124,19 @@ function HexInput({
  * sample would be worse than none.
  */
 function EyedropperButton({ onPick }: { onPick: (colour: string) => void }) {
-  const supported = typeof window !== "undefined" && typeof window.EyeDropper === "function";
+  // EyeDropper is a browser-only API, so support cannot be known during the
+  // server render: reading window.EyeDropper here made the server render no
+  // button while Chromium's first client render added one — a hydration
+  // mismatch (React error #418) on every page that shows a ColorPicker.
+  // Start unsupported (matching the server output) and check after mount, so
+  // the first client render matches the server HTML. In Chromium the button
+  // appears right after hydration; elsewhere it stays hidden, as before.
+  const [supported, setSupported] = useState(false);
   const [picking, setPicking] = useState(false);
+
+  useEffect(() => {
+    setSupported(typeof window.EyeDropper === "function");
+  }, []);
 
   if (!supported) return null;
 

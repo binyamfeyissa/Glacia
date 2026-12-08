@@ -154,10 +154,17 @@ export function DocsMobileNav({
   storageKey,
   summary,
   children,
+  /**
+   * Remember the open state across visits (default). Pass false on component
+   * detail pages, where the list must start collapsed behind the dropdown on
+   * every landing — a remembered open state would reopen it uninvited.
+   */
+  rememberOpen = true,
 }: {
   storageKey: string;
   summary: string;
   children: ReactNode;
+  rememberOpen?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -167,20 +174,22 @@ export function DocsMobileNav({
   // localStorage is client-only: start closed (matching the server render)
   // and restore the remembered open state after mount.
   useEffect(() => {
+    if (!rememberOpen) return;
     try {
       if (localStorage.getItem(openKey) === "1") setOpen(true);
     } catch {
       // Storage unavailable — the drawer simply starts closed, as before.
     }
-  }, [openKey]);
+  }, [openKey, rememberOpen]);
 
   useEffect(() => {
+    if (!rememberOpen) return;
     try {
       localStorage.setItem(openKey, open ? "1" : "0");
     } catch {
       // Ignore storage failures.
     }
-  }, [open, openKey]);
+  }, [open, openKey, rememberOpen]);
 
   // Restore the panel scroll whenever the drawer opens. With no saved
   // position, reveal the active page instead. If the panel is already

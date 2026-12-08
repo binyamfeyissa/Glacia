@@ -96,7 +96,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
       </aside>
 
       <article className="docs-main">
-        <DocsMobileNav storageKey="components" summary="Browse all components">
+        <DocsMobileNav storageKey="components" summary="Components" rememberOpen={false}>
           {CATEGORY_ORDER.map((category) => (
             <div className="docs-nav-group" key={category}>
               <h3>{category}</h3>

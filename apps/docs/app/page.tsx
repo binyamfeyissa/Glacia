@@ -72,8 +72,8 @@ export default function HomePage() {
           {/* React Bits GradientWaves (Dusk preset, theme-aware): the hero's
               whole surface is the animated waves — no photo, no glass text. */}
           <HeroWaves />
-          <span className="hero-backdrop-veil" />
         </div>
+        <span className="hero-backdrop-veil" aria-hidden="true" />
 
         <div className="hero-inner">
 

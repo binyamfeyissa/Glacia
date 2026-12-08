@@ -27,6 +27,7 @@ import {
   HomeIcon,
   TemplateIcon,
   StarIcon,
+  SparkIcon,
 } from "./icons";
 import { GlaciaMark } from "./glacia-mark";
 
@@ -161,6 +162,19 @@ export function Header() {
             <SearchIcon width={15} height={15} />
             <span className="search-trigger-label">Search</span>
             <kbd className="search-kbd">⌘K</kbd>
+          </button>
+          {/* Glass Optics lives in the header now: it used to float bottom-right
+              and covered the bottom bar's "GitHub Star" on mobile. It opens the
+              same Glass Dials panel (GlassDials listens for this event). */}
+          <button
+            type="button"
+            className="optics-trigger"
+            onClick={() => window.dispatchEvent(new Event("glacia:open-dials"))}
+            aria-label="Open Glass Optics"
+            title="Glass Optics"
+          >
+            <SparkIcon width={15} height={15} />
+            <span className="optics-trigger-label">Glass Optics</span>
           </button>
           <ThemeToggle />
           <a

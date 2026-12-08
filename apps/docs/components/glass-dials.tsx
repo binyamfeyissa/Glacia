@@ -70,21 +70,20 @@ export function GlassDials() {
     update(0.45, 0.40, 1, defaultRim);
   };
 
+  // The trigger lives in the site header now (it used to float bottom-right
+  // and covered the bottom bar's "GitHub Star" on mobile). The header button
+  // dispatches this event; the panel still opens here, bottom-right.
+  useEffect(() => {
+    const openDials = () => setOpen(true);
+    window.addEventListener("glacia:open-dials", openDials);
+    return () => window.removeEventListener("glacia:open-dials", openDials);
+  }, []);
+
+  if (!open) return null;
+
   return (
     <div className="glass-dials-widget">
-      {!open ? (
-        <button
-          type="button"
-          className="gl-glass glass-dials-trigger"
-          onClick={() => setOpen(true)}
-          aria-label="Open Liquid Glass Dials"
-          title="Tweak Liquid Glass Optics"
-        >
-          <SparkIcon width={14} height={14} />
-          <span className="glass-dials-trigger-text">Glass Optics</span>
-        </button>
-      ) : (
-        <div className="gl-glass glass-dials-panel">
+      <div className="gl-glass glass-dials-panel">
           <div className="glass-dials-head">
             <div className="glass-dials-title">
               <SparkIcon width={14} height={14} />
@@ -187,8 +186,7 @@ export function GlassDials() {
           <div className="glass-dials-foot">
             <span>Updates all 96 components live</span>
           </div>
-        </div>
-      )}
+      </div>
     </div>
   );
 }

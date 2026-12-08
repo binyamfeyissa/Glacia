@@ -68,7 +68,11 @@ export default async function BlockPage({ params }: { params: Promise<{ slug: st
             <p className="block-desc">{block.description}</p>
           </div>
 
-          <div className="block-switch" aria-label="Switch block">
+          <div
+            className="block-switch"
+            aria-label="Switch block"
+            style={{ flexWrap: "wrap", maxWidth: "100%" }}
+          >
             <Link href="/blocks/dashboard" data-active={slug === "dashboard"}>
               Dashboard
             </Link>
