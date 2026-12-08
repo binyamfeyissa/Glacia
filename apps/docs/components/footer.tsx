@@ -4,7 +4,7 @@ const COLUMNS = [
   {
     title: "Library",
     links: [
-      { label: "Components", href: "/components/button" },
+      { label: "Components", href: "/platform/web/components" },
       { label: "Blocks", href: "/blocks/dashboard" },
       { label: "Templates", href: "/templates" },
       { label: "Build report", href: "/build-report" },

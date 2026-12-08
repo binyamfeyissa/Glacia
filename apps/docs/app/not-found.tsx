@@ -23,7 +23,7 @@ export default function NotFound() {
             Back to overview
             <ArrowRightIcon width={16} height={16} className="arrow" />
           </Link>
-          <Link href="/components/button" className="btn btn-glass">
+          <Link href="/platform/web/components" className="btn btn-glass">
             Browse components
           </Link>
         </div>

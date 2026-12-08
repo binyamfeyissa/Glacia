@@ -40,7 +40,7 @@ export function ErrorPageBlock({ code = "404" }: ErrorPageBlockProps) {
               Return to Overview
             </Button>
           </a>
-          <a href="/components/button">
+          <a href="/platform/web/components">
             <Button variant="glass" className="gl-error-btn-secondary">
               Browse Components
             </Button>

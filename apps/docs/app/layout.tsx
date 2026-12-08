@@ -78,6 +78,14 @@ const themeScript = `
 })();
 `;
 
+const clarityScript = `
+(function (c, l, a, r, i, t, y) {
+  c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+  t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+  y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+})(window, document, "clarity", "script", "zpqg19jl7f");
+`;
+
 export default function RootLayout({
   children,
 }: {
@@ -87,6 +95,7 @@ export default function RootLayout({
     <html lang="en" data-theme="dark" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: clarityScript }} />
       </head>
       <body>
         <SiteStructuredData />

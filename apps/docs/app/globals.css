@@ -36,6 +36,11 @@
   --white-btn: #f4f7fb;
   --white-btn-text: #07080c;
   --card-shadow: 0 20px 60px rgb(0 0 0 / 0.28);
+
+  /* Glass Dials defaults (Frost 1px): the first paint uses 1px frost until
+     a dial is touched; --gl-glass-frost is frost/3, matching the dials. */
+  --gl-blur: 1px;
+  --gl-glass-frost: 0.333;
 }
 
 [data-theme="light"] {
@@ -78,6 +83,10 @@ html {
   background: var(--bg);
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  /* Site-wide 110% scale, like the owner's 110% browser zoom. Zoom lives
+     on the root (not body) so vh units resolve against the zoomed viewport
+     and 100vh sections (hero, docs sidebar) still fill exactly one screen. */
+  zoom: 1.1;
 }
 
 body {
@@ -4030,6 +4039,11 @@ html {
   margin: 0;
   padding: 128px 24px 0;
   isolation: isolate;
+  min-height: calc(100vh - 60px);
+  min-height: calc(100dvh - 60px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .hero-backdrop {
@@ -6595,7 +6609,7 @@ body {
 .loved-col {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 0;
   overflow: hidden;
 }
 
@@ -6631,6 +6645,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  margin-bottom: 12px;
 }
 
 .loved-card {
@@ -6855,7 +6870,7 @@ body {
 .tpl-thumb {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
   object-position: top;
   transition: transform 700ms var(--ease);

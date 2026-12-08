@@ -8,7 +8,7 @@ export function GlassDials() {
   const [open, setOpen] = useState(false);
   const [bend, setBend] = useState(0.45);
   const [dispersion, setDispersion] = useState(0.40);
-  const [frost, setFrost] = useState(3);
+  const [frost, setFrost] = useState(1);
   const [rim, setRim] = useState(0.13);
 
   useEffect(() => {
@@ -65,9 +65,9 @@ export function GlassDials() {
     const defaultRim = isLight ? 0.30 : 0.13;
     setBend(0.45);
     setDispersion(0.40);
-    setFrost(3);
+    setFrost(1);
     setRim(defaultRim);
-    update(0.45, 0.40, 3, defaultRim);
+    update(0.45, 0.40, 1, defaultRim);
   };
 
   return (

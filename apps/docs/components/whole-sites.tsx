@@ -81,7 +81,12 @@ export function WholeSites() {
   }, []);
   const p = useSectionProgress(sectionRef);
 
-  const web = TEMPLATES.filter((t) => t.platform === "Web").slice(0, 7);
+  // Row 1 skips the three free templates (auth-kit, pricing-billing,
+  // landing-kit) and starts from Glacia Admin Core.
+  const FREE_WEB_IDS = ["auth-kit", "pricing-billing", "landing-kit"];
+  const web = TEMPLATES.filter(
+    (t) => t.platform === "Web" && !FREE_WEB_IDS.includes(t.id),
+  ).slice(0, 7);
   const mobile = TEMPLATES.filter((t) => t.platform === "Mobile").slice(0, 7);
 
   const row1X = reduced ? 0 : ROW_1_SHIFT * p;

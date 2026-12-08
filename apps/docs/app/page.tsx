@@ -90,7 +90,7 @@ export default function HomePage() {
           </p>
 
           <div className="hero-actions">
-            <Link href="/components/button" className="btn btn-primary">
+            <Link href="/platform/web/components" className="btn btn-primary">
               Explore {COMPONENTS_DATA.length} components
               <ArrowRightIcon className="arrow" />
             </Link>
@@ -168,7 +168,7 @@ export default function HomePage() {
               Human Interface Guidelines and verified for keyboard and screen-reader use.
             </p>
           </div>
-          <Link href="/components/button" className="section-link">
+          <Link href="/platform/web/components" className="section-link">
             Browse the catalog
             <ArrowRightIcon />
           </Link>
@@ -178,7 +178,7 @@ export default function HomePage() {
           {featured.map((component) => (
             <Link
               key={component.slug}
-              href={`/components/${component.slug}`}
+              href={`/platform/web/components/${component.slug}`}
               className="component-card"
             >
               <div
@@ -227,7 +227,7 @@ export default function HomePage() {
                   {items.map((component) => (
                     <Link
                       key={component.slug}
-                      href={`/components/${component.slug}`}
+                      href={`/platform/web/components/${component.slug}`}
                       className="catalog-chip"
                     >
                       {component.name}
@@ -265,7 +265,7 @@ export default function HomePage() {
                 <ArrowRightIcon />
               </Link>
               <Link
-                href="/components/button"
+                href="/platform/web/components"
                 className="cta-remember-btn cta-remember-btn-ghost"
               >
                 Explore components

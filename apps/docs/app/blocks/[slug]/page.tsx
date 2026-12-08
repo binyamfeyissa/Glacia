@@ -117,7 +117,7 @@ export default async function BlockPage({ params }: { params: Promise<{ slug: st
             <span className="status-dot" />
             Live preview · rendered from the published package
           </span>
-          <Link href="/components/card" className="section-link">
+          <Link href="/platform/web/components/card" className="section-link">
             Explore the parts
             <ArrowRightIcon />
           </Link>

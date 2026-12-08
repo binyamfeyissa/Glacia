@@ -36,7 +36,7 @@ export async function generateMetadata({
     ...pageMetadata({
       title: `${component.name} — React Liquid Glass component`,
       description: component.description,
-      path: `/components/${component.slug}`,
+      path: `/platform/web/components/${component.slug}`,
     }),
     // `/components/<slug>` is the site's short link. The platform manual is the
     // canonical home for the same documentation, so point there rather than
@@ -64,7 +64,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
     <div className="docs-shell">
       <aside className="docs-side">
         <div className="docs-side-head">
-          <Link href="/components/button" className="docs-side-back">
+          <Link href="/platform/web/components" className="docs-side-back">
             <ArrowRightIcon
               width={12}
               height={12}
@@ -82,7 +82,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
                 {items.map((item) => (
                   <Link
                     key={item.slug}
-                    href={`/components/${item.slug}`}
+                    href={`/platform/web/components/${item.slug}`}
                     className="docs-nav-link"
                     aria-current={item.slug === component.slug ? "page" : undefined}
                   >
@@ -103,7 +103,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
               {COMPONENTS_DATA.filter((item) => item.category === category).map((item) => (
                 <Link
                   key={item.slug}
-                  href={`/components/${item.slug}`}
+                  href={`/platform/web/components/${item.slug}`}
                   className="docs-nav-link"
                   aria-current={item.slug === component.slug ? "page" : undefined}
                 >
@@ -115,7 +115,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
         </DocsMobileNav>
 
         <nav className="breadcrumbs" aria-label="Breadcrumb">
-          <Link href="/components/button">Components</Link>
+          <Link href="/platform/web/components">Components</Link>
           <span>/</span>
           <span>{component.category}</span>
           <span>/</span>
@@ -223,7 +223,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
             </div>
             <div className="component-grid">
               {related.map((item) => (
-                <Link key={item.slug} href={`/components/${item.slug}`} className="component-card">
+                <Link key={item.slug} href={`/platform/web/components/${item.slug}`} className="component-card">
                   <div className="component-card-stage">
                     <div className="demo-surface">
                       <ComponentThumb slug={item.slug} name={item.name} />
@@ -244,7 +244,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
 
         <nav className="page-nav" aria-label="Component pagination">
           {previous ? (
-            <Link href={`/components/${previous.slug}`} className="page-nav-link previous">
+            <Link href={`/platform/web/components/${previous.slug}`} className="page-nav-link previous">
               <span className="page-nav-label">← Previous</span>
               <span className="page-nav-name">{previous.name}</span>
             </Link>
@@ -252,7 +252,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
             <span />
           )}
           {next ? (
-            <Link href={`/components/${next.slug}`} className="page-nav-link next">
+            <Link href={`/platform/web/components/${next.slug}`} className="page-nav-link next">
               <span className="page-nav-label">Next →</span>
               <span className="page-nav-name">{next.name}</span>
             </Link>
