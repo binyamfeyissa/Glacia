@@ -6,6 +6,7 @@ import { SparkIcon, CloseIcon } from "./icons";
 
 export function GlassDials() {
   const [open, setOpen] = useState(false);
+  const [panelPosition, setPanelPosition] = useState<{ top: number; right: number } | null>(null);
   const [bend, setBend] = useState(0.45);
   const [dispersion, setDispersion] = useState(0.40);
   const [frost, setFrost] = useState(1);
@@ -72,18 +73,41 @@ export function GlassDials() {
 
   // The trigger lives in the site header now (it used to float bottom-right
   // and covered the bottom bar's "GitHub Star" on mobile). The header button
-  // dispatches this event; the panel still opens here, bottom-right.
+  // sends its viewport position with this event so the panel opens directly
+  // below it, clamped inside the viewport on narrow screens.
   useEffect(() => {
-    const openDials = () => setOpen(true);
+    const positionPanel = (anchor?: { right: number; bottom: number }) => {
+      const trigger = document.querySelector<HTMLElement>(".optics-trigger");
+      const rect = anchor ?? trigger?.getBoundingClientRect();
+      if (!rect) return;
+
+      const zoom = Number.parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+      const panelWidth = Math.min(290, window.innerWidth - 24);
+      const desiredRight = (window.innerWidth - rect.right) / zoom;
+      const maxRight = Math.max(12, (window.innerWidth - 12) / zoom - panelWidth);
+      setPanelPosition({
+        top: (rect.bottom + 8) / zoom,
+        right: Math.min(Math.max(12, desiredRight), maxRight),
+      });
+    };
+    const openDials = (event: Event) => {
+      positionPanel((event as CustomEvent<{ right: number; bottom: number }>).detail);
+      setOpen(true);
+    };
+    const reposition = () => positionPanel();
     window.addEventListener("glacia:open-dials", openDials);
-    return () => window.removeEventListener("glacia:open-dials", openDials);
+    window.addEventListener("resize", reposition);
+    return () => {
+      window.removeEventListener("glacia:open-dials", openDials);
+      window.removeEventListener("resize", reposition);
+    };
   }, []);
 
   if (!open) return null;
 
   return (
-    <div className="glass-dials-widget">
-      <div className="gl-glass glass-dials-panel">
+    <div className="glass-dials-widget" style={panelPosition ?? undefined}>
+      <div className="gl-glass glass-dials-panel" data-rim-refraction="">
           <div className="glass-dials-head">
             <div className="glass-dials-title">
               <SparkIcon width={14} height={14} />

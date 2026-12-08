@@ -138,6 +138,157 @@ export function paintRim(element: HTMLElement): void {
   }
   element.style.setProperty("--gl-rim", url);
   element.setAttribute("data-rim", "");
+  fitRimRefraction(element, shape);
+}
+
+
+// WebKit cannot apply an SVG filter to the live backdrop, so glass that opts
+// in with data-rim-refraction gets the active pill's other mechanism instead:
+// a regular element filter (createLens) over rim artwork owned by the glass.
+// Concentric light bands just inside the edge are displaced and split into
+// colours at the rim. This refracts the border itself; it does not bend the
+// arbitrary page behind the glass, which WebKit gives no backdrop route for.
+// Chromium keeps the real backdrop lens and never gets this overlay.
+const RIM_LENS: LensOptions = {
+  strength: 0.3,
+  strengthProperty: "--gl-glass-bend",
+  dispersion: 1.4,
+  dispersionProperty: "--gl-glass-dispersion",
+  depth: 0.22,
+  dome: 0.45,
+  splay: 0.9,
+  relative: true,
+  paintsLight: true,
+  blur: 0.6,
+};
+
+interface RimRefraction {
+  overlay: HTMLElement;
+  lens: Lens;
+  width: number;
+  height: number;
+  radius: number;
+}
+
+const rimRefractions = new Map<HTMLElement, RimRefraction>();
+const rimArtwork = new Map<string, string>();
+
+function rimRefractionArtwork({ width, height, radius }: Shape): string {
+  const density = Math.min(devicePixelRatio || 1, 2);
+  const key = [width, height, radius, density].join("|");
+  const cached = rimArtwork.get(key);
+  if (cached) return cached;
+
+  const columns = Math.max(1, Math.round(width * density));
+  const rows = Math.max(1, Math.round(height * density));
+  const canvas = document.createElement("canvas");
+  canvas.width = columns;
+  canvas.height = rows;
+  const context = canvas.getContext("2d");
+  if (!context) return "none";
+  const image = context.createImageData(columns, rows);
+  const halfWidth = width / 2;
+  const halfHeight = height / 2;
+  const corner = clamp(radius, 0, Math.min(halfWidth, halfHeight));
+  // Bands sit inside the edge so the lens displacement can pull them outward
+  // into the rim; artwork painted only on the edge would be displaced out of
+  // the element and clipped.
+  const bands = [
+    { depth: 1.4, colour: [125, 211, 252], alpha: 0.5 },
+    { depth: 3.4, colour: [255, 255, 255], alpha: 0.42 },
+    { depth: 6.2, colour: [196, 181, 253], alpha: 0.34 },
+    { depth: 10, colour: [103, 232, 249], alpha: 0.2 },
+  ] as const;
+
+  for (let row = 0; row < rows; row++) {
+    for (let column = 0; column < columns; column++) {
+      const x = ((column + 0.5) / columns) * width - halfWidth;
+      const y = ((row + 0.5) / rows) * height - halfHeight;
+      const depth = -distance(x, y, halfWidth, halfHeight, corner);
+      if (depth < 0 || depth > 16) continue;
+      const qx = Math.abs(x) - halfWidth + corner;
+      const qy = Math.abs(y) - halfHeight + corner;
+      let nx = 0;
+      let ny = 0;
+      if (qx > 0 && qy > 0) {
+        const length = Math.hypot(qx, qy);
+        nx = (Math.sign(x) * qx) / length;
+        ny = (Math.sign(y) * qy) / length;
+      } else if (qx > qy) nx = Math.sign(x);
+      else ny = Math.sign(y);
+      const facing = Math.abs(nx + ny);
+      const light = 0.45 + 0.55 * Math.min(1, facing);
+      let red = 0;
+      let green = 0;
+      let blue = 0;
+      let alpha = 0;
+      for (const band of bands) {
+        const amount = band.alpha * light * Math.exp(-(((depth - band.depth) / 1.15) ** 2));
+        red += band.colour[0] * amount;
+        green += band.colour[1] * amount;
+        blue += band.colour[2] * amount;
+        alpha += amount;
+      }
+      if (alpha <= 0.01) continue;
+      const i = (row * columns + column) * 4;
+      image.data[i] = Math.round(red / alpha);
+      image.data[i + 1] = Math.round(green / alpha);
+      image.data[i + 2] = Math.round(blue / alpha);
+      image.data[i + 3] = Math.round(clamp(alpha, 0, 0.72) * 255);
+    }
+  }
+  context.putImageData(image, 0, 0);
+  const url = `url("${canvas.toDataURL()}")`;
+  rimArtwork.set(key, url);
+  return url;
+}
+
+export function clearRimRefraction(element: HTMLElement): void {
+  const state = rimRefractions.get(element);
+  if (!state) return;
+  state.lens.destroy();
+  state.overlay.remove();
+  rimRefractions.delete(element);
+  element.removeAttribute("data-rim-refracting");
+}
+
+export function pruneRimRefractions(): void {
+  for (const element of [...rimRefractions.keys()]) {
+    if (!element.isConnected) clearRimRefraction(element);
+  }
+}
+
+function fitRimRefraction(element: HTMLElement, shape: Shape): void {
+  if (element.dataset.rimRefraction === undefined || refractsBackdrop()) {
+    clearRimRefraction(element);
+    return;
+  }
+  let state = rimRefractions.get(element);
+  if (!state) {
+    const overlay = document.createElement("span");
+    overlay.className = "gl-rim-refraction";
+    overlay.setAttribute("aria-hidden", "true");
+    element.append(overlay);
+    state = {
+      overlay,
+      lens: createLens(element, overlay, RIM_LENS),
+      width: 0,
+      height: 0,
+      radius: -1,
+    };
+    rimRefractions.set(element, state);
+    state.lens.setActive(true);
+  }
+  state.overlay.style.backgroundImage = rimRefractionArtwork(shape);
+  element.setAttribute("data-rim-refracting", "");
+  if (state.width !== shape.width || state.height !== shape.height || state.radius !== shape.radius) {
+    state.width = shape.width;
+    state.height = shape.height;
+    state.radius = shape.radius;
+    state.lens.refit();
+  } else {
+    state.lens.update();
+  }
 }
 
 // What to repaint when the page's theme changes, which no resize reports: a
@@ -330,6 +481,7 @@ export function useRefraction(ref: RefObject<HTMLElement | null>, selection = fa
       refit.current = null;
       stopWatching();
       fitting?.stop();
+      clearRimRefraction(element);
       element.removeAttribute("data-rim");
     };
   }, [ref, selection, bendsBackdrop]);

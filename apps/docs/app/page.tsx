@@ -35,6 +35,7 @@ const CATEGORY_ORDER = [
   "Navigation & Layout",
   "Popups & Menus",
   "Chat & AI",
+  "Charts",
 ] as const;
 
 const FEATURES = [
@@ -80,9 +81,7 @@ export default function HomePage() {
 
 
           <h1 className="hero-title">
-            Liquid glass,
-            <br />
-            engineered.
+            <T source="Liquid Glass for web, Android, iOS, and beyond." />
           </h1>
 
           <p className="hero-sub">

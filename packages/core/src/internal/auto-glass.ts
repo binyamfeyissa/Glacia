@@ -1,5 +1,5 @@
 import { fitBackdropLens, type LensOptions } from "./lens";
-import { paintRim, refractsBackdrop } from "./refraction";
+import { clearRimRefraction, paintRim, pruneRimRefractions, refractsBackdrop } from "./refraction";
 import { isHydrating, onceHydrated } from "./hydration";
 
 /**
@@ -86,11 +86,13 @@ function signature(element: HTMLElement): string {
     style.getPropertyValue("--gl-glass-frost"),
     style.getPropertyValue("--gl-rim-shine"),
     style.getPropertyValue("--gl-blur"),
+    element.dataset.rimRefraction ?? "",
   ].join("|");
 }
 
 function sweep(): void {
   if (typeof document === "undefined") return;
+  pruneRimRefractions();
   document.querySelectorAll<HTMLElement>(".gl-glass").forEach((element) => {
     // Opted out: `flat`, or explicitly not refracting.
     if (element.dataset.flat === "" || element.dataset.refracting === "off") {
@@ -98,13 +100,14 @@ function sweep(): void {
       element.removeAttribute("data-rim");
       element.style.removeProperty("--gl-filter");
       element.style.removeProperty("--gl-rim");
+      clearRimRefraction(element);
       return;
     }
     const next = signature(element);
     if (
       fitted.get(element) === next &&
       element.hasAttribute("data-rim") &&
-      (!refractsBackdrop() || element.hasAttribute("data-refracting"))
+      (refractsBackdrop() ? element.hasAttribute("data-refracting") : element.dataset.rimRefraction === undefined || element.hasAttribute("data-rim-refracting"))
     ) {
       return;
     }

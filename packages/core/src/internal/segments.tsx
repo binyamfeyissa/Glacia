@@ -497,7 +497,7 @@ export function Segments({
           node after hydration: they describe measured geometry, so they cannot
           be rendered on the server. Declaring them here keeps React from
           reading its own writes as a hydration mismatch. */}
-      <span ref={glassRef} className="gl-glass gl-tab-bar-glass" aria-hidden suppressHydrationWarning />
+      <span ref={glassRef} className="gl-glass gl-tab-bar-glass" data-rim-refraction={segmented ? undefined : ""} aria-hidden suppressHydrationWarning />
       {segmented && <span ref={thumbRef} className="gl-segmented-thumb" aria-hidden />}
       <span ref={labelsRef} className="gl-tab-labels" role="none">
         {items.map((item, index) =>

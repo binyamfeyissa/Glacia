@@ -111,7 +111,7 @@ export function StarPrompt() {
 
   return (
     <div className="star-prompt" role="dialog" aria-label="Star Glacia on GitHub">
-      <Card className="star-prompt-card">
+      <Card className="star-prompt-card" data-rim-refraction="">
         <p className="star-prompt-text">
           I built Glacia alone, night after night, because I wanted it to exist.
           If it helped you even a little, a star would mean the world to me.

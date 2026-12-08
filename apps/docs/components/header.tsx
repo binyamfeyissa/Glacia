@@ -172,7 +172,14 @@ export function Header() {
           <button
             type="button"
             className="optics-trigger"
-            onClick={() => window.dispatchEvent(new Event("glacia:open-dials"))}
+            onClick={(event) => {
+              const rect = event.currentTarget.getBoundingClientRect();
+              window.dispatchEvent(
+                new CustomEvent("glacia:open-dials", {
+                  detail: { right: rect.right, bottom: rect.bottom },
+                }),
+              );
+            }}
             aria-label="Open Glass Optics"
             title="Glass Optics"
           >

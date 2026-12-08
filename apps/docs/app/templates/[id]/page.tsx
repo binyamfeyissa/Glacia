@@ -13,6 +13,7 @@ import {
 import { pageMetadata } from "../../../lib/seo";
 import { CheckIcon } from "../../../components/icons";
 import { T } from "../../../components/i18n";
+import { TemplateGallery } from "../../../components/template-gallery";
 
 export function generateStaticParams() {
   return TEMPLATES.map((t) => ({ id: t.id }));
@@ -158,54 +159,20 @@ export default async function TemplateDetailPage({
           </div>
         </section>
 
-        {shots.length > 0 && (
-          <section className={`template-shots template-shots-${t.platform.toLowerCase()}`}>
-            {shots.map((n) => (
-              <figure key={n} style={{ margin: 0 }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={shotPath(t, n)}
-                  alt={`${t.name} screenshot ${n} (${shotLabelFor(t, n)})`}
-                  loading={n === 1 ? "eager" : "lazy"}
-                  decoding="async"
-                  fetchPriority={n === 1 ? "high" : undefined}
-                  style={{ maxWidth: "100%" }}
-                />
-                <figcaption style={{ fontSize: "12.5px", color: "var(--text-3)", marginTop: 6 }}>
-                  {shotLabelFor(t, n)}
-                </figcaption>
-              </figure>
-            ))}
-          </section>
-        )}
-        {t.platform === "Mobile" && (
-          <p className="template-shots-note">
-            Screenshots filmed on a real phone — the same screens with the full
-            Liquid Glass engine.
-          </p>
-        )}
-
-        {pages.length > 0 && (
-          <section className="template-all-pages">
-            <div className="template-all-pages-grid">
-              {pages.map((f) => (
-                <figure key={f} style={{ margin: 0 }}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={`/template-shots/${t.shotId ?? t.id}/pages/${f}`}
-                    alt={`${t.name} — ${pageLabel(f)} page`}
-                    loading="lazy"
-                    decoding="async"
-                    style={{ maxWidth: "100%", display: "block" }}
-                  />
-                  <figcaption style={{ fontSize: "12.5px", color: "var(--text-3)", marginTop: 6 }}>
-                    {pageLabel(f)}
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          </section>
-        )}
+        <TemplateGallery
+          platform={t.platform}
+          featured={shots.map((n) => ({
+            src: shotPath(t, n),
+            alt: `${t.name} screenshot ${n} (${shotLabelFor(t, n)})`,
+            label: shotLabelFor(t, n),
+            eager: n === 1,
+          }))}
+          pages={pages.map((f) => ({
+            src: `/template-shots/${t.shotId ?? t.id}/pages/${f}`,
+            alt: `${t.name} — ${pageLabel(f)} page`,
+            label: pageLabel(f),
+          }))}
+        />
 
       </div>
     </div>
