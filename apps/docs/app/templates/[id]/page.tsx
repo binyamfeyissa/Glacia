@@ -12,6 +12,7 @@ import {
 } from "../../../data/templates";
 import { pageMetadata } from "../../../lib/seo";
 import { CheckIcon } from "../../../components/icons";
+import { T } from "../../../components/i18n";
 
 export function generateStaticParams() {
   return TEMPLATES.map((t) => ({ id: t.id }));
@@ -101,15 +102,21 @@ export default async function TemplateDetailPage({
             <div className="template-buy-price">
               {t.kind === "Free" ? "Free" : `$${t.price}`}
             </div>
-            {t.checkoutUrl ? (
+            {t.kind === "Free" ? (
+              <a className="btn btn-primary template-buy-btn" href={`/downloads/${t.id}.zip`} download>
+                <T source="Download free template" />
+              </a>
+            ) : t.checkoutUrl ? (
               <a className="btn btn-primary template-buy-btn" href={t.checkoutUrl} target="_blank" rel="noreferrer">
-                {`Buy now — $${t.price}`}
+                <T source="Buy now — ${price}" vars={{ price: t.price }} />
               </a>
             ) : null}
             <p className="template-buy-note">
-              {t.kind === "Free"
-                ? "Free download when the store opens at launch. An email address is all it takes."
-                : "Secure checkout via Dodo Payments. Delivered by email right after checkout — order confirmation plus a download link."}
+              {t.kind === "Free" ? (
+                <T source="Free download — the full source code, yours to keep." />
+              ) : (
+                <T source="Secure checkout via Dodo Payments. Delivered by email right after checkout — order confirmation plus a download link." />
+              )}
             </p>
             <ul className="template-buy-points">
               <li>

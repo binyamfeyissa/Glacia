@@ -7308,3 +7308,136 @@ body {
 [data-theme="light"] .cta-remember-btn-ghost:hover {
   background: rgb(24 24 27 / 0.1);
 }
+
+/* Language switcher (header): flag button + glass dropdown of 10 languages. */
+.language-switcher {
+  position: relative;
+  flex: none;
+}
+
+.language-trigger {
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text-2);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    color 160ms var(--ease),
+    background-color 160ms var(--ease),
+    border-color 160ms var(--ease);
+}
+
+.language-trigger:hover {
+  color: var(--text);
+  border-color: var(--line-2);
+}
+
+.language-flag {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.language-chevron {
+  font-size: 10px;
+  color: var(--text-3);
+}
+
+.language-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 90;
+  min-width: 230px;
+  max-height: min(70vh, 480px);
+  overflow-y: auto;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--header-bg);
+  backdrop-filter: blur(28px) saturate(1.7);
+  -webkit-backdrop-filter: blur(28px) saturate(1.7);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.language-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.language-option:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.language-option.is-active {
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.language-option-name {
+  flex: 1;
+  white-space: nowrap;
+}
+
+.language-option-code {
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+@media (max-width: 680px) {
+  /* The language button takes the GitHub icon's slot on mobile (GitHub is
+     still in the menu and the bottom bar), so the header keeps fitting. */
+  .header-actions .header-github {
+    display: none;
+  }
+
+  .language-trigger {
+    width: 44px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .language-trigger-name,
+  .language-chevron {
+    display: none;
+  }
+
+  .language-menu {
+    position: fixed;
+    top: 68px;
+    right: 12px;
+    left: 12px;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 680px) {
+  /* Logo only on phones: brand name + five 44px actions do not fit 390px
+     at the site's 110% zoom. */
+  .brand-name {
+    display: none;
+  }
+}
+
+/* Language menu needs a near-solid surface or page text shows through. */
+.language-menu {
+  background: var(--bg, #0a0a0c);
+}

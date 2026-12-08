@@ -6,6 +6,7 @@ import { HeroWaves } from "../components/gradient-waves";
 import { StackMarquee } from "../components/stack-marquee";
 import { WholeSites } from "../components/whole-sites";
 import { LovedByDevelopers } from "../components/loved-by-developers";
+import { T } from "../components/i18n";
 import {
   ArrowRightIcon,
   ArrowUpRightIcon,
@@ -91,7 +92,7 @@ export default function HomePage() {
 
           <div className="hero-actions">
             <Link href="/platform/web/components" className="btn btn-primary">
-              Explore {COMPONENTS_DATA.length} components
+              <T source="Explore {count} components" vars={{ count: COMPONENTS_DATA.length }} />
               <ArrowRightIcon className="arrow" />
             </Link>
             <a href="#components" className="btn btn-glass">

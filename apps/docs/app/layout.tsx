@@ -6,6 +6,7 @@ import { Header } from "../components/header";
 import { Footer } from "../components/footer";
 import { GlassDials } from "../components/glass-dials";
 import { StarPrompt } from "../components/star-prompt";
+import { LanguageProvider } from "../components/i18n";
 
 export const metadata: Metadata = {
   title: {
@@ -98,6 +99,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: clarityScript }} />
       </head>
       <body>
+        <LanguageProvider>
         <SiteStructuredData />
         <div className="site-aurora" aria-hidden="true" />
         <div className="site-grain" aria-hidden="true" />
@@ -106,6 +108,7 @@ export default function RootLayout({
         <Footer />
         <StarPrompt />
         <GlassDials />
+        </LanguageProvider>
       </body>
     </html>
   );

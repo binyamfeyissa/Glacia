@@ -30,6 +30,8 @@ import {
   SparkIcon,
 } from "./icons";
 import { GlaciaMark } from "./glacia-mark";
+import { useLanguage } from "./i18n";
+import { LanguageSwitcher } from "./language-switcher";
 
 const NAV = [
   { id: "overview", href: "/", label: "Overview", icon: <HomeIcon width={14} height={14} /> },
@@ -68,16 +70,16 @@ const NAV = [
 // The bottom tab bar drops Blocks and Build Report (both pages stay live and
 // reachable from the mobile menu and search) and ends with a GitHub Star
 // button instead; the other three keep their order.
-const toNavigationItems = () => [
+const toNavigationItems = (t: (s: string) => string) => [
   ...NAV.filter((item) => item.id !== "blocks" && item.id !== "build-report").map((item) => ({
     value: item.id,
-    label: item.label,
+    label: t(item.label),
     icon: item.icon,
     href: item.href,
   })),
   {
     value: "github-star",
-    label: "GitHub Star",
+    label: t("GitHub Star"),
     icon: <StarIcon width={14} height={14} />,
     href: "https://github.com/binyamfeyissa/glacia",
   },
@@ -99,6 +101,7 @@ function NavLink({
 }
 
 export function Header() {
+  const { t } = useLanguage();
   const pathname = usePathname();
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -160,7 +163,7 @@ export function Header() {
             aria-label="Search components"
           >
             <SearchIcon width={15} height={15} />
-            <span className="search-trigger-label">Search</span>
+            <span className="search-trigger-label">{t("Search")}</span>
             <kbd className="search-kbd">⌘K</kbd>
           </button>
           {/* Glass Optics lives in the header now: it used to float bottom-right
@@ -174,14 +177,15 @@ export function Header() {
             title="Glass Optics"
           >
             <SparkIcon width={15} height={15} />
-            <span className="optics-trigger-label">Glass Optics</span>
+            <span className="optics-trigger-label">{t("Glass Optics")}</span>
           </button>
+          <LanguageSwitcher />
           <ThemeToggle />
           <a
             href="https://github.com/binyamfeyissa/Glacia"
             target="_blank"
             rel="noreferrer"
-            className="icon-button"
+            className="icon-button header-github"
             aria-label="Glacia on GitHub"
             title="GitHub"
           >
@@ -208,7 +212,7 @@ export function Header() {
               className="mobile-nav-link"
               aria-current={isActive(item) ? "page" : undefined}
             >
-              {item.label}
+              {t(item.label)}
               <ArrowUpRightIcon width={15} height={15} />
             </Link>
           ))}
@@ -251,7 +255,7 @@ export function Header() {
               results.length > 0 ? (
                 <SearchResults hits={results} />
               ) : (
-                <p className="search-empty">No matches for “{query}”.</p>
+                <p className="search-empty">{t("No matches for “{query}”.", { query })}</p>
               )
             ) : (
               <div className="search-suggestions">
@@ -294,7 +298,7 @@ export function Header() {
         <NavigationTabs
           className="bottom-tabbar-inner"
           aria-label="Main"
-          items={toNavigationItems()}
+          items={toNavigationItems(t)}
           value={activeNav}
           link={NavLink}
         />
