@@ -57,7 +57,7 @@ const FEATURES = [
   {
     icon: ShieldIcon,
     title: "Accessible defaults",
-    body: "WAI-ARIA patterns, visible focus rings, reduced-motion support, and honest contrast on glass.",
+    body: "Keyboard-operable controls, visible focus rings, reduced-motion support, and text colours chosen for contrast in both themes.",
   },
 ] as const;
 
@@ -94,9 +94,6 @@ export default function HomePage() {
               <T source="Explore {count} components" vars={{ count: COMPONENTS_DATA.length }} />
               <ArrowRightIcon className="arrow" />
             </Link>
-            <a href="#components" className="btn btn-glass">
-              See the components
-            </a>
             <a
               href="https://github.com/binyamfeyissa/Glacia"
               target="_blank"
@@ -111,7 +108,7 @@ export default function HomePage() {
           <div className="hero-install" id="install">
             <InstallCommand />
             <p className="hero-note">
-              <span>Web · Design tokens</span>
+              <span>Web package</span>
               <a className="hero-note-link" href="#packages">
                 Building for React Native or Expo?
                 <span aria-hidden="true">→</span>
@@ -125,9 +122,9 @@ export default function HomePage() {
       <section className="section section-spaced ecosystem-section" id="ecosystem" aria-labelledby="ecosystem-heading">
         <div className="section-head">
           <div className="section-head-copy">
-            <h2 className="section-title">Built for the platforms and tools you trust.</h2>
+            <h2 className="section-title">Where Glacia runs.</h2>
             <p className="section-desc">
-              Native liquid glass on Apple platforms. Hardware-accelerated displacement on Chromium. Seamless integration across React, React Native, Next.js, and modern toolchains.
+              Native liquid glass on Apple platforms, hardware-accelerated displacement on Chromium, and fallbacks for other browsers. The marks below name supported platforms and tools, not endorsements.
             </p>
           </div>
         </div>
@@ -164,8 +161,9 @@ export default function HomePage() {
               {COMPONENTS_DATA.length} primitives. One language.
             </h2>
             <p className="section-desc">
-              Controls, forms, navigation, overlays, data, and AI — each one measured against Apple&apos;s
-              Human Interface Guidelines and verified for keyboard and screen-reader use.
+              Controls, forms, navigation, overlays, data, and AI, following Apple&apos;s
+              Human Interface Guidelines where the platform pattern applies. Interactive
+              components use native elements or established accessibility primitives.
             </p>
           </div>
           <Link href="/platform/web/components" className="section-link">
@@ -176,11 +174,7 @@ export default function HomePage() {
 
         <div className="component-grid">
           {featured.map((component) => (
-            <Link
-              key={component.slug}
-              href={`/platform/web/components/${component.slug}`}
-              className="component-card"
-            >
+            <article key={component.slug} className="component-card">
               <div
                 className="component-card-stage surface-tahoe"
                 data-glacia-backdrop="true"
@@ -192,12 +186,23 @@ export default function HomePage() {
               </div>
               <div className="component-card-foot">
                 <span>
-                  <span className="component-card-name">{component.name}</span>
+                  <Link
+                    href={`/platform/web/components/${component.slug}`}
+                    className="component-card-name"
+                  >
+                    {component.name}
+                  </Link>
                   <span className="component-card-cat">{component.category}</span>
                 </span>
-                <ArrowUpRightIcon width={15} height={15} className="component-card-arrow" />
+                <Link
+                  href={`/platform/web/components/${component.slug}`}
+                  className="component-card-arrow-link"
+                  aria-label={component.name}
+                >
+                  <ArrowUpRightIcon width={15} height={15} className="component-card-arrow" />
+                </Link>
               </div>
-            </Link>
+            </article>
           ))}
         </div>
       </section>
@@ -207,13 +212,16 @@ export default function HomePage() {
       <section className="section section-spaced">
         <div className="section-head">
           <div className="section-head-copy">
-            <p className="eyebrow">Full catalog</p>
+            <p className="eyebrow">Catalogue</p>
             <h2 className="section-title">
               All {COMPONENTS_DATA.length} components.
             </h2>
           </div>
         </div>
 
+        <p className="catalog-legend">
+          <span className="catalog-native-dot" aria-hidden="true" /> Also available in React Native
+        </p>
         <div className="catalog-rows">
           {CATEGORY_ORDER.map((category) => {
             const items = COMPONENTS_DATA.filter((component) => component.category === category);
@@ -221,14 +229,14 @@ export default function HomePage() {
               <div className="catalog-row" key={category}>
                 <div className="catalog-row-head">
                   <h3>{category}</h3>
-                  <span className="catalog-group-count">{String(items.length).padStart(2, "0")}</span>
+                  <span className="catalog-group-count">{items.length}</span>
                 </div>
                 <div className="catalog-chips">
                   {items.map((component) => (
                     <Link
                       key={component.slug}
                       href={`/platform/web/components/${component.slug}`}
-                      className="catalog-chip"
+                      className="catalog-link"
                     >
                       {component.name}
                       {component.nativeStatus === "Yes" && (

@@ -636,7 +636,7 @@ export function ComponentDemo({ slug }: { slug: string }) {
           <PopoverContent className="w-64">
             <p className="font-semibold text-sm">Optical Tuning</p>
             <p className="text-xs text-muted-foreground mt-1">
-              Collision detection and light dismiss handled seamlessly.
+              Collision detection and light dismiss are built in.
             </p>
           </PopoverContent>
         </Popover>
@@ -1199,7 +1199,7 @@ export function ComponentDemo({ slug }: { slug: string }) {
             Designing for iOS 26 Liquid Glass.
           </Bubble>
           <Bubble side="user" variant="gradient" tail="start" time="9:42 AM">
-            Real refraction is bending underneath!
+            The glass bends the backdrop.
           </Bubble>
           <Bubble side="assistant" variant="solid" tail="none" time="9:43 AM">
             Solid and glass sit side by side.
@@ -1219,7 +1219,7 @@ export function ComponentDemo({ slug }: { slug: string }) {
           </Message>
           <Message role="user">
             <MessageBubble>
-              <MessageContent>Real refraction is bending underneath!</MessageContent>
+              <MessageContent>The glass bends the backdrop.</MessageContent>
               <MessageTimestamp>9:42 AM <MessageStatus status="read" /></MessageTimestamp>
             </MessageBubble>
           </Message>
@@ -1232,10 +1232,10 @@ export function ComponentDemo({ slug }: { slug: string }) {
           <MessageScroller className="h-48">
             <MessageDateDivider>Today 9:41 AM</MessageDateDivider>
             <Message role="assistant">
-              <MessageBubble><MessageContent>Welcome to the conversation.</MessageContent></MessageBubble>
+              <MessageBubble><MessageContent>The conversation starts here.</MessageContent></MessageBubble>
             </Message>
             <Message role="user">
-              <MessageBubble><MessageContent>Glad to be here!</MessageContent></MessageBubble>
+              <MessageBubble><MessageContent>Thanks for the invite.</MessageContent></MessageBubble>
             </Message>
           </MessageScroller>
         </div>

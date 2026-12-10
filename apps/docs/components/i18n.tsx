@@ -36,16 +36,16 @@ import {
 import { en } from "../locales/en";
 
 export const LANGUAGES = [
-  { code: "en", name: "English", flag: "🇺🇸" },
-  { code: "zh-CN", name: "简体中文", flag: "🇨🇳" },
-  { code: "es", name: "Español", flag: "🇪🇸" },
-  { code: "pt-BR", name: "Português (Brasil)", flag: "🇧🇷" },
-  { code: "hi", name: "हिन्दी", flag: "🇮🇳" },
-  { code: "ja", name: "日本語", flag: "🇯🇵" },
-  { code: "de", name: "Deutsch", flag: "🇩🇪" },
-  { code: "fr", name: "Français", flag: "🇫🇷" },
-  { code: "id", name: "Bahasa Indonesia", flag: "🇮🇩" },
-  { code: "ko", name: "한국어", flag: "🇰🇷" },
+  { code: "en", name: "English" },
+  { code: "zh-CN", name: "简体中文" },
+  { code: "es", name: "Español" },
+  { code: "pt-BR", name: "Português (Brasil)" },
+  { code: "hi", name: "हिन्दी" },
+  { code: "ja", name: "日本語" },
+  { code: "de", name: "Deutsch" },
+  { code: "fr", name: "Français" },
+  { code: "id", name: "Bahasa Indonesia" },
+  { code: "ko", name: "한국어" },
 ] as const;
 
 export type LanguageCode = (typeof LANGUAGES)[number]["code"];

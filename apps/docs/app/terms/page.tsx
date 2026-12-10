@@ -8,18 +8,18 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <div className="guides-page">
+    <div className="guides-page legal-page">
       <header className="guides-head">
-        <p className="docs-kicker">Legal</p>
         <h1 className="block-title">Terms of Service</h1>
-        <p className="block-desc" style={{ maxWidth: "62ch" }}>
+        <p className="block-desc legal-desc">
           The terms for buying and using Glacia templates.
         </p>
+        <p className="legal-updated">Last updated 10 December 2026</p>
       </header>
-      <div className="guide-body">
+      <div className="guide-body legal-body">
         <h2>What you are buying</h2>
         <p>
-          Glacia sells premium Liquid Glass UI templates for React web apps and React Native
+          Glacia sells Liquid Glass UI templates for React web apps and React Native
           mobile apps. Each template costs $8 as a one-time payment. There is no subscription.
         </p>
         <h2>Payment and delivery</h2>

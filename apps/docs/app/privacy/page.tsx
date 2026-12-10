@@ -2,23 +2,33 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "How Glacia handles your information. In short: this website collects none.",
+  description: "How Glacia handles website analytics, purchases, and email.",
 };
 
 export default function PrivacyPage() {
   return (
-    <div className="guides-page">
+    <div className="guides-page legal-page">
       <header className="guides-head">
-        <p className="docs-kicker">Legal</p>
         <h1 className="block-title">Privacy Policy</h1>
-        <p className="block-desc" style={{ maxWidth: "62ch" }}>
-          How Glacia handles your information. In short: this website collects none.
+        <p className="block-desc legal-desc">
+          How Glacia handles website analytics, purchases, and email.
         </p>
+        <p className="legal-updated">Last updated 10 December 2026</p>
       </header>
-      <div className="guide-body">
-        <h2>What this website collects</h2>
+      <div className="guide-body legal-body">
+        <h2>Website analytics</h2>
         <p>
-          This website collects no personal information. There are no accounts and no sign-in.
+          This website uses Microsoft Clarity to understand how visitors use the site.
+          Clarity records visits, clicks, scrolling, heatmaps, and session recordings so
+          we can find pages and controls that are difficult to use. Microsoft processes
+          this analytics data for us. There are no Glacia accounts and no sign-in.
+        </p>
+        <p>
+          You can read Microsoft&apos;s privacy information at{" "}
+          <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noreferrer">
+            privacy.microsoft.com/privacystatement
+          </a>
+          .
         </p>
         <h2>Purchases</h2>
         <p>

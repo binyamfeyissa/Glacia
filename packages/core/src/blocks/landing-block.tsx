@@ -43,12 +43,12 @@ export function LandingBlock({ image }: LandingBlockProps) {
         </h1>
         <p className="gl-landing-subhead">
           Real optical refraction bending live background pixels, specular edge rim light,
-          and authentic Apple HIG ergonomics from a single unified design system.
+          with platform patterns from a single design system.
         </p>
 
         <div className="gl-landing-hero-actions">
           <Button size="lg" variant="filled" className="gl-hero-btn-primary">
-            Explore 70 Components
+            Explore 117 Components
           </Button>
           <Button size="lg" variant="glass" className="gl-hero-btn-secondary">
             View Live Optics
@@ -90,20 +90,20 @@ export function LandingBlock({ image }: LandingBlockProps) {
       <section className="gl-landing-metrics">
         <Glass className="gl-landing-metrics-card">
           <div className="gl-metric-item">
-            <span className="gl-metric-number">70</span>
+            <span className="gl-metric-number">117</span>
             <span className="gl-metric-caption">Web Components</span>
           </div>
           <div className="gl-metric-item">
+            <span className="gl-metric-number">12</span>
+            <span className="gl-metric-caption">Blocks</span>
+          </div>
+          <div className="gl-metric-item">
+            <span className="gl-metric-number">48</span>
+            <span className="gl-metric-caption">Native Components</span>
+          </div>
+          <div className="gl-metric-item">
             <span className="gl-metric-number">10</span>
-            <span className="gl-metric-caption">Production Blocks</span>
-          </div>
-          <div className="gl-metric-item">
-            <span className="gl-metric-number">0.4ms</span>
-            <span className="gl-metric-caption">Refraction Latency</span>
-          </div>
-          <div className="gl-metric-item">
-            <span className="gl-metric-number">100%</span>
-            <span className="gl-metric-caption">TypeScript & HIG</span>
+            <span className="gl-metric-caption">Site Languages</span>
           </div>
         </Glass>
       </section>

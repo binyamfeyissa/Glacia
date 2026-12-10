@@ -51,7 +51,7 @@ export default async function PlatformIndex({ params }: { params: Promise<{ plat
         <div className="docs-section-head">
           <div>
             <h2 className="docs-section-title">Install</h2>
-            <p className="docs-section-desc">The package this documentation covers.</p>
+            <p className="docs-section-desc">Install {meta.pkg}, then import a component.</p>
           </div>
         </div>
         <CopyBlock code={meta.install} label="terminal" />

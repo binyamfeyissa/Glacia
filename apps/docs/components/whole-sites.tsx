@@ -104,8 +104,8 @@ export function WholeSites() {
             Whole sites, made from the same pieces.
           </h2>
           <p className="section-desc">
-            {TEMPLATES.length} full apps built with Glacia. Open any of them to see every
-            screen; the source is yours for $8.
+            {TEMPLATES.length} complete apps built with Glacia: three are free, and
+            the other 44 cost $8 each.
           </p>
         </div>
         <Link href="/templates" className="btn btn-glass whole-cta">

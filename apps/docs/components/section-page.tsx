@@ -181,8 +181,8 @@ export function PlatformComponentIndex({ platform }: { platform: Platform }) {
     <>
       <p className="docs-prose">
         {platform === "web"
-          ? `All ${webComponentCount} components exported by glacia, grouped by what they do.`
-          : `All ${NATIVE_COMPONENTS.length} components exported by glacia-native.`}
+          ? `${webComponentCount} components exported by glacia.`
+          : `${NATIVE_COMPONENTS.length} components exported by glacia-native.`}
       </p>
       {categories.map((category) => (
         <section className="docs-section" key={category}>

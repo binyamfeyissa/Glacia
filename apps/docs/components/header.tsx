@@ -12,6 +12,7 @@ import {
   NavigationTabs,
 } from "glacia";
 import { BLOCKS } from "../data/blocks-data";
+import { COMPONENTS_DATA } from "../data/components-data";
 import { platformFromPathname, type Platform } from "../data/platforms";
 import { ThemeToggle } from "./theme-toggle";
 import { buildSearchIndex, useSearch, SearchResults } from "./search-index";
@@ -27,7 +28,7 @@ import {
   HomeIcon,
   TemplateIcon,
   StarIcon,
-  SparkIcon,
+  LensIcon,
 } from "./icons";
 import { GlaciaMark } from "./glacia-mark";
 import { useLanguage } from "./i18n";
@@ -136,7 +137,15 @@ export function Header() {
     return pathname.startsWith(item.match ?? item.href);
   };
 
-  const activeNav = NAV.find((item) => isActive(item))?.id ?? null;
+  const activeNav =
+    pathname === "/"
+      ? "overview"
+      : pathname.startsWith("/templates")
+        ? "templates"
+        : pathname.startsWith("/platform/web/components") ||
+            pathname.startsWith("/platform/mobile/components")
+          ? "components"
+          : null;
 
   return (
     <>
@@ -183,7 +192,7 @@ export function Header() {
             aria-label="Open Glass Optics"
             title="Glass Optics"
           >
-            <SparkIcon width={15} height={15} />
+            <LensIcon width={15} height={15} />
             <span className="optics-trigger-label">{t("Glass Optics")}</span>
           </button>
           <LanguageSwitcher />
@@ -290,7 +299,7 @@ export function Header() {
           </div>
 
           <div className="search-dialog-foot">
-            <span>96 components · 10 blocks</span>
+            <span>{COMPONENTS_DATA.length} components · {BLOCKS.length} blocks</span>
             <span>
               <kbd>esc</kbd> to close
             </span>

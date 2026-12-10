@@ -3,7 +3,7 @@ export const BLOCKS = [
     slug: "dashboard",
     title: "Admin dashboard",
     description:
-      "A complete administration screen with a floating glass sidebar, live KPI cards, revenue flow, and an orders table. Built from Sidebar, Card, Badge, Button, and Table.",
+      "A complete administration screen with a floating glass sidebar, sample KPI cards, revenue flow, and an orders table. Built from Sidebar, Card, Badge, Button, and Table.",
     componentsUsed: ["Sidebar", "Card", "Badge", "Button", "Table"],
     code: `import { AdminDashboard } from "glacia";
 
@@ -15,7 +15,7 @@ export default function DashboardRoute() {
     slug: "login",
     title: "Login page",
     description:
-      "A production-ready authentication screen with a centered glass card, email and password fields, OAuth providers, and remember-me. Also available in a split layout.",
+      "An authentication screen with a centered glass card, email and password fields, OAuth providers, and remember-me. Also available in a split layout.",
     componentsUsed: ["Card", "Input", "Button", "Label", "Checkbox", "Separator"],
     code: `import { LoginPage } from "glacia";
 
@@ -32,7 +32,7 @@ export default function LoginRoute() {
     slug: "settings",
     title: "System settings",
     description:
-      "An authentic Apple macOS/iPadOS Preferences window with a categorized glass sidebar, appearance options, haptics, and volume controls.",
+      "A macOS/iPadOS-style Preferences window with a categorized glass sidebar, appearance options, haptics, and volume controls.",
     componentsUsed: ["Sidebar", "Card", "Item", "Switch", "Slider", "SegmentedControl", "Button", "Avatar", "Separator"],
     code: `import { SettingsBlock } from "glacia";
 

@@ -39,6 +39,17 @@ export async function generateMetadata({
   };
 }
 
+function renderInline(text: string | undefined) {
+  if (!text) return null;
+  return text.split(/(`[^`]+`)/g).map((part, index) =>
+    part.startsWith("`") && part.endsWith("`") ? (
+      <code key={index}>{part.slice(1, -1)}</code>
+    ) : (
+      part
+    ),
+  );
+}
+
 export default async function GuidePage({
   params,
 }: {
@@ -91,10 +102,10 @@ export default async function GuidePage({
       <div className="guide-body">
         {guide.blocks.map((block, index) => {
           if (block.type === "h2") {
-            return <h2 key={index}>{block.text}</h2>;
+            return <h2 key={index}>{renderInline(block.text)}</h2>;
           }
           if (block.type === "h3") {
-            return <h3 key={index}>{block.text}</h3>;
+            return <h3 key={index}>{renderInline(block.text)}</h3>;
           }
           if (block.type === "code") {
             return (
@@ -107,7 +118,7 @@ export default async function GuidePage({
             return (
               <ul key={index}>
                 {block.items?.map((item, i) => (
-                  <li key={i}>{item}</li>
+                  <li key={i}>{renderInline(item)}</li>
                 ))}
               </ul>
             );
@@ -115,11 +126,11 @@ export default async function GuidePage({
           if (block.type === "note") {
             return (
               <aside key={index} className="guide-note">
-                {block.text}
+                {renderInline(block.text)}
               </aside>
             );
           }
-          return <p key={index}>{block.text}</p>;
+          return <p key={index}>{renderInline(block.text)}</p>;
         })}
       </div>
 

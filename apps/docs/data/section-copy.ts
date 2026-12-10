@@ -39,7 +39,7 @@ export const SECTION_COPY: Copy = {
     "getting-started": {
       title: "Getting started",
       kicker: "Web · glacia",
-      description: "Render a Liquid Glass surface in a React app in about a minute.",
+      description: "Install Glacia and render your first Liquid Glass surface in React.",
       codes: [
         {
           label: "terminal",
@@ -100,7 +100,7 @@ export const SECTION_COPY: Copy = {
     components: {
       title: "Components",
       kicker: "Web · glacia",
-      description: "Every React web component in the library, grouped by what it does.",
+      description: "The web catalogue, grouped by category.",
     },
 
     blocks: {
@@ -316,7 +316,7 @@ export const SECTION_COPY: Copy = {
     components: {
       title: "Components",
       kicker: "Mobile · glacia-native",
-      description: "Every React Native component in glacia-native.",
+      description: "The React Native catalogue, grouped by category.",
     },
 
     blocks: {

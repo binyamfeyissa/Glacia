@@ -19,7 +19,7 @@ import {
   Slider,
   Switch,
 } from "glacia";
-import { SearchIcon, SparkIcon, HeartIcon, ShareIcon, MoreIcon } from "./icons";
+import { SearchIcon, LensIcon, HeartIcon, ShareIcon, MoreIcon } from "./icons";
 
 const SURFACES = [
   { id: "tahoe", label: "Tahoe" },
@@ -332,7 +332,7 @@ export function MaterialLab() {
       {/* Surface switcher bar — the library's own SegmentedControl. */}
       <div className="lab-bar">
         <span className="lab-bar-label">
-          <SparkIcon width={13} height={13} />
+          <LensIcon width={13} height={13} />
           <span>Material hub</span>
         </span>
         <SegmentedControl

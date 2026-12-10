@@ -53,7 +53,7 @@ const SUMMARIES: Record<Platform, Record<string, string>> = {
   web: {
     "getting-started": "Render your first Liquid Glass surface in a browser.",
     installation: "Install the glacia package and import its stylesheet.",
-    components: "Every React web component, grouped by what it does.",
+    components: "The 117-component web catalogue.",
     blocks: "Composed, ready-to-use page sections.",
     charts: "Data visualization built on shared chart primitives.",
     hooks: "Fifteen hooks for clipboard, layout, theme and scroll.",
@@ -68,7 +68,7 @@ const SUMMARIES: Record<Platform, Record<string, string>> = {
   mobile: {
     "getting-started": "Render your first Liquid Glass surface in Expo.",
     installation: "Install glacia-native with Expo.",
-    components: "Every React Native component, grouped by what it does.",
+    components: "The 48-component React Native catalogue.",
     blocks: "Composed, ready-to-use app sections.",
     charts: "Data visualization sized for touch.",
     hooks: "The web hooks, usable alongside glacia-native.",

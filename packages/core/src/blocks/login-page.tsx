@@ -15,7 +15,7 @@ export interface LoginPageProps {
 
 export function LoginPage({
   layout = "centered",
-  title = "Welcome back to Glacia",
+  title = "Sign in to Glacia",
   description = "Enter your email and password to access your account",
   onSubmit,
 }: LoginPageProps) {

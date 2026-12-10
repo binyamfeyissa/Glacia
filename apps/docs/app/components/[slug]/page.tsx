@@ -127,14 +127,10 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
           <h1 className="docs-title">{component.name}</h1>
           <p className="docs-desc">{component.description}</p>
           <div className="meta-row">
-            <span className={component.appleStatus === "Apple-faithful" ? "meta-pill accent" : "meta-pill"}>
-              <span className="status-dot ok" />
-              {component.appleStatus}
+            <span className="quiet-meta">
+              {component.appleStatus === "Apple-faithful" ? "Apple component pattern" : component.appleStatus}
             </span>
-            <span className="meta-pill">
-              <span className={`status-dot ${component.nativeStatus === "Yes" ? "ok" : "muted"}`} />
-              React Native · {component.nativeStatus}
-            </span>
+            <span className="quiet-meta">React Native · {component.nativeStatus}</span>
           </div>
         </header>
 

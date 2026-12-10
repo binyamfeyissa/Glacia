@@ -5,7 +5,7 @@ import { NATIVE_COMPONENTS } from "../../data/platform-components";
 import { TEMPLATES } from "../../data/templates";
 import { BLOCKS } from "../../data/blocks-data";
 import { T } from "../../components/i18n";
-import { ArrowUpRightIcon, ShieldIcon, SparkIcon } from "../../components/icons";
+import { ArrowUpRightIcon, ShieldIcon } from "../../components/icons";
 
 export const metadata: Metadata = {
   title: "Project status",
@@ -31,7 +31,6 @@ const PLATFORMS = [
 ] as const;
 const LIMITATIONS = [
   { title: "WebKit cannot bend the live backdrop", body: "Safari and every iOS browser drop SVG displacement from backdrop-filter. The tab bar, Glass Optics panel, and star prompt now refract their borders through a regular element filter, but the arbitrary page behind them still cannot bend there. Chromium keeps the full live backdrop bend." },
-  { title: "Paid template checkout is not live yet", body: "The paid catalogue and prices are ready, but checkout links are still in test mode while payment verification finishes. Free templates download directly today; paid delivery by email starts when live checkout opens." },
   { title: "Translation starts after first paint", body: "The site is a static export, so the first paint can be English before the detected language applies. Search still searches the English index, and social preview metadata stays in English." },
   { title: "Captured refraction can lag while scrolling", body: "On iOS 16.4–25 the glass refracts a capture of the views behind it. Fast scrolling can make that capture briefly stale until it refreshes." },
   { title: "The website can be ahead of npm", body: "This site builds from the workspace source. A fix can therefore appear here before the next published package release reaches npm." },
@@ -50,22 +49,22 @@ export default function BuildReportPage() {
         <h1 className="report-title"><T source="Glacia, in the open." /></h1>
         <p className="report-desc"><T source="Glacia is an independent Liquid Glass component library for React and React Native. It aims for real optical behaviour — refraction, specular rim light, and depth — on the web, older iPhones, and Android, not only on the newest devices." /></p>
         <div className="report-meta">
-          <span className="meta-pill accent"><span className="status-dot ok" /><T source="Updated December 2026" /></span>
-          <span className="meta-pill"><T source="Open source" /></span>
-          <span className="meta-pill"><T source="MIT with brand-protection terms" /></span>
+          <span className="quiet-meta"><T source="Updated December 2026" /></span>
+          <span className="quiet-meta"><T source="Open source" /></span>
+          <span className="quiet-meta"><T source="MIT with brand-protection terms" /></span>
         </div>
       </header>
-      <div className="stat-grid">
-        <div className="stat-card"><span className="stat-value">{COMPONENTS_DATA.length}</span><span className="stat-label"><T source="Web components" /></span></div>
-        <div className="stat-card"><span className="stat-value">{NATIVE_COMPONENTS.length}</span><span className="stat-label"><T source="React Native components" /></span></div>
-        <div className="stat-card"><span className="stat-value">{TEMPLATES.length}</span><span className="stat-label"><T source="Templates" /></span></div>
-        <div className="stat-card"><span className="stat-value">{LANGUAGES.length}</span><span className="stat-label"><T source="Site languages" /></span></div>
-      </div>
+      <dl className="stat-grid">
+        <div className="stat-card"><dt className="stat-label"><T source="Web components" /></dt><dd className="stat-value">{COMPONENTS_DATA.length}</dd></div>
+        <div className="stat-card"><dt className="stat-label"><T source="React Native components" /></dt><dd className="stat-value">{NATIVE_COMPONENTS.length}</dd></div>
+        <div className="stat-card"><dt className="stat-label"><T source="Templates" /></dt><dd className="stat-value">{TEMPLATES.length}</dd></div>
+        <div className="stat-card"><dt className="stat-label"><T source="Site languages" /></dt><dd className="stat-value">{LANGUAGES.length}</dd></div>
+      </dl>
       <section className="report-card">
-        <div className="report-card-head"><div><h2><T source="Packages" /></h2><p><T source="Three published packages share one design language and one set of tokens." /></p></div><SparkIcon width={16} height={16} style={{ color: "var(--text-3)" }} /></div>
+        <div className="report-card-head"><div><h2><T source="Packages" /></h2><p><T source="Three published packages share one design language and one set of tokens." /></p></div></div>
         <div className="status-package-grid">{PACKAGES.map((pkg) => (
           <article className="report-note status-package" key={pkg.name}>
-            <div className="status-package-head"><h3><code>{pkg.name}</code></h3><span className="tag accent">v{pkg.version}</span></div>
+            <div className="status-package-head"><h3><code>{pkg.name}</code></h3><span className="quiet-meta">v{pkg.version}</span></div>
             <p><T source={pkg.description} /></p><code className="status-install">{pkg.install}</code>
             <a className="status-link" href={pkg.href} target="_blank" rel="noreferrer"><T source="View on npm" /><ArrowUpRightIcon width={13} height={13} /></a>
           </article>))}
@@ -82,17 +81,17 @@ export default function BuildReportPage() {
         <div className="report-card-head"><div><h2><T source="Templates" /></h2><p><T source="{total} complete templates built from Glacia components: {web} for web and {mobile} for mobile." vars={{ total: TEMPLATES.length, web: webTemplates.length, mobile: mobileTemplates.length }} /></p></div><Link className="status-link" href="/templates"><T source="Browse templates" /><ArrowUpRightIcon width={13} height={13} /></Link></div>
         <div className="report-note-grid">
           <div className="report-note"><h3><T source="{count} free templates" vars={{ count: freeTemplates.length }} /></h3><p><T source="Auth Kit, Pricing + Billing, and Landing Kit download directly as zip files from their template pages." /></p></div>
-          <div className="report-note"><h3><T source="{count} paid templates" vars={{ count: paidTemplates.length }} /></h3><p><T source="Every paid template is $8. The catalogue is ready, but live checkout is still waiting for payment verification." /></p></div>
-          <div className="report-note"><h3><T source="Delivery" /></h3><p><T source="Free templates are direct downloads. Paid templates will be delivered by email with a download link when live checkout opens." /></p></div>
+          <div className="report-note"><h3><T source="{count} paid templates" vars={{ count: paidTemplates.length }} /></h3><p><T source="Every paid template is $8 and checks out through Dodo Payments." /></p></div>
+          <div className="report-note"><h3><T source="Delivery" /></h3><p><T source="Free templates are direct downloads. Paid templates are delivered by email with a download link after checkout." /></p></div>
         </div>
       </section>
       <section className="report-card">
         <div className="report-card-head"><div><h2><T source="Platform support" /></h2><p><T source="Every tier keeps the same layout and contrast. What changes is how honestly the glass can bend light on that platform." /></p></div><ShieldIcon width={16} height={16} style={{ color: "var(--text-3)" }} /></div>
-        <div className="report-table-wrap"><table className="report-table status-platform-table"><thead><tr><th><T source="Platform" /></th><th><T source="Rendering" /></th><th><T source="Status" /></th></tr></thead><tbody>{PLATFORMS.map((row) => <tr key={row.platform}><td className="cell-name"><T source={row.platform} /></td><td><T source={row.rendering} /></td><td><span className="tag"><T source={row.status} /></span></td></tr>)}</tbody></table></div>
+        <div className="report-table-wrap"><table className="report-table status-platform-table"><thead><tr><th><T source="Platform" /></th><th><T source="Rendering" /></th><th><T source="Status" /></th></tr></thead><tbody>{PLATFORMS.map((row) => <tr key={row.platform}><td className="cell-name"><T source={row.platform} /></td><td><T source={row.rendering} /></td><td><T source={row.status} /></td></tr>)}</tbody></table></div>
       </section>
       <section className="report-card">
         <div className="report-card-head"><div><h2><T source="Languages" /></h2><p><T source="The website is available in ten languages. It uses your saved choice first, then your browser language, then English. You can switch at any time from the header, and only the active dictionary downloads." /></p></div></div>
-        <div className="status-language-list">{LANGUAGES.map((language) => <span className="meta-pill" key={language}>{language}</span>)}</div>
+        <div className="status-language-list">{LANGUAGES.map((language) => <span className="quiet-meta" key={language}>{language}</span>)}</div>
       </section>
       <section className="report-card">
         <div className="report-card-head"><div><h2><T source="For contributors" /></h2><p><T source="The public repository contains the packages, this documentation site, the component registry, and build scripts. Paid template source is delivered separately and is not in the public repository." /></p></div><a className="status-link" href="https://github.com/binyamfeyissa/glacia" target="_blank" rel="noreferrer"><T source="GitHub repository" /><ArrowUpRightIcon width={13} height={13} /></a></div>

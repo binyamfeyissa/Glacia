@@ -18,10 +18,10 @@ export function AdminDashboard({ image }: AdminDashboardProps = {}) {
   const [active, setActive] = useState("overview");
 
   const stats = [
-    { label: "Requests today", value: "1.2M", icon: "◈" },
-    { label: "Avg latency", value: "128 ms", icon: "◷" },
-    { label: "Spend today", value: "$0.00", icon: "◇" },
-    { label: "Active keys", value: "1", icon: "◎" },
+    { label: "Requests today", value: "1.2M" },
+    { label: "Avg latency", value: "128 ms" },
+    { label: "Spend today", value: "$0.00" },
+    { label: "Active keys", value: "1" },
   ];
 
   const orders = [
@@ -64,8 +64,8 @@ export function AdminDashboard({ image }: AdminDashboardProps = {}) {
         },
       ]}
       user={{ name: "Binyam Feyissa", email: "you@example.com", initials: "B" }}
-      heading="Good evening, Binyam"
-      subheading="Sunday, November 9 · All systems operating normally"
+      heading="Workspace overview"
+      subheading="Sample workspace data"
       topbarRight={
         <Button size="sm" variant="filled">
           + New API key
@@ -75,9 +75,6 @@ export function AdminDashboard({ image }: AdminDashboardProps = {}) {
       <div className="gl-shell-grid" data-cols="4">
         {stats.map((s) => (
           <div className="gl-shell-panel" key={s.label}>
-            <span aria-hidden style={{ opacity: 0.5, fontSize: 13 }}>
-              {s.icon}
-            </span>
             <div className="gl-shell-stat-value" style={{ marginTop: 8 }}>
               {s.value}
             </div>
@@ -103,7 +100,7 @@ export function AdminDashboard({ image }: AdminDashboardProps = {}) {
                 Requests and spend, last 12 intervals
               </div>
             </div>
-            <Badge variant="secondary">Live</Badge>
+            <Badge variant="secondary">Sample data</Badge>
           </div>
           <div
             style={{

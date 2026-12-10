@@ -415,10 +415,10 @@ export function FloatingBar() {
   },
   {
     slug: "glacia-getting-started",
-    title: "Getting started with Glacia: a glass interface in ten minutes",
+    title: "Getting started with Glacia",
     description:
       "End-to-end setup for both packages: the CLI or npm for web, and expo install for React Native, plus the configuration that catches people out.",
-    lede: "The shortest correct path from install to a working glass surface, on web and on mobile.",
+    lede: "The direct path from install to a working glass surface, on web and on mobile.",
     datePublished: "2025-08-11",
     readingMinutes: 6,
     topic: "Getting started",

@@ -23,8 +23,8 @@ export function PricingBlock({ image }: PricingBlockProps) {
       buttonText: "Start Free",
       buttonVariant: "glass" as const,
       features: [
-        "All 113 Liquid Glass web components",
-        "11 React Native components, charts included",
+        "All 117 Liquid Glass web components",
+        "48 React Native components, charts included",
         "Chromium SVG optical refraction layer",
         "Community Discord access",
         "MIT open-source license",
@@ -32,7 +32,7 @@ export function PricingBlock({ image }: PricingBlockProps) {
     },
     {
       name: "Pro Studio",
-      description: "For modern production apps demanding authentic Apple HIG fidelity.",
+      description: "For production apps that need the full component set.",
       price: annual ? "$24" : "$29",
       period: "per user / month",
       featured: true,
@@ -41,7 +41,7 @@ export function PricingBlock({ image }: PricingBlockProps) {
       badge: "Most Popular",
       features: [
         "Everything in Community",
-        "14 Pre-composed production Blocks",
+        "12 pre-composed blocks",
         "Custom SVG refraction displacement maps",
         "Figma design kit with Apple tokens",
         "Direct engineer Slack & GitHub priority",
@@ -75,7 +75,7 @@ export function PricingBlock({ image }: PricingBlockProps) {
         </Badge>
         <h2 className="gl-pricing-title">Architected for Speed & Optics</h2>
         <p className="gl-pricing-subtitle">
-          Scale from prototype to production with authentic Apple Liquid Glass ergonomics.
+          Choose the plan that matches the size of your team.
         </p>
 
         <div className="gl-pricing-billing-switch">

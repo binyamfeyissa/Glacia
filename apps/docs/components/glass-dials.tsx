@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { resweepGlass } from "glacia";
-import { SparkIcon, CloseIcon } from "./icons";
+import { LensIcon, CloseIcon } from "./icons";
 
 export function GlassDials() {
   const [open, setOpen] = useState(false);
@@ -110,7 +110,7 @@ export function GlassDials() {
       <div className="gl-glass glass-dials-panel" data-rim-refraction="">
           <div className="glass-dials-head">
             <div className="glass-dials-title">
-              <SparkIcon width={14} height={14} />
+              <LensIcon width={14} height={14} />
               <span>Liquid Glass Dials</span>
             </div>
             <div className="glass-dials-actions">
@@ -208,7 +208,7 @@ export function GlassDials() {
           </div>
 
           <div className="glass-dials-foot">
-            <span>Updates all 96 components live</span>
+            <span>Updates all 117 components live</span>
           </div>
       </div>
     </div>

@@ -32,18 +32,18 @@ export const TEMPLATES: TemplateItem[] = [
   },
   {
     id: "pricing-billing", name: "Pricing + Billing", tagline: "Pricing tables and a working billing settings flow",
-    description: "Plan comparison, checkout-ready pricing sections, and the billing pages every SaaS needs, built from Glacia components.",
+    description: "Plan comparison, pricing sections, and billing settings built from Glacia components.",
     platform: "Web", kind: "Free", screens: "5 screens", price: 0,
     features: ["Pricing page with a monthly/yearly toggle that reprices", "Plan comparison table and FAQ accordion", "Billing settings with live usage meters", "Add-payment-card dialog with full validation", "Plan switching updates the plan card"],
   },
   {
     id: "landing-kit", name: "Landing Kit", tagline: "A minimal marketing page that shows the glass off",
-    description: "Hero, features, and call-to-action sections with real Liquid Glass surfaces — the fastest way to feel the library.",
+    description: "Hero, features, and call-to-action sections with real Liquid Glass surfaces.",
     platform: "Web", kind: "Free", screens: "4 sections", price: 0,
-    features: ["Eight marketing sections, all interactive", "Component showcase tabs with real components", "Pricing switch that actually reprices the plans", "Validated invite form", "Real Glacia surfaces throughout — no mockups"],
+    features: ["Eight marketing sections, all interactive", "Component showcase tabs with real components", "Pricing switch that actually reprices the plans", "Validated invite form", "Real Glacia surfaces throughout"],
   },
   // Paid web catalogue.
-  { id: "admin-core", name: "Glacia Admin Core", tagline: "SaaS analytics dashboard", description: "The flagship web dashboard: overview, analytics, users, and settings as a full routed Next.js app.", platform: "Web", kind: "Paid", screens: "14 screens", price: 8, checkoutUrl: "https://checkout.dodopayments.com/buy/pdt_0NtjLc7VNiz9eqFqm8D82",
+  { id: "admin-core", name: "Glacia Admin Core", tagline: "SaaS analytics dashboard", description: "A web dashboard with overview, analytics, users, and settings as a full routed Next.js app.", platform: "Web", kind: "Paid", screens: "14 screens", price: 8, checkoutUrl: "https://checkout.dodopayments.com/buy/pdt_0NtjLc7VNiz9eqFqm8D82",
     features: ["14 routed screens for a SaaS admin", "⌘K command palette with working search", "API-key create and revoke flow", "Add-product dialog", "Charts and data tables from the real package"] },
   { id: "admin-suite", name: "Glacia Admin Suite", tagline: "Full admin app — mail, chat, kanban, calendar", description: "The complete admin: dashboards plus mail, chat, kanban, calendar, and file screens in one app.", platform: "Web", kind: "Paid", screens: "30 screens", price: 8, checkoutUrl: "https://checkout.dodopayments.com/buy/pdt_0NtjLeeZPqNE1oT9ihaei",
     features: ["Everything in Admin Core, plus mail, chat and kanban", "Drag-and-drop board (desktop)", "Calendar, files, tasks and invoices", "Team, roles matrix and activity screens", "49 static pages in one shared shell"] },
@@ -88,7 +88,7 @@ export const TEMPLATES: TemplateItem[] = [
   { id: "enterprise", name: "Glacia Enterprise", tagline: "Enterprise admin console", description: "Users and roles, a security centre with API keys, audit log with CSV export, integrations, system status and a report builder.", platform: "Web", kind: "Paid", screens: "20 screens", price: 8, checkoutUrl: "https://checkout.dodopayments.com/buy/pdt_0NtjLvREPU5wosOGLwvaO",
     features: ["Users, roles and a security centre", "API keys generated in the browser, shown once", "Audit log with real CSV export", "Integrations and system status", "Report builder with real downloads"] },
   // Paid mobile catalogue.
-  { id: "bank", name: "Glacia Bank", tagline: "Mobile banking app", description: "Accounts, cards, transfers, and statements as a complete React Native app.", platform: "Mobile", kind: "Paid", screens: "24 screens", price: 8, checkoutUrl: "https://checkout.dodopayments.com/buy/pdt_0NtjLwKo7pKWE8RetPGQT",
+  { id: "bank", name: "Glacia Bank", tagline: "Mobile banking app", description: "Accounts, cards, transfers, and statements as a complete React Native app.", platform: "Mobile", kind: "Paid", screens: "12 screens", price: 8, checkoutUrl: "https://checkout.dodopayments.com/buy/pdt_0NtjLwKo7pKWE8RetPGQT",
     features: ["12 screens: accounts, cards, activity, profile and more", "Hide-balances toggle masks amounts app-wide", "Card freeze switch changes the card state", "Send money validates against the live balance", "Manual dark mode re-themes the whole app"] },
   { id: "food", name: "Glacia Food", tagline: "Food delivery app", description: "Browse, order, track: the full delivery flow with glass order surfaces.", platform: "Mobile", kind: "Paid", screens: "22 screens", price: 8, checkoutUrl: "https://checkout.dodopayments.com/buy/pdt_0NtjLxDta4gEKVxyrkxba",
     features: ["Restaurant browse, menus and item pages", "One-restaurant cart rule, enforced politely", "Promo code FORK10", "Live order tracking that advances step by step", "Reorder refills the cart in one tap"] },

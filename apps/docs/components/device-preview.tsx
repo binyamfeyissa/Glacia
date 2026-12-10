@@ -8,7 +8,7 @@
  */
 export function DevicePreview({ name, videoSrc }: { name: string; videoSrc?: string }) {
   return (
-    <div className="device-preview">
+    <div className="device-preview" data-component={name.toLowerCase()}>
       {videoSrc ? (
         // eslint-disable-next-line jsx-a11y/media-has-caption
         <video

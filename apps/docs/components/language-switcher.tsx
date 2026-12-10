@@ -2,11 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { LANGUAGES, useLanguage } from "./i18n";
+import { GlobeIcon } from "./icons";
 
 /**
- * Header language switcher: flag + name for all 10 languages in a glass
+ * Header language switcher: globe + name for all 10 languages in a glass
  * dropdown. Choosing one switches the whole site instantly and saves the
- * choice; on mobile it is a compact flag button so the header still fits.
+ * choice; on mobile it is a compact globe button so the header still fits.
  */
 export function LanguageSwitcher() {
   const { language, setLanguage, t } = useLanguage();
@@ -41,7 +42,8 @@ export function LanguageSwitcher() {
         aria-label={t("Language")}
         title={t("Language")}
       >
-        <span className="language-flag" aria-hidden="true">{current.flag}</span>
+        <GlobeIcon width={15} height={15} />
+        <span className="language-trigger-code">{current.code === "en" ? "EN" : current.code}</span>
         <span className="language-trigger-name">{current.name}</span>
         <span className="language-chevron" aria-hidden="true">▾</span>
       </button>
@@ -59,7 +61,7 @@ export function LanguageSwitcher() {
                 setOpen(false);
               }}
             >
-              <span className="language-flag" aria-hidden="true">{lang.flag}</span>
+              <GlobeIcon width={15} height={15} />
               <span className="language-option-name">{lang.name}</span>
               <span className="language-option-code">{lang.code}</span>
             </button>

@@ -191,7 +191,7 @@ export default function BadgeDemo() {
   return (
     <div className="flex gap-2">
       <Badge variant="default">Liquid Glass</Badge>
-      <Badge variant="secondary">v0.1.0</Badge>
+      <Badge variant="secondary">v0.6.1</Badge>
       <Badge variant="destructive">Urgent</Badge>
     </div>
   );
@@ -298,7 +298,7 @@ export default function ProgressDemo() {
   {
     slug: "switch",
     name: "Switch",
-    description: "iOS-authentic toggle switch with spring-animated lens and keyboard accessibility.",
+    description: "iOS-style toggle switch with spring-animated lens and keyboard accessibility.",
     category: "Text & Forms",
     appleStatus: "Apple-faithful",
     nativeStatus: "Yes",
@@ -1550,7 +1550,7 @@ export default function MessageDemo() {
       </Message>
       <Message role="user">
         <MessageBubble>
-          <MessageContent>Looks completely authentic!</MessageContent>
+          <MessageContent>The glass bends the backdrop.</MessageContent>
           <MessageTimestamp>9:42 AM <MessageStatus status="read" /></MessageTimestamp>
         </MessageBubble>
       </Message>
@@ -1581,7 +1581,7 @@ export default function BubbleDemo() {
         Designing for iOS 26 Liquid Glass.
       </Bubble>
       <Bubble side="user" variant="gradient" tail="start" time="9:42 AM">
-        Real refraction is bending underneath!
+        The glass bends the backdrop.
       </Bubble>
     </div>
   );
@@ -1604,7 +1604,7 @@ export default function MessageScrollerDemo() {
     <MessageScroller className="h-64">
       <MessageDateDivider>Today 9:41 AM</MessageDateDivider>
       <Message role="assistant"><MessageBubble>How can I help you?</MessageBubble></Message>
-      <Message role="user"><MessageBubble>Build it!</MessageBubble></Message>
+      <Message role="user"><MessageBubble>Build it.</MessageBubble></Message>
     </MessageScroller>
   );
 }`

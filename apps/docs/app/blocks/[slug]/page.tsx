@@ -18,7 +18,7 @@ import {
   ActivityBlock,
 } from "glacia";
 import { CodeBlock } from "../../../components/code-block";
-import { ArrowRightIcon, SparkIcon } from "../../../components/icons";
+import { ArrowRightIcon } from "../../../components/icons";
 
 const BACKDROP = "/hero/tahoe-dark.jpg";
 
@@ -63,64 +63,27 @@ export default async function BlockPage({ params }: { params: Promise<{ slug: st
 
         <div className="block-head-top" style={{ marginTop: 18 }}>
           <div>
-            <p className="docs-kicker">Glacia block</p>
             <h1 className="block-title">{block.title}</h1>
             <p className="block-desc">{block.description}</p>
           </div>
 
-          <div
-            className="block-switch"
-            aria-label="Switch block"
-            style={{ flexWrap: "wrap", maxWidth: "100%" }}
-          >
-            <Link href="/blocks/dashboard" data-active={slug === "dashboard"}>
-              Dashboard
-            </Link>
-            <Link href="/blocks/login" data-active={slug === "login"}>
-              Login
-            </Link>
-            <Link href="/blocks/settings" data-active={slug === "settings"}>
-              Settings
-            </Link>
-            <Link href="/blocks/profile" data-active={slug === "profile"}>
-              Profile
-            </Link>
-            <Link href="/blocks/signup" data-active={slug === "signup"}>
-              Signup
-            </Link>
-            <Link href="/blocks/calendar-page" data-active={slug === "calendar-page"}>
-              Calendar
-            </Link>
-            <Link href="/blocks/pricing" data-active={slug === "pricing"}>
-              Pricing
-            </Link>
-            <Link href="/blocks/landing" data-active={slug === "landing"}>
-              Landing
-            </Link>
-            <Link href="/blocks/forgot-password" data-active={slug === "forgot-password"}>
-              Recovery
-            </Link>
-            <Link href="/blocks/error-page" data-active={slug === "error-page"}>
-              Error 404
-            </Link>
+          <div className="block-switch" aria-label="Switch block">
+            {BLOCKS.map((item) => (
+              <Link key={item.slug} href={`/blocks/${item.slug}`} data-active={slug === item.slug}>
+                {item.title}
+              </Link>
+            ))}
           </div>
         </div>
 
-        <div className="block-card-tags" style={{ marginTop: 18 }}>
-          {block.componentsUsed.map((component) => (
-            <span className="block-tag" key={component}>
-              {component}
-            </span>
-          ))}
-        </div>
+        <p className="block-components-used">
+          Built with {block.componentsUsed.join(", ")}
+        </p>
       </header>
 
       <div className="block-stage">
         <div className="block-stage-bar">
-          <span className="block-stage-label">
-            <span className="status-dot" />
-            Live preview · rendered from the published package
-          </span>
+          <span className="block-stage-label">Preview rendered from the published package</span>
           <Link href="/platform/web/components/card" className="section-link">
             Explore the parts
             <ArrowRightIcon />
@@ -182,12 +145,7 @@ export default async function BlockPage({ params }: { params: Promise<{ slug: st
         </div>
       </div>
       <p className="block-stage-note">
-        <SparkIcon
-          width={11}
-          height={11}
-          style={{ display: "inline-block", verticalAlign: "-1px", marginRight: 5 }}
-        />
-        Fully interactive. The same component ships in the npm package and the copy command.
+        Interactive preview. The same component ships in the npm package and the copy command.
       </p>
 
       <div className="block-code">
