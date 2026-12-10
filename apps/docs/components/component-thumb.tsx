@@ -38,9 +38,6 @@ function ButtonThumb() {
           Cancel
         </Button>
       </div>
-      <span className="thumb-control-status" role="status">
-        {choice === "continue" ? "Continuing" : choice === "cancel" ? "Cancelled" : "Choose an action"}
-      </span>
     </div>
   );
 }
@@ -54,9 +51,6 @@ function SwitchThumb() {
         onCheckedChange={setChecked}
         aria-label="Rim light"
       />
-      <span style={{ fontSize: 12, color: "var(--gl-muted)" }}>
-        {`Rim light ${checked ? "on" : "off"}`}
-      </span>
     </div>
   );
 }
@@ -70,7 +64,6 @@ function SliderThumb() {
         onValueChange={setValue}
         aria-label="Value"
       />
-      <span className="thumb-control-status" role="status">{value}%</span>
     </div>
   );
 }
@@ -90,11 +83,6 @@ function SearchThumb() {
 
 function TabsThumb() {
   const [value, setValue] = useState("overview");
-  const copy: Record<string, string> = {
-    overview: "Overview selected",
-    features: "Features selected",
-    specs: "Specs selected",
-  };
   return (
     <div className="thumb-control-stack">
       <Tabs value={value} onValueChange={setValue}>
@@ -104,7 +92,6 @@ function TabsThumb() {
           <TabsTrigger value="specs">Specs</TabsTrigger>
         </TabsList>
       </Tabs>
-      <span className="thumb-control-status" role="status">{copy[value]}</span>
     </div>
   );
 }
@@ -120,7 +107,6 @@ function ProgressThumb() {
         <Button variant="glass" size="sm" onClick={() => change(-10)} aria-label="Decrease progress">
           −
         </Button>
-        <span className="thumb-control-status" role="status">{value}%</span>
         <Button variant="glass" size="sm" onClick={() => change(10)} aria-label="Increase progress">
           +
         </Button>
@@ -149,7 +135,6 @@ function BadgeThumb() {
           </button>
         ))}
       </div>
-      <span className="thumb-control-status" role="status">{`${selected} selected`}</span>
     </div>
   );
 }
@@ -180,7 +165,6 @@ function AvatarThumb() {
           </button>
         ))}
       </div>
-      <span className="thumb-control-status" role="status">{selected}</span>
     </div>
   );
 }
@@ -198,9 +182,6 @@ function SegmentedThumb() {
           { value: "month", label: "Month" },
         ]}
       />
-      <span className="thumb-control-status" role="status">
-        {`${value[0].toUpperCase() + value.slice(1)} selected`}
-      </span>
     </div>
   );
 }

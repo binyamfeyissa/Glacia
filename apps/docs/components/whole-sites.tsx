@@ -53,18 +53,27 @@ function useSectionProgress(ref: React.RefObject<HTMLElement | null>): number {
 function TemplateRowCard({ template }: { template: TemplateItem }) {
   return (
     <Link href={`/templates/${template.id}`} className="whole-card">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        className="whole-card-img"
-        src={thumbnailPath(template)}
-        alt={`${template.name} preview`}
-        loading="lazy"
-        decoding="async"
-      />
-      <div className="whole-card-foot">
-        <span className="whole-card-name">{template.name}</span>
-        <span className="whole-card-cat">{template.platform}</span>
-      </div>
+      <span className="whole-card-media">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          className="whole-card-img"
+          src={thumbnailPath(template)}
+          alt={`${template.name} preview`}
+          loading="lazy"
+          decoding="async"
+        />
+        {/* Name overlaid on the image itself, over a soft colour scrim so it
+            stays readable over any screenshot, in either theme. */}
+        <span className="whole-card-overlay">
+          <span className="whole-card-name">{template.name}</span>
+          <span className="whole-card-meta">
+            <span className="whole-card-cat">{template.platform}</span>
+            <span className="whole-card-price">
+              {template.price === 0 ? "Free" : `$${template.price}`}
+            </span>
+          </span>
+        </span>
+      </span>
     </Link>
   );
 }

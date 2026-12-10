@@ -1,5 +1,9 @@
 import Link from "next/link";
 
+// Credits column hidden for now at the owner's request (2026-12-10):
+// set SHOW_CREDITS to true to restore it.
+const SHOW_CREDITS = false;
+
 const COLUMNS = [
   {
     title: "Library",
@@ -63,6 +67,13 @@ const LEGAL_LINKS = [
 export function Footer() {
   return (
     <footer className="site-footer">
+      {/* Animated glass aura drifting behind the footer, in the page's own
+          colours so the section flows out of the content above it. */}
+      <div className="footer-aura" aria-hidden="true">
+        <span className="footer-aura-blob footer-aura-blob-a" />
+        <span className="footer-aura-blob footer-aura-blob-b" />
+        <span className="footer-aura-blob footer-aura-blob-c" />
+      </div>
       <div className="footer-card">
         <div className="footer-top">
           <div className="footer-brand">
@@ -85,7 +96,7 @@ export function Footer() {
           </div>
 
           <nav className="footer-columns" aria-label="Footer">
-            {COLUMNS.map((column) => (
+            {COLUMNS.filter((column) => SHOW_CREDITS || column.title !== "Credits").map((column) => (
               <div className="footer-column" key={column.title}>
                 <h3>{column.title}</h3>
                 {column.links.map((link) =>
@@ -95,12 +106,20 @@ export function Footer() {
                       href={link.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="footer-link"
+                      className={
+                        column.title === "Install" ? "footer-link footer-link-code" : "footer-link"
+                      }
                     >
                       {link.label}
                     </a>
                   ) : (
-                    <Link key={link.label} href={link.href} className="footer-link">
+                    <Link
+                      key={link.label}
+                      href={link.href}
+                      className={
+                        column.title === "Install" ? "footer-link footer-link-code" : "footer-link"
+                      }
+                    >
                       {link.label}
                     </Link>
                   ),
@@ -130,8 +149,13 @@ export function Footer() {
             </span>
           </span>
         </div>
-      </div>
 
+        {/* Oversized wordmark, the large-type footer signature: gradient
+            glass type with a slow sheen, fading out at its base. */}
+        <div className="footer-wordmark" aria-hidden="true">
+          Glacia
+        </div>
+      </div>
     </footer>
   );
 }

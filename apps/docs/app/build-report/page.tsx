@@ -30,7 +30,7 @@ const PLATFORMS = [
   { platform: "Android below 13 and Expo Go", rendering: "Blur-to-tint fallback with the same geometry, layout, and contrast.", status: "Graceful fallback" },
 ] as const;
 const LIMITATIONS = [
-  { title: "WebKit cannot bend the live backdrop", body: "Safari and every iOS browser drop SVG displacement from backdrop-filter. The tab bar, Glass Optics panel, and star prompt now refract their borders through a regular element filter, but the arbitrary page behind them still cannot bend there. Chromium keeps the full live backdrop bend." },
+  { title: "WebKit cannot bend the live backdrop", body: "Safari and every iOS browser drop SVG displacement from backdrop-filter. The tab bar, Adjust glass panel, and star prompt now refract their borders through a regular element filter, but the arbitrary page behind them still cannot bend there. Chromium keeps the full live backdrop bend." },
   { title: "Translation starts after first paint", body: "The site is a static export, so the first paint can be English before the detected language applies. Search still searches the English index, and social preview metadata stays in English." },
   { title: "Captured refraction can lag while scrolling", body: "On iOS 16.4–25 the glass refracts a capture of the views behind it. Fast scrolling can make that capture briefly stale until it refreshes." },
   { title: "The website can be ahead of npm", body: "This site builds from the workspace source. A fix can therefore appear here before the next published package release reaches npm." },

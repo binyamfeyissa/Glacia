@@ -8285,3 +8285,597 @@ html { scroll-padding-bottom: 196px; }
   background: transparent;
   box-shadow: none;
 }
+
+/* ==========================================================================
+   2026-12-10 home colour harmonisation + footer redesign
+   One surface system everywhere: page aurora background, sections
+   transparent over it, cards var(--surface) with var(--line) hairlines,
+   text var(--text)/--text-2/--text-3. No section owns a private colour.
+   ========================================================================== */
+
+/* --- Hero veil: theme-aware. Dark keeps the black fade law; light fades
+   into the light page background instead of a black band. --- */
+[data-theme="light"] .hero-backdrop-veil {
+  background: linear-gradient(to bottom, transparent, var(--bg));
+}
+
+/* --- Feature section: four equal cells, aligned hairlines. --- */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  border-top: 0;
+}
+.feature-card,
+.feature-card:first-child,
+.feature-card:nth-child(2) {
+  grid-column: auto;
+  min-height: 100%;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: none;
+}
+.feature-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--line-2);
+  background: var(--surface-2);
+}
+.feature-icon {
+  width: 36px;
+  height: 36px;
+  margin-bottom: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--text-2);
+  box-shadow: none;
+}
+.feature-card h3 { margin: 18px 0 6px; color: var(--text); }
+.feature-card p { margin: 0; color: var(--text-2); }
+@media (max-width: 1024px) {
+  .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .feature-grid { grid-template-columns: 1fr; }
+  .feature-card,
+  .feature-card:first-child,
+  .feature-card:nth-child(2) { padding: 22px; }
+}
+
+/* --- Template cards: name overlaid on the image over a colour scrim. --- */
+.whole-card {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: none;
+}
+.whole-card-media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+.whole-card-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 44px 16px 14px;
+  background: linear-gradient(
+    to top,
+    rgb(5 8 16 / 0.82) 0%,
+    rgb(5 8 16 / 0.55) 45%,
+    rgb(5 8 16 / 0.18) 75%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+.whole-card-name {
+  overflow: hidden;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 12px rgb(0 0 0 / 0.45);
+  white-space: nowrap;
+}
+.whole-card-meta {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+}
+.whole-card-cat,
+.whole-card-price {
+  padding: 3px 9px;
+  border: 1px solid rgb(255 255 255 / 0.28);
+  border-radius: 999px;
+  background: rgb(10 14 24 / 0.42);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 500;
+  backdrop-filter: blur(10px) saturate(1.4);
+  -webkit-backdrop-filter: blur(10px) saturate(1.4);
+}
+
+/* --- Testimonials: no private purple band; page background flows through,
+   cards use the shared surface tokens. --- */
+.loved-section,
+[data-theme="light"] .loved-section {
+  background: transparent;
+}
+.loved-title,
+[data-theme="light"] .loved-title { color: var(--text); }
+.loved-card,
+[data-theme="light"] .loved-card {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: none;
+}
+.loved-card:hover,
+[data-theme="light"] .loved-card:hover { background: var(--surface-2); }
+.loved-handle,
+[data-theme="light"] .loved-handle { color: var(--text-3); }
+.loved-x { color: var(--text-3); }
+.loved-card:hover .loved-x { color: var(--text-2); }
+.loved-quote,
+[data-theme="light"] .loved-quote { color: var(--text-2); }
+
+/* --- Final CTA: shared glass surface instead of a private black/white
+   card; the waves stay as the deliberate artwork inside it. --- */
+.cta-remember,
+[data-theme="light"] .cta-remember {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: none;
+}
+.cta-remember h2,
+[data-theme="light"] .cta-remember h2 { color: var(--text); }
+.cta-remember p,
+[data-theme="light"] .cta-remember p { color: var(--text-2); }
+.cta-remember-btn-primary,
+[data-theme="light"] .cta-remember-btn-primary {
+  background: var(--white-btn);
+  color: var(--white-btn-text);
+}
+.cta-remember-btn-ghost,
+[data-theme="light"] .cta-remember-btn-ghost {
+  border-color: var(--line-2);
+  background: var(--surface-2);
+  color: var(--text);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.cta-remember-btn-ghost:hover,
+[data-theme="light"] .cta-remember-btn-ghost:hover { background: var(--surface-3); }
+
+/* --- Small surfaces on the same tokens. --- */
+.install,
+[data-theme="light"] .install { background: var(--surface-2); }
+.marquee-mark { background: var(--surface-2); }
+.ecosystem-card { background: transparent; box-shadow: none; }
+
+/* ==========================================================================
+   Footer — large-type animated style (footer.design gallery: Animated +
+   Large Type + Gradient entries, e.g. Sundown Studio / TerraFirma),
+   adapted to Glacia glass: seamless page background, animated gradient
+   hairline, drifting aura, oversized gradient wordmark, quiet columns.
+   ========================================================================== */
+
+.site-footer,
+[data-theme="light"] .site-footer {
+  position: relative;
+  overflow: hidden;
+  margin-top: 120px;
+  padding: 72px 24px 128px;
+  background: transparent;
+  isolation: isolate;
+}
+/* Animated gradient hairline where the footer meets the page. */
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--accent) 22%,
+    var(--violet) 50%,
+    var(--accent) 78%,
+    transparent
+  );
+  background-size: 200% 100%;
+  opacity: 0.65;
+  animation: footer-hairline 9s linear infinite;
+}
+@keyframes footer-hairline {
+  from { background-position: 0% 0; }
+  to { background-position: 200% 0; }
+}
+/* Slow drifting glass aura in the page's own accent colours. */
+.footer-aura {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.footer-aura-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  will-change: transform;
+}
+.footer-aura-blob-a {
+  width: 520px;
+  height: 320px;
+  left: -120px;
+  bottom: -140px;
+  background: rgb(92 166 255 / 0.16);
+  animation: footer-drift-a 16s ease-in-out infinite alternate;
+}
+.footer-aura-blob-b {
+  width: 560px;
+  height: 340px;
+  right: -140px;
+  bottom: -160px;
+  background: rgb(150 110 255 / 0.15);
+  animation: footer-drift-b 19s ease-in-out infinite alternate;
+}
+.footer-aura-blob-c {
+  width: 380px;
+  height: 240px;
+  left: 42%;
+  top: -120px;
+  background: rgb(56 212 210 / 0.08);
+  animation: footer-drift-a 22s ease-in-out infinite alternate-reverse;
+}
+[data-theme="light"] .footer-aura-blob-a { background: rgb(40 130 255 / 0.13); }
+[data-theme="light"] .footer-aura-blob-b { background: rgb(130 90 255 / 0.12); }
+[data-theme="light"] .footer-aura-blob-c { background: rgb(0 180 190 / 0.09); }
+@keyframes footer-drift-a {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(70px, -34px, 0) scale(1.12); }
+}
+@keyframes footer-drift-b {
+  from { transform: translate3d(0, 0, 0) scale(1.08); }
+  to { transform: translate3d(-80px, -26px, 0) scale(0.96); }
+}
+/* No outlined card: content sits directly on the page surface. */
+.footer-card {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) auto;
+  gap: 48px 72px;
+}
+.footer-brand { max-width: 320px; }
+.footer-tagline,
+[data-theme="light"] .footer-tagline {
+  margin: 0 0 14px;
+  color: var(--text-2);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+.footer-license,
+[data-theme="light"] .footer-license {
+  color: var(--text-3);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.01em;
+}
+.footer-columns {
+  display: grid;
+  grid-template-columns: repeat(4, max-content);
+  gap: 40px 64px;
+}
+.footer-column h3,
+[data-theme="light"] .footer-column h3 {
+  margin: 0 0 14px;
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.footer-link,
+[data-theme="light"] .footer-link {
+  position: relative;
+  margin: 5px 0;
+  color: var(--text-2);
+  font-size: 13px;
+  text-decoration: none;
+  transition:
+    color 180ms var(--ease),
+    transform 180ms var(--ease);
+}
+.footer-link:hover,
+[data-theme="light"] .footer-link:hover {
+  color: var(--text);
+  transform: translateX(3px);
+}
+.footer-link-code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+.footer-legal,
+[data-theme="light"] .footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 0;
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  color: var(--text-3);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.footer-legal a,
+[data-theme="light"] .footer-legal a {
+  color: var(--text-2);
+  text-decoration: none;
+  transition: color 180ms var(--ease);
+}
+.footer-legal a:hover,
+[data-theme="light"] .footer-legal a:hover { color: var(--text); }
+/* Oversized gradient wordmark with a slow sheen, fading at its base. */
+.footer-wordmark {
+  margin-top: 40px;
+  font-size: clamp(96px, 17.5vw, 216px);
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  line-height: 0.92;
+  text-align: center;
+  user-select: none;
+  background: linear-gradient(
+    100deg,
+    var(--accent) 0%,
+    var(--violet) 32%,
+    var(--text) 50%,
+    var(--violet) 68%,
+    var(--accent) 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0.34;
+  mask-image: linear-gradient(to bottom, #000 55%, transparent 98%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 98%);
+  animation: footer-sheen 11s ease-in-out infinite alternate;
+}
+[data-theme="light"] .footer-wordmark { opacity: 0.3; }
+@keyframes footer-sheen {
+  from { background-position: 0% 0; }
+  to { background-position: 100% 0; }
+}
+@media (max-width: 980px) {
+  .footer-top { grid-template-columns: 1fr; gap: 44px; }
+  .footer-columns { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px 28px; }
+}
+@media (max-width: 680px) {
+  .site-footer { padding: 56px 20px 128px; }
+  .footer-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
+  .footer-wordmark { margin-top: 32px; font-size: clamp(84px, 26vw, 140px); }
+}
+
+/* Badge/Avatar primitive cards: no selection ring — the status text
+   underneath is the indicator. */
+.thumb-badge-button[aria-pressed="true"],
+.thumb-avatar-button[aria-pressed="true"] {
+  outline: none;
+  box-shadow: none;
+}
+
+/* Testimonials in the unslop theme: same neutral ramp, hairlines and card
+   surface as every other home section. Content and loop unchanged. */
+.loved-section { padding: 96px 0; }
+.loved-inner { max-width: var(--page); padding: 0 24px; }
+.loved-title {
+  margin: 0 0 40px;
+  color: var(--text);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+.loved-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: none;
+}
+.loved-card-head { gap: 12px; margin-bottom: 12px; }
+.loved-avatar {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--line);
+  background: var(--surface-3);
+  color: var(--text-2);
+  font-size: 10px;
+  font-weight: 600;
+}
+.loved-handle { color: var(--text-3); font-size: 12.5px; }
+.loved-quote { color: var(--text-2); font-size: 14px; line-height: 1.65; }
+
+/* Template detail launch pricing: quiet strikethrough, clear current
+   price, small launch label. No sale badge. */
+.template-buy-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+.template-buy-was {
+  color: var(--text-3);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
+.template-buy-launch {
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+/* Component detail preview, unslop pass: the frame joins the page surface
+   system in both themes; the stage backdrops stay as product function. */
+.preview {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: none;
+}
+.preview-bar,
+.preview-foot {
+  background: transparent;
+}
+.preview-bar { padding: 10px 12px; }
+.preview-tab { height: 32px; padding: 0 12px; border-radius: 8px; font-size: 12.5px; color: var(--text-2); }
+.preview-surfaces-label,
+.preview-foot-label {
+  color: var(--text-3);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  letter-spacing: 0;
+}
+.surface-swatch {
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--line-2);
+  border-radius: 7px;
+}
+.surface-swatch[data-active="true"] {
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--text-2);
+}
+/* Aurora backdrop was missing its stage definition (fell back to flat
+   near-black); give it the page's own aurora colours over texture. */
+.surface-aurora {
+  --stage:
+    radial-gradient(56% 60% at 18% 8%, rgb(92 166 255 / 0.42), transparent 70%),
+    radial-gradient(48% 54% at 86% 18%, rgb(150 110 255 / 0.36), transparent 72%),
+    radial-gradient(52% 56% at 50% 105%, rgb(56 212 210 / 0.26), transparent 72%),
+    linear-gradient(160deg, rgb(10 16 32 / 0.42), rgb(6 8 18 / 0.58)),
+    url("/hero/texture.jpg") center / cover no-repeat;
+}
+[data-theme="light"] .surface-aurora {
+  --stage:
+    radial-gradient(56% 60% at 18% 8%, rgb(40 130 255 / 0.3), transparent 70%),
+    radial-gradient(48% 54% at 86% 18%, rgb(130 90 255 / 0.26), transparent 72%),
+    radial-gradient(52% 56% at 50% 105%, rgb(0 180 190 / 0.2), transparent 72%),
+    linear-gradient(160deg, rgb(244 248 255 / 0.35), rgb(226 234 248 / 0.5)),
+    url("/hero/tahoe-1200.jpg") center / cover no-repeat;
+}
+.preview-stage { padding: 56px 28px; }
+.preview-stage-label {
+  top: 14px;
+  left: 14px;
+  padding: 4px 10px;
+  border: 1px solid rgb(255 255 255 / 0.24);
+  border-radius: 999px;
+  background: rgb(10 14 24 / 0.38);
+  color: rgb(255 255 255 / 0.92);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0;
+  backdrop-filter: blur(10px) saturate(1.4);
+  -webkit-backdrop-filter: blur(10px) saturate(1.4);
+}
+.preview-code { background: transparent; }
+.code-block { border-radius: 16px; box-shadow: none; }
+[data-theme="light"] .code-block {
+  border-color: var(--line);
+  background: var(--bg-soft);
+}
+[data-theme="light"] .code-block-bar {
+  border-bottom-color: var(--line);
+  background: transparent;
+}
+[data-theme="light"] .code-block-filename { color: var(--text-3); }
+[data-theme="light"] .code-copy { color: var(--text-3); }
+[data-theme="light"] .code-copy:hover { background: var(--surface-2); color: var(--text); }
+[data-theme="light"] .code-block-pre { color: var(--text); }
+.props-wrap { background: var(--surface); box-shadow: none; }
+.props-table th {
+  padding: 12px 16px;
+  background: transparent;
+  color: var(--text-3);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.props-table td { padding: 12px 16px; }
+.device-preview-name { font-weight: 600; }
+
+/* CLI disclosure inside the preview card: same surface, readable text. */
+.preview .cli-block {
+  margin-top: 0;
+  padding: 8px 14px 12px;
+  border-top: 1px solid var(--line);
+  background: transparent;
+}
+.cli-toggle { color: var(--text-2); font-size: 12.5px; }
+.cli-toggle:hover { color: var(--text); }
+.cli-toggle code { color: var(--text-2); background: var(--surface-2); }
+.cli-notes { color: var(--text-2); font-size: 12px; }
+
+/* Footer follows content: the old min-height + 168px bottom padding on
+   main stacked with the footer's own top margin into half a screen of
+   nothing on short pages. The footer's bottom padding alone now provides
+   the floating pill nav clearance. */
+.site-main {
+  min-height: 0;
+  padding-bottom: 0;
+}
+
+/* Footer without the Credits column: three link groups, rebalanced. */
+.footer-columns { grid-template-columns: repeat(3, max-content); }
+@media (max-width: 980px) {
+  .footer-columns { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .footer-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Template buy card joins the page surface system in both themes. */
+.template-buy-card {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: none;
+}
+@media (max-width: 680px) {
+  .footer-link-code { font-size: 11px; overflow-wrap: anywhere; }
+}
+
+/* Bottom pill navigation is desktop-only now: hidden on mobile, where the
+   header menu is the navigation path. Bottom clearance shrinks with it. */
+@media (max-width: 860px) {
+  .bottom-tabbar { display: none; }
+  .site-footer { padding-bottom: 64px; }
+  html { scroll-padding-bottom: 24px; }
+}

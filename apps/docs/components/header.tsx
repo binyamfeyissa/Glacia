@@ -28,7 +28,7 @@ import {
   HomeIcon,
   TemplateIcon,
   StarIcon,
-  LensIcon,
+  AdjustIcon,
 } from "./icons";
 import { GlaciaMark } from "./glacia-mark";
 import { useLanguage } from "./i18n";
@@ -189,11 +189,11 @@ export function Header() {
                 }),
               );
             }}
-            aria-label="Open Glass Optics"
-            title="Glass Optics"
+            aria-label="Adjust glass"
+            title="Adjust glass"
           >
-            <LensIcon width={15} height={15} />
-            <span className="optics-trigger-label">{t("Glass Optics")}</span>
+            <AdjustIcon width={15} height={15} />
+            <span className="optics-trigger-label">{t("Adjust glass")}</span>
           </button>
           <LanguageSwitcher />
           <ThemeToggle />

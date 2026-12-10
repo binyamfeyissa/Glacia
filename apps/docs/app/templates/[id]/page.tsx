@@ -97,7 +97,17 @@ export default async function TemplateDetailPage({
           </div>
           <aside className="template-buy-card">
             <div className="template-buy-price">
-              {t.kind === "Free" ? "Free" : `$${t.price}`}
+              {t.kind === "Free" ? (
+                "Free"
+              ) : (
+                <>
+                  <s className="template-buy-was">$20</s>
+                  <span>{`$${t.price}`}</span>
+                  <span className="template-buy-launch">
+                    <T source="Launch price" />
+                  </span>
+                </>
+              )}
             </div>
             {t.kind === "Free" ? (
               <a className="btn btn-primary template-buy-btn" href={`/downloads/${t.id}.zip`} download>
