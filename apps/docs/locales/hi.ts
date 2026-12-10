@@ -2244,7 +2244,7 @@ export const hi: Record<string, string> = {
   "The web catalogue has {web} components in seven categories. React Native has {native} components in five categories. There are also {blocks} ready-made blocks.": "वेब कैटलॉग में सात श्रेणियों में {web} घटक हैं। React Native में पाँच श्रेणियों में {native} घटक हैं। {blocks} तैयार ब्लॉक भी हैं।",
   "The web catalogue, grouped by category.": "Category के अनुसार समूहित web कैटलॉग।",
   "The website can be ahead of npm": "वेबसाइट npm से आगे हो सकती है",
-  "The website is available in ten languages. It uses your saved choice first, then your browser language, then English. You can switch at any time from the header, and only the active dictionary downloads.": "वेबसाइट दस भाषाओं में उपलब्ध है। यह पहले आपकी सहेजी हुई पसंद, फिर आपके ब्राउज़र की भाषा और फिर अंग्रेज़ी का उपयोग करती है। आप हेडर से किसी भी समय भाषा बदल सकते हैं, और केवल सक्रिय शब्दकोश ही डाउनलोड होता है।",
+  "The website is available in eleven languages. It uses your saved choice first, then your browser language, then English. You can switch at any time from the header, and only the active dictionary downloads.": "वेबसाइट ग्यारह भाषाओं में उपलब्ध है। यह पहले आपकी सहेजी हुई पसंद, फिर आपके ब्राउज़र की भाषा और फिर अंग्रेज़ी का उपयोग करती है। आप हेडर से किसी भी समय भाषा बदल सकते हैं, और केवल सक्रिय शब्दकोश ही डाउनलोड होता है।",
   "The wrapper's style.": "wrapper की style।",
   "Theme": "Theme",
   "Theme preference with an explicit light / dark / system choice.": "स्पष्ट light / dark / system पसंद के साथ theme preference।",

@@ -5,7 +5,7 @@ import { LANGUAGES, useLanguage } from "./i18n";
 import { GlobeIcon } from "./icons";
 
 /**
- * Header language switcher: globe + name for all 10 languages in a glass
+ * Header language switcher: globe + name for all 11 languages in a glass
  * dropdown. Choosing one switches the whole site instantly and saves the
  * choice; on mobile it is a compact globe button so the header still fits.
  */

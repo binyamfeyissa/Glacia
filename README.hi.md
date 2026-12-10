@@ -29,7 +29,8 @@
   🇩🇪 <a href="README.de.md">Deutsch</a> ·
   🇫🇷 <a href="README.fr.md">Français</a> ·
   🇮🇩 <a href="README.id.md">Bahasa Indonesia</a> ·
-  🇰🇷 <a href="README.ko.md">한국어</a>
+  🇰🇷 <a href="README.ko.md">한국어</a> ·
+  🇷🇺 <a href="README.ru.md">Русский</a>
 </p>
 
 ---
@@ -135,7 +136,7 @@ export default function App() {
 - [टेम्प्लेट](https://glacia.binyamfeyissa.dev/templates) — Glacia के हिस्सों से बने 47 पूर्ण ऐप
 - [शुरुआत करें](https://glacia.binyamfeyissa.dev/platform/web/getting-started)
 
-वेबसाइट English, 简体中文, Español, Português (Brasil), हिन्दी, 日本語, Deutsch, Français, Bahasa Indonesia और 한국어 में उपलब्ध है — यह आपकी भाषा स्वतः चुन लेती है, और आप हेडर से किसी भी समय बदल सकते हैं।
+वेबसाइट English, 简体中文, Español, Português (Brasil), हिन्दी, 日本語, Deutsch, Français, Bahasa Indonesia, 한국어 और Русский में उपलब्ध है — यह आपकी भाषा स्वतः चुन लेती है, और आप हेडर से किसी भी समय बदल सकते हैं।
 
 ## विकास
 

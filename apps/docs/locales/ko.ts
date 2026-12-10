@@ -2244,7 +2244,7 @@ export const ko: Record<string, string> = {
   "The web catalogue has {web} components in seven categories. React Native has {native} components in five categories. There are also {blocks} ready-made blocks.": "웹 카탈로그에는 일곱 개 카테고리에 {web}개의 컴포넌트가 있습니다. React Native에는 다섯 개 카테고리에 {native}개의 컴포넌트가 있습니다. 바로 사용할 수 있는 블록도 {blocks}개 있습니다.",
   "The web catalogue, grouped by category.": "카테고리별로 그룹화한 웹 카탈로그.",
   "The website can be ahead of npm": "웹사이트가 npm보다 앞설 수 있습니다",
-  "The website is available in ten languages. It uses your saved choice first, then your browser language, then English. You can switch at any time from the header, and only the active dictionary downloads.": "이 웹사이트는 열 가지 언어로 제공됩니다. 저장된 선택을 먼저 사용하고, 그다음 브라우저 언어, 그다음 영어를 사용합니다. 헤더에서 언제든지 전환할 수 있으며, 활성 사전만 다운로드됩니다.",
+  "The website is available in eleven languages. It uses your saved choice first, then your browser language, then English. You can switch at any time from the header, and only the active dictionary downloads.": "이 웹사이트는 열한 가지 언어로 제공됩니다. 저장된 선택을 먼저 사용하고, 그다음 브라우저 언어, 그다음 영어를 사용합니다. 헤더에서 언제든지 전환할 수 있으며, 활성 사전만 다운로드됩니다.",
   "The wrapper's style.": "래퍼의 스타일입니다.",
   "Theme": "테마",
   "Theme preference with an explicit light / dark / system choice.": "명시적인 라이트 / 다크 / 시스템 선택이 있는 테마 선호도입니다.",

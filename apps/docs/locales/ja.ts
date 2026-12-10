@@ -2244,7 +2244,7 @@ export const ja: Record<string, string> = {
   "The web catalogue has {web} components in seven categories. React Native has {native} components in five categories. There are also {blocks} ready-made blocks.": "Webカタログには7つのカテゴリに{web}個のコンポーネントがあります。React Nativeには5つのカテゴリに{native}個のコンポーネントがあります。すぐに使えるブロックも{blocks}個あります。",
   "The web catalogue, grouped by category.": "カテゴリ別にグループ化された Web カタログ。",
   "The website can be ahead of npm": "ウェブサイトがnpmより先行することがあります",
-  "The website is available in ten languages. It uses your saved choice first, then your browser language, then English. You can switch at any time from the header, and only the active dictionary downloads.": "このウェブサイトは10言語で利用できます。まず保存された選択、次にブラウザの言語、次に英語を使用します。ヘッダーからいつでも切り替えることができ、ダウンロードされるのは有効な辞書だけです。",
+  "The website is available in eleven languages. It uses your saved choice first, then your browser language, then English. You can switch at any time from the header, and only the active dictionary downloads.": "このウェブサイトは11言語で利用できます。まず保存された選択、次にブラウザの言語、次に英語を使用します。ヘッダーからいつでも切り替えることができ、ダウンロードされるのは有効な辞書だけです。",
   "The wrapper's style.": "ラッパーのスタイル。",
   "Theme": "テーマ",
   "Theme preference with an explicit light / dark / system choice.": "明示的なライト / ダーク / システムの選択を持つテーマ設定。",

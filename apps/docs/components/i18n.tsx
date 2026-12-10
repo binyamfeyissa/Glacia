@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Website internationalisation — 10 languages, static-export friendly.
+ * Website internationalisation — 11 languages, static-export friendly.
  *
  * Dictionaries live in apps/docs/locales/<code>.ts and are keyed by the
  * English source string (gettext style), so any site text can be translated
@@ -12,8 +12,9 @@
  * Detection order on load:
  *   1. the visitor's saved choice (localStorage "glacia-lang")
  *   2. the browser's languages (navigator.languages) mapped to one of the
- *      10 supported languages — a visitor in China gets Chinese, Brazil
- *      gets Portuguese, Indonesia gets Indonesian, and so on
+ *      11 supported languages — a visitor in China gets Chinese, Brazil
+ *      gets Portuguese, Indonesia gets Indonesian, Russia gets Russian,
+ *      and so on
  *   3. English for everyone else
  *
  * Components should use t() for their own strings. As a safety net for
@@ -46,6 +47,7 @@ export const LANGUAGES = [
   { code: "fr", name: "Français" },
   { code: "id", name: "Bahasa Indonesia" },
   { code: "ko", name: "한국어" },
+  { code: "ru", name: "Русский" },
 ] as const;
 
 export type LanguageCode = (typeof LANGUAGES)[number]["code"];
@@ -62,9 +64,10 @@ const LOADERS: Record<Exclude<LanguageCode, "en">, () => Promise<Record<string, 
   fr: () => import("../locales/fr").then((m) => m.fr),
   id: () => import("../locales/id").then((m) => m.id),
   ko: () => import("../locales/ko").then((m) => m.ko),
+  ru: () => import("../locales/ru").then((m) => m.ru),
 };
 
-/** Map any BCP-47 browser language to one of the 10 supported languages. */
+/** Map any BCP-47 browser language to one of the 11 supported languages. */
 export function mapBrowserLanguage(tag: string): LanguageCode | null {
   const t = tag.toLowerCase();
   if (t.startsWith("zh")) return "zh-CN";
@@ -76,6 +79,7 @@ export function mapBrowserLanguage(tag: string): LanguageCode | null {
   if (t.startsWith("fr")) return "fr";
   if (t.startsWith("id") || t.startsWith("in")) return "id";
   if (t.startsWith("ko")) return "ko";
+  if (t.startsWith("ru")) return "ru";
   if (t.startsWith("en")) return "en";
   return null;
 }
@@ -189,7 +193,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
           "^" +
             key
               .replace(/[.*+?^$()|[\]\\]/g, "\\$&")
-              .replace(/\\\{(\w+)\\\}/g, (_, name) => {
+              .replace(/\{(\w+)\}/g, (_, name) => {
                 vars.push(name);
                 return "(.+?)";
               }) +

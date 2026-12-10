@@ -29,7 +29,8 @@
   🇩🇪 <a href="README.de.md">Deutsch</a> ·
   🇫🇷 <a href="README.fr.md">Français</a> ·
   🇮🇩 <a href="README.id.md">Bahasa Indonesia</a> ·
-  🇰🇷 <a href="README.ko.md">한국어</a>
+  🇰🇷 <a href="README.ko.md">한국어</a> ·
+  🇷🇺 <a href="README.ru.md">Русский</a>
 </p>
 
 ---
@@ -135,7 +136,7 @@ Alles ist mit Live-Demos auf **[glacia.binyamfeyissa.dev](https://glacia.binyamf
 - [Vorlagen](https://glacia.binyamfeyissa.dev/templates) — 47 vollständige Apps, gebaut aus Glacia-Teilen
 - [Erste Schritte](https://glacia.binyamfeyissa.dev/platform/web/getting-started)
 
-Die Website ist auf English, 简体中文, Español, Português (Brasil), हिन्दी, 日本語, Deutsch, Français, Bahasa Indonesia und 한국어 verfügbar — sie wählt Ihre Sprache automatisch, und Sie können sie jederzeit über die Kopfzeile wechseln.
+Die Website ist auf English, 简体中文, Español, Português (Brasil), हिन्दी, 日本語, Deutsch, Français, Bahasa Indonesia, 한국어 und Русский verfügbar — sie wählt Ihre Sprache automatisch, und Sie können sie jederzeit über die Kopfzeile wechseln.
 
 ## Entwicklung
 

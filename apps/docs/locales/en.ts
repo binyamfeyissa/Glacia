@@ -2245,7 +2245,7 @@ export const en: Record<string, string> = {
   "The web catalogue has {web} components in seven categories. React Native has {native} components in five categories. There are also {blocks} ready-made blocks.": "The web catalogue has {web} components in seven categories. React Native has {native} components in five categories. There are also {blocks} ready-made blocks.",
   "The web catalogue, grouped by category.": "The web catalogue, grouped by category.",
   "The website can be ahead of npm": "The website can be ahead of npm",
-  "The website is available in ten languages. It uses your saved choice first, then your browser language, then English. You can switch at any time from the header, and only the active dictionary downloads.": "The website is available in ten languages. It uses your saved choice first, then your browser language, then English. You can switch at any time from the header, and only the active dictionary downloads.",
+  "The website is available in eleven languages. It uses your saved choice first, then your browser language, then English. You can switch at any time from the header, and only the active dictionary downloads.": "The website is available in eleven languages. It uses your saved choice first, then your browser language, then English. You can switch at any time from the header, and only the active dictionary downloads.",
   "The wrapper's style.": "The wrapper's style.",
   "Theme": "Theme",
   "Theme preference with an explicit light / dark / system choice.": "Theme preference with an explicit light / dark / system choice.",

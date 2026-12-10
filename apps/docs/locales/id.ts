@@ -2244,7 +2244,7 @@ export const id: Record<string, string> = {
   "The web catalogue has {web} components in seven categories. React Native has {native} components in five categories. There are also {blocks} ready-made blocks.": "Katalog web memiliki {web} komponen dalam tujuh kategori. React Native memiliki {native} komponen dalam lima kategori. Ada juga {blocks} blok siap pakai.",
   "The web catalogue, grouped by category.": "Katalog web, dikelompokkan berdasarkan kategori.",
   "The website can be ahead of npm": "Situs web dapat mendahului npm",
-  "The website is available in ten languages. It uses your saved choice first, then your browser language, then English. You can switch at any time from the header, and only the active dictionary downloads.": "Situs web ini tersedia dalam sepuluh bahasa. Situs ini menggunakan pilihan tersimpan Anda terlebih dahulu, lalu bahasa peramban Anda, lalu bahasa Inggris. Anda dapat beralih kapan saja dari header, dan hanya kamus aktif yang diunduh.",
+  "The website is available in eleven languages. It uses your saved choice first, then your browser language, then English. You can switch at any time from the header, and only the active dictionary downloads.": "Situs web ini tersedia dalam sebelas bahasa. Situs ini menggunakan pilihan tersimpan Anda terlebih dahulu, lalu bahasa peramban Anda, lalu bahasa Inggris. Anda dapat beralih kapan saja dari header, dan hanya kamus aktif yang diunduh.",
   "The wrapper's style.": "Gaya wrapper.",
   "Theme": "Tema",
   "Theme preference with an explicit light / dark / system choice.": "Preferensi tema dengan pilihan eksplisit terang / gelap / sistem.",

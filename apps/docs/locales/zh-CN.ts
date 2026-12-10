@@ -2244,7 +2244,7 @@ export const zhCN: Record<string, string> = {
   "The web catalogue has {web} components in seven categories. React Native has {native} components in five categories. There are also {blocks} ready-made blocks.": "Web 目录包含七个类别中的 {web} 个组件。React Native 包含五个类别中的 {native} 个组件。此外还有 {blocks} 个现成的区块。",
   "The web catalogue, grouped by category.": "Web 目录，按类别分组。",
   "The website can be ahead of npm": "网站可能领先于 npm",
-  "The website is available in ten languages. It uses your saved choice first, then your browser language, then English. You can switch at any time from the header, and only the active dictionary downloads.": "本网站提供十种语言。它首先使用你保存的选择，其次使用浏览器语言，最后使用英语。你可以随时从页眉切换，且只会下载当前使用的词典。",
+  "The website is available in eleven languages. It uses your saved choice first, then your browser language, then English. You can switch at any time from the header, and only the active dictionary downloads.": "本网站提供十一种语言。它首先使用你保存的选择，其次使用浏览器语言，最后使用英语。你可以随时从页眉切换，且只会下载当前使用的词典。",
   "The wrapper's style.": "包装器的样式。",
   "Theme": "主题",
   "Theme preference with an explicit light / dark / system choice.": "带有明确浅色 / 深色 / 系统选项的主题偏好。",

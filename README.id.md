@@ -29,7 +29,8 @@
   🇩🇪 <a href="README.de.md">Deutsch</a> ·
   🇫🇷 <a href="README.fr.md">Français</a> ·
   🇮🇩 <a href="README.id.md">Bahasa Indonesia</a> ·
-  🇰🇷 <a href="README.ko.md">한국어</a>
+  🇰🇷 <a href="README.ko.md">한국어</a> ·
+  🇷🇺 <a href="README.ru.md">Русский</a>
 </p>
 
 ---
@@ -135,7 +136,7 @@ Semuanya didokumentasikan dengan demo langsung di **[glacia.binyamfeyissa.dev](h
 - [Templat](https://glacia.binyamfeyissa.dev/templates) — 47 aplikasi lengkap yang dibangun dari komponen Glacia
 - [Memulai](https://glacia.binyamfeyissa.dev/platform/web/getting-started)
 
-Situs web tersedia dalam English, 简体中文, Español, Português (Brasil), हिन्दी, 日本語, Deutsch, Français, Bahasa Indonesia, dan 한국어 — situs memilih bahasa Anda secara otomatis, dan Anda dapat menggantinya kapan saja dari header.
+Situs web tersedia dalam English, 简体中文, Español, Português (Brasil), हिन्दी, 日本語, Deutsch, Français, Bahasa Indonesia, 한국어, dan Русский — situs memilih bahasa Anda secara otomatis, dan Anda dapat menggantinya kapan saja dari header.
 
 ## Pengembangan
 

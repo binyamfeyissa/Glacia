@@ -2244,7 +2244,7 @@ export const ptBR: Record<string, string> = {
   "The web catalogue has {web} components in seven categories. React Native has {native} components in five categories. There are also {blocks} ready-made blocks.": "O catálogo web tem {web} componentes em sete categorias. O React Native tem {native} componentes em cinco categorias. Também há {blocks} blocos prontos para usar.",
   "The web catalogue, grouped by category.": "O catálogo web, agrupado por categoria.",
   "The website can be ahead of npm": "O site pode estar à frente do npm",
-  "The website is available in ten languages. It uses your saved choice first, then your browser language, then English. You can switch at any time from the header, and only the active dictionary downloads.": "O site está disponível em dez idiomas. Ele usa primeiro a sua escolha salva, depois o idioma do seu navegador e, por fim, o inglês. Você pode trocar a qualquer momento pelo cabeçalho, e apenas o dicionário ativo é baixado.",
+  "The website is available in eleven languages. It uses your saved choice first, then your browser language, then English. You can switch at any time from the header, and only the active dictionary downloads.": "O site está disponível em onze idiomas. Ele usa primeiro a sua escolha salva, depois o idioma do seu navegador e, por fim, o inglês. Você pode trocar a qualquer momento pelo cabeçalho, e apenas o dicionário ativo é baixado.",
   "The wrapper's style.": "O estilo do wrapper.",
   "Theme": "Tema",
   "Theme preference with an explicit light / dark / system choice.": "Preferência de tema com escolha explícita claro / escuro / sistema.",

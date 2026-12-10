@@ -3111,6 +3111,8 @@ html {
   font-weight: 600;
   letter-spacing: -0.045em;
   line-height: 1;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 .block-desc {

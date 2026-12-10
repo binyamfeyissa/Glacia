@@ -2244,7 +2244,7 @@ export const es: Record<string, string> = {
   "The web catalogue has {web} components in seven categories. React Native has {native} components in five categories. There are also {blocks} ready-made blocks.": "El catálogo web tiene {web} componentes en siete categorías. React Native tiene {native} componentes en cinco categorías. También hay {blocks} bloques listos para usar.",
   "The web catalogue, grouped by category.": "El catálogo web, agrupado por categoría.",
   "The website can be ahead of npm": "El sitio web puede ir por delante de npm",
-  "The website is available in ten languages. It uses your saved choice first, then your browser language, then English. You can switch at any time from the header, and only the active dictionary downloads.": "El sitio web está disponible en diez idiomas. Usa primero tu elección guardada, luego el idioma de tu navegador y después el inglés. Puedes cambiar en cualquier momento desde el encabezado, y solo se descarga el diccionario activo.",
+  "The website is available in eleven languages. It uses your saved choice first, then your browser language, then English. You can switch at any time from the header, and only the active dictionary downloads.": "El sitio web está disponible en once idiomas. Usa primero tu elección guardada, luego el idioma de tu navegador y después el inglés. Puedes cambiar en cualquier momento desde el encabezado, y solo se descarga el diccionario activo.",
   "The wrapper's style.": "El estilo del contenedor.",
   "Theme": "Tema",
   "Theme preference with an explicit light / dark / system choice.": "Preferencia de tema con elección explícita claro / oscuro / sistema.",

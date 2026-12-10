@@ -90,7 +90,7 @@ export default function BuildReportPage() {
         <div className="report-table-wrap"><table className="report-table status-platform-table"><thead><tr><th><T source="Platform" /></th><th><T source="Rendering" /></th><th><T source="Status" /></th></tr></thead><tbody>{PLATFORMS.map((row) => <tr key={row.platform}><td className="cell-name"><T source={row.platform} /></td><td><T source={row.rendering} /></td><td><T source={row.status} /></td></tr>)}</tbody></table></div>
       </section>
       <section className="report-card">
-        <div className="report-card-head"><div><h2><T source="Languages" /></h2><p><T source="The website is available in ten languages. It uses your saved choice first, then your browser language, then English. You can switch at any time from the header, and only the active dictionary downloads." /></p></div></div>
+        <div className="report-card-head"><div><h2><T source="Languages" /></h2><p><T source="The website is available in eleven languages. It uses your saved choice first, then your browser language, then English. You can switch at any time from the header, and only the active dictionary downloads." /></p></div></div>
         <div className="status-language-list">{LANGUAGES.map((language) => <span className="quiet-meta" key={language}>{language}</span>)}</div>
       </section>
       <section className="report-card">
