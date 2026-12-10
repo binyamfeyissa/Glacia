@@ -2,7 +2,6 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "../lib/seo";
 import { COMPONENTS_DATA } from "../data/components-data";
 import { NATIVE_COMPONENTS } from "../data/platform-components";
-import { BLOCKS } from "../data/blocks-data";
 import { GUIDES } from "../data/guides-data";
 
 // The site is exported statically, so this route must not be treated as
@@ -24,7 +23,6 @@ const PLATFORM_SECTIONS = [
   "getting-started",
   "components",
   "charts",
-  "blocks",
   "hooks",
   "theming",
   "styling",
@@ -70,11 +68,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   for (const component of NATIVE_COMPONENTS) {
     pages.push(entry(`/platform/mobile/components/${component.slug}`, 0.8, "monthly"));
-  }
-
-  // Blocks are web-only: they are assembled from web components.
-  for (const block of BLOCKS) {
-    pages.push(entry(`/blocks/${block.slug}`, 0.6, "monthly"));
   }
 
   for (const guide of GUIDES) {

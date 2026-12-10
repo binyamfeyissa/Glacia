@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { CopyBlock } from "./copy-block";
 import { PlatformPage } from "./platform-page";
 import { COMPONENTS_DATA } from "../data/components-data";
-import { BLOCKS } from "../data/blocks-data";
 import { NATIVE_COMPONENTS, webComponentCount } from "../data/platform-components";
 import { PLATFORMS, PLATFORM_ORDER, isPlatform, platformHref, type Platform } from "../data/platforms";
 import { pageMetadata } from "../lib/seo";
@@ -67,7 +66,7 @@ export function sectionPage(slug: string) {
         ))}
 
         {/* The components section is a catalogue, so it renders the real list
-            for this platform instead of prose. Charts and blocks are catalogues
+            for this platform instead of prose. Charts are a catalogue
             too: a section that names its contents but never lists them leaves
             the reader with no way in. */}
         {slug === "components" && <PlatformComponentIndex platform={platform} />}
@@ -81,17 +80,6 @@ export function sectionPage(slug: string) {
             <CategoryIndex platform={platform} category="Charts" />
           </section>
         )}
-        {slug === "blocks" && (
-          <section className="docs-section">
-            <div className="docs-section-head">
-              <div>
-                <h2 className="docs-section-title">Every block</h2>
-              </div>
-            </div>
-            <BlockIndex />
-          </section>
-        )}
-
         {copy.faq && (
           <section className="docs-section">
             <div className="docs-section-head">
@@ -132,20 +120,6 @@ export function CategoryIndex({ platform, category }: { platform: Platform; cate
         >
           <span className="doc-index-title">{entry.name}</span>
           <span className="doc-index-desc">{entry.description}</span>
-        </a>
-      ))}
-    </div>
-  );
-}
-
-/** Every block, linking to its own page. Blocks have no per-platform split. */
-export function BlockIndex() {
-  return (
-    <div className="doc-index-grid">
-      {BLOCKS.map((block) => (
-        <a key={block.slug} href={`/blocks/${block.slug}`} className="doc-index-card">
-          <span className="doc-index-title">{block.title}</span>
-          <span className="doc-index-desc">{block.description}</span>
         </a>
       ))}
     </div>

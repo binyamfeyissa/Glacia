@@ -3,7 +3,6 @@ import Link from "next/link";
 import { COMPONENTS_DATA } from "../../data/components-data";
 import { NATIVE_COMPONENTS } from "../../data/platform-components";
 import { TEMPLATES } from "../../data/templates";
-import { BLOCKS } from "../../data/blocks-data";
 import { T } from "../../components/i18n";
 import { ArrowUpRightIcon, ShieldIcon } from "../../components/icons";
 
@@ -71,7 +70,7 @@ export default function BuildReportPage() {
         </div>
       </section>
       <section className="report-card">
-        <div className="report-card-head"><div><h2><T source="Component catalogue" /></h2><p><T source="The web catalogue has {web} components in seven categories. React Native has {native} components in five categories. There are also {blocks} ready-made blocks." vars={{ web: COMPONENTS_DATA.length, native: NATIVE_COMPONENTS.length, blocks: BLOCKS.length }} /></p></div><Link className="status-link" href="/platform/web/components"><T source="Browse components" /><ArrowUpRightIcon width={13} height={13} /></Link></div>
+        <div className="report-card-head"><div><h2><T source="Component catalogue" /></h2><p><T source="The web catalogue has {web} components in seven categories. React Native has {native} components in five categories." vars={{ web: COMPONENTS_DATA.length, native: NATIVE_COMPONENTS.length }} /></p></div><Link className="status-link" href="/platform/web/components"><T source="Browse components" /><ArrowUpRightIcon width={13} height={13} /></Link></div>
         <div className="status-catalogue-grid">
           <div className="report-note"><h3><T source="Web" /></h3><ul className="status-count-list">{WEB_CATEGORIES.map((category) => <li key={category}><span><T source={category} /></span><strong>{countByCategory(COMPONENTS_DATA, category)}</strong></li>)}</ul></div>
           <div className="report-note"><h3><T source="React Native" /></h3><ul className="status-count-list">{NATIVE_CATEGORIES.map((category) => <li key={category}><span><T source={category} /></span><strong>{countByCategory(NATIVE_COMPONENTS, category)}</strong></li>)}</ul><Link className="status-link" href="/platform/mobile/components"><T source="Browse React Native components" /><ArrowUpRightIcon width={13} height={13} /></Link></div>

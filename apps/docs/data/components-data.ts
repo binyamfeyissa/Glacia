@@ -345,7 +345,7 @@ export default function SliderDemo() {
     codeSnippet: `import { SearchField } from "glacia";
 
 export default function SearchFieldDemo() {
-  return <SearchField placeholder="Search components, tokens, blocks..." />;
+  return <SearchField placeholder="Search components, tokens..." />;
 }`,
   },
   {

@@ -103,20 +103,6 @@ export const SECTION_COPY: Copy = {
       description: "The web catalogue, grouped by category.",
     },
 
-    blocks: {
-      title: "Blocks",
-      kicker: "Web · glacia",
-      description: "Composed page sections assembled from Glacia components.",
-      body: [
-        "Blocks are larger than components: a finished section you can drop into a page and then restyle. They are built entirely from the same components and tokens documented here, so anything you learn about a component applies inside a block.",
-      ],
-      notes: [
-        {
-          title: "Blocks are starting points",
-          text: "A block gives you structure and behaviour, not a locked design. Every block accepts its content as props or children so you can replace the data without editing internals.",
-        },
-      ],
-    },
 
     charts: {
       title: "Charts",
@@ -319,20 +305,6 @@ export const SECTION_COPY: Copy = {
       description: "The React Native catalogue, grouped by category.",
     },
 
-    blocks: {
-      title: "Blocks",
-      kicker: "Mobile · glacia-native",
-      description: "Composed app sections assembled from Glacia Native components.",
-      body: [
-        "Blocks are larger than components: a finished section you can drop into a screen. They are built from the same components documented here.",
-      ],
-      notes: [
-        {
-          title: "In progress",
-          text: "Native blocks are being built alongside the web blocks. Until a block exists in glacia-native it is not listed, rather than documented as if it shipped.",
-        },
-      ],
-    },
 
     charts: {
       title: "Charts",

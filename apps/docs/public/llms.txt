@@ -104,17 +104,5 @@ All-in-one bundle: https://glacia.dev/r/all.json
 69. Trace: https://glacia.dev/components/trace
 70. Direction: https://glacia.dev/components/direction
 
-## Shipped Blocks
-- Login Page: https://glacia.dev/blocks/login
-- Admin Dashboard: https://glacia.dev/blocks/dashboard
-- Settings Block: https://glacia.dev/blocks/settings
-- Profile Block: https://glacia.dev/blocks/profile
-- Signup Block: https://glacia.dev/blocks/signup
-- Calendar Page Block: https://glacia.dev/blocks/calendar-page
-- Pricing Block: https://glacia.dev/blocks/pricing
-- Landing Page Block: https://glacia.dev/blocks/landing
-- Forgot Password Block: https://glacia.dev/blocks/forgot-password
-- Error Page Block: https://glacia.dev/blocks/error-page
-
 ## Build Report
 - https://glacia.dev/build-report

@@ -15,12 +15,12 @@ export interface SearchHit {
   /** Where this hit belongs: a platform edition, or the shared site. */
   scope: string;
   href: string;
-  kind: "component" | "guide" | "block";
+  kind: "component" | "guide";
 }
 
 // One index over everything the docs contain, so a search can cross platforms
 // and sections instead of only matching the current page's components.
-export function buildSearchIndex(blocks: { slug: string; title: string; description: string }[]): SearchHit[] {
+export function buildSearchIndex(): SearchHit[] {
   const hits: SearchHit[] = [];
 
   for (const platform of PLATFORM_ORDER) {
@@ -54,17 +54,6 @@ export function buildSearchIndex(blocks: { slug: string; title: string; descript
         kind: "component",
       });
     }
-  }
-
-  for (const block of blocks) {
-    hits.push({
-      key: `site:block:${block.slug}`,
-      title: block.title,
-      description: block.description,
-      scope: "Blocks",
-      href: `/blocks/${block.slug}`,
-      kind: "block",
-    });
   }
 
   return hits;
@@ -106,7 +95,7 @@ export function SearchResults({ hits }: { hits: SearchHit[] }) {
       {hits.map((hit) => (
         <Link key={hit.key} href={hit.href} className="search-result">
           <span className="search-result-mark">
-            {hit.kind === "guide" ? "§" : hit.kind === "block" ? "▤" : hit.title.slice(0, 1)}
+            {hit.kind === "guide" ? "§" : hit.title.slice(0, 1)}
           </span>
           <span className="search-result-copy">
             <span className="search-result-name">{hit.title}</span>

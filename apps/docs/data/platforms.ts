@@ -62,7 +62,6 @@ const SHARED_SECTIONS = new Set([
   "getting-started",
   "installation",
   "components",
-  "blocks",
   "charts",
   "hooks",
   "theming",
@@ -97,7 +96,6 @@ export const counterpartPath = (pathname: string, to: Platform): string => {
   }
 
   if (pathname === "/components") return `${home}/components`;
-  if (pathname === "/blocks" || pathname.startsWith("/blocks/")) return `${home}/blocks`;
 
   return home;
 };

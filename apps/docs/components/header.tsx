@@ -11,7 +11,6 @@ import {
   SearchField,
   NavigationTabs,
 } from "glacia";
-import { BLOCKS } from "../data/blocks-data";
 import { COMPONENTS_DATA } from "../data/components-data";
 import { platformFromPathname, type Platform } from "../data/platforms";
 import { ThemeToggle } from "./theme-toggle";
@@ -23,7 +22,6 @@ import {
   MenuIcon,
   SearchIcon,
   GridIcon,
-  LayersIcon,
   CodeIcon,
   HomeIcon,
   TemplateIcon,
@@ -44,13 +42,6 @@ const NAV = [
     icon: <GridIcon width={14} height={14} />,
   },
   {
-    id: "blocks",
-    href: "/blocks/dashboard",
-    label: "Blocks",
-    match: "/blocks",
-    icon: <LayersIcon width={14} height={14} />,
-  },
-  {
     id: "templates",
     href: "/templates",
     label: "Templates",
@@ -68,11 +59,11 @@ const NAV = [
 
 // The nav is the library's own NavigationTabs, so the site's primary
 // navigation is the same component developers install.
-// The bottom tab bar drops Blocks and Build Report (both pages stay live and
-// reachable from the mobile menu and search) and ends with a GitHub Star
+// The bottom tab bar drops Build Report (it stays reachable from the
+// mobile menu and search) and ends with a GitHub Star
 // button instead; the other three keep their order.
 const toNavigationItems = (t: (s: string) => string) => [
-  ...NAV.filter((item) => item.id !== "blocks" && item.id !== "build-report").map((item) => ({
+  ...NAV.filter((item) => item.id !== "build-report").map((item) => ({
     value: item.id,
     label: t(item.label),
     icon: item.icon,
@@ -123,10 +114,10 @@ export function Header() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  // The index covers both platform editions plus the shared blocks, so a
+  // The index covers both platform editions, so a
   // search from either manual can reach everything.
   const searchIndex = useMemo(
-    () => buildSearchIndex(BLOCKS.map((b) => ({ slug: b.slug, title: b.title, description: b.description }))),
+    () => buildSearchIndex(),
     [],
   );
   const activePlatform: Platform = platformFromPathname(pathname) ?? "web";
@@ -299,7 +290,7 @@ export function Header() {
           </div>
 
           <div className="search-dialog-foot">
-            <span>{COMPONENTS_DATA.length} components · {BLOCKS.length} blocks</span>
+            <span>{COMPONENTS_DATA.length} components</span>
             <span>
               <kbd>esc</kbd> to close
             </span>
