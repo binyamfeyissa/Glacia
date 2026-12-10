@@ -8879,3 +8879,107 @@ html { scroll-padding-bottom: 196px; }
   .site-footer { padding-bottom: 64px; }
   html { scroll-padding-bottom: 24px; }
 }
+
+/* ==========================================================================
+   Mobile footer + star prompt faults (owner iPhone screenshot, 2026-12-10)
+   Causes: an old [data-theme="light"] .footer-card rule outranked the
+   seamless redesign (boxed outline + own background in light mode), a
+   leftover 150px body padding left a dead band under the footer on every
+   width, and the star prompt still floated 104px up for a mobile tab bar
+   that no longer exists there.
+   ========================================================================== */
+
+/* No dead band under the footer. The only bottom space is the star
+   prompt's own clearance while it is visible (set from star-prompt.tsx),
+   so the footer can scroll clear of the fixed card. */
+body { padding-bottom: var(--star-prompt-clearance, 0px); }
+
+/* Footer seamless with the page in both themes: no card, no outline. */
+.footer-card,
+[data-theme="light"] .footer-card {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.site-footer,
+[data-theme="light"] .site-footer {
+  margin-top: 96px;
+  /* Bottom padding is the desktop pill-nav clearance, nothing more. */
+  padding: 64px 24px 104px;
+  background: transparent;
+}
+
+/* Legal block: copyright + links on one clean wrapping row, disclaimer
+   as its own quiet paragraph. No separator dots to orphan on wrap. */
+.footer-legal,
+[data-theme="light"] .footer-legal {
+  display: block;
+  margin-top: 44px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  color: var(--text-3);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+.footer-legal-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 22px;
+}
+.footer-legal-row a { color: var(--text-2); text-decoration: none; }
+.footer-legal-row a:hover { color: var(--text); }
+.footer-disclaimer {
+  max-width: 640px;
+  margin: 10px 0 0;
+  color: var(--text-3);
+}
+
+/* Star prompt anchored to the bottom corner at a sensible size. */
+.star-prompt {
+  right: 20px;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  width: min(340px, calc(100vw - 32px));
+}
+.star-prompt-text { font-size: 14px; line-height: 1.55; }
+.star-prompt-actions { flex-wrap: wrap; }
+
+@media (max-width: 860px) {
+  /* Mobile has no bottom pill nav: normal footer padding, page ends
+     with the footer. */
+  .site-footer,
+  [data-theme="light"] .site-footer {
+    margin-top: 64px;
+    padding: 48px 20px 40px;
+  }
+  .footer-top { gap: 36px; }
+  .footer-legal { margin-top: 36px; }
+  /* Three link columns in a 2-col grid left a dead empty cell; the last
+     column spans the row and its links flow side by side. */
+  .footer-columns { gap: 28px 24px; }
+  .footer-column:last-child {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 22px;
+  }
+  .footer-column:last-child h3 { flex-basis: 100%; }
+  /* Bottom sheet card above the safe area, not floating mid-page. */
+  .star-prompt {
+    right: 16px;
+    left: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    max-width: 420px;
+    margin-inline: auto;
+  }
+}
+
+/* "Adjust glass" is desktop-only (owner request 2026-12-10): the mobile
+   header keeps search, language, theme and menu. */
+@media (max-width: 860px) {
+  .optics-trigger { display: none; }
+}

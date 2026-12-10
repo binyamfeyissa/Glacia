@@ -25,6 +25,7 @@ const isTemplateDetail = (path: string | null) =>
 export function StarPrompt() {
   const pathname = usePathname();
   const [visible, setVisible] = useState(false);
+  const promptRef = useRef<HTMLDivElement>(null);
   const shownRef = useRef(false);
   const initialPathRef = useRef<string | null>(null);
 
@@ -88,6 +89,26 @@ export function StarPrompt() {
     }
   }, [pathname]);
 
+  // While the prompt is up, reserve exactly its height below the page so
+  // the footer can scroll fully clear of it; the space goes away with it.
+  useEffect(() => {
+    const el = promptRef.current;
+    if (!visible || !el) return;
+    const apply = () => {
+      document.documentElement.style.setProperty(
+        "--star-prompt-clearance",
+        `${el.offsetHeight + 32}px`,
+      );
+    };
+    apply();
+    const observer = new ResizeObserver(apply);
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      document.documentElement.style.removeProperty("--star-prompt-clearance");
+    };
+  }, [visible]);
+
   if (!visible) return null;
 
   const remember = (value: "dismissed" | "starred") => {
@@ -110,7 +131,7 @@ export function StarPrompt() {
   };
 
   return (
-    <div className="star-prompt" role="dialog" aria-label="Star Glacia on GitHub">
+    <div ref={promptRef} className="star-prompt" role="dialog" aria-label="Star Glacia on GitHub">
       <Card className="star-prompt-card" data-rim-refraction="">
         <p className="star-prompt-text">
           I built Glacia alone, night after night, because I wanted it to exist.

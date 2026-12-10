@@ -130,30 +130,18 @@ export function Footer() {
         </div>
 
         <div className="footer-legal">
-          <span>© 2026 Glacia Contributors</span>
-          {LEGAL_LINKS.map((link) => (
-            <span className="footer-legal-item" key={link.label}>
-              <span className="footer-legal-sep" aria-hidden="true">
-                ·
-              </span>
-              <Link href={link.href}>{link.label}</Link>
-            </span>
-          ))}
-          <span className="footer-legal-item">
-            <span className="footer-legal-sep" aria-hidden="true">
-              ·
-            </span>
-            <span>
-              Not affiliated with Apple Inc. Liquid Glass is Apple&apos;s design material for iOS 26;
-              Glacia is an independent open-source implementation.
-            </span>
-          </span>
-        </div>
-
-        {/* Oversized wordmark, the large-type footer signature: gradient
-            glass type with a slow sheen, fading out at its base. */}
-        <div className="footer-wordmark" aria-hidden="true">
-          Glacia
+          <div className="footer-legal-row">
+            <span>© 2026 Glacia Contributors</span>
+            {LEGAL_LINKS.map((link) => (
+              <Link href={link.href} key={link.label}>
+                {link.label}
+              </Link>
+            ))}
+          </div>
+          <p className="footer-disclaimer">
+            Not affiliated with Apple Inc. Liquid Glass is Apple&apos;s design material for iOS 26;
+            Glacia is an independent open-source implementation.
+          </p>
         </div>
       </div>
     </footer>
