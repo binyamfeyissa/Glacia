@@ -48,14 +48,14 @@ A maioria das bibliotecas de "glassmorphism" é apenas um `backdrop-filter: blur
 - **Refração óptica de verdade.** O conteúdo que rola sob uma superfície de vidro se curva e se distorce visivelmente ao longo de suas bordas arredondadas, como aconteceria através de vidro de verdade — com luz especular nas bordas e dispersão cromática sutil.
 - **Uma linguagem de design, todas as plataformas.** Os mesmos componentes, geometria e tokens no React (web) e no React Native (iOS e Android).
 - **Sem ficar preso ao iPhone mais recente.** No iOS 26+, Glacia usa o vidro nativo real da Apple. Em versões anteriores do iOS, renderiza a refração a partir de uma captura das views atrás da superfície. No Android 13+, usa refração com shaders AGSL; abaixo disso, degrada graciosamente para desfoque e tonalidade.
-- **Tudo incluído.** 117 componentes web, 48 componentes React Native, tokens de design e 47 templates prontos, construídos inteiramente com componentes Glacia.
+- **Tudo incluído.** 105 componentes web, 47 componentes React Native, tokens de design e 47 templates prontos, construídos inteiramente com componentes Glacia.
 
 ## O que há dentro
 
 | Pacote | O que é |
 | :--- | :--- |
-| [`glacia`](https://www.npmjs.com/package/glacia) | 117 componentes Liquid Glass para React na web |
-| [`glacia-native`](https://www.npmjs.com/package/glacia-native) | 48 componentes Liquid Glass para React Native e Expo |
+| [`glacia`](https://www.npmjs.com/package/glacia) | 105 componentes Liquid Glass para React na web |
+| [`glacia-native`](https://www.npmjs.com/package/glacia-native) | 47 componentes Liquid Glass para React Native e Expo |
 | [`glacia-tokens`](https://www.npmjs.com/package/glacia-tokens) | Tokens de design compartilhados: desfoque, refração, raios, molas, cores |
 
 Além de [47 templates](https://glacia.binyamfeyissa.dev/templates) — dashboards, lojas, banco, chat, fitness, viagem e mais, para web e mobile. Três são gratuitos; os demais custam $8 cada.
@@ -131,8 +131,8 @@ Cada nível mantém o mesmo layout, tipografia e contraste — sem saltos, sem t
 
 Tudo está documentado com demos ao vivo em **[glacia.binyamfeyissa.dev](https://glacia.binyamfeyissa.dev)**:
 
-- [Componentes web](https://glacia.binyamfeyissa.dev/platform/web/components) — todos os 117, com prévias ao vivo e código
-- [Componentes React Native](https://glacia.binyamfeyissa.dev/platform/mobile/components) — todos os 48, gravados em um celular real
+- [Componentes web](https://glacia.binyamfeyissa.dev/platform/web/components) — todos os 105, com prévias ao vivo e código
+- [Componentes React Native](https://glacia.binyamfeyissa.dev/platform/mobile/components) — todos os 47, gravados em um celular real
 - [Templates](https://glacia.binyamfeyissa.dev/templates) — 47 apps completos construídos com peças Glacia
 - [Primeiros passos](https://glacia.binyamfeyissa.dev/platform/web/getting-started)
 

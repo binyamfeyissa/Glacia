@@ -46,7 +46,6 @@ export { Select, type SelectOption, type SelectProps } from "./Select";
 export { Dialog, DialogTrigger, type DialogProps, type DialogTriggerProps } from "./Dialog";
 export { AlertDialog, type AlertDialogProps } from "./AlertDialog";
 export { Alert, type AlertProps, type AlertTone } from "./Alert";
-export { ActionSheet, type ActionSheetProps, type ActionSheetOption } from "./ActionSheet";
 export { Collapsible, type CollapsibleProps } from "./Collapsible";
 export { ContextMenu, type ContextMenuProps, type ContextMenuItem } from "./ContextMenu";
 export { DropdownMenu, type DropdownMenuProps, type DropdownMenuItem } from "./DropdownMenu";

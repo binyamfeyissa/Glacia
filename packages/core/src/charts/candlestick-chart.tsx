@@ -59,7 +59,7 @@ export function CandlestickChart({
   const domain = niceDomain(low, high, 4);
   const y = linearScale(domain, [plot.bottom, plot.y], { nice: false });
   const bands = bandScale(candles.length, [plot.x, plot.right], 0.42);
-  const bodyWidth = Math.max(2, Math.min(14, bands.width));
+  const bodyWidth = Math.max(2, Math.min(30, bands.width));
 
   const yTicks = ticks(domain, 4).map((v) => ({
     value: y(v),

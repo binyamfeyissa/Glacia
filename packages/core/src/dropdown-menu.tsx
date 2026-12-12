@@ -6,6 +6,7 @@ import {
 } from "react";
 import { DropdownMenu as RadixDropdownMenu } from "radix-ui";
 import { cx } from "./internal/cx";
+import { popperViewportStyle, usePopperZoomRef } from "./popover";
 
 export const DropdownMenu = RadixDropdownMenu.Root;
 export const DropdownMenuTrigger = RadixDropdownMenu.Trigger;
@@ -16,21 +17,27 @@ export const DropdownMenuRadioGroup = RadixDropdownMenu.RadioGroup;
 export const DropdownMenuContent = forwardRef<
   ElementRef<typeof RadixDropdownMenu.Content>,
   ComponentPropsWithoutRef<typeof RadixDropdownMenu.Content>
->(function DropdownMenuContent(
-  { className, sideOffset = 6, ...props },
-  ref,
-) {
-  return (
-    <RadixDropdownMenu.Portal>
-      <RadixDropdownMenu.Content
-        ref={ref}
-        sideOffset={sideOffset}
-        className={cx("gl-glass gl-dropdown-content", className)}
-        {...props}
-      />
-    </RadixDropdownMenu.Portal>
-  );
-});
+>(
+  function DropdownMenuContent(
+    { className, align = "start", sideOffset = 6, collisionPadding = 8, style, ...props },
+    ref,
+  ) {
+    const zoomRef = usePopperZoomRef(ref);
+    return (
+      <RadixDropdownMenu.Portal>
+        <RadixDropdownMenu.Content
+          ref={zoomRef}
+          align={align}
+          sideOffset={sideOffset}
+          collisionPadding={collisionPadding}
+          style={{ ...popperViewportStyle, ...style }}
+          className={cx("gl-glass gl-dropdown-content", className)}
+          {...props}
+        />
+      </RadixDropdownMenu.Portal>
+    );
+  },
+);
 
 export const DropdownMenuItem = forwardRef<
   ElementRef<typeof RadixDropdownMenu.Item>,

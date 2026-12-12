@@ -98,8 +98,20 @@ export {
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
+  SidebarInset,
+  SidebarBrand,
+  SidebarGroup,
+  SidebarGroupLabel,
+  SidebarSeparator,
+  SidebarMenuBadge,
+  SidebarUser,
   useSidebar,
   type SidebarMenuButtonProps,
+  type SidebarProviderProps,
+  type SidebarProps,
+  type SidebarBrandProps,
+  type SidebarGroupProps,
+  type SidebarUserProps,
 } from "./sidebar";
 export { ScrollArea, ScrollBar } from "./scroll-area";
 
@@ -360,12 +372,6 @@ export {
   type MessageStatusProps,
 } from "./message";
 export {
-  MessageScroller,
-  MessageDateDivider,
-  type MessageScrollerProps,
-  type MessageDateDividerProps,
-} from "./message-scroller";
-export {
   Bubble,
   BubbleGroup,
   type BubbleProps,
@@ -381,24 +387,14 @@ export {
   type QuestionnaireStepProps,
   type QuestionnaireOptionProps,
 } from "./questionnaire";
-export {
-  DirectionProvider,
-  Direction,
-  useDirection,
-  type DirectionProviderProps,
-  type DirectionProps,
-  type DirectionType,
-} from "./direction";
 
 // 9b. Wave 4 — Figma-aligned iOS/ipadOS components
-export { ActionSheet, type ActionSheetItem, type ActionSheetProps } from "./action-sheet";
 export { ColorPicker, type ColorPickerProps } from "./color-picker";
 export { List, ListItem, type ListProps, type ListItemProps } from "./list";
 export { PopupButton, type PopupButtonProps } from "./popup-button";
 export { Stepper, type StepperProps } from "./stepper";
 export { TimePicker, type TimePickerProps } from "./time-picker";
 export { Toolbar, type ToolbarItem, type ToolbarProps } from "./toolbar";
-export { Widget, type WidgetProps } from "./widget";
 export {
   PageControl,
   PageDots,
@@ -421,12 +417,6 @@ export { SearchTrigger, type SearchTriggerProps } from "./search-trigger";
 export { FolderTree, type FolderTreeProps, type FolderTreeItemData } from "./folder-tree";
 export { FileTile, type FileTileProps } from "./file-tile";
 export { Dropzone, type DropzoneProps } from "./dropzone";
-export {
-  StorageMeter,
-  type StorageMeterProps,
-  type StorageMeterSegment,
-  type StorageMeterTint,
-} from "./storage-meter";
 export {
   Kanban,
   type KanbanProps,
@@ -454,8 +444,6 @@ export {
   type UptimeSegment,
   type UptimeStatus,
 } from "./uptime-strip";
-export { CoinTile, type CoinTileProps } from "./coin-tile";
-export { SlotCell, type SlotCellProps } from "./slot-cell";
 export { LessonListRow, type LessonListRowProps } from "./lesson-list-row";
 export { DateBlock, type DateBlockProps } from "./date-block";
 export {
@@ -464,13 +452,6 @@ export {
   type TimelineItem,
   type TimelineItemState,
 } from "./timeline";
-export {
-  OrgChart,
-  type OrgChartProps,
-  OrgChartNode,
-  type OrgChartNodeProps,
-  type OrgChartNodeData,
-} from "./org-chart";
 export { SuccessState, type SuccessStateProps } from "./success-state";
 export { TicketEntry, type TicketEntryProps, type TicketStatus } from "./ticket-entry";
 

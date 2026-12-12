@@ -91,12 +91,18 @@ function Radial({
             // Inset both edges by half the gap, measured as an angle so the
             // separation is the same at the rim however many slices there are.
             const inset = effectiveGap > 0 ? Math.min(share * TAU * 0.25, effectiveGap / outer) : 0;
+            // A solid pie (no hole, no gap) must read as one disc: extend
+            // each slice a hair past its end angle so anti-aliasing cannot
+            // leave a backdrop hairline between neighbours. The next slice
+            // paints over the extension, so boundaries do not move. Rings
+            // (hole > 0) and gapped charts are untouched.
+            const seam = hole === 0 && effectiveGap === 0 && data.length > 1 && share > 0 ? 0.002 : 0;
             const selected = hover === i;
 
             return (
               <path
                 key={`${slice.label}-${i}`}
-                d={arcPath(outer, outer, outer, hole, start + inset, end - inset)}
+                d={arcPath(outer, outer, outer, hole, start + inset, end - inset + seam)}
                 fill={slice.color ?? seriesColor(i, palette)}
                 opacity={hover === null || selected ? 1 : 0.45}
                 // The highlighted slice lifts very slightly out of the disc.
@@ -158,12 +164,14 @@ function Radial({
 
 export interface PieChartProps extends Omit<RadialProps, "thickness"> {}
 
-/** Proportional slices with no hole. */
-export function PieChart(props: PieChartProps) {
+/** Proportional slices with no hole: one solid disc, slices meeting edge to edge. */
+export function PieChart({ gap = 0, ...props }: PieChartProps) {
   // No thickness prop at all: Radial reads an absent thickness as a full
   // pie. Passing 0 here used to invert the maths — hole = outer − 0 = the
   // full radius — and every slice collapsed to an invisible sliver.
-  return <Radial {...props} />;
+  // Gap defaults to 0 (unlike the ring) so slices meet with no separation;
+  // an explicit `gap` prop is still honoured.
+  return <Radial {...props} gap={gap} />;
 }
 
 export interface RingChartProps extends RadialProps {}

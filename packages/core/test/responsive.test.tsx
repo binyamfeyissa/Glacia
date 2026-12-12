@@ -53,19 +53,6 @@ describe("Responsive behaviour", () => {
     });
   });
 
-  describe("panelside", () => {
-    it("is a capped sidebar on a wide screen", () => {
-      expect(rule(".gl-panelside")).toContain("max-width: 220px");
-    });
-
-    it("stacks and scrolls sideways on a phone", () => {
-      expect(inMedia("(max-width: 720px)", ".gl-panelside")).toBe(true);
-      const block = css.slice(css.indexOf("@media (max-width: 720px)"));
-      expect(block).toContain("flex-direction: row");
-      expect(block).toContain("border-bottom");
-    });
-  });
-
   describe("message", () => {
     it("does not leave a phone's bubbles at 82% of a narrow screen", () => {
       expect(inMedia("(max-width: 560px)", ".gl-message")).toBe(true);

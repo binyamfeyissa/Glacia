@@ -22,11 +22,20 @@ export interface CalendarProps {
   withTime?: boolean;
   /** Minutes between time options. A quarter of an hour by default. */
   minuteStep?: number;
-  /** Earliest year offered in the year list. Ten years back by default. */
+  /**
+   * Earliest year offered in the year list. Unbounded by default: the year
+   * grid pages a full grid at a time in either direction.
+   */
   fromYear?: number;
-  /** Latest year offered in the year list. Ten years on by default. */
+  /** Latest year offered in the year list. Unbounded by default. */
   toYear?: number;
 }
+
+/**
+ * Years shown in one page of the year grid: the displayed year with ten
+ * either side, as before. The arrows shift the grid by this whole span.
+ */
+const YEAR_PAGE = 21;
 
 const WEEKDAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
 const MONTHS = [
@@ -54,6 +63,10 @@ export const Calendar: ForwardRefExoticComponent<
     const today = new Date();
     const timeId = useId();
     const [picking, setPicking] = useState<"month" | "year" | null>(null);
+    // First year of the page currently shown in the year grid. It is its own
+    // state, separate from the displayed month: paging years must not move
+    // the calendar (or the selection) until a year is actually picked.
+    const [yearPageStart, setYearPageStart] = useState<number | null>(null);
     const panelRef = useRef<HTMLDivElement>(null);
 
     // A picker closes on an outside press or Escape, as any popover should.
@@ -84,20 +97,58 @@ export const Calendar: ForwardRefExoticComponent<
     const daysInMonth = new Date(year, month + 1, 0).getDate();
     const prevMonthDays = new Date(year, month, 0).getDate();
 
-    // The year list spans a usable window around the selection rather than a
-    // fixed range that would make an old date unreachable.
-    const anchorYear = selected?.getFullYear() ?? today.getFullYear();
-    const firstYear = fromYear ?? anchorYear - 10;
-    const lastYear = toYear ?? anchorYear + 10;
+    // The year grid shows one page of YEAR_PAGE years. The page containing
+    // the displayed year opens first; the header arrows then page the grid
+    // by its full span, without limit in either direction, unless the caller
+    // bounded it with fromYear/toYear. (Before, the grid was a fixed
+    // anchorYear +/- 10 window and the arrows still changed the month, so
+    // years outside 2016-2035 were unreachable.)
+    const clampYearPage = (start: number) => {
+      let next = start;
+      if (fromYear !== undefined) next = Math.max(next, fromYear);
+      if (toYear !== undefined) next = Math.min(next, toYear - YEAR_PAGE + 1);
+      if (fromYear !== undefined) next = Math.max(next, fromYear);
+      return next;
+    };
+    const pageStart = clampYearPage(yearPageStart ?? year - 10);
     const years: number[] = [];
-    for (let y = firstYear; y <= lastYear; y++) years.push(y);
+    for (let y = pageStart; y < pageStart + YEAR_PAGE; y++) {
+      if (fromYear !== undefined && y < fromYear) continue;
+      if (toYear !== undefined && y > toYear) continue;
+      years.push(y);
+    }
+    const canPageYearsBack = fromYear === undefined || pageStart > fromYear;
+    const canPageYearsForward =
+      toYear === undefined || pageStart + YEAR_PAGE - 1 < toYear;
 
-    const prevMonth = () => {
-      setCurrentMonth(new Date(year, month - 1, 1));
+    const openPicker = (mode: "month" | "year") => {
+      if (picking === mode) {
+        setPicking(null);
+        return;
+      }
+      // Re-centre the year page on the displayed year every time it opens,
+      // so it never reopens stranded decades away from the calendar.
+      if (mode === "year") setYearPageStart(year - 10);
+      setPicking(mode);
     };
 
-    const nextMonth = () => {
-      setCurrentMonth(new Date(year, month + 1, 1));
+    // The arrows act on what is open: in year mode they page the year grid
+    // by its span; otherwise (month picker or plain calendar) they step the
+    // month, as they always have.
+    const stepBack = () => {
+      if (picking === "year") {
+        if (canPageYearsBack) setYearPageStart(pageStart - YEAR_PAGE);
+      } else {
+        setCurrentMonth(new Date(year, month - 1, 1));
+      }
+    };
+
+    const stepForward = () => {
+      if (picking === "year") {
+        if (canPageYearsForward) setYearPageStart(pageStart + YEAR_PAGE);
+      } else {
+        setCurrentMonth(new Date(year, month + 1, 1));
+      }
     };
 
     const isSameDay = (d1?: Date, d2?: Date) => {
@@ -152,8 +203,11 @@ export const Calendar: ForwardRefExoticComponent<
           <button
             type="button"
             className="gl-calendar-nav-btn"
-            onClick={prevMonth}
-            aria-label="Previous month"
+            onClick={stepBack}
+            disabled={picking === "year" && !canPageYearsBack}
+            aria-label={
+              picking === "year" ? `Previous ${YEAR_PAGE} years` : "Previous month"
+            }
           >
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
               <path d="M8.5 3.5L5 7L8.5 10.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
@@ -165,7 +219,7 @@ export const Calendar: ForwardRefExoticComponent<
             <button
               type="button"
               className="gl-calendar-title-btn"
-              onClick={() => setPicking("month")}
+              onClick={() => openPicker("month")}
               aria-label="Choose month"
               aria-expanded={picking === "month"}
             >
@@ -174,7 +228,7 @@ export const Calendar: ForwardRefExoticComponent<
             <button
               type="button"
               className="gl-calendar-title-btn gl-calendar-year-btn"
-              onClick={() => setPicking("year")}
+              onClick={() => openPicker("year")}
               aria-label="Choose year"
               aria-expanded={picking === "year"}
             >
@@ -184,8 +238,11 @@ export const Calendar: ForwardRefExoticComponent<
           <button
             type="button"
             className="gl-calendar-nav-btn"
-            onClick={nextMonth}
-            aria-label="Next month"
+            onClick={stepForward}
+            disabled={picking === "year" && !canPageYearsForward}
+            aria-label={
+              picking === "year" ? `Next ${YEAR_PAGE} years` : "Next month"
+            }
           >
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
               <path d="M5.5 3.5L9 7L5.5 10.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>

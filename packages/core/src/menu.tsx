@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type CSSProperties, type JSX, type ReactNo
 import { Button } from "./button";
 import { cx } from "./internal/cx";
 import { createSpring, type Spring } from "./internal/spring";
+import { effectiveZoom } from "./popover";
 
 export interface MenuItem {
   label: ReactNode;
@@ -74,12 +75,23 @@ export function Menu({ items, "aria-label": label, icon = ellipsis, align = "end
     // viewport it would run off the page and near the right edge it would be
     // clipped. Both are measured here, once, when it opens.
     const place = () => {
-      const rect = trigger.getBoundingClientRect();
+      // getBoundingClientRect/innerWidth are zoomed viewport pixels while
+      // offsetWidth and the --gl-menu-shift length are local pixels inside
+      // the (possibly zoomed) page. Convert the rect into local pixels so
+      // the flip/shift math compares like with like under CSS zoom.
+      const zoom = effectiveZoom(card) || 1;
+      const measured = trigger.getBoundingClientRect();
+      const rect = {
+        top: measured.top / zoom,
+        bottom: measured.bottom / zoom,
+        left: measured.left / zoom,
+        right: measured.right / zoom,
+      };
       const menuWidth = card.offsetWidth;
       const menuHeight = card.offsetHeight;
       const margin = 8;
-      const viewportHeight = window.innerHeight;
-      const viewportWidth = window.innerWidth;
+      const viewportHeight = window.innerHeight / zoom;
+      const viewportWidth = window.innerWidth / zoom;
 
       // Flip upward when there is more room above than below and the menu does
       // not fit below. `data-flip` moves the card's anchored edge as well.
@@ -246,8 +258,11 @@ export function Menu({ items, "aria-label": label, icon = ellipsis, align = "end
       }
       if (event.pointerId !== gesture.id) return;
       highlight(rowAt(event.clientX, event.clientY));
-      x.set(resistance(event.clientX - gesture.x), true);
-      y.set(resistance(event.clientY - gesture.y), true);
+      // Pointer deltas are viewport pixels; the card's translate is in
+      // local pixels, so divide out any CSS zoom.
+      const zoom = effectiveZoom(card) || 1;
+      x.set(resistance((event.clientX - gesture.x) / zoom), true);
+      y.set(resistance((event.clientY - gesture.y) / zoom), true);
     };
 
     const end = (event: PointerEvent) => {

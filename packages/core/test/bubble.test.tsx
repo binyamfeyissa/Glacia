@@ -28,12 +28,19 @@ describe("Bubble", () => {
     expect(container.querySelector(".gl-bubble")!.classList.contains("gl-bubble-gradient")).toBe(true);
   });
 
-  it("points the corner it is given, and drops the point when asked", () => {
+  it("keeps all four corners curved: the deprecated tail points no corner", () => {
+    // Bubbles are curved on every corner (one uniform border-radius on
+    // .gl-bubble-body), so `tail` is accepted for backward compatibility
+    // and ignored: no pointed-corner class, whatever it is given.
     const { container, rerender } = render(<Bubble tail="start">Tailed</Bubble>);
-    expect(container.querySelector(".gl-bubble")!.classList.contains("gl-bubble-tail-start")).toBe(true);
+    const startClasses = container.querySelector(".gl-bubble")!.className;
+    expect(startClasses).not.toContain("gl-bubble-tail-");
+
+    rerender(<Bubble tail="end">Tailed</Bubble>);
+    expect(container.querySelector(".gl-bubble")!.className).toBe(startClasses);
+
     rerender(<Bubble tail="none">Tailed</Bubble>);
-    const classes = container.querySelector(".gl-bubble")!.className;
-    expect(classes).not.toContain("gl-bubble-tail-");
+    expect(container.querySelector(".gl-bubble")!.className).toBe(startClasses);
   });
 
   it("shows a timestamp only when given one", () => {

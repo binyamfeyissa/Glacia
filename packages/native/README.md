@@ -210,7 +210,7 @@ git history.
 
 **Supporting components**
 
-`ActionSheet` · `Field`
+`Field`
 
 ---
 

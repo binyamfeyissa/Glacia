@@ -41,7 +41,7 @@ export { RadarChart, type RadarChartProps, type RadarSeries } from "./radar-char
 export { FunnelChart, type FunnelChartProps, type FunnelStage } from "./funnel-chart";
 export { WaterfallChart, type WaterfallChartProps, type WaterfallStep } from "./waterfall-chart";
 export { CandlestickChart, type CandlestickChartProps, type Candle } from "./candlestick-chart";
-export { BumpChart, HexChart, type BumpChartProps, type BumpSeries, type HexChartProps, type HexPoint } from "./bump-chart";
+export { BumpChart, type BumpChartProps, type BumpSeries } from "./bump-chart";
 export { PolarAreaChart, type PolarAreaChartProps, type PolarSegment } from "./polar-chart";
 export { LiveLineChart, type LiveLineChartProps } from "./live-line-chart";
 export { PlotChart, type PlotChartProps, type PlotMark } from "./plot-chart";

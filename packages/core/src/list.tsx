@@ -38,7 +38,17 @@ export const List: ForwardRefExoticComponent<ListProps & RefAttributes<HTMLDivEl
 });
 
 export interface ListItemProps extends Omit<HTMLAttributes<HTMLDivElement>, "onClick"> {
+  /**
+   * Leading icon. Pass an icon element (e.g. a Hugeicons icon at ~18px),
+   * not emoji or text glyphs.
+   */
   leading?: ReactNode;
+  /**
+   * Background tint for the leading icon's squircle badge (mirrors Item's
+   * `iconTint`). With a tint the icon sits white on a coloured squircle,
+   * as in iOS Settings; without one it renders bare in the current colour.
+   */
+  leadingTint?: string;
   trailing?: ReactNode;
   /** A second, muted line under the label, as in a Mail or Settings row. */
   subtitle?: ReactNode;
@@ -55,7 +65,7 @@ export const ListItem: ForwardRefExoticComponent<ListItemProps & RefAttributes<H
   HTMLDivElement,
   ListItemProps
 >(function ListItem(
-  { leading, trailing, subtitle, chevron, selected, disabled, onPress, className, children, ...props },
+  { leading, leadingTint, trailing, subtitle, chevron, selected, disabled, onPress, className, children, ...props },
   forwardedRef,
 ) {
   // Always a div: a row may or may not be interactive, and mixing the two
@@ -88,7 +98,19 @@ export const ListItem: ForwardRefExoticComponent<ListItemProps & RefAttributes<H
       )}
       {...props}
     >
-      {leading && <span className="gl-list-leading">{leading}</span>}
+      {leading && (
+        <span
+          className="gl-list-leading"
+          aria-hidden="true"
+          style={
+            leadingTint
+              ? { backgroundColor: leadingTint, borderRadius: 8, color: "#fff" }
+              : undefined
+          }
+        >
+          {leading}
+        </span>
+      )}
       <span className="gl-list-label">
         <span className="gl-list-title">{children}</span>
         {subtitle != null && <span className="gl-list-subtitle">{subtitle}</span>}

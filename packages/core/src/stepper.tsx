@@ -2,6 +2,7 @@ import {
   forwardRef,
   useImperativeHandle,
   useRef,
+  useState,
   type ButtonHTMLAttributes,
   type ForwardRefExoticComponent,
   type RefAttributes,
@@ -49,8 +50,17 @@ export const Stepper: ForwardRefExoticComponent<StepperProps & RefAttributes<HTM
   };
 
   return (
-    <div ref={ref} className={cx("gl-stepper", className)}>
-      <StepperButton onClick={stepDown} disabled={disabled || isMin} aria-label="Decrease">
+    // The glass is the capsule itself, not the two square buttons inside it:
+    // backdrop-filter is not clipped by an ancestor's overflow + radius in
+    // Chromium, so square glass buttons poked frosted corners out behind the
+    // pill ends. One glass container (its own radius clips its backdrop)
+    // plus a clip-path for the press-scale of the buttons inside.
+    <div
+      ref={ref}
+      className={cx("gl-glass gl-stepper", className)}
+      style={{ clipPath: "inset(0 round 999px)" }}
+    >
+      <StepperButton side="start" onClick={stepDown} disabled={disabled || isMin} aria-label="Decrease">
         <span className="gl-stepper-sign">−</span>
       </StepperButton>
       {showValue && (
@@ -63,22 +73,47 @@ export const Stepper: ForwardRefExoticComponent<StepperProps & RefAttributes<HTM
         </>
       )}
       {!showValue && <div className="gl-stepper-divider" aria-hidden />}
-      <StepperButton onClick={stepUp} disabled={disabled || isMax} aria-label="Increase">
+      <StepperButton side="end" onClick={stepUp} disabled={disabled || isMax} aria-label="Increase">
         <span className="gl-stepper-sign">+</span>
       </StepperButton>
     </div>
   );
 });
 
-/* A small square glass button for the stepper. */
+/* One half of the capsule: transparent over the container's glass, with the
+   pill radius on its outer end so its pressed tint follows the curve. The
+   tint is state, not :active, because the transparent background must be
+   inline to beat the stylesheet's glass fill on .gl-stepper-btn. */
 function StepperButton({
   children,
+  side,
   ...props
-}: ButtonHTMLAttributes<HTMLButtonElement>) {
+}: ButtonHTMLAttributes<HTMLButtonElement> & { side: "start" | "end" }) {
   const ref = useRef<HTMLButtonElement>(null);
   usePress(ref);
+  const [pressed, setPressed] = useState(false);
+  const release = () => setPressed(false);
   return (
-    <button ref={ref} type="button" className="gl-glass gl-stepper-btn" {...props}>
+    <button
+      ref={ref}
+      type="button"
+      className="gl-stepper-btn"
+      style={{
+        backgroundColor: pressed ? "var(--gl-glass-active)" : "transparent",
+        borderRadius: side === "start" ? "999px 0 0 999px" : "0 999px 999px 0",
+        boxShadow: "none",
+      }}
+      onPointerDown={() => setPressed(true)}
+      onPointerUp={release}
+      onPointerLeave={release}
+      onPointerCancel={release}
+      onKeyDown={(event) => {
+        if (event.key === " " || event.key === "Enter") setPressed(true);
+      }}
+      onKeyUp={release}
+      onBlur={release}
+      {...props}
+    >
       {children}
     </button>
   );

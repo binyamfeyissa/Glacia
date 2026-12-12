@@ -7,7 +7,6 @@ import {
   CandlestickChart,
   FunnelChart,
   HeatmapChart,
-  HexChart,
   LineChart,
   LiveLineChart,
   MirrorAreaChart,
@@ -134,16 +133,6 @@ const chartCases: Record<string, () => React.ReactNode> = {
           value: Math.round(20 + Math.sin(x * 1.3 + y) * 14 + x * 6),
         })),
       )}
-    />
-  ),
-  "hex-chart": () => (
-    <HexChart
-      radius={13}
-      points={Array.from({ length: 48 }, (_, i) => ({
-        q: i % 8,
-        r: Math.floor(i / 8),
-        value: Math.round(30 + Math.cos(i * 0.9) * 22),
-      }))}
     />
   ),
   "bump-chart": () => (

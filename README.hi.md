@@ -48,14 +48,14 @@
 - **सच्चा ऑप्टिकल अपवर्तन।** किसी ग्लास सतह के नीचे स्क्रॉल होती सामग्री उसके गोल किनारों के साथ स्पष्ट रूप से मुड़ती और विकृत होती है, ठीक वैसे ही जैसे असली काँच से होकर दिखती है — स्पेकुलर रिम लाइट और हल्के क्रोमैटिक डिस्पर्शन के साथ।
 - **एक डिज़ाइन भाषा, हर प्लेटफ़ॉर्म।** React (वेब) और React Native (iOS और Android) पर वही कंपोनेंट, वही ज्यामिति और वही टोकन।
 - **सबसे नए iPhone तक सीमित नहीं।** iOS 26+ पर Glacia Apple के असली नेटिव ग्लास का उपयोग करता है। पुराने iOS संस्करणों पर यह सतह के पीछे के व्यू के कैप्चर से अपवर्तन रेंडर करता है। Android 13+ पर यह AGSL शेडर अपवर्तन का उपयोग करता है; उससे नीचे यह सहजता से ब्लर और टिंट में बदल जाता है।
-- **सब कुछ शामिल है।** 117 वेब कंपोनेंट, 48 React Native कंपोनेंट, डिज़ाइन टोकन और पूरी तरह Glacia कंपोनेंट से बने 47 तैयार टेम्प्लेट।
+- **सब कुछ शामिल है।** 105 वेब कंपोनेंट, 47 React Native कंपोनेंट, डिज़ाइन टोकन और पूरी तरह Glacia कंपोनेंट से बने 47 तैयार टेम्प्लेट।
 
 ## इसमें क्या है
 
 | पैकेज | यह क्या है |
 | :--- | :--- |
-| [`glacia`](https://www.npmjs.com/package/glacia) | वेब पर React के लिए 117 Liquid Glass कंपोनेंट |
-| [`glacia-native`](https://www.npmjs.com/package/glacia-native) | React Native और Expo के लिए 48 Liquid Glass कंपोनेंट |
+| [`glacia`](https://www.npmjs.com/package/glacia) | वेब पर React के लिए 105 Liquid Glass कंपोनेंट |
+| [`glacia-native`](https://www.npmjs.com/package/glacia-native) | React Native और Expo के लिए 47 Liquid Glass कंपोनेंट |
 | [`glacia-tokens`](https://www.npmjs.com/package/glacia-tokens) | साझा डिज़ाइन टोकन: ब्लर, अपवर्तन, त्रिज्याएँ, स्प्रिंग, रंग |
 
 इसके अलावा [47 टेम्प्लेट](https://glacia.binyamfeyissa.dev/templates) — वेब और मोबाइल के लिए डैशबोर्ड, स्टोरफ़्रंट, बैंकिंग, चैट, फ़िटनेस, यात्रा और बहुत कुछ। तीन मुफ़्त हैं; बाकी प्रत्येक $8 के हैं।
@@ -131,8 +131,8 @@ export default function App() {
 
 सब कुछ **[glacia.binyamfeyissa.dev](https://glacia.binyamfeyissa.dev)** पर लाइव डेमो के साथ दस्तावेज़ित है:
 
-- [वेब कंपोनेंट](https://glacia.binyamfeyissa.dev/platform/web/components) — सभी 117, लाइव प्रीव्यू और कोड के साथ
-- [React Native कंपोनेंट](https://glacia.binyamfeyissa.dev/platform/mobile/components) — सभी 48, असली फ़ोन पर रिकॉर्ड किए गए
+- [वेब कंपोनेंट](https://glacia.binyamfeyissa.dev/platform/web/components) — सभी 105, लाइव प्रीव्यू और कोड के साथ
+- [React Native कंपोनेंट](https://glacia.binyamfeyissa.dev/platform/mobile/components) — सभी 47, असली फ़ोन पर रिकॉर्ड किए गए
 - [टेम्प्लेट](https://glacia.binyamfeyissa.dev/templates) — Glacia के हिस्सों से बने 47 पूर्ण ऐप
 - [शुरुआत करें](https://glacia.binyamfeyissa.dev/platform/web/getting-started)
 

@@ -1311,39 +1311,6 @@ import { Tooltip } from "glacia-native";
 </Tooltip>`,
   },
   {
-    slug: "action-sheet",
-    name: "ActionSheet",
-    description:
-      "A list of choices attached to the bottom of the screen — not one panel but a stack of separate glass pills — with a separate Cancel row so a mis-tap is always reversible.",
-    category: "Popups & Menus",
-    glass:
-      "Each row — the title block, every option and the Cancel row — is its own Glass overlay pill above a scrim: native UIGlassEffect on iOS 26+, Metal on iOS 16.4–25, AGSL on Android 13+, layered fallback elsewhere.",
-    props: [
-      { name: "open", type: "boolean", description: "Controlled open state. Omit it and the sheet keeps its own." },
-      { name: "onOpenChange", type: "(open: boolean) => void", description: "Fires when the open state changes." },
-      { name: "title", type: "string", description: "Heading in the top pill." },
-      { name: "message", type: "string", description: "Supporting text under the title." },
-      { name: "options", type: "ActionSheetOption[]", description: "The choices: each has a label, an optional onPress, and a destructive flag that tints the row red." },
-      { name: "cancelLabel", type: "string", default: '"Cancel"', description: "The cancel row's label." },
-      { name: "isDark", type: "boolean", description: "Dark-mode override." },
-      { name: "testID", type: "string", description: "Passed through to the sheet so it is testable." },
-    ],
-    codeSnippet: `import { useState } from "react";
-import { ActionSheet } from "glacia-native";
-
-const [open, setOpen] = useState(false);
-<ActionSheet
-  open={open}
-  onOpenChange={setOpen}
-  title="Photo"
-  options={[
-    { label: "Take photo", onPress: () => {} },
-    { label: "Choose from library", onPress: () => {} },
-    { label: "Delete", destructive: true, onPress: () => {} },
-  ]}
-/>`,
-  },
-  {
     slug: "field",
     name: "Field",
     description:

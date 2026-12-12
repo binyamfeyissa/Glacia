@@ -26,14 +26,14 @@ export const PACKAGES: Record<
     id: "glacia",
     name: "glacia",
     tag: "React & Next.js web",
-    summary: "All 117 liquid glass components for the web.",
+    summary: "All 105 liquid glass components for the web.",
     install: {
       npm: "npm install glacia",
       pnpm: "pnpm add glacia",
       yarn: "yarn add glacia",
       bun: "bun add glacia",
     },
-    includes: "117 components · ESM + CJS · TypeScript types · glacia/styles.css",
+    includes: "105 components · ESM + CJS · TypeScript types · glacia/styles.css",
     href: "https://www.npmjs.com/package/glacia",
   },
   "glacia-native": {
@@ -48,7 +48,7 @@ export const PACKAGES: Record<
       bun: "bun add glacia-native",
     },
     extra: "npx expo install @callstack/liquid-glass",
-    includes: "48 components · React Native ≥ 0.80 · Expo SDK 54+",
+    includes: "47 components · React Native ≥ 0.80 · Expo SDK 54+",
     href: "https://www.npmjs.com/package/glacia-native",
   },
   "glacia-tokens": {

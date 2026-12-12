@@ -30,8 +30,8 @@ export function SettingsBlock({ initialSection = "appearance", onSave, image }: 
     { id: "apple-id", label: "Apple ID", icon: "👤", badge: "Personal" },
     { id: "general", label: "General", icon: "⚙️" },
     { id: "appearance", label: "Appearance", icon: "🎨" },
-    { id: "notifications", label: "Notifications", icon: "🔔" },
-    { id: "sound", label: "Sound & Haptics", icon: "🔊" },
+    { id: "notifications", label: "Notifications", icon: "◔" },
+    { id: "sound", label: "Sound & Haptics", icon: "♪" },
     { id: "privacy", label: "Privacy & Security", icon: "🛡️" },
   ];
 

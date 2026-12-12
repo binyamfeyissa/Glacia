@@ -634,16 +634,6 @@
       ]
     },
     {
-      "name": "message-scroller",
-      "type": "registry:ui",
-      "dependencies": [
-        "glacia@^0.6.0"
-      ],
-      "registryDependencies": [
-        "/r/glass.json"
-      ]
-    },
-    {
       "name": "attachment",
       "type": "registry:ui",
       "dependencies": [
@@ -655,26 +645,6 @@
     },
     {
       "name": "questionnaire",
-      "type": "registry:ui",
-      "dependencies": [
-        "glacia@^0.6.0"
-      ],
-      "registryDependencies": [
-        "/r/glass.json"
-      ]
-    },
-    {
-      "name": "direction",
-      "type": "registry:ui",
-      "dependencies": [
-        "glacia@^0.6.0"
-      ],
-      "registryDependencies": [
-        "/r/glass.json"
-      ]
-    },
-    {
-      "name": "action-sheet",
       "type": "registry:ui",
       "dependencies": [
         "glacia@^0.6.0"
@@ -745,16 +715,6 @@
     },
     {
       "name": "toolbar",
-      "type": "registry:ui",
-      "dependencies": [
-        "glacia@^0.6.0"
-      ],
-      "registryDependencies": [
-        "/r/glass.json"
-      ]
-    },
-    {
-      "name": "widget",
       "type": "registry:ui",
       "dependencies": [
         "glacia@^0.6.0"
@@ -864,16 +824,6 @@
       ]
     },
     {
-      "name": "hex-chart",
-      "type": "registry:ui",
-      "dependencies": [
-        "glacia@^0.6.0"
-      ],
-      "registryDependencies": [
-        "/r/glass.json"
-      ]
-    },
-    {
       "name": "polar-area-chart",
       "type": "registry:ui",
       "dependencies": [
@@ -915,36 +865,6 @@
     },
     {
       "name": "plan",
-      "type": "registry:ui",
-      "dependencies": [
-        "glacia@^0.6.0"
-      ],
-      "registryDependencies": [
-        "/r/glass.json"
-      ]
-    },
-    {
-      "name": "response",
-      "type": "registry:ui",
-      "dependencies": [
-        "glacia@^0.6.0"
-      ],
-      "registryDependencies": [
-        "/r/glass.json"
-      ]
-    },
-    {
-      "name": "panelside",
-      "type": "registry:ui",
-      "dependencies": [
-        "glacia@^0.6.0"
-      ],
-      "registryDependencies": [
-        "/r/glass.json"
-      ]
-    },
-    {
-      "name": "ai-input",
       "type": "registry:ui",
       "dependencies": [
         "glacia@^0.6.0"
@@ -1074,16 +994,6 @@
       ]
     },
     {
-      "name": "storage-meter",
-      "type": "registry:ui",
-      "dependencies": [
-        "glacia@^0.6.0"
-      ],
-      "registryDependencies": [
-        "/r/glass.json"
-      ]
-    },
-    {
       "name": "kanban",
       "type": "registry:ui",
       "dependencies": [
@@ -1114,26 +1024,6 @@
       ]
     },
     {
-      "name": "coin-tile",
-      "type": "registry:ui",
-      "dependencies": [
-        "glacia@^0.6.0"
-      ],
-      "registryDependencies": [
-        "/r/glass.json"
-      ]
-    },
-    {
-      "name": "slot-cell",
-      "type": "registry:ui",
-      "dependencies": [
-        "glacia@^0.6.0"
-      ],
-      "registryDependencies": [
-        "/r/glass.json"
-      ]
-    },
-    {
       "name": "lesson-list-row",
       "type": "registry:ui",
       "dependencies": [
@@ -1155,16 +1045,6 @@
     },
     {
       "name": "timeline",
-      "type": "registry:ui",
-      "dependencies": [
-        "glacia@^0.6.0"
-      ],
-      "registryDependencies": [
-        "/r/glass.json"
-      ]
-    },
-    {
-      "name": "org-chart",
       "type": "registry:ui",
       "dependencies": [
         "glacia@^0.6.0"
@@ -1274,11 +1154,8 @@
         "/r/menubar.json",
         "/r/message.json",
         "/r/bubble.json",
-        "/r/message-scroller.json",
         "/r/attachment.json",
         "/r/questionnaire.json",
-        "/r/direction.json",
-        "/r/action-sheet.json",
         "/r/color-picker.json",
         "/r/list.json",
         "/r/page-control.json",
@@ -1286,7 +1163,6 @@
         "/r/stepper.json",
         "/r/time-picker.json",
         "/r/toolbar.json",
-        "/r/widget.json",
         "/r/line-chart.json",
         "/r/bar-chart.json",
         "/r/area-chart.json",
@@ -1297,15 +1173,11 @@
         "/r/radar-chart.json",
         "/r/waterfall-chart.json",
         "/r/candlestick-chart.json",
-        "/r/hex-chart.json",
         "/r/polar-area-chart.json",
         "/r/plot-chart.json",
         "/r/bump-chart.json",
         "/r/live-line-chart.json",
         "/r/plan.json",
-        "/r/response.json",
-        "/r/panelside.json",
-        "/r/ai-input.json",
         "/r/shimmer.json",
         "/r/boarding-pass.json",
         "/r/activity.json",
@@ -1318,16 +1190,12 @@
         "/r/folder-tree.json",
         "/r/file-tile.json",
         "/r/dropzone.json",
-        "/r/storage-meter.json",
         "/r/kanban.json",
         "/r/gantt.json",
         "/r/uptime-strip.json",
-        "/r/coin-tile.json",
-        "/r/slot-cell.json",
         "/r/lesson-list-row.json",
         "/r/date-block.json",
         "/r/timeline.json",
-        "/r/org-chart.json",
         "/r/success-state.json",
         "/r/ticket-entry.json"
       ],

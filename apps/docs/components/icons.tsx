@@ -27,6 +27,19 @@ import FavouriteIcon from "@hugeicons/core-free-icons/FavouriteIcon";
 import StarIconData from "@hugeicons/core-free-icons/StarIcon";
 import Upload01Icon from "@hugeicons/core-free-icons/Upload01Icon";
 import MoreVerticalIconData from "@hugeicons/core-free-icons/MoreVerticalIcon";
+import Wifi01Icon from "@hugeicons/core-free-icons/Wifi01Icon";
+import VolumeHighIcon from "@hugeicons/core-free-icons/VolumeHighIcon";
+import BluetoothIconData from "@hugeicons/core-free-icons/BluetoothIcon";
+import Notification01Icon from "@hugeicons/core-free-icons/Notification01Icon";
+import LockIconData from "@hugeicons/core-free-icons/LockIcon";
+import DashboardSquare01Icon from "@hugeicons/core-free-icons/DashboardSquare01Icon";
+import Mail01Icon from "@hugeicons/core-free-icons/Mail01Icon";
+import Folder01Icon from "@hugeicons/core-free-icons/Folder01Icon";
+import Settings01Icon from "@hugeicons/core-free-icons/Settings01Icon";
+import ChevronRightIconData from "@hugeicons/core-free-icons/ChevronRightIcon";
+import UndoIconData from "@hugeicons/core-free-icons/UndoIcon";
+import RedoIconData from "@hugeicons/core-free-icons/RedoIcon";
+import Share01Icon from "@hugeicons/core-free-icons/Share01Icon";
 
 /**
  * Site icons, all from Hugeicons free (Stroke Rounded) — the same set the
@@ -95,3 +108,15 @@ export const ShareIcon = makeIcon(Upload01Icon);
 
 /** Vertical three-dot "more" menu. */
 export const MoreIcon = makeIcon(MoreVerticalIconData);
+export const WifiIcon = makeIcon(Wifi01Icon);
+export const VolumeIcon = makeIcon(VolumeHighIcon);
+export const BluetoothIcon = makeIcon(BluetoothIconData);
+export const NotificationIcon = makeIcon(Notification01Icon);
+export const LockIcon = makeIcon(LockIconData);
+export const DashboardIcon = makeIcon(DashboardSquare01Icon);
+export const MailIcon = makeIcon(Mail01Icon);
+export const FolderIcon = makeIcon(Folder01Icon);
+export const SettingsIcon = makeIcon(Settings01Icon);
+export const ChevronRightIcon = makeIcon(ChevronRightIconData);
+export const UndoIcon = makeIcon(UndoIconData);
+export const RedoIcon = makeIcon(RedoIconData);

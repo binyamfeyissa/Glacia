@@ -107,8 +107,20 @@ export interface CommandInputProps
 }
 
 export const CommandInput = React.forwardRef<HTMLInputElement, CommandInputProps>(
-  ({ className = "", placeholder = "Type a command or search…", onValueChange, ...props }, ref) => {
+  (
+    {
+      className = "",
+      placeholder = "Type a command or search…",
+      onValueChange,
+      style,
+      onFocus,
+      onBlur,
+      ...props
+    },
+    ref,
+  ) => {
     const ctx = React.useContext(CommandContext);
+    const [focused, setFocused] = React.useState(false);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
       ctx.setSearch(e.target.value);
@@ -116,7 +128,20 @@ export const CommandInput = React.forwardRef<HTMLInputElement, CommandInputProps
     };
 
     return (
-      <div className="gl-command-input-wrapper">
+      <div
+        className="gl-command-input-wrapper"
+        style={{
+          // Focus shows on the wrapper as a soft inset underline and tint,
+          // never as a square outline around the bare input.
+          transition: "background-color 140ms ease, box-shadow 140ms ease",
+          backgroundColor: focused
+            ? "color-mix(in srgb, var(--gl-foreground) 4%, transparent)"
+            : undefined,
+          boxShadow: focused
+            ? "inset 0 -1px 0 color-mix(in srgb, var(--gl-foreground) 28%, transparent)"
+            : undefined,
+        }}
+      >
         <svg
           className="gl-command-search-icon"
           width="16"
@@ -139,6 +164,15 @@ export const CommandInput = React.forwardRef<HTMLInputElement, CommandInputProps
           onChange={handleChange}
           placeholder={placeholder}
           className={`gl-command-input ${className}`}
+          onFocus={(e) => {
+            setFocused(true);
+            onFocus?.(e);
+          }}
+          onBlur={(e) => {
+            setFocused(false);
+            onBlur?.(e);
+          }}
+          style={{ ...style, outline: "none" }}
           {...props}
         />
       </div>

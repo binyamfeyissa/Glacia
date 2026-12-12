@@ -9,12 +9,7 @@ import {
   usePrevious,
 } from "../src/hooks/utility";
 import { useSkeletonHandoff } from "../src/hooks/environment";
-import {
-  AIInput,
-  Plan,
-  Response,
-  Shimmer,
-} from "../src/ai/ai-primitives";
+import { Plan, Shimmer } from "../src/ai/ai-primitives";
 
 describe("useCopyToClipboard", () => {
   it("reports success and resets the flag", async () => {
@@ -150,45 +145,5 @@ describe("AI components", () => {
     );
     expect(container.querySelectorAll('.gl-plan-step[data-status="done"]').length).toBe(1);
     expect(screen.getByText("1/3")).toBeTruthy();
-  });
-
-  it("Response reveals only the streamed prefix and reports streaming", () => {
-    const { container } = render(<Response text="Hello world" revealed={5} />);
-    expect(container.querySelector(".gl-response-text")!.textContent).toBe("Hello");
-    expect(container.querySelector(".gl-response-caret")).toBeTruthy();
-  });
-
-  it("Response drops the caret when complete", () => {
-    const { container } = render(<Response text="Done" revealed={4} />);
-    expect(container.querySelector(".gl-response-caret")).toBeNull();
-  });
-
-  it("AIInput submits on Enter and blocks empty input", () => {
-    const submitted: string[] = [];
-    render(<AIInput onSubmit={(value) => submitted.push(value)} />);
-    const field = screen.getByPlaceholderText("Ask anything…");
-
-    fireEvent.keyDown(field, { key: "Enter" });
-    expect(submitted).toEqual([]);
-
-    fireEvent.change(field, { target: { value: "Summarise this" } });
-    fireEvent.keyDown(field, { key: "Enter" });
-    expect(submitted).toEqual(["Summarise this"]);
-  });
-
-  it("AIInput inserts a newline on Shift+Enter instead of submitting", () => {
-    const submitted: string[] = [];
-    render(<AIInput onSubmit={(value) => submitted.push(value)} />);
-    const field = screen.getByPlaceholderText("Ask anything…");
-    fireEvent.change(field, { target: { value: "line" } });
-    fireEvent.keyDown(field, { key: "Enter", shiftKey: true });
-    expect(submitted).toEqual([]);
-  });
-
-  it("AIInput refuses to submit while busy", () => {
-    const submitted: string[] = [];
-    render(<AIInput value="hello" busy onSubmit={(value) => submitted.push(value)} />);
-    fireEvent.keyDown(screen.getByPlaceholderText("Ask anything…"), { key: "Enter" });
-    expect(submitted).toEqual([]);
   });
 });

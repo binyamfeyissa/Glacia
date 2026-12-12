@@ -48,14 +48,14 @@
 - **진정한 광학 굴절.** 유리 표면 아래로 스크롤되는 콘텐츠가 실제 유리를 통과할 때처럼 둥근 테두리를 따라 눈에 띄게 휘어지고 왜곡됩니다 — 반사 테두리 빛과 은은한 색 분산과 함께요.
 - **하나의 디자인 언어, 모든 플랫폼.** React(웹)와 React Native(iOS 및 Android)에서 동일한 컴포넌트, 기하 구조, 토큰을 사용합니다.
 - **최신 iPhone에만 묶이지 않습니다.** iOS 26+에서는 Glacia가 Apple의 실제 네이티브 유리를 사용합니다. 이전 iOS 버전에서는 표면 뒤 뷰를 캡처한 것으로 굴절을 렌더링합니다. Android 13+에서는 AGSL 셰이더 굴절을 사용하며, 그 이하에서는 블러와 틴트로 자연스럽게 저하됩니다.
-- **필요한 모든 것이 포함되어 있습니다.** 웹 컴포넌트 117개, React Native 컴포넌트 48개, 디자인 토큰, 그리고 Glacia 컴포넌트만으로 만든 기성 템플릿 47개.
+- **필요한 모든 것이 포함되어 있습니다.** 웹 컴포넌트 105개, React Native 컴포넌트 47개, 디자인 토큰, 그리고 Glacia 컴포넌트만으로 만든 기성 템플릿 47개.
 
 ## 구성 요소
 
 | 패키지 | 설명 |
 | :--- | :--- |
-| [`glacia`](https://www.npmjs.com/package/glacia) | 웹용 React를 위한 Liquid Glass 컴포넌트 117개 |
-| [`glacia-native`](https://www.npmjs.com/package/glacia-native) | React Native와 Expo를 위한 Liquid Glass 컴포넌트 48개 |
+| [`glacia`](https://www.npmjs.com/package/glacia) | 웹용 React를 위한 Liquid Glass 컴포넌트 105개 |
+| [`glacia-native`](https://www.npmjs.com/package/glacia-native) | React Native와 Expo를 위한 Liquid Glass 컴포넌트 47개 |
 | [`glacia-tokens`](https://www.npmjs.com/package/glacia-tokens) | 공유 디자인 토큰: 블러, 굴절, 반경, 스프링, 색상 |
 
 여기에 [템플릿 47개](https://glacia.binyamfeyissa.dev/templates)가 더해집니다 — 대시보드, 스토어프론트, 뱅킹, 채팅, 피트니스, 여행 등 웹과 모바일용입니다. 3개는 무료이며, 나머지는 각각 $8입니다.
@@ -131,8 +131,8 @@ export default function App() {
 
 모든 내용은 **[glacia.binyamfeyissa.dev](https://glacia.binyamfeyissa.dev)**에서 라이브 데모와 함께 문서화되어 있습니다:
 
-- [웹 컴포넌트](https://glacia.binyamfeyissa.dev/platform/web/components) — 전체 117개, 라이브 미리보기와 코드 포함
-- [React Native 컴포넌트](https://glacia.binyamfeyissa.dev/platform/mobile/components) — 전체 48개, 실제 휴대폰에서 녹화
+- [웹 컴포넌트](https://glacia.binyamfeyissa.dev/platform/web/components) — 전체 105개, 라이브 미리보기와 코드 포함
+- [React Native 컴포넌트](https://glacia.binyamfeyissa.dev/platform/mobile/components) — 전체 47개, 실제 휴대폰에서 녹화
 - [템플릿](https://glacia.binyamfeyissa.dev/templates) — Glacia 조각으로 만든 완성형 앱 47개
 - [시작하기](https://glacia.binyamfeyissa.dev/platform/web/getting-started)
 

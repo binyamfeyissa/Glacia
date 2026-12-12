@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  AIInput,
-  Panelside,
-  Plan,
-  Response,
-  Shimmer,
-} from "glacia";
+import { Plan, Shimmer } from "glacia";
 
 // Each AI demo shows the component doing its actual job, with state it owns,
 // rather than a static mock that would hide whether it works.
@@ -28,38 +22,6 @@ const aiCases: Record<string, () => React.ReactNode> = {
         { id: "5", title: "Publish to npm", status: "failed", detail: "missing auth token" },
       ]}
     />
-  ),
-  response: () => (
-    <div style={{ width: "100%", maxWidth: 420 }}>
-      <Response
-        text="Liquid Glass works by refracting what sits behind a surface rather than blurring it. The displacement comes from a map, and the rim light is painted on top of the result."
-        revealed={94}
-      />
-    </div>
-  ),
-  panelside: () => (
-    <div style={{ width: 220 }}>
-      <Panelside
-        title="Workspace"
-        items={[
-          { id: "chat", label: "Conversations", count: 6 },
-          { id: "prompts", label: "Saved prompts", count: 3 },
-          { id: "tasks", label: "Running tasks" },
-        ]}
-        footer={<span style={{ fontSize: 11, opacity: 0.6 }}>Signed in as A. Rivera</span>}
-      />
-    </div>
-  ),
-  "ai-input": () => (
-    <div style={{ width: "100%", maxWidth: 420 }}>
-      <AIInput
-        hint="Glacia 1 · Enter to send, Shift+Enter for a new line"
-        onSubmit={(prompt) => {
-          // eslint-disable-next-line no-console
-          console.log("prompt:", prompt);
-        }}
-      />
-    </div>
   ),
 };
 

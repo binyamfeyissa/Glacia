@@ -99,7 +99,10 @@ export function ChartFrame({
           selectable and legible at any zoom, unlike SVG text in a scaled box. */}
       <div className="gl-chart-axis gl-chart-axis-y" aria-hidden>
         {yTicks.map((tick, i) => (
-          <span key={i} style={{ top: `${tick.value}px` }}>
+          /* Percent, not px: the SVG stretches to the container, so a label
+             at the same fraction of the frame always sits on its tick even
+             before the measured width catches up with a resize. */
+          <span key={i} style={{ top: `${(tick.value / height) * 100}%` }}>
             {tick.label ?? formatValue(tick.value, { compact: true })}
           </span>
         ))}
@@ -109,7 +112,7 @@ export function ChartFrame({
         {xLabels.map((label, i) => (
           /* Positioned inline: a data attribute alone would need a CSS rule
              that cannot compute a per-point left offset. */
-          <span key={i} style={{ left: label.x }}>
+          <span key={i} style={{ left: `${(label.x / width) * 100}%` }}>
             {label.label}
           </span>
         ))}

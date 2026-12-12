@@ -172,10 +172,13 @@ Carousel.displayName = "Carousel";
 export interface CarouselViewportProps extends React.HTMLAttributes<HTMLDivElement> {}
 
 export const CarouselViewport = React.forwardRef<HTMLDivElement, CarouselViewportProps>(
-  ({ className, children, ...props }, ref) => (
+  ({ className, style, children, ...props }, ref) => (
     <div
       ref={ref}
       className={cx("gl-glass gl-carousel-viewport", className)}
+      // overflow + radius does not clip a slide's backdrop-filter in
+      // Chromium; clip-path does, so no light square edge at the corners.
+      style={{ clipPath: "inset(0 round var(--gl-stack-radius))", ...style }}
       {...props}
     >
       {children}
@@ -187,7 +190,7 @@ CarouselViewport.displayName = "CarouselViewport";
 export interface CarouselContentProps extends React.HTMLAttributes<HTMLDivElement> {}
 
 export const CarouselContent = React.forwardRef<HTMLDivElement, CarouselContentProps>(
-  ({ className, children, ...props }, ref) => {
+  ({ className, style, children, ...props }, ref) => {
     const { containerRef, setTotalItems, setCurrentIndex, perView } = useCarousel();
 
     const count = React.Children.count(children);
@@ -232,6 +235,14 @@ export const CarouselContent = React.forwardRef<HTMLDivElement, CarouselContentP
         onScroll={handleScroll}
         tabIndex={0}
         className={cx("gl-carousel-content", className)}
+        // The track is often used without CarouselViewport; give it the
+        // slides' curve itself so a slide's glass corner is clipped to the
+        // curve instead of cut off square at the track edge.
+        style={{
+          borderRadius: "var(--gl-stack-radius)",
+          clipPath: "inset(0 round var(--gl-stack-radius))",
+          ...style,
+        }}
         {...props}
       >
         {children}
@@ -244,14 +255,20 @@ CarouselContent.displayName = "CarouselContent";
 export interface CarouselItemProps extends React.HTMLAttributes<HTMLDivElement> {}
 
 export const CarouselItem = React.forwardRef<HTMLDivElement, CarouselItemProps>(
-  ({ className, children, ...props }, ref) => {
+  ({ className, style, children, ...props }, ref) => {
     const { perView } = useCarousel();
     return (
       <div
         ref={ref}
         role="group"
         aria-roledescription="slide"
-        style={{ flexBasis: `calc((100% - (${perView} - 1) * var(--gl-carousel-gap, 16px)) / ${perView})` }}
+        style={{
+          ...style,
+          flexBasis: `calc((100% - (${perView} - 1) * var(--gl-carousel-gap, 16px)) / ${perView})`,
+          // Clip the slide's own glass (often a child card) to the item
+          // curve; overflow + radius alone leaves its backdrop square.
+          clipPath: "inset(0 round var(--gl-stack-radius))",
+        }}
         className={cx("gl-carousel-item", className)}
         {...props}
       >

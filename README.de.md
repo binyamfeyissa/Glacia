@@ -48,14 +48,14 @@ Die meisten „Glassmorphism“-Bibliotheken sind nur ein flaches `backdrop-filt
 - **Echte optische Brechung.** Inhalte, die unter einer Glasoberfläche scrollen, biegen und verzerren sich sichtbar entlang ihrer abgerundeten Kanten, so wie durch echtes Glas — mit spiegelnder Randbeleuchtung und subtiler chromatischer Dispersion.
 - **Eine Designsprache, jede Plattform.** Dieselben Komponenten, dieselbe Geometrie und dieselben Tokens in React (Web) und React Native (iOS und Android).
 - **Nicht an das neueste iPhone gebunden.** Auf iOS 26+ nutzt Glacia Apples echtes natives Glas. Auf früheren iOS-Versionen rendert es die Brechung aus einer Aufnahme der Ansichten hinter der Oberfläche. Auf Android 13+ nutzt es AGSL-Shader-Brechung; darunter geht es elegant zu Unschärfe und Tönung über.
-- **Alles inklusive.** 117 Web-Komponenten, 48 React-Native-Komponenten, Design-Tokens und 47 fertige Vorlagen, die vollständig aus Glacia-Komponenten gebaut sind.
+- **Alles inklusive.** 105 Web-Komponenten, 47 React-Native-Komponenten, Design-Tokens und 47 fertige Vorlagen, die vollständig aus Glacia-Komponenten gebaut sind.
 
 ## Was enthalten ist
 
 | Paket | Was es ist |
 | :--- | :--- |
-| [`glacia`](https://www.npmjs.com/package/glacia) | 117 Liquid-Glass-Komponenten für React im Web |
-| [`glacia-native`](https://www.npmjs.com/package/glacia-native) | 48 Liquid-Glass-Komponenten für React Native und Expo |
+| [`glacia`](https://www.npmjs.com/package/glacia) | 105 Liquid-Glass-Komponenten für React im Web |
+| [`glacia-native`](https://www.npmjs.com/package/glacia-native) | 47 Liquid-Glass-Komponenten für React Native und Expo |
 | [`glacia-tokens`](https://www.npmjs.com/package/glacia-tokens) | Gemeinsame Design-Tokens: Unschärfe, Brechung, Radien, Federn, Farben |
 
 Dazu [47 Vorlagen](https://glacia.binyamfeyissa.dev/templates) — Dashboards, Storefronts, Banking, Chat, Fitness, Reisen und mehr, für Web und Mobilgeräte. Drei sind kostenlos; die übrigen kosten jeweils $8.
@@ -131,8 +131,8 @@ Jede Stufe behält dasselbe Layout, dieselbe Typografie und denselben Kontrast �
 
 Alles ist mit Live-Demos auf **[glacia.binyamfeyissa.dev](https://glacia.binyamfeyissa.dev)** dokumentiert:
 
-- [Web-Komponenten](https://glacia.binyamfeyissa.dev/platform/web/components) — alle 117, mit Live-Vorschauen und Code
-- [React-Native-Komponenten](https://glacia.binyamfeyissa.dev/platform/mobile/components) — alle 48, auf einem echten Telefon aufgezeichnet
+- [Web-Komponenten](https://glacia.binyamfeyissa.dev/platform/web/components) — alle 105, mit Live-Vorschauen und Code
+- [React-Native-Komponenten](https://glacia.binyamfeyissa.dev/platform/mobile/components) — alle 47, auf einem echten Telefon aufgezeichnet
 - [Vorlagen](https://glacia.binyamfeyissa.dev/templates) — 47 vollständige Apps, gebaut aus Glacia-Teilen
 - [Erste Schritte](https://glacia.binyamfeyissa.dev/platform/web/getting-started)
 

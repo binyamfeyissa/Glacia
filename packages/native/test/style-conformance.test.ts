@@ -27,7 +27,6 @@ const NEW_COMPONENTS = [
   "Text.tsx",
   // Wave 1–2: the engine-dressed controls, one file per component.
   "Accordion.tsx",
-  "ActionSheet.tsx",
   "Alert.tsx",
   "AlertDialog.tsx",
   "Avatar.tsx",

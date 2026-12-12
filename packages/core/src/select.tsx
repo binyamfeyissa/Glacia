@@ -5,6 +5,7 @@ import {
 } from "react";
 import { Select as RadixSelect } from "radix-ui";
 import { cx } from "./internal/cx";
+import { popperViewportStyle, usePopperZoomRef } from "./popover";
 
 export const Select = RadixSelect.Root;
 export const SelectGroup = RadixSelect.Group;
@@ -39,25 +40,48 @@ export const SelectTrigger = forwardRef<
 export const SelectContent = forwardRef<
   ElementRef<typeof RadixSelect.Content>,
   ComponentPropsWithoutRef<typeof RadixSelect.Content>
->(function SelectContent(
-  { className, children, position = "popper", ...props },
-  ref,
-) {
-  return (
-    <RadixSelect.Portal>
-      <RadixSelect.Content
-        ref={ref}
-        position={position}
-        className={cx("gl-glass gl-select-content", className)}
-        {...props}
-      >
-        <RadixSelect.Viewport className="gl-select-viewport">
-          {children}
-        </RadixSelect.Viewport>
-      </RadixSelect.Content>
-    </RadixSelect.Portal>
-  );
-});
+>(
+  function SelectContent(
+    {
+      className,
+      children,
+      position = "popper",
+      align = "start",
+      sideOffset = 6,
+      collisionPadding = 8,
+      style,
+      ...props
+    },
+    ref,
+  ) {
+    const zoomRef = usePopperZoomRef(ref);
+    return (
+      <RadixSelect.Portal>
+        <RadixSelect.Content
+          ref={zoomRef}
+          position={position}
+          align={align}
+          sideOffset={sideOffset}
+          collisionPadding={collisionPadding}
+          style={{ ...popperViewportStyle, ...style }}
+          className={cx("gl-glass gl-select-content", className)}
+          {...props}
+        >
+          <RadixSelect.Viewport
+            className="gl-select-viewport"
+            style={{
+              maxHeight:
+                "calc(var(--radix-popper-available-height, 100vh) / var(--gl-popper-zoom, 1) - 12px)",
+              overflowY: "auto",
+            }}
+          >
+            {children}
+          </RadixSelect.Viewport>
+        </RadixSelect.Content>
+      </RadixSelect.Portal>
+    );
+  },
+);
 
 export const SelectItem = forwardRef<
   ElementRef<typeof RadixSelect.Item>,

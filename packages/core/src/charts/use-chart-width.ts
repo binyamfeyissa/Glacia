@@ -18,18 +18,27 @@ export function useChartWidth(initial = 480) {
     const element = ref.current;
     if (!element) return;
 
-    const measure = () => {
-      const next = element.getBoundingClientRect().width;
-      if (next > 0) setWidth(Math.round(next));
+    // Layout pixels, NOT getBoundingClientRect(): the rect is in visual
+    // pixels, inflated by any ancestor CSS `zoom` or transform scale (the
+    // docs site runs at zoom 1.1). Feeding visual px into the viewBox while
+    // axis labels are positioned in layout px compressed every mark toward
+    // the left of its label, worse the further right the category sat.
+    // offsetWidth / contentRect are layout px, matching style offsets.
+    const measure = (next?: number) => {
+      const width = next ?? element.offsetWidth;
+      if (width > 0) setWidth(Math.round(width));
     };
 
     measure();
 
     if (typeof ResizeObserver === "undefined") {
-      window.addEventListener("resize", measure);
-      return () => window.removeEventListener("resize", measure);
+      const onResize = () => measure();
+      window.addEventListener("resize", onResize);
+      return () => window.removeEventListener("resize", onResize);
     }
-    const observer = new ResizeObserver(measure);
+    const observer = new ResizeObserver((entries) => {
+      measure(entries[0]?.contentRect.width);
+    });
     observer.observe(element);
     return () => observer.disconnect();
   }, []);

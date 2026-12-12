@@ -24,11 +24,16 @@ export interface MessageBubbleProps extends React.HTMLAttributes<HTMLDivElement>
 }
 
 export const MessageBubble = React.forwardRef<HTMLDivElement, MessageBubbleProps>(
-  ({ variant = "glass", className = "", children, ...props }, ref) => {
+  ({ variant = "glass", className = "", style, children, ...props }, ref) => {
     return (
       <div
         ref={ref}
         className={`gl-message-bubble gl-message-bubble-${variant} ${className}`}
+        // All four corners curved on every variant: the uniform radius
+        // overrides the pointed bottom-corner rules keyed off the parent
+        // role (.gl-message-user/.gl-message-assistant) in styles.css.
+        // A caller-supplied style still wins.
+        style={{ borderRadius: 18, ...style }}
         {...props}
       >
         {children}

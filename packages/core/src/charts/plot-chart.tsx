@@ -87,6 +87,8 @@ export function PlotChart({
             height={height}
             role="img"
             aria-label={ariaLabel ?? `Plot with ${marks.length} marks`}
+            preserveAspectRatio="none"
+            style={{ display: "block" }}
           >
             {yTicks.map((tick, i) => (
               <line
@@ -101,8 +103,20 @@ export function PlotChart({
               />
             ))}
 
+            <line
+              x1={plot.x}
+              x2={plot.right}
+              y1={plot.bottom}
+              y2={plot.bottom}
+              stroke="var(--gl-chart-axis, currentColor)"
+              strokeOpacity={0.22}
+              strokeWidth={1}
+            />
+
             {marks.map((mark, i) => {
-              const cx = bands.center(cats.indexOf(mark.category));
+              const catIndex = cats.indexOf(mark.category);
+              if (catIndex < 0) return null;
+              const cx = bands.center(catIndex);
               const cy = y(mark.value);
               return (
                 <g
@@ -123,14 +137,14 @@ export function PlotChart({
 
           <div className="gl-chart-axis gl-chart-axis-y" aria-hidden>
             {yTicks.map((tick, i) => (
-              <span key={i} style={{ top: `${tick.value}px` }}>
+              <span key={i} style={{ top: `${(tick.value / height) * 100}%` }}>
                 {tick.label}
               </span>
             ))}
           </div>
           <div className="gl-chart-axis gl-chart-axis-x" aria-hidden>
             {cats.map((cat, i) => (
-              <span key={cat} style={{ left: bands.center(i) }}>
+              <span key={cat} style={{ left: `${(bands.center(i) / width) * 100}%` }}>
                 {cat}
               </span>
             ))}

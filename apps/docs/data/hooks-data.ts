@@ -119,7 +119,7 @@ return showSkeleton ? <Shimmer /> : <Article data={data} />;`,
         signature: "useDirectionSign()",
         returns: "1 | -1",
         notes: [
-          "Reads the existing DirectionProvider context, so it agrees with every component that already flips for RTL.",
+          "Reads the internal direction context, so it agrees with every component that already flips for RTL.",
           "Multiplying an x-offset by the sign is less error-prone than branching on direction at each call site.",
         ],
         example: `const sign = useDirectionSign();

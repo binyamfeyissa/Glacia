@@ -127,7 +127,7 @@ export const DataTable: ForwardRefExoticComponent<
     };
 
     return (
-      <div ref={ref} className={cx("gl-glass gl-data-table-container", className)}>
+      <div ref={ref} className={cx("gl-glass gl-data-table-container", className)} style={{ maxWidth: "100%", minWidth: 0 }}>
         {/* Top Control Bar */}
         {searchable && (
           <div className="gl-data-table-toolbar">
@@ -145,7 +145,17 @@ export const DataTable: ForwardRefExoticComponent<
           </div>
         )}
 
-        {/* Core Table */}
+        {/* Core Table, clipped to the same curve on every corner: the
+            inner table's glass/header band otherwise mixes square corners
+            into the container's rounded shape. */}
+        <div
+          style={{
+            borderRadius: "var(--gl-stack-radius)",
+            overflowX: "auto",
+            overflowY: "hidden",
+            clipPath: "inset(0 round var(--gl-stack-radius))",
+          }}
+        >
         <Table>
           <TableHeader>
             <TableRow>
@@ -212,6 +222,7 @@ export const DataTable: ForwardRefExoticComponent<
             )}
           </TableBody>
         </Table>
+        </div>
 
         {/* Pagination Footer */}
         <div className="gl-data-table-footer">

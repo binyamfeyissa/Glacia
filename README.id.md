@@ -48,14 +48,14 @@ Sebagian besar pustaka "glassmorphism" hanyalah `backdrop-filter: blur(12px)` ya
 - **Pembiasan optik yang sesungguhnya.** Konten yang bergulir di bawah permukaan kaca terlihat membelok dan terdistorsi di sepanjang tepi membulatnya, seperti melalui kaca asli — dengan cahaya tepi spekular dan dispersi kromatik yang halus.
 - **Satu bahasa desain, semua platform.** Komponen, geometri, dan token yang sama di React (web) dan React Native (iOS dan Android).
 - **Tidak terkunci pada iPhone terbaru.** Di iOS 26+, Glacia menggunakan kaca natif asli Apple. Di versi iOS sebelumnya, Glacia me-render pembiasan dari tangkapan tampilan di belakang permukaan. Di Android 13+, Glacia menggunakan pembiasan shader AGSL; di bawahnya, Glacia menurun dengan anggun menjadi blur dan warna.
-- **Sudah lengkap.** 117 komponen web, 48 komponen React Native, token desain, dan 47 templat siap pakai yang dibangun sepenuhnya dari komponen Glacia.
+- **Sudah lengkap.** 105 komponen web, 47 komponen React Native, token desain, dan 47 templat siap pakai yang dibangun sepenuhnya dari komponen Glacia.
 
 ## Isinya
 
 | Paket | Deskripsi |
 | :--- | :--- |
-| [`glacia`](https://www.npmjs.com/package/glacia) | 117 komponen Liquid Glass untuk React di web |
-| [`glacia-native`](https://www.npmjs.com/package/glacia-native) | 48 komponen Liquid Glass untuk React Native dan Expo |
+| [`glacia`](https://www.npmjs.com/package/glacia) | 105 komponen Liquid Glass untuk React di web |
+| [`glacia-native`](https://www.npmjs.com/package/glacia-native) | 47 komponen Liquid Glass untuk React Native dan Expo |
 | [`glacia-tokens`](https://www.npmjs.com/package/glacia-tokens) | Token desain bersama: blur, pembiasan, radius, pegas, warna |
 
 Ditambah [47 templat](https://glacia.binyamfeyissa.dev/templates) — dasbor, etalase toko, perbankan, obrolan, kebugaran, perjalanan, dan lainnya, untuk web dan seluler. Tiga di antaranya gratis; sisanya masing-masing $8.
@@ -131,8 +131,8 @@ Setiap tingkatan mempertahankan tata letak, tipografi, dan kontras yang sama —
 
 Semuanya didokumentasikan dengan demo langsung di **[glacia.binyamfeyissa.dev](https://glacia.binyamfeyissa.dev)**:
 
-- [Komponen web](https://glacia.binyamfeyissa.dev/platform/web/components) — semua 117, dengan pratinjau langsung dan kode
-- [Komponen React Native](https://glacia.binyamfeyissa.dev/platform/mobile/components) — semua 48, direkam di ponsel asli
+- [Komponen web](https://glacia.binyamfeyissa.dev/platform/web/components) — semua 105, dengan pratinjau langsung dan kode
+- [Komponen React Native](https://glacia.binyamfeyissa.dev/platform/mobile/components) — semua 47, direkam di ponsel asli
 - [Templat](https://glacia.binyamfeyissa.dev/templates) — 47 aplikasi lengkap yang dibangun dari komponen Glacia
 - [Memulai](https://glacia.binyamfeyissa.dev/platform/web/getting-started)
 

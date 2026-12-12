@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { useDirection } from "../direction";
+import { useDirection } from "../internal/direction";
 
 /**
  * A multiplier for directional offsets: +1 in LTR, -1 in RTL.

@@ -6,7 +6,6 @@
 // the phone runs, drawn with plain elements here.
 import {
   Accordion,
-  ActionSheet,
   Alert,
   AlertDialog,
   Avatar,
@@ -146,16 +145,6 @@ const nativeCases: Record<string, () => React.ReactNode> = {
   ),
   "alert-dialog": () => (
     <AlertDialog open title="Discard changes?" description="Your edits will be lost." />
-  ),
-  "action-sheet": () => (
-    <ActionSheet
-      open
-      title="Photo"
-      options={[
-        { label: "Take photo", onPress: () => {} },
-        { label: "Choose from library", onPress: () => {} },
-      ]}
-    />
   ),
   "glass-view": () => (
     <GlassView style={{ padding: 20, borderRadius: 18 }}>

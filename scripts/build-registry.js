@@ -37,15 +37,11 @@ const FILE_OVERRIDES = {
   "waterfall-chart": "charts/waterfall-chart",
   "candlestick-chart": "charts/candlestick-chart",
   "bump-chart": "charts/bump-chart",
-  "hex-chart": "charts/bump-chart",
   "polar-area-chart": "charts/polar-chart",
   "live-line-chart": "charts/live-line-chart",
   "plot-chart": "charts/plot-chart",
   // AI
   "plan": "ai/ai-primitives",
-  "response": "ai/ai-primitives",
-  "panelside": "ai/ai-primitives",
-  "ai-input": "ai/ai-primitives",
   "shimmer": "ai/ai-primitives",
   // Blocks
   "boarding-pass": "blocks/boarding-pass-block",
@@ -68,25 +64,25 @@ const COMPONENTS = [
   // Wave 3
   "toggle-group", "input-otp", "command", "carousel", "kbd",
   "code-block", "marker", "menubar", "message", "bubble",
-  "message-scroller", "attachment", "questionnaire", "direction",
+  "attachment", "questionnaire",
   // Wave 4 — Figma-aligned iOS/ipadOS components
-  "action-sheet", "color-picker", "list", "page-control",
-  "popup-button", "stepper", "time-picker", "toolbar", "widget",
+  "color-picker", "list", "page-control",
+  "popup-button", "stepper", "time-picker", "toolbar",
   // Wave 5 — Charts
   "line-chart", "bar-chart", "area-chart", "mirror-area-chart",
   "pie-chart", "funnel-chart", "heatmap-chart",
-  "radar-chart", "waterfall-chart", "candlestick-chart", "hex-chart", "polar-area-chart", "plot-chart",
+  "radar-chart", "waterfall-chart", "candlestick-chart", "polar-area-chart", "plot-chart",
   "bump-chart", "live-line-chart",
   // Wave 5 — AI conversation primitives
-  "plan", "response",
-  "panelside", "ai-input", "shimmer",
+  "plan",
+  "shimmer",
   // Wave 5 — Composed blocks
   "boarding-pass", "activity",
   // Wave 5 — 0.6.0 additions
   "icon-button", "banner", "backdrop-switcher", "link-card", "cover-plate",
-  "search-trigger", "folder-tree", "file-tile", "dropzone", "storage-meter",
-  "kanban", "gantt", "uptime-strip", "coin-tile", "slot-cell",
-  "lesson-list-row", "date-block", "timeline", "org-chart",
+  "search-trigger", "folder-tree", "file-tile", "dropzone",
+  "kanban", "gantt", "uptime-strip",
+  "lesson-list-row", "date-block", "timeline",
   "success-state", "ticket-entry",
 ];
 

@@ -753,7 +753,7 @@ export default function TableDemo() {
   {
     slug: "sidebar",
     name: "Sidebar",
-    description: "iPad/macOS-style floating glass sidebar with trigger toggle and navigation items. Since 0.6.0 the sidebar is rounded on all four corners by default (was right corners only); give it margins — the floating pattern — rather than pinning it to the window edge.",
+    description: "Floating glass sidebar curved on all four corners, with brand row, icon navigation, badges, user footer and a collapse trigger — the Admin suite pattern.",
     category: "Navigation & Layout",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web first",
@@ -1032,11 +1032,12 @@ export default function EmptyDemo() {
       { name: "interactive", type: "boolean", default: "false", description: "Enables hover highlight and click feedback." }
     ],
     codeSnippet: `import { Item, Switch } from "glacia";
+import { WifiIcon } from "./icons"; // Hugeicons
 
 export default function ItemDemo() {
   return (
     <Item
-      icon={<span>📶</span>}
+      icon={<WifiIcon width={18} height={18} />}
       iconTint="#0088ff"
       title="Wi-Fi"
       description="Apple Park 5GHz"
@@ -1561,14 +1562,13 @@ export default function MessageDemo() {
   {
     slug: "bubble",
     name: "Bubble",
-    description: "A single chat bubble on its own: Liquid Glass, solid or gradient fill, with a pointed corner so a run of bubbles reads as one stack.",
+    description: "A single chat bubble on its own: Liquid Glass, solid or gradient fill, curved on all four corners so a run of bubbles reads as one stack.",
     category: "Chat & AI",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web first",
     props: [
       { name: "side", type: "'user' | 'assistant' | 'system'", default: "'assistant'", description: "Who the bubble belongs to; sets its side and fill." },
       { name: "variant", type: "'glass' | 'solid' | 'gradient'", default: "'glass'", description: "The material the bubble is drawn in." },
-      { name: "tail", type: "'none' | 'start' | 'end'", default: "'end'", description: "Which bottom corner points, so consecutive bubbles stack." },
       { name: "full", type: "boolean", default: "false", description: "Grows the bubble to the full wrap width." },
       { name: "time", type: "string", description: "Timestamp shown under the bubble." },
     ],
@@ -1580,34 +1580,12 @@ export default function BubbleDemo() {
       <Bubble side="assistant" time="9:41 AM">
         Designing for iOS 26 Liquid Glass.
       </Bubble>
-      <Bubble side="user" variant="gradient" tail="start" time="9:42 AM">
+      <Bubble side="user" variant="gradient" time="9:42 AM">
         The glass bends the backdrop.
       </Bubble>
     </div>
   );
 }`,
-  },
-  {
-    slug: "message-scroller",
-    name: "Message Scroller",
-    description: "iOS Messages auto-scrolling conversation feed with sticky date headers and floating glass scroll-to-bottom capsule.",
-    category: "Chat & AI",
-    appleStatus: "Apple-faithful",
-    nativeStatus: "Web first",
-    props: [
-      { name: "autoScroll", type: "boolean", default: "true", description: "Auto-scrolls to bottom on new messages." }
-    ],
-    codeSnippet: `import { MessageScroller, MessageDateDivider, Message, MessageBubble } from "glacia";
-
-export default function MessageScrollerDemo() {
-  return (
-    <MessageScroller className="h-64">
-      <MessageDateDivider>Today 9:41 AM</MessageDateDivider>
-      <Message role="assistant"><MessageBubble>How can I help you?</MessageBubble></Message>
-      <Message role="user"><MessageBubble>Build it.</MessageBubble></Message>
-    </MessageScroller>
-  );
-}`
   },
   {
     slug: "attachment",
@@ -1658,60 +1636,7 @@ export default function QuestionnaireDemo() {
   );
 }`
   },
-  {
-    slug: "direction",
-    name: "Direction",
-    description: "Right-to-Left (RTL) internationalization context provider supporting Arabic, Hebrew, and bidirectional layouts.",
-    category: "Navigation & Layout",
-    appleStatus: "Apple-faithful",
-    nativeStatus: "Web first",
-    props: [
-      { name: "dir", type: "'ltr' | 'rtl'", description: "Text and layout reading direction." }
-    ],
-    codeSnippet: `import { DirectionProvider, Button } from "glacia";
 
-export default function DirectionDemo() {
-  return (
-    <DirectionProvider dir="rtl">
-      <div className="flex gap-2">
-        <Button>مرحبا (Hello)</Button>
-        <Button variant="glass">إلغاء (Cancel)</Button>
-      </div>
-    </DirectionProvider>
-  );
-}`
-  },
-
-  {
-    slug: "action-sheet",
-    name: "Action Sheet",
-    description: "An iOS action sheet: options slide up from the bottom in glass, with a Cancel button below.",
-    category: "Popups & Menus",
-    appleStatus: "Apple-faithful",
-    nativeStatus: "Yes",
-    props: [
-      { name: "items", type: "ActionSheetItem[]", description: "The options. Each has label, onPress, and optional destructive / disabled." },
-      { name: "cancelLabel", type: "string", default: "'Cancel'", description: "Text for the cancel button." },
-      { name: "open", type: "boolean", description: "Controlled open state." },
-      { name: "onOpenChange", type: "(open: boolean) => void", description: "Called when the sheet opens or closes." },
-      { name: "children", type: "ReactNode", description: "Optional trigger element." }
-    ],
-    codeSnippet: `import { ActionSheet } from "glacia";
-
-export default function ActionSheetDemo() {
-  return (
-    <ActionSheet
-      items={[
-        { label: "Save to Files", onPress: () => {} },
-        { label: "Copy Link", onPress: () => {} },
-        { label: "Delete", onPress: () => {}, destructive: true },
-      ]}
-    >
-      <button>Show Options</button>
-    </ActionSheet>
-  );
-}`
-  },
   {
     slug: "color-picker",
     name: "Color Picker",
@@ -1741,18 +1666,20 @@ export default function ColorPickerDemo() {
     props: [
       { name: "header", type: "string", description: "Section caption above the rows." },
       { name: "ListItem.leading", type: "ReactNode", description: "Icon or avatar at the start of a row." },
+      { name: "ListItem.leadingTint", type: "string", description: "Coloured squircle behind the leading icon, iOS Settings style." },
       { name: "ListItem.trailing", type: "ReactNode", description: "Detail shown at the end of a row." },
       { name: "ListItem.chevron", type: "boolean", description: "Shows a disclosure chevron." },
       { name: "ListItem.onPress", type: "() => void", description: "Makes the row a button." }
     ],
     codeSnippet: `import { List, ListItem } from "glacia";
+import { WifiIcon, BluetoothIcon, LockIcon } from "./icons"; // Hugeicons
 
 export default function ListDemo() {
   return (
     <List header="Settings">
-      <ListItem leading="Wi-Fi" chevron>Wi-Fi</ListItem>
-      <ListItem leading="BT" trailing="On" chevron>Bluetooth</ListItem>
-      <ListItem leading="P" trailing="4" chevron>Privacy</ListItem>
+      <ListItem leading={<WifiIcon width={18} height={18} />} leadingTint="#0088ff" chevron>Wi-Fi</ListItem>
+      <ListItem leading={<BluetoothIcon width={18} height={18} />} leadingTint="#007aff" trailing="On" chevron>Bluetooth</ListItem>
+      <ListItem leading={<LockIcon width={18} height={18} />} leadingTint="#007aff" trailing="4" chevron>Privacy</ListItem>
     </List>
   );
 }`
@@ -1873,29 +1800,6 @@ export default function ToolbarDemo() {
         { icon: "⤴", label: "Share", onPress: () => {} },
       ]}
     />
-  );
-}`
-  },
-  {
-    slug: "widget",
-    name: "Widget",
-    description: "An iOS Home Screen widget in glass, sized small, medium or large, with corner slots.",
-    category: "Showing Things",
-    appleStatus: "Apple-faithful",
-    nativeStatus: "Web first",
-    props: [
-      { name: "size", type: "'sm' | 'md' | 'lg'", default: "'md'", description: "Widget footprint." },
-      { name: "leading", type: "ReactNode", description: "Content in the top-left corner." },
-      { name: "trailing", type: "ReactNode", description: "Content in the top-right corner." }
-    ],
-    codeSnippet: `import { Widget } from "glacia";
-
-export default function WidgetDemo() {
-  return (
-    <Widget size="md" leading="Weather" trailing="Cupertino">
-      <span style={{ fontSize: 40 }}>21°</span>
-      <span>Sunny · H:24° L:15°</span>
-    </Widget>
   );
 }`
   },
@@ -2050,24 +1954,6 @@ export default function WidgetDemo() {
   rows={["Mon", "Tue"]}
   columns={["9a", "1p", "5p"]}
   cells={[{ x: 0, y: 0, value: 20 }, { x: 1, y: 0, value: 48 }]}
-/>`,
-  },
-  {
-    slug: "hex-chart",
-    name: "Hex Chart",
-    description: "A tessellated grid of hexagons shaded by value, where neighbours touch on all six sides.",
-    category: "Charts",
-    appleStatus: "Glacia extension",
-    nativeStatus: "Yes",
-    props: [
-      { name: "points", type: "HexPoint[]", description: "Points placed on a hex grid by column and row." },
-      { name: "radius", type: "number", default: "14", description: "Hexagon radius in pixels." },
-      { name: "format", type: "(value: number) => string", description: "Formats the value in the tooltip." },
-    ],
-    codeSnippet: `import { HexChart } from "glacia";
-
-<HexChart
-  points={[{ q: 0, r: 0, value: 30 }, { q: 1, r: 0, value: 52 }]}
 />`,
   },
   {
@@ -2251,59 +2137,6 @@ export default function WidgetDemo() {
     { id: "2", title: "Write the patch", status: "running" },
   ]}
 />`,
-  },
-  {
-    slug: "response",
-    name: "Response",
-    description: "Reveals a streamed answer progressively, with a caret while the stream is live and a status announcement when it completes.",
-    category: "Chat & AI",
-    appleStatus: "Glacia extension",
-    nativeStatus: "Yes",
-    props: [
-      { name: "text", type: "string", description: "The full response text." },
-      { name: "revealed", type: "number", description: "How many characters to show. Omit to show all." },
-      { name: "streaming", type: "boolean", description: "Force the streaming state." },
-    ],
-    codeSnippet: `import { Response } from "glacia";
-
-<Response text="The answer is 42." revealed={12} />`,
-  },
-  {
-    slug: "panelside",
-    name: "Panelside",
-    description: "A side rail for an AI workspace: conversations, saved prompts or tasks, with counts and a footer slot.",
-    category: "Chat & AI",
-    appleStatus: "Glacia extension",
-    nativeStatus: "Yes",
-    props: [
-      { name: "items", type: "AIPanelNavItem[]", description: "Items with an id, label and optional count." },
-      { name: "activeId", type: "string", description: "Controlled selection." },
-      { name: "onSelect", type: "(id: string) => void", description: "Called when an item is chosen." },
-      { name: "title", type: "string", default: "Workspace", description: "Rail heading." },
-    ],
-    codeSnippet: `import { Panelside } from "glacia";
-
-<Panelside
-  items={[{ id: "a", label: "Conversations", count: 4 }, { id: "b", label: "Prompts" }]}
-/>`,
-  },
-  {
-    slug: "ai-input",
-    name: "AI Input",
-    description: "The prompt composer. Grows with its content, submits on Enter, inserts newlines on Shift+Enter, and blocks empty or busy submissions.",
-    category: "Chat & AI",
-    appleStatus: "Glacia extension",
-    nativeStatus: "Yes",
-    props: [
-      { name: "value", type: "string", description: "Controlled value." },
-      { name: "onValueChange", type: "(value: string) => void", description: "Called as the user types." },
-      { name: "onSubmit", type: "(value: string) => void", description: "Called with the trimmed prompt." },
-      { name: "busy", type: "boolean", default: "false", description: "Disables submission while a request is in flight." },
-      { name: "hint", type: "ReactNode", description: "Shown above the field, e.g. the active model." },
-    ],
-    codeSnippet: `import { AIInput } from "glacia";
-
-<AIInput onSubmit={(prompt) => send(prompt)} hint="Model: Glacia 1" />`,
   },
   {
     slug: "icon-button",
@@ -2552,32 +2385,6 @@ export default function DropzoneDemo() {
 }`,
   },
   {
-    slug: "storage-meter",
-    name: "StorageMeter",
-    description: "Stacked horizontal storage meter: tinted segments sized by value over total, with an optional legend.",
-    category: "Showing Things",
-    appleStatus: "Glacia extension",
-    nativeStatus: "Web only",
-    props: [
-      { name: "segments", type: "StorageMeterSegment[]", description: "Stacked segments. Their widths are `value / total`." },
-      { name: "total", type: "number", description: "Total capacity, in the same units as the segment values." },
-      { name: "showLegend", type: "boolean", default: "true", description: "Show the legend under the meter." },
-    ],
-    codeSnippet: `import { StorageMeter } from "glacia";
-
-export default function StorageMeterDemo() {
-  return (
-    <StorageMeter
-      total={100}
-      segments={[
-        { label: "Photos", value: 25, tint: "fill" },
-        { label: "Videos", value: 50, tint: "on" },
-      ]}
-    />
-  );
-}`,
-  },
-  {
     slug: "kanban",
     name: "Kanban",
     description: "Kanban board: a horizontal row of glass columns holding selectable glass cards. Selection (onSelectCard / selectedCardId) applies in columns mode only; with KanbanColumn children, pass onSelect / selected to each KanbanCard directly.",
@@ -2660,59 +2467,6 @@ export default function UptimeStripDemo() {
 }`,
   },
   {
-    slug: "coin-tile",
-    name: "CoinTile",
-    description: "Glass tile for a cryptocurrency: icon, symbol, name, price and 24h change.",
-    category: "Showing Things",
-    appleStatus: "Glacia extension",
-    nativeStatus: "Web only",
-    props: [
-      { name: "icon", type: "ReactNode", description: "Coin icon or logo." },
-      { name: "iconTint", type: "string", description: "Background tint colour for the icon squircle badge (copies Item's iconTint)." },
-      { name: "symbol", type: "string", description: "Ticker symbol, e.g. \"BTC\"." },
-      { name: "name", type: "string", description: "Full coin name, e.g. \"Bitcoin\"." },
-      { name: "price", type: "ReactNode", description: "Current price, already formatted (e.g. \"$67,432.10\")." },
-      { name: "change", type: "number", description: "24h change in percent. Positive tints --gl-on, negative --gl-destructive." },
-    ],
-    codeSnippet: `import { CoinTile } from "glacia";
-
-export default function CoinTileDemo() {
-  return (
-    <CoinTile
-      icon={<span>₿</span>}
-      iconTint="#f7931a"
-      symbol="BTC"
-      name="Bitcoin"
-      price="$67,432.10"
-      change={2.4}
-    />
-  );
-}`,
-  },
-  {
-    slug: "slot-cell",
-    name: "SlotCell",
-    description: "Selectable glass time-slot cell for booking pickers, with label, time and pressed state.",
-    category: "Showing Things",
-    appleStatus: "Glacia extension",
-    nativeStatus: "Web only",
-    props: [
-      { name: "label", type: "ReactNode", description: "Primary label, e.g. the service or the slot name." },
-      { name: "time", type: "ReactNode", description: "Time shown under the label, e.g. \"09:30\"." },
-      { name: "size", type: "'sm' | 'md' | 'lg'", default: "'md'", description: "Slot size: 'sm' (32px), 'md' (40px, default), 'lg' (48px) — copies Button." },
-      { name: "selected", type: "boolean", description: "Marks this slot as the chosen one (aria-pressed)." },
-      { name: "disabled", type: "boolean", description: "Disable the slot." },
-      { name: "onSelect", type: "() => void", description: "Called when the slot is tapped." },
-    ],
-    codeSnippet: `import { SlotCell } from "glacia";
-
-export default function SlotCellDemo() {
-  return (
-    <SlotCell label="Morning" time="09:30" selected onSelect={() => {}} />
-  );
-}`,
-  },
-  {
     slug: "lesson-list-row",
     name: "LessonListRow",
     description: "Course lesson row: index, title and duration, with completed and locked states.",
@@ -2778,32 +2532,6 @@ export default function TimelineDemo() {
         { title: "Order placed", time: "09:30", description: "Payment confirmed.", state: "done" },
         { title: "Shipped", time: "12:15", state: "current" },
         { title: "Delivered", time: "Tomorrow", state: "upcoming" },
-      ]}
-    />
-  );
-}`,
-  },
-  {
-    slug: "org-chart",
-    name: "OrgChart",
-    description: "Nested organisation chart: glass node cards joined by connector lines.",
-    category: "Navigation & Layout",
-    appleStatus: "Glacia extension",
-    nativeStatus: "Web only",
-    props: [
-      { name: "nodes", type: "OrgChartNodeData[]", description: "Top-level nodes (usually one root)." },
-    ],
-    codeSnippet: `import { OrgChart } from "glacia";
-
-export default function OrgChartDemo() {
-  return (
-    <OrgChart
-      nodes={[
-        {
-          name: "Bezawit",
-          role: "CEO",
-          children: [{ name: "Binyam", role: "CTO" }],
-        },
       ]}
     />
   );

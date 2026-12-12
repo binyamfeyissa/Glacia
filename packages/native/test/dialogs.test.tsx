@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-import { ActionSheet, AlertDialog, Dialog, DialogTrigger } from "../src";
+import { AlertDialog, Dialog, DialogTrigger } from "../src";
 
 describe("Dialog", () => {
   it("renders nothing until opened", () => {
@@ -92,58 +92,5 @@ describe("AlertDialog", () => {
     );
     fireEvent.click(container.querySelector('[aria-label="Close dialog"]')!);
     expect(onOpenChange).not.toHaveBeenCalled();
-  });
-});
-
-describe("ActionSheet", () => {
-  const options = [
-    { label: "Share" },
-    { label: "Duplicate" },
-    { label: "Delete", destructive: true },
-  ];
-
-  it("lists every option when open", () => {
-    const { container } = render(<ActionSheet open options={options} />);
-    const labels = Array.from(container.querySelectorAll('[role="button"]')).map((el) =>
-      el.getAttribute("aria-label"),
-    );
-    expect(labels).toContain("Share");
-    expect(labels).toContain("Delete");
-  });
-
-  it("runs the chosen option and closes", () => {
-    const onPress = vi.fn();
-    const onOpenChange = vi.fn();
-    const { container } = render(
-      <ActionSheet
-        open
-        options={[{ label: "Share", onPress }]}
-        onOpenChange={onOpenChange}
-      />,
-    );
-    fireEvent.click(container.querySelector('[aria-label="Share"]')!);
-    expect(onPress).toHaveBeenCalled();
-    expect(onOpenChange).toHaveBeenCalledWith(false);
-  });
-
-  it("tints a destructive row", () => {
-    const { container } = render(<ActionSheet open options={options} />);
-    const deleteRow = container.querySelector('[aria-label="Delete"]')!;
-    const shareRow = container.querySelector('[aria-label="Share"]')!;
-    expect(deleteRow.textContent).toBe("Delete");
-    expect(deleteRow.innerHTML).not.toBe(shareRow.innerHTML);
-  });
-
-  it("always offers a cancel row", () => {
-    const { container } = render(<ActionSheet open options={options} />);
-    expect(container.querySelector('[aria-label="Cancel"]')).toBeTruthy();
-  });
-
-  it("renders a title and message when given", () => {
-    const { container } = render(
-      <ActionSheet open title="File actions" message="Choose what to do" options={options} />,
-    );
-    expect(container.textContent).toContain("File actions");
-    expect(container.textContent).toContain("Choose what to do");
   });
 });

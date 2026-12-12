@@ -1,6 +1,8 @@
 import * as React from "react";
 import { Menubar as RadixMenubar } from "radix-ui";
 
+import { popperViewportStyle, usePopperZoomRef } from "./popover";
+
 export function MenubarMenu(props: React.ComponentPropsWithoutRef<typeof RadixMenubar.Menu>) {
   return <RadixMenubar.Menu {...props} />;
 }
@@ -53,18 +55,36 @@ export interface MenubarContentProps
 export const MenubarContent = React.forwardRef<
   React.ElementRef<typeof RadixMenubar.Content>,
   MenubarContentProps
->(({ className = "", align = "start", alignOffset = -4, sideOffset = 8, ...props }, ref) => (
-  <RadixMenubar.Portal>
-    <RadixMenubar.Content
-      ref={ref}
-      align={align}
-      alignOffset={alignOffset}
-      sideOffset={sideOffset}
-      className={`gl-menubar-content gl-glass ${className}`}
-      {...props}
-    />
-  </RadixMenubar.Portal>
-));
+>(
+  (
+    {
+      className = "",
+      align = "start",
+      alignOffset = -4,
+      sideOffset = 6,
+      collisionPadding = 8,
+      style,
+      ...props
+    },
+    ref,
+  ) => {
+    const zoomRef = usePopperZoomRef(ref);
+    return (
+      <RadixMenubar.Portal>
+        <RadixMenubar.Content
+          ref={zoomRef}
+          align={align}
+          alignOffset={alignOffset}
+          sideOffset={sideOffset}
+          collisionPadding={collisionPadding}
+          style={{ ...popperViewportStyle, ...style }}
+          className={`gl-menubar-content gl-glass ${className}`}
+          {...props}
+        />
+      </RadixMenubar.Portal>
+    );
+  },
+);
 MenubarContent.displayName = "MenubarContent";
 
 export interface MenubarItemProps
@@ -142,13 +162,18 @@ export interface MenubarSubContentProps
 export const MenubarSubContent = React.forwardRef<
   React.ElementRef<typeof RadixMenubar.SubContent>,
   MenubarSubContentProps
->(({ className = "", ...props }, ref) => (
-  <RadixMenubar.Portal>
-    <RadixMenubar.SubContent
-      ref={ref}
-      className={`gl-menubar-content gl-glass ${className}`}
-      {...props}
-    />
-  </RadixMenubar.Portal>
-));
+>(({ className = "", collisionPadding = 8, style, ...props }, ref) => {
+  const zoomRef = usePopperZoomRef(ref);
+  return (
+    <RadixMenubar.Portal>
+      <RadixMenubar.SubContent
+        ref={zoomRef}
+        collisionPadding={collisionPadding}
+        style={{ ...popperViewportStyle, ...style }}
+        className={`gl-menubar-content gl-glass ${className}`}
+        {...props}
+      />
+    </RadixMenubar.Portal>
+  );
+});
 MenubarSubContent.displayName = "MenubarSubContent";

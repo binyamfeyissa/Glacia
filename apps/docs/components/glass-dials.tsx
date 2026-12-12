@@ -208,7 +208,7 @@ export function GlassDials() {
           </div>
 
           <div className="glass-dials-foot">
-            <span>Updates all 117 components live</span>
+            <span>Updates all 105 components live</span>
           </div>
       </div>
     </div>

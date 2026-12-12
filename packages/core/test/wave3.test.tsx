@@ -26,14 +26,10 @@ import {
   MessageBubble,
   MessageAvatar,
   MessageContent,
-  MessageScroller,
-  MessageDateDivider,
   Attachment,
   Questionnaire,
   QuestionnaireStep,
   QuestionnaireOption,
-  DirectionProvider,
-  useDirection,
   CalendarPageBlock,
   PricingBlock,
   LandingBlock,
@@ -172,19 +168,6 @@ describe("Wave 3 Components & Blocks", () => {
     expect(container.querySelector(".gl-message-content")?.textContent).toBe("Hello, I am Glacia.");
   });
 
-  it("renders MessageScroller and DateDivider", () => {
-    const { container } = render(
-      <MessageScroller>
-        <MessageDateDivider>Today 9:41 AM</MessageDateDivider>
-        <Message role="user">
-          <MessageBubble>Test</MessageBubble>
-        </Message>
-      </MessageScroller>
-    );
-    expect(container.querySelector(".gl-message-scroller")).not.toBeNull();
-    expect(container.querySelector(".gl-message-date-divider")?.textContent).toBe("Today 9:41 AM");
-  });
-
   it("renders Attachment with metadata and remove callback", () => {
     let removed = false;
     const { container } = render(
@@ -215,20 +198,6 @@ describe("Wave 3 Components & Blocks", () => {
     const options = container.querySelectorAll(".gl-questionnaire-option");
     expect(options.length).toBe(2);
     expect(options[0]?.getAttribute("aria-checked")).toBe("true");
-  });
-
-  it("renders DirectionProvider and detects RTL", () => {
-    function DirTest() {
-      const { dir, isRTL } = useDirection();
-      return <div data-testid="dir-info">{dir}:{String(isRTL)}</div>;
-    }
-
-    const { getByTestId } = render(
-      <DirectionProvider dir="rtl">
-        <DirTest />
-      </DirectionProvider>
-    );
-    expect(getByTestId("dir-info").textContent).toBe("rtl:true");
   });
 
   it("renders CalendarPageBlock", () => {

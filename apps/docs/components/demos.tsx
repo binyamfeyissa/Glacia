@@ -88,6 +88,11 @@ import {
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
+  SidebarBrand,
+  SidebarGroup,
+  SidebarFooter,
+  SidebarUser,
+  SidebarInset,
   ScrollArea,
   ButtonGroup,
   Toggle,
@@ -183,14 +188,11 @@ import {
   MessageContent,
   MessageTimestamp,
   MessageStatus,
-  MessageScroller,
-  MessageDateDivider,
   Bubble,
   Attachment,
   Questionnaire,
   QuestionnaireStep,
   QuestionnaireOption,
-  ActionSheet,
   ColorPicker,
   List,
   ListItem,
@@ -199,8 +201,6 @@ import {
   Stepper,
   TimePicker,
   Toolbar,
-  Widget,
-  DirectionProvider,
   IconButton,
   Banner,
   BackdropSwitcher,
@@ -210,22 +210,18 @@ import {
   FolderTree,
   FileTile,
   Dropzone,
-  StorageMeter,
   Kanban,
   Gantt,
   UptimeStrip,
-  CoinTile,
-  SlotCell,
   LessonListRow,
   DateBlock,
   Timeline,
-  OrgChart,
   SuccessState,
   TicketEntry,
 } from "glacia";
 import { ChartDemo, CHART_SLUGS } from "./chart-demos";
 import { AIDemo, AI_SLUGS } from "./ai-demos";
-import { PhoneIcon } from "./icons";
+import { PhoneIcon, WifiIcon, VolumeIcon, BluetoothIcon, NotificationIcon, LockIcon, DashboardIcon, MailIcon, FolderIcon, SettingsIcon, ChevronRightIcon, UndoIcon, RedoIcon, ShareIcon } from "./icons";
 
 function QuestionnaireDemo() {
   const [choice, setChoice] = useState<"glass" | "blur">("glass");
@@ -253,27 +249,6 @@ function QuestionnaireDemo() {
 
 
 /* --- Wave 4 demo helpers (need their own state) --- */
-
-function ActionSheetDemo() {
-  const [open, setOpen] = useState(false);
-  return (
-    <div className="flex flex-col items-center gap-3">
-      <Button variant="filled" onClick={() => setOpen(true)}>
-        Show Action Sheet
-      </Button>
-      <ActionSheet
-        open={open}
-        onOpenChange={setOpen}
-        items={[
-          { label: "Save to Files", onPress: () => {} },
-          { label: "Copy Link", onPress: () => {} },
-          { label: "Print", onPress: () => {} },
-          { label: "Delete", onPress: () => {}, destructive: true },
-        ]}
-      />
-    </div>
-  );
-}
 
 function ColorPickerDemo() {
   const [colour, setColour] = useState("#007AFF");
@@ -732,30 +707,38 @@ export function ComponentDemo({ slug }: { slug: string }) {
     case "sidebar":
       return (
         <SidebarProvider defaultOpen={true}>
-          <div className="flex border rounded-2xl overflow-hidden h-64 max-w-md w-full">
-            <Sidebar className="w-40 border-r p-3">
+          <div className="flex h-[480px] w-full max-w-xl gap-3 p-3.5" style={{ maxWidth: "100%", boxSizing: "border-box" }}>
+            <Sidebar variant="inset" style={{ width: "min(248px, 52vw)" }}>
               <SidebarHeader>
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold">App</span>
-                  <SidebarTrigger />
-                </div>
+                <SidebarBrand name="Northwind" />
               </SidebarHeader>
-              <SidebarContent className="mt-2">
-                <SidebarMenu>
-                  <SidebarMenuItem><SidebarMenuButton isActive>Inbox</SidebarMenuButton></SidebarMenuItem>
-                  <SidebarMenuItem><SidebarMenuButton>Projects</SidebarMenuButton></SidebarMenuItem>
-                  <SidebarMenuItem><SidebarMenuButton>Settings</SidebarMenuButton></SidebarMenuItem>
-                </SidebarMenu>
+              <SidebarContent>
+                <SidebarGroup label="Workspace">
+                  <SidebarMenu>
+                    <SidebarMenuItem><SidebarMenuButton isActive icon={<DashboardIcon width={18} height={18} />}>Overview</SidebarMenuButton></SidebarMenuItem>
+                    <SidebarMenuItem><SidebarMenuButton icon={<MailIcon width={18} height={18} />} badge="6">Messages</SidebarMenuButton></SidebarMenuItem>
+                    <SidebarMenuItem><SidebarMenuButton icon={<FolderIcon width={18} height={18} />}>Projects</SidebarMenuButton></SidebarMenuItem>
+                    <SidebarMenuItem><SidebarMenuButton icon={<SettingsIcon width={18} height={18} />}>Settings</SidebarMenuButton></SidebarMenuItem>
+                  </SidebarMenu>
+                </SidebarGroup>
               </SidebarContent>
+              <SidebarFooter>
+                <SidebarUser avatar={<Avatar><AvatarFallback>BF</AvatarFallback></Avatar>} name="Binyam Feyissa" description="Workspace owner" />
+              </SidebarFooter>
             </Sidebar>
-            <div className="flex-1 p-4 text-xs opacity-70">Main Content Canvas</div>
+            <SidebarInset>
+              <div className="flex items-center gap-3 p-2">
+                <SidebarTrigger />
+                <span className="text-xs opacity-70">Main Content Canvas</span>
+              </div>
+            </SidebarInset>
           </div>
         </SidebarProvider>
       );
 
     case "scroll-area":
       return (
-        <ScrollArea type="always" style={{ height: 160, width: 280, borderRadius: 16, border: "1px solid var(--gl-separator)", padding: 16 }}>
+        <ScrollArea type="always" style={{ height: 160, width: 280, maxWidth: "100%", borderRadius: 16, padding: 16 }}>
           <div className="space-y-3 text-sm">
             <p className="font-medium">Apple's Liquid Glass</p>
             <p>Real optical refraction on web and iOS from one API.</p>
@@ -873,7 +856,7 @@ export function ComponentDemo({ slug }: { slug: string }) {
       return (
         <div className="w-full max-w-sm space-y-2">
           <Item
-            icon={<span>📶</span>}
+            icon={<WifiIcon width={18} height={18} />}
             iconTint="#0088ff"
             title="Wi-Fi"
             description="Apple Park 5GHz"
@@ -881,11 +864,11 @@ export function ComponentDemo({ slug }: { slug: string }) {
           />
           <Separator />
           <Item
-            icon={<span>🔊</span>}
+            icon={<VolumeIcon width={18} height={18} />}
             iconTint="#ff9500"
             title="Sound & Haptics"
             description="Personalized Spatial Audio"
-            accessory={<span className="text-xs opacity-60">›</span>}
+            accessory={<ChevronRightIcon width={16} height={16} />}
             interactive
           />
         </div>
@@ -897,7 +880,7 @@ export function ComponentDemo({ slug }: { slug: string }) {
           <HoverCardTrigger asChild>
             <Button variant="glass">Hover over @tim_cook</Button>
           </HoverCardTrigger>
-          <HoverCardContent className="w-64 p-4 space-y-2">
+          <HoverCardContent style={{ width: 256, padding: 16 }}>
             <div className="flex gap-3 items-center">
               <Avatar><AvatarFallback>TC</AvatarFallback></Avatar>
               <div>
@@ -1018,7 +1001,7 @@ export function ComponentDemo({ slug }: { slug: string }) {
 
     case "collapsible":
       return (
-        <Collapsible defaultOpen className="p-4 border rounded-xl w-full max-w-sm">
+        <Collapsible defaultOpen className="p-4 w-full max-w-sm">
           <CollapsibleTrigger asChild>
             <Button variant="ghost" className="w-full justify-between">
               <span>Developer Details</span>
@@ -1033,7 +1016,7 @@ export function ComponentDemo({ slug }: { slug: string }) {
 
     case "data-table":
       return (
-        <div className="w-full max-w-lg">
+        <div className="w-full max-w-lg" style={{ maxWidth: "100%", minWidth: 0 }}>
           <DataTable
             data={[
               { id: 1, name: "Mac Studio M4", category: "Desktop", price: "$1,999" },
@@ -1043,7 +1026,7 @@ export function ComponentDemo({ slug }: { slug: string }) {
             columns={[
               { key: "name", header: "Hardware", sortable: true },
               { key: "category", header: "Category" },
-              { key: "price", header: "Starting Price", sortable: true },
+              { key: "price", header: "Price", sortable: true },
             ]}
           />
         </div>
@@ -1111,7 +1094,7 @@ export function ComponentDemo({ slug }: { slug: string }) {
             <CarouselContent>
               {["iPhone 16 Pro", "Apple Watch Ultra 2", "MacBook Pro M4"].map((title, i) => (
                 <CarouselItem key={i}>
-                  <div className="p-8 border rounded-2xl text-center gl-glass">
+                  <div className="p-8 rounded-2xl text-center gl-glass">
                     <span className="mb-2 flex justify-center" aria-hidden>
                       <PhoneIcon width={26} height={26} />
                     </span>
@@ -1198,10 +1181,10 @@ export function ComponentDemo({ slug }: { slug: string }) {
           <Bubble side="assistant" time="9:41 AM">
             Designing for iOS 26 Liquid Glass.
           </Bubble>
-          <Bubble side="user" variant="gradient" tail="start" time="9:42 AM">
+          <Bubble side="user" variant="gradient" time="9:42 AM">
             The glass bends the backdrop.
           </Bubble>
-          <Bubble side="assistant" variant="solid" tail="none" time="9:43 AM">
+          <Bubble side="assistant" variant="solid" time="9:43 AM">
             Solid and glass sit side by side.
           </Bubble>
         </div>
@@ -1226,21 +1209,6 @@ export function ComponentDemo({ slug }: { slug: string }) {
         </div>
       );
 
-    case "message-scroller":
-      return (
-        <div className="w-full max-w-sm border rounded-2xl overflow-hidden gl-glass">
-          <MessageScroller className="h-48">
-            <MessageDateDivider>Today 9:41 AM</MessageDateDivider>
-            <Message role="assistant">
-              <MessageBubble><MessageContent>The conversation starts here.</MessageContent></MessageBubble>
-            </Message>
-            <Message role="user">
-              <MessageBubble><MessageContent>Thanks for the invite.</MessageContent></MessageBubble>
-            </Message>
-          </MessageScroller>
-        </div>
-      );
-
     case "attachment":
       return (
         <div className="flex flex-wrap gap-3">
@@ -1253,22 +1221,6 @@ export function ComponentDemo({ slug }: { slug: string }) {
       return <QuestionnaireDemo />;
 
 
-    case "direction":
-      return (
-        <div className="flex flex-col gap-3">
-          <DirectionProvider dir="rtl">
-            <div className="p-4 border rounded-xl flex gap-2 justify-end gl-glass">
-              <Button size="sm">مرحبا بكم (RTL Primary)</Button>
-              <Button size="sm" variant="glass">إلغاء (RTL Glass)</Button>
-            </div>
-          </DirectionProvider>
-        </div>
-      );
-
-    case "action-sheet":
-      return <ActionSheetDemo />;
-
-
     case "color-picker":
       return <ColorPickerDemo />;
 
@@ -1276,10 +1228,10 @@ export function ComponentDemo({ slug }: { slug: string }) {
       return (
         <div className="w-full max-w-sm">
           <List header="Settings">
-            <ListItem leading="📶" chevron>Wi-Fi</ListItem>
-            <ListItem leading="🔵" trailing="On" chevron>Bluetooth</ListItem>
-            <ListItem leading="🔔" trailing="3" chevron>Notifications</ListItem>
-            <ListItem leading="🔒" chevron>Privacy &amp; Security</ListItem>
+            <ListItem leading={<WifiIcon width={18} height={18} />} leadingTint="#0088ff" chevron>Wi-Fi</ListItem>
+            <ListItem leading={<BluetoothIcon width={18} height={18} />} leadingTint="#007aff" trailing="On" chevron>Bluetooth</ListItem>
+            <ListItem leading={<NotificationIcon width={18} height={18} />} leadingTint="#ff3b30" trailing="3" chevron>Notifications</ListItem>
+            <ListItem leading={<LockIcon width={18} height={18} />} leadingTint="#007aff" chevron>Privacy &amp; Security</ListItem>
           </List>
         </div>
       );
@@ -1310,31 +1262,14 @@ export function ComponentDemo({ slug }: { slug: string }) {
         <Toolbar
           aria-label="Editing"
           items={[
-            { icon: "↶", label: "Undo", onPress: () => {} },
-            { icon: "↷", label: "Redo", onPress: () => {} },
-            { icon: "B", label: "Bold", onPress: () => {}, active: true },
-            { icon: "I", label: "Italic", onPress: () => {} },
-            { icon: "⤴", label: "Share", onPress: () => {} },
+            { icon: <UndoIcon width={17} height={17} />, label: "Undo", onPress: () => {} },
+            { icon: <RedoIcon width={17} height={17} />, label: "Redo", onPress: () => {} },
+            { icon: "B", label: "Bold", onPress: () => {}, active: true, toggle: true },
+            { icon: "I", label: "Italic", onPress: () => {}, toggle: true },
+            { icon: <ShareIcon width={17} height={17} />, label: "Share", onPress: () => {} },
           ]}
         />
       );
-
-    case "widget":
-      return (
-        <div className="flex flex-wrap gap-4 items-start">
-          <Widget size="lg" leading="Weather" trailing="Cupertino">
-            <span style={{ fontSize: 46, lineHeight: 1.1 }}>21°</span>
-            <span className="text-sm opacity-70">Sunny</span>
-            <span className="text-sm opacity-70">H:24° L:15°</span>
-          </Widget>
-          <Widget size="sm" leading="Cal">
-            <span style={{ fontSize: 13, fontWeight: 600 }}>MON</span>
-            <span style={{ fontSize: 26, fontWeight: 600 }}>10</span>
-            <span className="text-xs opacity-70">3 events</span>
-          </Widget>
-        </div>
-      );
-
 
     case "icon-button":
       return (
@@ -1429,19 +1364,6 @@ export function ComponentDemo({ slug }: { slug: string }) {
         </div>
       );
 
-    case "storage-meter":
-      return (
-        <div className="w-full max-w-sm">
-          <StorageMeter
-            total={100}
-            segments={[
-              { label: "Photos", value: 25, tint: "fill" },
-              { label: "Videos", value: 50, tint: "on" },
-            ]}
-          />
-        </div>
-      );
-
     case "kanban":
       return (
         <Kanban
@@ -1484,28 +1406,6 @@ export function ComponentDemo({ slug }: { slug: string }) {
         </div>
       );
 
-    case "coin-tile":
-      return (
-        <div className="w-full max-w-sm">
-          <CoinTile
-            icon={<span>₿</span>}
-            iconTint="#f7931a"
-            symbol="BTC"
-            name="Bitcoin"
-            price="$67,432.10"
-            change={2.4}
-          />
-        </div>
-      );
-
-    case "slot-cell":
-      return (
-        <div className="flex gap-3">
-          <SlotCell label="Morning" time="09:30" selected onSelect={() => {}} />
-          <SlotCell label="Afternoon" time="14:00" onSelect={() => {}} />
-        </div>
-      );
-
     case "lesson-list-row":
       return (
         <div className="w-full max-w-sm">
@@ -1529,19 +1429,6 @@ export function ComponentDemo({ slug }: { slug: string }) {
             ]}
           />
         </div>
-      );
-
-    case "org-chart":
-      return (
-        <OrgChart
-          nodes={[
-            {
-              name: "Bezawit",
-              role: "CEO",
-              children: [{ name: "Binyam", role: "CTO" }],
-            },
-          ]}
-        />
       );
 
     case "success-state":

@@ -7,8 +7,26 @@ export function ThemeToggle() {
   const [theme, setTheme] = useState<"dark" | "light">("dark");
 
   useEffect(() => {
-    const current = document.documentElement.getAttribute("data-theme");
-    setTheme(current === "light" ? "light" : "dark");
+    // Re-apply the chosen theme: hydration can restore the SSR
+    // data-theme="dark" on <html> after the head script set light
+    // (seen on the heatmap page), flipping the page back to dark.
+    let chosen: string | null = null;
+    try {
+      const param = new URLSearchParams(window.location.search).get("theme");
+      chosen =
+        param === "light" || param === "dark"
+          ? param
+          : window.localStorage.getItem("glacia-theme");
+    } catch {
+      /* storage can be unavailable in private contexts */
+    }
+    const current =
+      chosen === "light" || chosen === "dark"
+        ? chosen
+        : document.documentElement.getAttribute("data-theme");
+    const next = current === "light" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    setTheme(next);
   }, []);
 
   const toggle = () => {

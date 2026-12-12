@@ -6,6 +6,7 @@ import {
 } from "react";
 import { ContextMenu as ContextMenuPrimitive } from "radix-ui";
 import { cx } from "./internal/cx";
+import { popperViewportStyle, usePopperZoomRef } from "./popover";
 
 export const ContextMenu = ContextMenuPrimitive.Root;
 export const ContextMenuTrigger = ContextMenuPrimitive.Trigger;
@@ -17,19 +18,27 @@ export const ContextMenuRadioGroup = ContextMenuPrimitive.RadioGroup;
 export const ContextMenuContent = forwardRef<
   ElementRef<typeof ContextMenuPrimitive.Content>,
   ComponentPropsWithoutRef<typeof ContextMenuPrimitive.Content>
->(function ContextMenuContent({ className, children, ...props }, ref) {
-  return (
-    <ContextMenuPrimitive.Portal>
-      <ContextMenuPrimitive.Content
-        ref={ref}
-        className={cx("gl-glass gl-context-menu-content", className)}
-        {...props}
-      >
-        {children}
-      </ContextMenuPrimitive.Content>
-    </ContextMenuPrimitive.Portal>
-  );
-});
+>(
+  function ContextMenuContent(
+    { className, collisionPadding = 8, style, children, ...props },
+    ref,
+  ) {
+    const zoomRef = usePopperZoomRef(ref);
+    return (
+      <ContextMenuPrimitive.Portal>
+        <ContextMenuPrimitive.Content
+          ref={zoomRef}
+          collisionPadding={collisionPadding}
+          style={{ ...popperViewportStyle, maxWidth: "calc((100vw - 16px) / var(--gl-popper-zoom, 1))", minWidth: "min(180px, calc((100vw - 16px) / var(--gl-popper-zoom, 1)))", ...style }}
+          className={cx("gl-glass gl-context-menu-content", className)}
+          {...props}
+        >
+          {children}
+        </ContextMenuPrimitive.Content>
+      </ContextMenuPrimitive.Portal>
+    );
+  },
+);
 
 export const ContextMenuItem = forwardRef<
   ElementRef<typeof ContextMenuPrimitive.Item>,

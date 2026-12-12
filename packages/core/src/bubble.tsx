@@ -14,7 +14,10 @@ export interface BubbleProps extends HTMLAttributes<HTMLDivElement> {
   side?: BubbleSide;
   /** The material. `glass` is the default Liquid Glass bubble. */
   variant?: "glass" | "solid" | "gradient";
-  /** Where the pointed corner sits, so a run of bubbles reads as one stack. */
+  /**
+   * @deprecated Bubbles are curved on all four corners; there is no pointed
+   * corner. Accepted for backward compatibility and ignored.
+   */
   tail?: "none" | "start" | "end";
   /** Grows the bubble to the wrap width, for long or quoted text. */
   full?: boolean;
@@ -28,7 +31,7 @@ export interface BubbleProps extends HTMLAttributes<HTMLDivElement> {
  */
 export const Bubble: ForwardRefExoticComponent<BubbleProps & RefAttributes<HTMLDivElement>> =
   /* @__PURE__ */ forwardRef<HTMLDivElement, BubbleProps>(function Bubble(
-    { side = "assistant", variant = "glass", tail = "end", full = false, time, className, children, ...props },
+    { side = "assistant", variant = "glass", tail: _tail, full = false, time, className, children, ...props },
     ref,
   ) {
     return (
@@ -38,7 +41,6 @@ export const Bubble: ForwardRefExoticComponent<BubbleProps & RefAttributes<HTMLD
           "gl-bubble",
           `gl-bubble-${side}`,
           `gl-bubble-${variant}`,
-          tail !== "none" && `gl-bubble-tail-${tail}`,
           full && "gl-bubble-full",
           className,
         )}
