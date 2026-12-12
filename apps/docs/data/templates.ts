@@ -39,7 +39,7 @@ export const TEMPLATES: TemplateItem[] = [
   {
     id: "landing-kit", name: "Landing Kit", tagline: "A minimal marketing page that shows the glass off",
     description: "Hero, features, and call-to-action sections with real Liquid Glass surfaces.",
-    platform: "Web", kind: "Free", screens: "4 sections", price: 0,
+    platform: "Web", kind: "Free", screens: "8 sections", price: 0,
     features: ["Eight marketing sections, all interactive", "Component showcase tabs with real components", "Pricing switch that actually reprices the plans", "Validated invite form", "Real Glacia surfaces throughout"],
   },
   // Paid web catalogue.

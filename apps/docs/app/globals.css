@@ -8987,3 +8987,538 @@ body { padding-bottom: var(--star-prompt-clearance, 0px); }
 @media (max-width: 860px) {
   .optics-trigger { display: none; }
 }
+
+/* ============================================================
+   Glacia Marketplace — /templates and /templates/[id]
+   The product (screenshot, name, price) is the loudest thing on
+   the page. Borders, spacing and type do the rest; no decorative
+   cards, gradients or glass surfaces beyond the site's own.
+   ============================================================ */
+
+.mkt-page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 8px 28px 96px;
+}
+
+/* ---- Marketplace introduction: compact, not a hero ---- */
+
+.mkt-intro {
+  max-width: 62ch;
+  padding: 40px 0 36px;
+}
+
+.mkt-eyebrow {
+  margin: 0 0 14px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.mkt-heading {
+  margin: 0 0 12px;
+  font-size: clamp(26px, 3.4vw, 36px);
+  font-weight: 650;
+  letter-spacing: -0.022em;
+  line-height: 1.15;
+}
+
+.mkt-lede {
+  margin: 0 0 10px;
+  font-size: 16.5px;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+
+.mkt-facts {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text-3);
+}
+
+/* ---- Toolbar: search, filters, count on one restrained row ---- */
+
+.mkt-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.mkt-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 240px;
+  min-width: 200px;
+}
+
+.mkt-search-label {
+  font-size: 13px;
+  color: var(--text-3);
+}
+
+.mkt-search input {
+  width: 100%;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 14px;
+  color: inherit;
+  background: color-mix(in srgb, currentColor 4%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.mkt-filter-groups {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.mkt-segment {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.mkt-segment-btn {
+  padding: 5px 12px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--text-2);
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.mkt-segment-btn:hover {
+  color: inherit;
+}
+
+.mkt-segment-btn[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.mkt-count {
+  margin: 0 0 0 auto;
+  font-size: 13px;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.mkt-reset {
+  padding: 5px 10px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--text-2);
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.mkt-reset:hover {
+  color: inherit;
+}
+
+/* ---- Discovery grid: the screenshots are the marketplace ---- */
+
+.mkt-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 36px 24px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 1020px) {
+  .mkt-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .mkt-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+.mkt-card-preview-link {
+  display: block;
+  border-radius: 10px;
+}
+
+.mkt-card-preview {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, currentColor 5%, transparent);
+  transition: border-color 0.18s ease;
+}
+
+/* Mobile screenshots sit contained inside the same 16:10 tile instead of
+   being cropped — a composed layout, not a lost centre crop. */
+.mkt-card-preview-mobile {
+  object-fit: contain;
+  padding: 10px 0;
+}
+
+.mkt-card:hover .mkt-card-preview {
+  border-color: color-mix(in srgb, currentColor 24%, transparent);
+}
+
+.mkt-card-body {
+  padding: 12px 2px 0;
+}
+
+.mkt-card-titles {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mkt-card-name {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.mkt-card-name a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.mkt-card-name a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.mkt-card-price {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.mkt-price-free {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.mkt-card-desc {
+  margin: 4px 0 6px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.mkt-card-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text-3);
+}
+
+.mkt-card-view {
+  white-space: nowrap;
+}
+
+/* ---- Empty state ---- */
+
+.mkt-empty {
+  padding: 56px 0;
+  text-align: center;
+  color: var(--text-2);
+}
+
+.mkt-empty p {
+  margin: 0 0 12px;
+  font-size: 15px;
+}
+
+/* ---- How buying works ---- */
+
+.mkt-buying {
+  max-width: 66ch;
+  margin-top: 72px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.mkt-buying h2 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.mkt-buying-list {
+  margin: 0;
+}
+
+.mkt-buying-list > div + div {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.mkt-buying dt {
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.mkt-buying dd {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+
+/* ============================================================
+   Template detail — /templates/[id]
+   ============================================================ */
+
+.mkt-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 28px 0 0;
+  font-size: 13px;
+  color: var(--text-3);
+}
+
+.mkt-breadcrumb a {
+  color: var(--text-2);
+  text-decoration: none;
+}
+
+.mkt-breadcrumb a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.mkt-breadcrumb-sep {
+  color: var(--text-3);
+}
+
+.mkt-detail-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 20px 40px;
+  align-items: start;
+  padding: 18px 0 30px;
+}
+
+.mkt-detail-name {
+  margin: 0 0 10px;
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.mkt-detail-desc {
+  margin: 0 0 12px;
+  max-width: 58ch;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+.mkt-detail-meta {
+  margin: 0 0 4px;
+  font-size: 13px;
+  color: var(--text-3);
+}
+
+/* ---- Purchase panel: sticky on desktop, static on mobile ---- */
+
+.mkt-buy {
+  position: sticky;
+  top: 96px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: color-mix(in srgb, currentColor 4%, transparent);
+}
+
+.mkt-buy-price {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 14px;
+  font-size: 24px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.mkt-buy-price-note {
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--text-3);
+}
+
+.mkt-buy-btn {
+  display: block;
+  padding: 10px 16px;
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  border-radius: 9px;
+}
+
+.mkt-buy-btn:hover {
+  background: color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+.mkt-buy-licence {
+  margin: 12px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-3);
+}
+
+@media (max-width: 900px) {
+  .mkt-detail-head {
+    grid-template-columns: 1fr;
+  }
+
+  .mkt-buy {
+    position: static;
+    max-width: 420px;
+  }
+}
+
+/* ---- Included features and related templates ---- */
+
+.mkt-section {
+  margin-top: 56px;
+}
+
+.mkt-section > h2 {
+  margin: 0 0 16px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.mkt-included-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  columns: 2;
+  column-gap: 40px;
+}
+
+@media (max-width: 700px) {
+  .mkt-included-list {
+    columns: 1;
+  }
+}
+
+.mkt-included-list li {
+  break-inside: avoid;
+  padding: 6px 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+
+.mkt-marker {
+  margin-right: 10px;
+  color: var(--text-3);
+}
+
+.mkt-related-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 760px) {
+  .mkt-related-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mkt-related-card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.mkt-related-shot {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  margin-bottom: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: color-mix(in srgb, currentColor 5%, transparent);
+  transition: border-color 0.18s ease;
+}
+
+.mkt-related-card:hover .mkt-related-shot {
+  border-color: color-mix(in srgb, currentColor 24%, transparent);
+}
+
+.mkt-related-card:hover .mkt-related-name {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.mkt-related-name {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.mkt-related-meta {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--text-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mkt-card-preview,
+  .mkt-related-shot {
+    transition: none;
+  }
+}

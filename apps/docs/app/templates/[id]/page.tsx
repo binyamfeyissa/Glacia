@@ -1,174 +1,193 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { existsSync, readdirSync } from "fs";
+import { existsSync } from "fs";
 import path from "path";
 import {
   TEMPLATES,
-  getTemplate,
   shotLabelFor,
-  shotPath,
   stackLine,
   type TemplateItem,
 } from "../../../data/templates";
 import { pageMetadata } from "../../../lib/seo";
-import { T } from "../../../components/i18n";
-import { TemplateGallery } from "../../../components/template-gallery";
+import { templateShotSrc } from "../../../lib/template-shots";
+import {
+  TemplateGallery,
+  type TemplateGalleryImage,
+} from "../../../components/template-gallery";
+
+interface PageProps {
+  params: Promise<{ id: string }>;
+}
 
 export function generateStaticParams() {
-  return TEMPLATES.map((t) => ({ id: t.id }));
+  return TEMPLATES.map((template) => ({ id: template.id }));
 }
 
 export async function generateMetadata({
   params,
-}: {
-  params: Promise<{ id: string }>;
-}): Promise<Metadata> {
+}: PageProps): Promise<Metadata> {
   const { id } = await params;
-  const t = getTemplate(id);
-  if (!t) return {};
+  const template = TEMPLATES.find((t) => t.id === id);
+  if (!template) return {};
   return pageMetadata({
-    title: `${t.name} — ${t.tagline}`,
-    description: t.description,
-    path: `/templates/${t.id}`,
-    keywords: ["glacia template", t.platform === "Web" ? "next.js template" : "react native template", t.tagline],
+    title: `${template.name} — Glacia Templates`,
+    description: template.description,
+    path: `/templates/${template.id}`,
   });
 }
 
-/** Screenshots that actually exist for this template (checked at build time). */
-function existingShots(t: TemplateItem): number[] {
-  const out: number[] = [];
-  for (const n of [1, 2, 3, 4, 5]) {
-    const p = path.join(process.cwd(), "public", "template-shots", t.shotId ?? t.id, `${n}.jpg`);
-    if (existsSync(p)) out.push(n);
+/** Screenshots that exist in public/template-shots/<folder>/, numbered 1–5. */
+function shotsFor(template: TemplateItem): TemplateGalleryImage[] {
+  const folder = template.shotId ?? template.id;
+  const dir = path.join(process.cwd(), "public", "template-shots", folder);
+  const shots: TemplateGalleryImage[] = [];
+  for (let n = 1; n <= 5; n++) {
+    if (existsSync(path.join(dir, `${n}.jpg`))) {
+      shots.push({
+        src: templateShotSrc(template, n),
+        alt: `${template.name} — ${shotLabelFor(template, n)}`,
+        label: shotLabelFor(template, n),
+        eager: n === 1,
+      });
+    }
   }
-  return out;
+  if (shots.length === 0) {
+    shots.push({
+      src: templateShotSrc(template),
+      alt: `${template.name} preview`,
+      label: "Preview",
+      eager: true,
+    });
+  }
+  return shots;
 }
 
-/** Every-page screenshots for web templates (checked at build time). */
-function existingPages(t: TemplateItem): string[] {
-  if (t.platform !== "Web") return [];
-  const dir = path.join(process.cwd(), "public", "template-shots", t.shotId ?? t.id, "pages");
-  if (!existsSync(dir)) return [];
-  return readdirSync(dir)
-    .filter((f) => f.endsWith(".jpg"))
-    .sort((a, b) => (a === "home.jpg" ? -1 : b === "home.jpg" ? 1 : a.localeCompare(b)));
-}
-
-/** "my-learning.jpg" -> "My learning". */
-function pageLabel(file: string): string {
-  const name = file.replace(/\.jpg$/, "").replace(/-/g, " ");
-  return name.charAt(0).toUpperCase() + name.slice(1);
-}
-
-const INCLUDED = [
-  "Full TypeScript source code for the complete app",
-  "Every screen shown in the screenshots",
-  "Built from Glacia components",
-  "README with setup and run instructions",
-  "Licence for unlimited personal and commercial projects; do not redistribute or resell the template itself",
-];
-
-export default async function TemplateDetailPage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
+export default async function TemplateDetailPage({ params }: PageProps) {
   const { id } = await params;
-  const t = getTemplate(id);
-  if (!t) notFound();
-  const shots = existingShots(t);
-  const pages = existingPages(t);
+  const template = TEMPLATES.find((t) => t.id === id);
+  if (!template) notFound();
+
+  const shots = shotsFor(template);
+  const featured = shots.slice(0, 1);
+  const pages = shots.slice(1);
+  const isFree = template.kind === "Free";
+  const related = [
+    ...TEMPLATES.filter(
+      (t) => t.id !== template.id && t.platform === template.platform,
+    ),
+    ...TEMPLATES.filter(
+      (t) => t.id !== template.id && t.platform !== template.platform,
+    ),
+  ].slice(0, 3);
 
   return (
-    <div className="templates-page template-detail-page">
-      <div className="template-detail-inner">
-        <a className="template-back" href="/templates">
-          ← All templates
-        </a>
+    <div className="mkt-page mkt-detail">
+      <nav className="mkt-breadcrumb" aria-label="Breadcrumb">
+        <Link href="/templates">Templates</Link>
+        <span className="mkt-breadcrumb-sep" aria-hidden="true">
+          /
+        </span>
+        <span aria-current="page">{template.name}</span>
+      </nav>
 
-        <header className="template-detail-head">
-          <div className="template-detail-titles">
-            <h1 className="templates-title">{t.name}</h1>
-            <p className="template-detail-tagline">{t.tagline}</p>
-            <p className="templates-subtitle">{t.description}</p>
-            <p className="template-detail-meta">
-              {t.platform} · {t.screens} · {stackLine(t)}
-            </p>
-          </div>
-          <aside className="template-buy-card">
-            <div className="template-buy-price">
-              {t.kind === "Free" ? (
-                "Free"
-              ) : (
-                <>
-                  <s className="template-buy-was">$20</s>
-                  <span>{`$${t.price}`}</span>
-                  <span className="template-buy-launch">
-                    <T source="Launch price" />
+      <header className="mkt-detail-head">
+        <div className="mkt-detail-intro">
+          <h1 className="mkt-detail-name">{template.name}</h1>
+          <p className="mkt-detail-desc">{template.description}</p>
+          <p className="mkt-detail-meta">
+            {template.platform} · {template.screens} ·{" "}
+            {isFree ? "Free" : "Paid"}
+          </p>
+          <p className="mkt-detail-meta">{stackLine(template)}</p>
+        </div>
+
+        <aside className="mkt-buy" aria-label="Purchase">
+          <p className="mkt-buy-price">
+            {isFree ? (
+              <>
+                <span className="mkt-price-free">Free</span>
+                <span className="mkt-buy-price-note">— yours to keep</span>
+              </>
+            ) : (
+              `$${template.price}`
+            )}
+          </p>
+          {isFree ? (
+            <a
+              className="mkt-buy-btn"
+              href={`/downloads/${template.id}.zip`}
+              download
+            >
+              Download free template
+            </a>
+          ) : (
+            <a
+              className="mkt-buy-btn"
+              href={template.checkoutUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Buy template — one-time payment
+            </a>
+          )}
+          <p className="mkt-buy-licence">
+            Unlimited personal and commercial projects. Do not redistribute or
+            resell the template itself.{" "}
+            {isFree
+              ? "The download is the full source."
+              : "Checkout is handled by Dodo Payments; your download link arrives by email."}
+          </p>
+        </aside>
+      </header>
+
+      <TemplateGallery
+        platform={template.platform}
+        featured={featured}
+        pages={pages}
+      />
+
+      <section className="mkt-section" aria-labelledby="mkt-included-title">
+        <h2 id="mkt-included-title">What&apos;s included</h2>
+        <ul className="mkt-included-list">
+          {template.features.map((feature) => (
+            <li key={feature}>
+              <span className="mkt-marker" aria-hidden="true">
+                —
+              </span>
+              {feature}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {related.length > 0 && (
+        <section className="mkt-section" aria-labelledby="mkt-related-title">
+          <h2 id="mkt-related-title">Related templates</h2>
+          <ul className="mkt-related-grid">
+            {related.map((t) => (
+              <li key={t.id}>
+                <Link href={`/templates/${t.id}`} className="mkt-related-card">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    className={`mkt-related-shot${
+                      t.platform === "Mobile" ? " mkt-card-preview-mobile" : ""
+                    }`}
+                    src={templateShotSrc(t)}
+                    alt={`${t.name} preview`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span className="mkt-related-name">{t.name}</span>
+                  <span className="mkt-related-meta">
+                    {t.platform} · {t.kind === "Free" ? "Free" : `$${t.price}`}
                   </span>
-                </>
-              )}
-            </div>
-            {t.kind === "Free" ? (
-              <a className="btn btn-primary template-buy-btn" href={`/downloads/${t.id}.zip`} download>
-                <T source="Download free template" />
-              </a>
-            ) : t.checkoutUrl ? (
-              <a className="btn btn-primary template-buy-btn" href={t.checkoutUrl} target="_blank" rel="noreferrer">
-                <T source="Buy template" />
-              </a>
-            ) : null}
-            <p className="template-buy-note">
-              {t.kind === "Free" ? (
-                <T source="Free download — the full source code, yours to keep." />
-              ) : (
-                <T source="Secure checkout via Dodo Payments. Delivered by email right after checkout — order confirmation plus a download link." />
-              )}
-            </p>
-          </aside>
-        </header>
-
-        <section className="template-detail-cols">
-          <div>
-            <h2>What&apos;s inside</h2>
-            <ul className="template-detail-features">
-              {t.features.map((f) => (
-                <li key={f}>
-                  <span className="feature-marker" aria-hidden="true">—</span>
-                  {f}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h2>Delivery and licence</h2>
-            <ul className="template-detail-features">
-              {INCLUDED.map((f) => (
-                <li key={f}>
-                  <span className="feature-marker" aria-hidden="true">—</span>
-                  {f}
-                </li>
-              ))}
-            </ul>
-          </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
-
-        <TemplateGallery
-          platform={t.platform}
-          featured={shots.map((n) => ({
-            src: shotPath(t, n),
-            alt: `${t.name} screenshot ${n} (${shotLabelFor(t, n)})`,
-            label: shotLabelFor(t, n),
-            eager: n === 1,
-          }))}
-          pages={pages.map((f) => ({
-            src: `/template-shots/${t.shotId ?? t.id}/pages/${f}`,
-            alt: `${t.name} — ${pageLabel(f)} page`,
-            label: pageLabel(f),
-          }))}
-        />
-
-      </div>
+      )}
     </div>
   );
 }
