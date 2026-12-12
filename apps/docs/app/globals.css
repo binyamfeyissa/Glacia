@@ -7296,8 +7296,12 @@ body {
 }
 
 .language-flag {
-  font-size: 16px;
-  line-height: 1;
+  width: 20px;
+  height: 14px;
+  flex: none;
+  border-radius: 3px;
+  object-fit: cover;
+  box-shadow: inset 0 0 0 1px rgba(127, 127, 127, 0.35);
 }
 
 .language-chevron {
@@ -7768,7 +7772,7 @@ html { scroll-padding-bottom: 196px; }
   font-weight: 600;
   letter-spacing: 0.04em;
 }
-.language-flag { display: none; }
+
 .search-dialog { border-radius: 16px; }
 .search-suggestions-label,
 .search-result-cat { font-size: 11px; color: var(--text-2); }

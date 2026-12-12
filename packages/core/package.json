@@ -1,7 +1,7 @@
 {
   "name": "glacia",
-  "version": "0.6.1",
-  "description": "Liquid Glass UI components for React — real refraction on the web, with its own copy command (npx glacia add) and a React Native companion.",
+  "version": "0.7.0",
+  "description": "Liquid Glass UI components for React \u2014 real refraction on the web, with its own copy command (npx glacia add) and a React Native companion.",
   "author": "Binyam Feyissa (https://github.com/binyamfeyissa)",
   "license": "MIT",
   "type": "module",

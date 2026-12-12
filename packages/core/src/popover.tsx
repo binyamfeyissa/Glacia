@@ -115,7 +115,7 @@ export function usePopperZoomRef<T extends HTMLElement>(
       const shift = overflowRight > 0 ? -overflowRight : overflowLeft > 0 ? overflowLeft : 0;
       if (!shift) return;
       const match = /translate\((-?[\d.]+)px,\s*(-?[\d.]+)px\)/.exec(wrapper.style.transform);
-      if (!match) return;
+      if (!match || match[1] === undefined || match[2] === undefined) return;
       wrapper.style.transform = `translate(${parseFloat(match[1]) + shift}px, ${match[2]}px)`;
     };
     requestAnimationFrame(clamp);

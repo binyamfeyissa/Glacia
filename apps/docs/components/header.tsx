@@ -25,6 +25,8 @@ import {
   CodeIcon,
   HomeIcon,
   TemplateIcon,
+  ToggleRightIcon,
+  ComputerPhoneSyncIcon,
   StarIcon,
   AdjustIcon,
 } from "./icons";
@@ -66,7 +68,16 @@ const toNavigationItems = (t: (s: string) => string) => [
   ...NAV.filter((item) => item.id !== "build-report").map((item) => ({
     value: item.id,
     label: t(item.label),
-    icon: item.icon,
+    // Bottom bar icons, per Binyam: Components = ToggleRight,
+    // Templates = ComputerPhoneSync (both Hugeicons free Stroke Rounded).
+    icon:
+      item.id === "components" ? (
+        <ToggleRightIcon width={14} height={14} />
+      ) : item.id === "templates" ? (
+        <ComputerPhoneSyncIcon width={14} height={14} />
+      ) : (
+        item.icon
+      ),
     href: item.href,
   })),
   {

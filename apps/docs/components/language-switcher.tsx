@@ -2,13 +2,42 @@
 
 import { useEffect, useRef, useState } from "react";
 import { LANGUAGES, useLanguage } from "./i18n";
-import { GlobeIcon } from "./icons";
+
 
 /**
- * Header language switcher: globe + name for all 11 languages in a glass
- * dropdown. Choosing one switches the whole site instantly and saves the
- * choice; on mobile it is a compact globe button so the header still fits.
+ * Header language switcher: flag image + language name for all 11 languages
+ * in a glass dropdown. Flags are bundled SVGs (public/flags), never flag
+ * emoji — Windows renders those as bare country letters. Choosing one
+ * switches the whole site instantly and saves the choice; on mobile the
+ * trigger is the flag alone so the header still fits.
  */
+const FLAGS: Record<string, string> = {
+  en: "us",
+  "zh-CN": "cn",
+  es: "es",
+  "pt-BR": "br",
+  hi: "in",
+  ja: "jp",
+  de: "de",
+  fr: "fr",
+  id: "id",
+  ko: "kr",
+  ru: "ru",
+};
+
+function Flag({ code }: { code: string }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      className="language-flag"
+      src={`/flags/${FLAGS[code] ?? "us"}.svg`}
+      alt=""
+      width={20}
+      height={14}
+      aria-hidden="true"
+    />
+  );
+}
 export function LanguageSwitcher() {
   const { language, setLanguage, t } = useLanguage();
   const [open, setOpen] = useState(false);
@@ -42,8 +71,7 @@ export function LanguageSwitcher() {
         aria-label={t("Language")}
         title={t("Language")}
       >
-        <GlobeIcon width={15} height={15} />
-        <span className="language-trigger-code">{current.code === "en" ? "EN" : current.code}</span>
+        <Flag code={current.code} />
         <span className="language-trigger-name">{current.name}</span>
         <span className="language-chevron" aria-hidden="true">▾</span>
       </button>
@@ -61,9 +89,8 @@ export function LanguageSwitcher() {
                 setOpen(false);
               }}
             >
-              <GlobeIcon width={15} height={15} />
+              <Flag code={lang.code} />
               <span className="language-option-name">{lang.name}</span>
-              <span className="language-option-code">{lang.code}</span>
             </button>
           ))}
         </div>

@@ -91,7 +91,7 @@ export function Footer() {
             <p className="footer-tagline">
               The optics of Apple&apos;s Liquid Glass, implemented for the open web and React Native.
             </p>
-            <span className="footer-license">MIT licensed · glacia v0.6.1</span>
+            <span className="footer-license">MIT licensed · glacia v0.7.0</span>
           </div>
 
           <nav className="footer-columns" aria-label="Footer">
