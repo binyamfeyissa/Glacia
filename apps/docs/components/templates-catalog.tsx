@@ -2,8 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { TEMPLATES, type TemplateItem } from "../data/templates";
-import { templateShotSrc } from "../lib/template-shots";
+import { TEMPLATES, thumbnailPath, type TemplateItem } from "../data/templates";
 
 type PlatformFilter = "All" | "Web" | "Mobile";
 type PriceFilter = "All" | "Free" | "Paid";
@@ -112,7 +111,7 @@ export function TemplatesCatalog() {
                       ? " mkt-card-preview-mobile"
                       : ""
                   }`}
-                  src={templateShotSrc(template)}
+                  src={thumbnailPath(template)}
                   alt=""
                   loading="lazy"
                   decoding="async"

@@ -9136,17 +9136,11 @@ body { padding-bottom: var(--star-prompt-clearance, 0px); }
 
 .mkt-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 36px 24px;
   margin: 32px 0 0;
   padding: 0;
   list-style: none;
-}
-
-@media (max-width: 1020px) {
-  .mkt-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 620px) {
@@ -9329,30 +9323,49 @@ body { padding-bottom: var(--star-prompt-clearance, 0px); }
 
 .mkt-detail-head {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
+  grid-template-columns: minmax(0, 1fr) 320px;
   gap: 20px 40px;
   align-items: start;
   padding: 18px 0 30px;
 }
 
+.mkt-detail-stack {
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: var(--text-2);
+}
+
+.mkt-stack-sep {
+  display: inline-block;
+  width: 1px;
+  height: 13px;
+  margin: 0 12px;
+  vertical-align: -1px;
+  background: var(--line);
+}
+
 .mkt-detail-name {
-  margin: 0 0 10px;
-  font-size: clamp(24px, 3vw, 32px);
-  font-weight: 650;
-  letter-spacing: -0.02em;
+  margin: 0 0 12px;
+  font-size: clamp(30px, 4.2vw, 46px);
+  font-weight: 700;
+  letter-spacing: -0.022em;
+  line-height: 1.1;
 }
 
 .mkt-detail-desc {
-  margin: 0 0 12px;
-  max-width: 58ch;
-  font-size: 15.5px;
+  margin: 0 0 14px;
+  max-width: 36em;
+  font-size: 18px;
   line-height: 1.6;
   color: var(--text-2);
 }
 
 .mkt-detail-meta {
-  margin: 0 0 4px;
-  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 14px;
   color: var(--text-3);
 }
 
@@ -9361,53 +9374,86 @@ body { padding-bottom: var(--star-prompt-clearance, 0px); }
 .mkt-buy {
   position: sticky;
   top: 96px;
-  padding: 20px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: color-mix(in srgb, currentColor 4%, transparent);
 }
 
 .mkt-buy-price {
   display: flex;
-  align-items: baseline;
-  gap: 8px;
-  margin: 0 0 14px;
-  font-size: 24px;
-  font-weight: 650;
-  letter-spacing: -0.02em;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
   font-variant-numeric: tabular-nums;
 }
 
-.mkt-buy-price-note {
-  font-size: 13px;
-  font-weight: 400;
-  letter-spacing: 0;
+.mkt-buy-was {
+  font-size: 20px;
+  font-weight: 500;
   color: var(--text-3);
+}
+
+.mkt-buy-now {
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.mkt-buy-pill {
+  padding: 4px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-2);
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  border-radius: 999px;
 }
 
 .mkt-buy-btn {
   display: block;
-  padding: 10px 16px;
+  width: 100%;
+  margin-top: 28px;
+  padding: 15px 20px;
   font: inherit;
-  font-size: 14.5px;
+  font-size: 15px;
   font-weight: 600;
   text-align: center;
   text-decoration: none;
-  color: var(--accent);
-  background: var(--accent-soft);
-  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
-  border-radius: 9px;
+  color: #0b1220;
+  background: var(--accent);
+  border-radius: 999px;
 }
 
 .mkt-buy-btn:hover {
-  background: color-mix(in srgb, var(--accent) 20%, transparent);
+  filter: brightness(1.07);
 }
 
-.mkt-buy-licence {
-  margin: 12px 0 0;
-  font-size: 12.5px;
-  line-height: 1.5;
-  color: var(--text-3);
+[data-theme="light"] .mkt-buy-btn {
+  color: #ffffff;
+}
+
+.mkt-buy-divider {
+  height: 1px;
+  margin-top: 24px;
+  background: var(--line);
+}
+
+.mkt-buy-perks {
+  display: grid;
+  gap: 16px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mkt-buy-perks li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14.5px;
+  color: var(--text-2);
+}
+
+.mkt-buy-perks svg {
+  flex: none;
+  color: var(--text-2);
 }
 
 @media (max-width: 900px) {
