@@ -1,11 +1,12 @@
 # Dependencies
 node_modules
 .pnpm-store
-
+glacia-deploy/
+glacia-deploy.zip
 # Production & Build Outputs
 dist
 # Scoped to the packages: a bare `lib` also ignored apps/docs/lib, which is
-# source (lib/seo.ts) — that is why the docs site could not build from a
+# source (lib/seo.ts) — that is zwhy the docs site could not build from a
 # fresh clone until the file was restored.
 packages/*/lib
 build

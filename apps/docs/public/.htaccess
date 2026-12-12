@@ -3,16 +3,29 @@
 # https://glacia.binyamfeyissa.dev
 # ----------------------------------------------------------------------
 
+# Disable MultiViews so Apache never content-negotiates /page to page.txt
+Options -MultiViews
+
 # Enable Rewrite Engine
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+
+  # 0. Redirect accidental direct browser navigation to Next.js RSC .txt files
+  #    back to the clean page URL (while allowing Next.js fetch() RSC requests).
+  RewriteCond %{QUERY_STRING} !(^|&)_rsc=
+  RewriteCond %{HTTP_ACCEPT} text/html [NC]
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^(.+)\.txt$ /$1 [R=302,L]
 
   # 1. Clean URLs first: /platform/web -> /platform/web.html when the .html
   #    page exists. This must run before the directory check, because most
   #    page paths also exist as directories (e.g. /platform/web/ holds the
   #    section pages) and a directory has no index.html of its own — letting
   #    the directory win returns a 404 for a page that exists.
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+?)/?$ $1.html [L]
+
   RewriteCond %{DOCUMENT_ROOT}/$1.html -f
   RewriteRule ^(.*?)/?$ $1.html [L]
 
