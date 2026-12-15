@@ -51,6 +51,8 @@ export {
   CardBody,
   CardFooter,
   type CardProps,
+  type CardMaterial,
+  type CardOptics,
 } from "./card";
 export { Badge, type BadgeProps } from "./badge";
 export { Avatar, AvatarImage, AvatarFallback } from "./avatar";
@@ -169,7 +171,7 @@ export {
 export { Toaster, toast, type ToasterProps, type ToastData } from "./sonner";
 
 // 8. Wave 2 Components
-export { ButtonGroup, type ButtonGroupProps } from "./button-group";
+export { ButtonGroup, ButtonGroupItem, ButtonGroupSeparator, ButtonGroupText, type ButtonGroupProps, type ButtonGroupItemProps, type ButtonGroupSeparatorProps, type ButtonGroupTextProps } from "./button-group";
 export { Toggle, type ToggleProps } from "./toggle";
 export {
   InputGroup,
@@ -446,6 +448,7 @@ export {
 } from "./uptime-strip";
 export { LessonListRow, type LessonListRowProps } from "./lesson-list-row";
 export { DateBlock, type DateBlockProps } from "./date-block";
+export { DateReel, createDateReelController, type DateReelProps, type DateReelMode, type DateReelController } from "./date-reel";
 export {
   Timeline,
   type TimelineProps,

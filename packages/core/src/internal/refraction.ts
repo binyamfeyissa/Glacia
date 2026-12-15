@@ -3,6 +3,7 @@ import { useEffect, useRef, type RefObject } from "react";
 import { createLens, distance, fitBackdropLens, shapeOf, type Lens, type LensOptions, type Shape } from "./lens";
 import { container, svg } from "./svg";
 import { onceHydrated } from "./hydration";
+import { glassEngineTier } from "./engine-routing";
 
 // Glass bends what's behind it with the same lens as the switch, slider and
 // tab bar (see lens.ts), shaped as Aave's free-moving lens, the first demo in
@@ -357,8 +358,11 @@ function refitting(element: HTMLElement, fit: () => void, properties: string[]):
   };
 }
 
-/** Only Chromium applies SVG filters to the live backdrop. */
-export const refractsBackdrop = (): boolean => /Chrom(?:e|ium)\//.test(navigator.userAgent);
+/**
+ * Exact live-backdrop lens: desktop Google Chrome only (user ruling
+ * 2026-12-15). Every other browser uses the snapshot + WebGL tier.
+ */
+export const refractsBackdrop = (): boolean => glassEngineTier() === "exact";
 
 const MARK = "data-glacia-backdrop";
 
@@ -470,6 +474,11 @@ export function useRefraction(ref: RefObject<HTMLElement | null>, selection = fa
             () => {
               paintRim(element);
               if (refractsBackdrop()) fitBackdropLens(element, GLASS);
+              else if (element.dataset.glaciaSnapshot !== "component") {
+                void import("./snapshot/attach").then((m) => {
+                  if (element.isConnected) m.attachSnapshotGlass(element);
+                });
+              }
             },
             ["--gl-filter", "--gl-rim"],
           );

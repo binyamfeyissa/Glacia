@@ -155,6 +155,11 @@ export default function LabelDemo() {
     nativeStatus: "Yes",
     props: [
       { name: "variant", type: "'glass' | 'clear'", default: "'glass'", description: "Glass opacity style." },
+      { name: "material", type: "'clear' | 'tinted'", default: "'clear'", description: "Clear glass bends the backdrop; tinted paints the card colour." },
+      { name: "tint", type: "number", description: "How much tint covers the backdrop, 0 to 1." },
+      { name: "blur", type: "number", default: "3", description: "Frost blur in px." },
+      { name: "live", type: "boolean", description: "Repaint the backdrop every frame, for animated content behind the card." },
+      { name: "optics", type: "CardOptics", description: "Fine-tuning: bend, rim, light and shadow." },
     ],
     codeSnippet: `import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, Button } from "glacia";
 
@@ -2512,6 +2517,29 @@ export default function LessonListRowDemo() {
 export default function DateBlockDemo() {
   return <DateBlock date={new Date(2026, 10, 25)} />;
 }`,
+  },
+  {
+    slug: "date-reel",
+    name: "Date Reel",
+    description: "Spinning glass reels for date and time: drag, flick, scroll or type. The band in the middle is the value.",
+    category: "Text & Forms",
+    appleStatus: "Glacia extension",
+    nativeStatus: "Web only",
+    props: [
+      { name: "mode", type: "'datetime' | 'date' | 'time'", default: "'datetime'", description: "Which reels to show." },
+      { name: "value", type: "string | null", description: "Controlled ISO value, e.g. 2026-12-10T09:00." },
+      { name: "defaultValue", type: "string | null", description: "Starting value when uncontrolled." },
+      { name: "onValueChange", type: "(value: string | null) => void", description: "Runs when a reel comes to rest on a new entry." },
+      { name: "min / max", type: "string", description: "Earliest and latest ISO values." },
+      { name: "hourCycle", type: "12 | 24", description: "Clock style. Defaults to the locale's." },
+      { name: "minuteStep", type: "1 | 5 | 10 | 15 | 30", default: "1", description: "Minutes between minute-reel entries." },
+    ],
+    codeSnippet: `import { DateReel } from "glacia";
+
+export default function DateReelDemo() {
+  return <DateReel defaultValue="2026-12-15T09:00" aria-label="Date and time" />;
+}
+`,
   },
   {
     slug: "timeline",

@@ -7,7 +7,7 @@ export default function Page() {
   return (
     <DocsShell slug="introduction" title="Introduction" description="Glass components for React and React Native. Install the package, or copy components in one by one."
       toc={[{ id: "how-it-works", label: "How it works" }, { id: "browser-support", label: "Browser support" }, { id: "the-one-rule", label: "The one rule" }]}>
-      <p>Glacia is a Liquid Glass component library. 105 components for the web. 47 for React Native. One API across both.</p>
+      <p>Glacia is a Liquid Glass component library. 106 components for the web. 47 for React Native. One API across both.</p>
       <h2 id="how-it-works">How it works</h2>
       <p>On the web, Chromium bends the page behind each surface with an SVG displacement engine. Safari and Firefox keep the same geometry with a frosted layer and a lit rim.</p>
       <p>On mobile, iOS 26 uses Apple&apos;s real native glass. Older iOS and Android use Glacia&apos;s own glass engine, so the design holds together on every device.</p>

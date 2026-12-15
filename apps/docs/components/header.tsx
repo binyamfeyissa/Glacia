@@ -16,6 +16,7 @@ import { DOC_PAGES } from "./docs-shell";
 const NAV = [
   { href: "/docs", label: "Components", match: "/docs" },
   { href: "/templates", label: "Templates", match: "/templates" },
+  { href: "/docs/for-ai-agents", label: "For AI", match: "/docs/for-ai-agents" },
 ];
 
 export function Header() {
@@ -96,7 +97,7 @@ export function Header() {
               )}
             </span>
             {NAV.map((item) => (
-              <Link key={item.href} href={item.href} aria-current={pathname.startsWith(item.match) ? "page" : undefined}>{t(item.label)}</Link>
+              <Link key={item.href} href={item.href} aria-current={(item.match === "/docs" ? pathname.startsWith("/docs") && !pathname.startsWith("/docs/for-ai-agents") : pathname.startsWith(item.match)) ? "page" : undefined}>{t(item.label)}</Link>
             ))}
           </nav>
           <div className="rd-head-actions">
@@ -116,7 +117,7 @@ export function Header() {
         {menuOpen && (
           <nav className="rd-mobile-nav" aria-label="Mobile">
             {NAV.map((item) => <Link key={item.href} href={item.href}>{t(item.label)}<ArrowUpRightIcon width={15} height={15} /></Link>)}
-            {DOC_PAGES.map((page) => <Link key={page.slug} href={`/docs/${page.slug}`}>{page.title}<ArrowUpRightIcon width={15} height={15} /></Link>)}
+            {DOC_PAGES.filter((page) => page.slug !== "for-ai-agents").map((page) => <Link key={page.slug} href={`/docs/${page.slug}`}>{page.title}<ArrowUpRightIcon width={15} height={15} /></Link>)}
             <button type="button" className="rd-mobile-menu-row" onClick={() => { setMenuOpen(false); setSearchOpen(true); }}>{t("Search")}<SearchIcon width={15} height={15} /></button>
             <div className="rd-mobile-menu-row rd-mobile-lang-row"><LanguageSwitcher /></div>
             <a href="https://github.com/binyamfeyissa/glacia" target="_blank" rel="noreferrer">GitHub<GithubIcon width={15} height={15} /></a>

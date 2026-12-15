@@ -3,11 +3,12 @@ import { createRef } from "react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 import { Button, Glass } from "../src";
+import { resetGlassEngineTier } from "../src/internal/engine-routing";
 import { rimMap } from "../src/internal/refraction";
 
 const SAFARI = "Mozilla/5.0 (Macintosh) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15";
 const CHROME = "Mozilla/5.0 (Macintosh) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
-const browse = (userAgent: string) => vi.spyOn(navigator, "userAgent", "get").mockReturnValue(userAgent);
+const browse = (userAgent: string) => { resetGlassEngineTier(); return vi.spyOn(navigator, "userAgent", "get").mockReturnValue(userAgent); };
 
 // jsdom has no layout. Each element sits where `boxes` puts it by test id, the
 // marked backdrop at `backdrop`, and anything else at the origin.

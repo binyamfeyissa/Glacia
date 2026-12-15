@@ -1,6 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import CloudIcon from "@hugeicons/core-free-icons/CloudIcon";
+import NavigationIcon from "@hugeicons/core-free-icons/NavigationIcon";
+import { useLanguage } from "./i18n";
 import {
   Glass,
   Button,
@@ -215,6 +219,7 @@ import {
   UptimeStrip,
   LessonListRow,
   DateBlock,
+  DateReel,
   Timeline,
   SuccessState,
   TicketEntry,
@@ -294,6 +299,134 @@ function TimePickerDemo() {
   );
 }
 
+/* --- Card demo: the reference glass-card-basic demo, on Glacia's Card --- */
+
+// Two rows of colour slide behind two cards, and the rims bend them as they
+// pass. The rows move, so the cards are `live`: on the snapshot tier they
+// repaint what is behind them every frame; desktop Chrome's exact lens
+// bends the live backdrop already.
+const CARD_DEMO_COLOURS = ["#0a84ff", "#ff6b3d", "#30d158", "#ff375f", "#ffd60a", "#bf5af2"];
+
+function CardDemoRow({ shift, seconds, reverse = false }: { shift: number; seconds: number; reverse?: boolean }) {
+  const pills = [...CARD_DEMO_COLOURS, ...CARD_DEMO_COLOURS].map(
+    (_, i) => CARD_DEMO_COLOURS[(i + shift) % CARD_DEMO_COLOURS.length],
+  );
+  return (
+    // Two identical halves slide by exactly one half (it stops under reduced motion).
+    <div
+      data-glass-marquee
+      className="flex w-max"
+      style={{ "--glass-marquee-duration": `${seconds}s`, animationDirection: reverse ? "reverse" : undefined } as CSSProperties}
+    >
+      {[0, 1].map((half) => (
+        <div key={half} className="flex gap-3 pr-3">
+          {pills.map((colour, i) => (
+            <span key={i} className="h-12 w-24 shrink-0 rounded-full" style={{ background: colour }} />
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// The rows fade in at both sides through a mask: an SVG ramp, clear at the
+// edges and solid from 10% in, stretched over the whole width (narrow
+// enough to stay clear of the cards).
+const CARD_DEMO_FADE = `url("data:image/svg+xml,${encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 1" preserveAspectRatio="none"><linearGradient id="f"><stop offset="0" stop-opacity="0"/><stop offset=".1"/><stop offset=".9"/><stop offset="1" stop-opacity="0"/></linearGradient><rect width="100" height="1" fill="url(#f)"/></svg>',
+)}")`;
+const cardDemoFade: CSSProperties = {
+  maskImage: CARD_DEMO_FADE,
+  WebkitMaskImage: CARD_DEMO_FADE,
+  maskSize: "100% 100%",
+  WebkitMaskSize: "100% 100%",
+  maskRepeat: "no-repeat",
+  WebkitMaskRepeat: "no-repeat",
+};
+
+/** Today, read after mount so a prerendered page doesn't freeze the day it was built. */
+function useToday() {
+  const [today, setToday] = useState<Date | null>(null);
+  useEffect(() => setToday(new Date()), []);
+  return today;
+}
+
+function CardDemo() {
+  const { language, t } = useLanguage();
+  const today = useToday();
+  const events = [
+    { title: t("Design review"), note: t("10:00 · Studio"), colour: "#0a84ff" },
+    { title: t("Team standup"), note: t("14:30 · Room 4"), colour: "#ff6b3d" },
+  ];
+  return (
+    // Where the two cards do not fit side by side (a phone, the /docs
+    // showcase cell), only the first one shows, centred on the two rows.
+    // The rows run from one side of the stage to the other: the scoped
+    // style below drops the stage's side padding for this demo (the
+    // reference site's `data-bleed`), stretches the demo surface to the
+    // stage, carries the marquee (the glass CSS only ships with a mounted
+    // GlassLayer), and hides the calendar card under 452px — `.gl-card`'s
+    // unlayered `display: flex` would beat Tailwind's layered `hidden`.
+    <div data-bleed className="gl-card-demo @container relative flex w-full items-center justify-center gap-5 py-14">
+      <style>{`
+        .demo-surface:has(> .gl-card-demo) { width: 100%; }
+        .rd-stage:has(.gl-card-demo) { padding-left: 0; padding-right: 0; }
+        .rd-showcase-stage:has(> .gl-card-demo) { padding-left: 0; padding-right: 0; }
+        .rd-showcase-stage .gl-card-demo { padding-top: 24px; padding-bottom: 24px; }
+        .gl-card-demo .gl-card-demo-calendar { display: none; }
+        @container (min-width: 452px) {
+          .gl-card-demo .gl-card-demo-calendar { display: flex; }
+        }
+        .gl-card-demo [data-glass-marquee] { animation: gl-card-demo-marquee var(--glass-marquee-duration, 5s) linear infinite; }
+        @keyframes gl-card-demo-marquee { to { transform: translateX(-50%); } }
+        @media (prefers-reduced-motion: reduce) {
+          .gl-card-demo [data-glass-marquee] { animation: none; }
+        }
+      `}</style>
+      <div aria-hidden className="absolute inset-0 flex flex-col justify-center gap-3 overflow-hidden" style={cardDemoFade}>
+        <CardDemoRow shift={0} seconds={40} />
+        <CardDemoRow shift={3} seconds={48} reverse />
+      </div>
+
+      {/* Inline padding/gap: .gl-card's unlayered padding and gap beat the layered p-4. */}
+      <Card live className="flex size-44 flex-col justify-between p-4" style={{ padding: 16, gap: 0 }}>
+        <div>
+          <p className="flex items-center gap-1 text-[13px] font-semibold">
+            {t("Istanbul")}
+            <HugeiconsIcon icon={NavigationIcon} className="size-2.5 fill-current" />
+          </p>
+          <p className="mt-0.5 text-[44px] leading-none font-light tracking-[-0.04em]">16°</p>
+        </div>
+        <div className="text-[12px] leading-snug font-semibold">
+          <HugeiconsIcon icon={CloudIcon} className="mb-1 size-4 fill-current" />
+          <p>{t("Cloudy")}</p>
+          <p className="opacity-60">{t("H:{high}° L:{low}°", { high: 19, low: 15 })}</p>
+        </div>
+      </Card>
+
+      <Card live className="gl-card-demo-calendar h-44 w-64 flex-col justify-between p-5" style={{ padding: 20, gap: 0 }}>
+        <div className="flex items-baseline justify-between">
+          <p className="text-[14px] font-semibold">
+            {today ? today.toLocaleDateString(language, { weekday: "long" }) : t("Today")}
+          </p>
+          <p className="text-[34px] leading-none font-semibold tracking-[-0.05em] tabular-nums">{today?.getDate()}</p>
+        </div>
+        <ul className="flex flex-col gap-2">
+          {events.map((e) => (
+            <li key={e.title} className="flex items-stretch gap-2.5">
+              <span className="w-1 shrink-0 rounded-full" style={{ background: e.colour }} />
+              <span>
+                <span className="block text-[13px] leading-tight font-semibold">{e.title}</span>
+                <span className="block text-[11px] font-medium opacity-60">{e.note}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </Card>
+    </div>
+  );
+}
+
 export function ComponentDemo({ slug }: { slug: string }) {
   switch (slug) {
     case "glass":
@@ -355,23 +488,7 @@ export function ComponentDemo({ slug }: { slug: string }) {
       );
 
     case "card":
-      return (
-        <Card className="max-w-md w-full">
-          <CardHeader>
-            <CardTitle>Liquid Glass Card</CardTitle>
-            <CardDescription>Glacia Extension: Putting glass on content layers with real refraction.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <p className="text-sm">
-              While Apple reserves glass for navigation, Glacia brings Liquid Glass to cards and dashboards.
-            </p>
-          </CardContent>
-          <CardFooter>
-            <Button variant="glass" size="sm">Dismiss</Button>
-            <Button variant="filled" size="sm">Save</Button>
-          </CardFooter>
-        </Card>
-      );
+      return <CardDemo />;
 
     case "badge":
       return (
@@ -1417,6 +1534,9 @@ export function ComponentDemo({ slug }: { slug: string }) {
 
     case "date-block":
       return <DateBlock date={new Date(2026, 10, 25)} />;
+
+    case "date-reel":
+      return <DateReel defaultValue="2026-12-15T09:00" aria-label="Date and time" />;
 
     case "timeline":
       return (

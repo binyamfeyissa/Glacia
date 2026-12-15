@@ -12,7 +12,7 @@ export const DOC_PAGES = [
   { slug: "building-a-screen", title: "Building a screen", desc: "Compose a full screen from glass parts." },
   { slug: "for-ai-agents", title: "For AI agents", desc: "Machine-readable docs for coding assistants." },
   { slug: "changelog", title: "Changelog", desc: "What changed in each release." },
-  { slug: "sponsors", title: "Sponsors", desc: "Support Glacia and keep it free." },
+  { slug: "support", title: "Support", desc: "Support Glacia and keep it free." },
 ] as const;
 
 export function DocsShell({ slug, title, description, toc, children }: {
@@ -47,8 +47,8 @@ export function DocsShell({ slug, title, description, toc, children }: {
         <aside className="rd-rail">
           <OnThisPage items={toc} />
           <div className="rd-rail-box">
-            <Link className="rd-rail-box-head" href="/docs/sponsors">Sponsors <ArrowRightIcon width={14} height={14} /></Link>
-            <div className="rd-rail-box-body">Glacia is free and open source. Sponsors keep it that way.</div>
+            <Link className="rd-rail-box-head" href="/docs/support">Support <ArrowRightIcon width={14} height={14} /></Link>
+            <div className="rd-rail-box-body">Glacia is free and open source. Your support keeps it that way.</div>
           </div>
         </aside>
       </div>

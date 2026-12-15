@@ -20,7 +20,7 @@ const PAGES = [
   { label: "Components", href: "/docs" },
   { label: "Templates", href: "/templates" },
   { label: "Changelog", href: "/docs/changelog" },
-  { label: "Sponsors", href: "/docs/sponsors" },
+  { label: "Support", href: "/docs/support" },
   { label: "Terms", href: "/terms" },
   { label: "Privacy Policy", href: "/privacy" },
   { label: "Refund Policy", href: "/refund" },

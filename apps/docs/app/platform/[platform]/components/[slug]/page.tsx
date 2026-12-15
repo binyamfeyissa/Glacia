@@ -93,7 +93,7 @@ export default async function PlatformComponentPage({
         markdownHref={`/md/web/${component.slug}`}
         prev={prevC ? { href: `/platform/web/components/${prevC.slug}`, label: prevC.name } : undefined}
         next={nextC ? { href: `/platform/web/components/${nextC.slug}`, label: nextC.name } : undefined}
-        latest={{ badge: "Updated", version: "v0.7.0", summary: "Part of the 105-component web set in glacia 0.7.0." }}
+        latest={{ badge: "Updated", version: "v0.7.0", summary: "Part of the 106-component web set in glacia 0.7.0." }}
         toc={[
           { id: "installation", label: "Installation" },
           { id: "usage", label: "Usage" },

@@ -8567,3 +8567,12 @@
   font-variant-numeric: tabular-nums;
   color: var(--gl-foreground);
 }
+
+/* Reference card tint parity (snapshot tier sets the vars; exact tier reads them). */
+.gl-card { background-color: rgb(255 255 255 / var(--glass-card-tint, 85%)); }
+:where([data-theme="dark"]) .gl-card { background-color: rgb(40 40 40 / var(--glass-card-tint-dark, 62%)); }
+@media (prefers-color-scheme: dark) {
+  :where(:root:not([data-theme="light"])) .gl-card { background-color: rgb(40 40 40 / var(--glass-card-tint-dark, 62%)); }
+}
+.gl-card[data-glass-tone="dark"] { color: rgb(255 255 255); }
+.gl-card[data-glass-tone="light"] { color: rgb(23 23 23); }

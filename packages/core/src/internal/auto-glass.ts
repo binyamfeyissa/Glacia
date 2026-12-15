@@ -115,6 +115,13 @@ function sweep(): void {
     paintRim(element);
     if (refractsBackdrop()) {
       fitBackdropLens(element, SURFACES[surfaceFor(element)]);
+    } else if (element.dataset.glaciaSnapshot !== "component" && element.dataset.snapshot !== "off") {
+      // Snapshot + WebGL tier (Safari/Firefox/mobile/non-Chrome Chromium),
+      // lazy-loaded so desktop Chrome never downloads the engine.
+      void import("./snapshot/attach").then((m) => {
+        m.pruneSnapshotGlass();
+        if (element.isConnected) m.attachSnapshotGlass(element);
+      });
     }
     fitted.set(element, next);
   });

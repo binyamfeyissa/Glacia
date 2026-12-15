@@ -5,7 +5,7 @@ import { TEMPLATES } from "../data/templates";
 import { HomeHero } from "../components/home-hero";
 import { InstallTabs } from "../components/install-tabs";
 import { ComponentThumb } from "../components/component-thumb";
-import { FRAMEWORKS, FrameworkMark } from "../components/frameworks";
+import { FRAMEWORKS, PLATFORMS, FrameworkMark } from "../components/frameworks";
 
 const FEATURED = ["button", "segmented-control", "switch", "slider", "search-field", "tabs", "progress", "badge", "avatar"];
 
@@ -24,6 +24,18 @@ export default function HomePage() {
           <div className="rd-fig"><div className="rd-fig-big">{COMPONENTS_DATA.length}</div><div className="rd-fig-sub">web components</div><p>Buttons, forms, menus, dialogs, tables, chat and charts, all in glass, from one API.</p></div>
           <div className="rd-fig"><div className="rd-fig-big">{NATIVE_COMPONENTS.length}</div><div className="rd-fig-sub">mobile components</div><p>Real UIGlassEffect on iOS 26. Older iOS and Android render Glacia&apos;s own glass engine.</p></div>
           <div className="rd-fig"><div className="rd-fig-big">1</div><div className="rd-fig-sub">API everywhere</div><p>The same props and tokens on web and native. Learn a component once, use it on every surface.</p></div>
+        </div>
+      </section>
+
+      <section aria-label="Platforms and browsers">
+        <div className="rd-frameworks">
+          {PLATFORMS.map((f) => (
+            <div key={f.id} className="rd-framework">
+              <FrameworkMark id={f.id} className="rd-framework-mark" />
+              <div className="rd-framework-name">{f.name}</div>
+              <div className="rd-framework-state">{f.state}</div>
+            </div>
+          ))}
         </div>
       </section>
 

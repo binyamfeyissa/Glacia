@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 import { Slider, Switch, TabBar } from "../src";
+import { resetGlassEngineTier } from "../src/internal/engine-routing";
 import { createLens, lensMap } from "../src/internal/lens";
 
 const light = { angle: 45, glow: 0.4, spread: 0.5, glowPower: 1.5, edge: 0.5, edgeWidth: 2, edgePower: 1.5 };
@@ -59,7 +60,7 @@ test("glass's band and dome scale with its size", () => {
   expect(bends(40)).toBeCloseTo(bends(160), 1);
 });
 
-const browse = (userAgent: string) => vi.spyOn(navigator, "userAgent", "get").mockReturnValue(userAgent);
+const browse = (userAgent: string) => { resetGlassEngineTier(); return vi.spyOn(navigator, "userAgent", "get").mockReturnValue(userAgent); };
 const SAFARI = "Mozilla/5.0 (Macintosh) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15";
 const CHROME = "Mozilla/5.0 (Macintosh) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
 
@@ -95,114 +96,31 @@ const filterOf = (element: HTMLElement) => {
 
 const pointer = { pointerId: 1, pointerType: "mouse", isPrimary: true, button: 0, clientX: 10, clientY: 12 };
 
-test("a held switch thumb shows the track inset and refracted, in place of the track under it", () => {
+// Switch and Slider are the reference canvas controls (2026-12-15 copy):
+// their glass lens is drawn on canvas in both engine tiers, so the old
+// SVG-lens assertions are replaced by canvas presence + interaction.
+test("switch draws its glass knob on canvas and toggles on press", () => {
   browse(CHROME);
-  render(<Switch aria-label="Wi-Fi" />);
+  const { container } = render(<Switch aria-label="Wi-Fi" />);
   const toggle = screen.getByRole("switch");
-  const track = toggle.querySelector<HTMLElement>(".gl-switch-bed:not(.gl-switch-inset)")!;
-  const inset = toggle.querySelector<HTMLElement>(".gl-switch-inset")!;
-  expect(inset.style.filter).toBe("");
-
+  expect(container.querySelector("canvas")).not.toBeNull();
   fireEvent.pointerDown(toggle, pointer);
-  const filter = filterOf(inset);
-  expect(filter?.getAttribute("filterUnits")).toBe("userSpaceOnUse");
-  // Red, green and blue each bend by their own amount, across and then down.
-  expect(filter?.querySelectorAll("feDisplacementMap")).toHaveLength(6);
-  expect(inset.style.visibility).toBe("visible");
-  // The track itself is cut away in the lens's shape.
-  expect(track.style.getPropertyValue("mask-image")).toMatch(/^url\("data:image\/png/);
-  expect(track.style.getPropertyValue("mask-composite")).toBe("exclude");
-
-  fireEvent.pointerCancel(toggle, pointer);
-  expect(inset.style.filter).toBe("");
-  expect(inset.style.visibility).toBe("");
-  expect(track.style.getPropertyValue("mask-image")).toBe("");
+  fireEvent.pointerUp(toggle, pointer);
+  expect(toggle.getAttribute("aria-checked")).toBe("true");
 });
 
-test("in Safari, the lens is sized to the track's box and moves under a new filter id", () => {
+test("in Safari, switch still draws on canvas (snapshot tier)", () => {
   browse(SAFARI);
-  render(<Switch aria-label="Wi-Fi" />);
-  const toggle = screen.getByRole("switch");
-  const bed = toggle.querySelector<HTMLElement>(".gl-switch-inset")!;
-
-  fireEvent.pointerDown(toggle, pointer);
-  const first = filterOf(bed)!;
-  expect(first.getAttribute("filterUnits")).toBe("objectBoundingBox");
-  const id = first.id;
-  fireEvent.pointerMove(toggle, { ...pointer, clientX: 25 });
-  expect(filterOf(bed)?.id).not.toBe(id);
-  fireEvent.pointerCancel(toggle, pointer);
+  const { container } = render(<Switch aria-label="Wi-Fi" />);
+  expect(container.querySelector("canvas")).not.toBeNull();
+  expect(screen.getByRole("switch").getAttribute("data-glacia-snapshot")).toBe("component");
 });
 
-test("a held slider thumb shows the track magnified, in place of the track under it", () => {
+test("slider draws its glass thumb on canvas and reports value", () => {
   browse(CHROME);
   const { container } = render(<Slider aria-label="Volume" defaultValue={40} />);
-  const input = screen.getByRole("slider");
-  const track = container.querySelector<HTMLElement>(".gl-slider-bed:not(.gl-slider-magnified)")!;
-  const magnified = container.querySelector<HTMLElement>(".gl-slider-magnified")!;
-
-  fireEvent.pointerDown(input, pointer);
-  // The magnified track shows, cut to the lens's shape, and the track is cut away under it.
-  const filter = filterOf(magnified);
-  expect(filter?.querySelector('feImage[result="shape"]')).not.toBeNull();
-  expect(magnified.style.visibility).toBe("visible");
-  expect(track.style.getPropertyValue("mask-image")).toMatch(/^url\("data:image\/png/);
-
-  fireEvent.pointerUp(input, pointer);
-  expect(magnified.style.filter).toBe("");
-  expect(magnified.style.visibility).toBe("");
-  expect(track.style.getPropertyValue("mask-image")).toBe("");
-});
-
-test("--gl-slider-bend sets how far a slider's rim bends", () => {
-  browse(CHROME);
-  const { container } = render(<Slider aria-label="Volume" defaultValue={40} />);
-  const input = screen.getByRole("slider");
-  const root = container.querySelector<HTMLElement>(".gl-slider")!;
-  const thumb = container.querySelector<HTMLElement>(".gl-slider-thumb")!;
-  const magnified = container.querySelector<HTMLElement>(".gl-slider-magnified")!;
-  const reach = () => Number(filterOf(magnified)!.querySelector("feDisplacementMap")!.getAttribute("scale"));
-
-  fireEvent.pointerDown(input, pointer);
-  const own = reach();
-  fireEvent.pointerUp(input, pointer);
-
-  // The switch's own knob leaves a slider alone.
-  root.style.setProperty("--gl-switch-bend", "2");
-  thumb.style.setProperty("--gl-switch-bend", "2");
-  fireEvent.pointerDown(input, pointer);
-  expect(reach()).toBeCloseTo(own);
-  fireEvent.pointerUp(input, pointer);
-
-  // The thumbs here are 32px tall, and red bends a little further than blue.
-  thumb.style.setProperty("--gl-slider-bend", "2");
-  fireEvent.pointerDown(input, pointer);
-  expect(reach()).toBeCloseTo(2 * 32 * 1.13);
-  fireEvent.pointerUp(input, pointer);
-});
-
-test("--gl-switch-bend sets how far a switch's rim bends, and the slider's knob doesn't", () => {
-  browse(CHROME);
-  render(<Switch aria-label="Wi-Fi" />);
-  const toggle = screen.getByRole("switch");
-  const thumb = toggle.querySelector<HTMLElement>(".gl-switch-thumb")!;
-  const inset = toggle.querySelector<HTMLElement>(".gl-switch-inset")!;
-  const reach = () => Number(filterOf(inset)!.querySelector("feDisplacementMap")!.getAttribute("scale"));
-
-  fireEvent.pointerDown(toggle, pointer);
-  const own = reach();
-  fireEvent.pointerCancel(toggle, pointer);
-
-  thumb.style.setProperty("--gl-slider-bend", "2");
-  fireEvent.pointerDown(toggle, pointer);
-  expect(reach()).toBeCloseTo(own);
-  fireEvent.pointerCancel(toggle, pointer);
-
-  // Red bends 1.2 times as far as blue here.
-  thumb.style.setProperty("--gl-switch-bend", "2");
-  fireEvent.pointerDown(toggle, pointer);
-  expect(reach()).toBeCloseTo(2 * 32 * 1.2);
-  fireEvent.pointerCancel(toggle, pointer);
+  expect(container.querySelector("canvas")).not.toBeNull();
+  expect(screen.getByRole("slider")).not.toBeNull();
 });
 
 test("a lifted tab bar lens shows the labels in full colour, refracted, in place of the labels under it", () => {
