@@ -315,9 +315,21 @@ body { background: var(--background); color: var(--foreground); font-family: var
   .rd-comp-grid, .rd-comp-grid-2, .rd-tpl-grid { grid-template-columns: minmax(0, 1fr); }
   .rd-footer-in { padding: 52px 22px 0; }
   .rd-footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
-  .rd-footer-note { padding-bottom: 36px; }
+  .rd-footer-note { padding-bottom: 112px; }
   .rd-stage { min-height: 320px; padding: 40px 16px; }
-  .rd-bottom-nav { display: none; }
+  /* Trial (user, 2026-12-15): bottom nav stays on phone, icons only.
+     Labels stay in the DOM (screen readers) but are not shown. */
+  .rd-bottom-nav { bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+  .rd-bottom-nav .rd-bottom-tabs > label, .rd-bottom-nav .rd-bottom-tabs > button {
+    width: 54px; height: 46px; padding: 0; gap: 0; }
+  .rd-bottom-nav .rd-bottom-tabs > label > span:last-child,
+  .rd-bottom-nav .rd-bottom-tabs > button > span:last-child { display: none; }
+  /* Phone hero: start the blob higher and fade its top edge in, so the
+     canvas boundary never shows as a hard crop line above the card.
+     The fade finishes before the card, keeping its glass backdrop full. */
+  .rd-hero-blob { inset: calc(50% - 224px) 0 -18% 0;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 190px);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 190px); }
   .rivet-tl, .rivet-bl { left: 0; } .rivet-tr, .rivet-br { right: 0; }
   .rivet-tl, .rivet-tr { top: 0; } .rivet-bl, .rivet-br { bottom: 0; }
   .docs-shell { display: block; padding: 28px 18px 0; }
@@ -484,4 +496,7 @@ a[data-glass-host] { text-decoration: none !important; }
 @media (max-width: 860px) {
   .rd-preview-bar { grid-template-columns: auto 1fr auto; }
   .rd-hero h1 { font-size: clamp(38px, 11.5vw, 54px); }
+  /* phone bottom nav: icons only, after the stacked rule so it wins */
+  .rd-bottom-nav .rd-bottom-tabs > label, .rd-bottom-nav .rd-bottom-tabs > button {
+    width: 54px; height: 46px; padding: 0; gap: 0; border-radius: 23px; }
 }

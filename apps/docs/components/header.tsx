@@ -110,10 +110,10 @@ export function Header() {
               else router.push(v === "overview" ? "/" : v === "templates" ? "/templates" : "/docs");
             }}
             options={[
-              { value: "overview", label: t("Home"), icon: <HomeIcon width={16} height={16} /> },
-              { value: "components", label: t("Components"), icon: <ToggleRightIcon width={16} height={16} /> },
-              { value: "templates", label: t("Templates"), icon: <ComputerPhoneSyncIcon width={16} height={16} /> },
-              { value: "github", label: t("GitHub Star"), icon: <StarIcon width={16} height={16} /> },
+              { value: "overview", label: t("Home"), "aria-label": t("Home"), icon: <HomeIcon width={16} height={16} /> },
+              { value: "components", label: t("Components"), "aria-label": t("Components"), icon: <ToggleRightIcon width={16} height={16} /> },
+              { value: "templates", label: t("Templates"), "aria-label": t("Templates"), icon: <ComputerPhoneSyncIcon width={16} height={16} /> },
+              { value: "github", label: t("GitHub Star"), "aria-label": t("GitHub Star"), icon: <StarIcon width={16} height={16} /> },
             ]}
           />
         </GlassCard>
