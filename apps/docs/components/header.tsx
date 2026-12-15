@@ -4,18 +4,18 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { Dialog } from "radix-ui";
 import { GlassTabs } from "./liquid-glass/glass-tabs";
+import { GlassCard } from "./liquid-glass/glass-card";
 import { ThemeToggle } from "./theme-toggle";
 import { LanguageSwitcher } from "./language-switcher";
 import { buildSearchIndex, useSearch } from "./search-index";
 import { platformFromPathname, type Platform } from "../data/platforms";
 import { useLanguage } from "./i18n";
-import { ArrowUpRightIcon, ChevronDownIcon, CloseIcon, GithubIcon, MenuIcon, SearchIcon, StarIcon } from "./icons";
+import { ArrowUpRightIcon, ChevronDownIcon, CloseIcon, ComputerPhoneSyncIcon, GithubIcon, HomeIcon, MenuIcon, SearchIcon, StarIcon, ToggleRightIcon } from "./icons";
 import { DOC_PAGES } from "./docs-shell";
 
 const NAV = [
-  { href: "/platform/web/components", label: "Components", match: "/platform" },
+  { href: "/docs", label: "Components", match: "/docs" },
   { href: "/templates", label: "Templates", match: "/templates" },
-  { href: "/docs/sponsors", label: "Sponsors", match: "/docs/sponsors" },
 ];
 
 export function Header() {
@@ -86,6 +86,9 @@ export function Header() {
         {menuOpen && (
           <nav className="rd-mobile-nav" aria-label="Mobile">
             {NAV.map((item) => <Link key={item.href} href={item.href}>{t(item.label)}<ArrowUpRightIcon width={15} height={15} /></Link>)}
+            {DOC_PAGES.map((page) => <Link key={page.slug} href={`/docs/${page.slug}`}>{page.title}<ArrowUpRightIcon width={15} height={15} /></Link>)}
+            <button type="button" className="rd-mobile-menu-row" onClick={() => { setMenuOpen(false); setSearchOpen(true); }}>{t("Search")}<SearchIcon width={15} height={15} /></button>
+            <div className="rd-mobile-menu-row"><span>{t("Language")}</span><LanguageSwitcher /></div>
             <a href="https://github.com/binyamfeyissa/glacia" target="_blank" rel="noreferrer">GitHub<GithubIcon width={15} height={15} /></a>
           </nav>
         )}
@@ -93,23 +96,23 @@ export function Header() {
 
       {/* Bottom nav: the reference library's GlassTabs, not Glacia's. */}
       <div className="rd-bottom-nav">
-        <div className="rd-bottom-inner">
+        <GlassCard live blur={0} tint={0.14} className="rd-bottom-inner rounded-full">
           <GlassTabs
             aria-label="Main"
             size="md"
             value={bottomValue}
             onValueChange={(v) => {
               if (v === "github") window.open("https://github.com/binyamfeyissa/glacia", "_blank", "noreferrer");
-              else router.push(v === "overview" ? "/" : v === "templates" ? "/templates" : "/platform/web/components");
+              else router.push(v === "overview" ? "/" : v === "templates" ? "/templates" : "/docs");
             }}
             options={[
-              { value: "overview", label: t("Overview") },
-              { value: "components", label: t("Components") },
-              { value: "templates", label: t("Templates") },
-              { value: "github", label: t("GitHub Star") },
+              { value: "overview", label: t("Home"), icon: <HomeIcon width={16} height={16} /> },
+              { value: "components", label: t("Components"), icon: <ToggleRightIcon width={16} height={16} /> },
+              { value: "templates", label: t("Templates"), icon: <ComputerPhoneSyncIcon width={16} height={16} /> },
+              { value: "github", label: t("GitHub Star"), icon: <StarIcon width={16} height={16} /> },
             ]}
           />
-        </div>
+        </GlassCard>
       </div>
 
       <Dialog.Root open={searchOpen} onOpenChange={(o) => { setSearchOpen(o); if (!o) setQuery(""); }}>

@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { CodeBlock } from "./code-block";
 import { InstallTabs } from "./install-tabs";
-import { GlassTabs } from "./liquid-glass/glass-tabs";
+import { GlassSwitch } from "./liquid-glass/glass-switch";
 
 export interface ComponentPreviewProps {
   name: string; slug: string; children: React.ReactNode; code: string; pkg?: string;
@@ -24,12 +24,10 @@ export function ComponentPreview({ name, slug, children, code, pkg = "glacia" }:
           ))}
           <span className="spacer" />
           {tab === "preview" && (
-            <GlassTabs
-              aria-label="Backdrop"
-              size="sm"
-              value={backdrop}
-              onValueChange={setBackdrop}
-              options={[{ value: "grid", label: "Grid" }, { value: "image", label: "Image" }]}
+            <GlassSwitch
+              label="Image"
+              checked={backdrop === "image"}
+              onChange={(on) => setBackdrop(on ? "image" : "grid")}
             />
           )}
           <span className="rd-code-file">{slug}.tsx</span>

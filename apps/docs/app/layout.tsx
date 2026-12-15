@@ -1,4 +1,9 @@
 import type { Metadata } from "next";
+import { Cal_Sans, Geist, Geist_Mono } from "next/font/google";
+
+const calSans = Cal_Sans({ weight: "400", subsets: ["latin"], variable: "--font-cal-sans", display: "swap" });
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
 import "./globals.css";
 import "./redesign.css";
 import { SITE_URL, SITE_NAME, SOCIAL_IMAGE } from "../lib/seo";
@@ -92,11 +97,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning>
+    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${calSans.variable} ${geist.variable} ${geistMono.variable}`}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script dangerouslySetInnerHTML={{ __html: clarityScript }} />
       </head>
