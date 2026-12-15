@@ -295,6 +295,9 @@ body { background: var(--background); color: var(--foreground); font-family: var
   .rd-comp-grid, .rd-tpl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 860px) {
+  /* Top nav auto-hide on phone: visible on load, hides scrolling down, returns scrolling up. */
+  .rd-header { transition: transform .32s ease; will-change: transform; }
+  .rd-header-hidden { transform: translateY(-100%); }
   .rd-header-in { padding: 0 18px; height: 64px; }
   .rd-nav-pill { display: none; }
   .rd-menu-btn { display: inline-flex; }

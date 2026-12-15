@@ -26,7 +26,34 @@ export function Header() {
   const [query, setQuery] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
   const [docsOpen, setDocsOpen] = useState(false);
-  useEffect(() => { setMenuOpen(false); setDocsOpen(false); }, [pathname]);
+  const [isPhone, setIsPhone] = useState(false);
+  const [headerHidden, setHeaderHidden] = useState(false);
+  useEffect(() => { setMenuOpen(false); setDocsOpen(false); setHeaderHidden(false); }, [pathname]);
+  useEffect(() => {
+    if (!isPhone) { setHeaderHidden(false); return; }
+    let anchorY = window.scrollY;
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const y = window.scrollY;
+        if (y <= 8) { setHeaderHidden(false); anchorY = y; }
+        else if (y > anchorY + 24 && y > 90) { setHeaderHidden(true); anchorY = y; }
+        else if (y < anchorY - 24) { setHeaderHidden(false); anchorY = y; }
+        ticking = false;
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [isPhone]);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 860px)");
+    const update = () => setIsPhone(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setSearchOpen((o) => !o); }
@@ -44,7 +71,7 @@ export function Header() {
 
   return (
     <>
-      <header className="rd-header">
+      <header className={`rd-header${headerHidden && !menuOpen && !searchOpen ? " rd-header-hidden" : ""}`}>
         <div className="rd-header-in">
           <span className="rivet rivet-bl" aria-hidden="true" /><span className="rivet rivet-br" aria-hidden="true" />
           <Link href="/" className="rd-brand" aria-label="Glacia home">
@@ -99,7 +126,8 @@ export function Header() {
 
       {/* Bottom nav: the reference library's GlassTabs, not Glacia's. */}
       <div className="rd-bottom-nav">
-        <GlassCard live blur={0} tint={0.14} className="rd-bottom-inner rounded-[30px]">
+        {/* Phone: ~20% frosting (tint 0.20 + light frost blur) so icons read over content. */}
+        <GlassCard live blur={isPhone ? 6 : 0} tint={isPhone ? 0.2 : 0.14} className="rd-bottom-inner rounded-[30px]">
           <GlassTabs
             aria-label="Main"
             size="md"
