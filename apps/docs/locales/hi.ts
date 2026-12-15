@@ -2,6 +2,9 @@
 // missing keys fall back to English at runtime.
 export const hi: Record<string, string> = {
   "Sponsors": "प्रायोजक",
+  "Pages": "पृष्ठ",
+  "Changelog": "परिवर्तन लॉग",
+  "Open source liquid glass components for all browsers and devices.": "सभी ब्राउज़रों और डिवाइसों के लिए ओपन सोर्स लिक्विड ग्लास कंपोनेंट।",
   ", MIT licensed.": ", MIT लाइसेंस प्राप्त।",
   ", or": ", या",
   ", so use them only in code paths that run on the web.": ", इसलिए इनका उपयोग केवल वेब पर चलने वाले code paths में करें।",

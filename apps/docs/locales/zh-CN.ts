@@ -2,6 +2,9 @@
 // missing keys fall back to English at runtime.
 export const zhCN: Record<string, string> = {
   "Sponsors": "赞助者",
+  "Pages": "页面",
+  "Changelog": "更新日志",
+  "Open source liquid glass components for all browsers and devices.": "适用于所有浏览器和设备的开源 Liquid Glass 组件。",
   ", MIT licensed.": "，MIT 许可。",
   ", or": "，或",
   ", so use them only in code paths that run on the web.": "，因此仅在 Web 上运行的代码路径中使用它们。",

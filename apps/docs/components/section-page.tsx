@@ -166,7 +166,7 @@ export function PlatformComponentIndex({ platform }: { platform: Platform }) {
               <h2 className="docs-section-title">{category}</h2>
             </div>
           </div>
-          <div className="rd-comp-grid" style={{ gridTemplateColumns: "repeat(2, 1fr)" }}>
+          <div className="rd-comp-grid rd-comp-grid-2">
             {entries
               .filter((entry) => entry.category === category)
               .map((entry) => (

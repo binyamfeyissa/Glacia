@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { COMPONENTS_DATA } from "../data/components-data";
 import { LanguageSwitcher } from "./language-switcher";
 
 const DOCS = [
@@ -15,6 +14,18 @@ const RESOURCES = [
   { label: "glacia on npm", href: "https://www.npmjs.com/package/glacia", external: true },
   { label: "glacia-native on npm", href: "https://www.npmjs.com/package/glacia-native", external: true },
 ];
+const PAGES = [
+  { label: "Home", href: "/" },
+  { label: "Docs", href: "/docs" },
+  { label: "Components", href: "/docs" },
+  { label: "Templates", href: "/templates" },
+  { label: "Changelog", href: "/docs/changelog" },
+  { label: "Sponsors", href: "/docs/sponsors" },
+  { label: "Terms", href: "/terms" },
+  { label: "Privacy Policy", href: "/privacy" },
+  { label: "Refund Policy", href: "/refund" },
+  { label: "Contact", href: "/contact" },
+];
 const LEGAL = [
   { label: "Terms", href: "/terms" },
   { label: "Privacy Policy", href: "/privacy" },
@@ -23,7 +34,6 @@ const LEGAL = [
 ];
 
 export function Footer() {
-  const featured = COMPONENTS_DATA.slice(0, 14);
   return (
     <footer className="rd-footer">
       <div className="rd-footer-in">
@@ -44,10 +54,9 @@ export function Footer() {
             <h4>Docs</h4>
             {DOCS.map((l) => <Link key={l.href} href={l.href}>{l.label}</Link>)}
           </nav>
-          <nav className="rd-footer-col" aria-label="Components">
-            <h4>Components</h4>
-            {featured.map((c) => <Link key={c.slug} href={`/platform/web/components/${c.slug}`}>{c.name}</Link>)}
-            <Link href="/platform/web/components">All {COMPONENTS_DATA.length} components →</Link>
+          <nav className="rd-footer-col" aria-label="Pages">
+            <h4>Pages</h4>
+            {PAGES.map((l) => <Link key={l.label} href={l.href}>{l.label}</Link>)}
           </nav>
           <nav className="rd-footer-col" aria-label="Resources">
             <h4>Resources</h4>
@@ -63,7 +72,7 @@ export function Footer() {
           <span>React · React Native · WebGL-free optics</span>
           <LanguageSwitcher />
         </div>
-        <p style={{ fontSize: 12, color: "var(--faint)", paddingBottom: 28, margin: 0 }}>
+        <p className="rd-footer-note">
           Not affiliated with Apple Inc. Liquid Glass is Apple&apos;s design material for iOS 26; Glacia is an independent open-source implementation. © 2026 Glacia Contributors.
         </p>
       </div>

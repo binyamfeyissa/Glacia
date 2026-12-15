@@ -6,15 +6,17 @@ import { COMPONENTS_DATA } from "../data/components-data";
 import { ArrowRightIcon } from "./icons";
 import { FrameworkTabs } from "./framework-tabs";
 
-export function DocsSidebar({ platform, current, activeComponent }: {
-  platform: Platform; current: string; activeComponent?: string; hideSwitcher?: boolean;
+export function DocsSidebar({ platform, current, activeComponent, hideFramework }: {
+  platform: Platform; current: string; activeComponent?: string; hideSwitcher?: boolean; hideFramework?: boolean;
 }) {
   const sections = docSections(platform);
   const entries = platform === "web" ? COMPONENTS_DATA : NATIVE_COMPONENTS;
   return (
     <nav aria-label={`${PLATFORMS[platform].label} documentation`}>
-      <h4>Framework</h4>
-      <FrameworkTabs platform={platform} />
+      {!hideFramework && (<>
+        <h4>Framework</h4>
+        <FrameworkTabs platform={platform} />
+      </>)}
 
       <h4>Get started</h4>
       {sections.filter((s) => s.slug !== "components").map((s) => (

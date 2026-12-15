@@ -2,6 +2,9 @@
 // missing keys fall back to English at runtime.
 export const ja: Record<string, string> = {
   "Sponsors": "スポンサー",
+  "Pages": "ページ",
+  "Changelog": "変更履歴",
+  "Open source liquid glass components for all browsers and devices.": "すべてのブラウザとデバイス向けのオープンソース Liquid Glass コンポーネント。",
   ", MIT licensed.": "、MIT ライセンス。",
   ", or": "、または",
   ", so use them only in code paths that run on the web.": "、そのため Web で実行されるコードパスでのみ使用してください。",

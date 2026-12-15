@@ -37,7 +37,10 @@ export function Header() {
   const searchIndex = useMemo(() => buildSearchIndex(), []);
   const activePlatform: Platform = platformFromPathname(pathname) ?? "web";
   const results = useSearch(searchIndex, query, activePlatform);
-  const bottomValue = pathname === "/" ? "overview" : pathname.startsWith("/templates") ? "templates" : pathname.startsWith("/platform") ? "components" : null;
+  const bottomValue = pathname === "/" ? "overview"
+    : pathname.startsWith("/templates") ? "templates"
+    : pathname.startsWith("/docs") || pathname.startsWith("/components") || pathname.startsWith("/platform") ? "components"
+    : null;
 
   return (
     <>
@@ -88,7 +91,7 @@ export function Header() {
             {NAV.map((item) => <Link key={item.href} href={item.href}>{t(item.label)}<ArrowUpRightIcon width={15} height={15} /></Link>)}
             {DOC_PAGES.map((page) => <Link key={page.slug} href={`/docs/${page.slug}`}>{page.title}<ArrowUpRightIcon width={15} height={15} /></Link>)}
             <button type="button" className="rd-mobile-menu-row" onClick={() => { setMenuOpen(false); setSearchOpen(true); }}>{t("Search")}<SearchIcon width={15} height={15} /></button>
-            <div className="rd-mobile-menu-row"><span>{t("Language")}</span><LanguageSwitcher /></div>
+            <div className="rd-mobile-menu-row rd-mobile-lang-row"><LanguageSwitcher /></div>
             <a href="https://github.com/binyamfeyissa/glacia" target="_blank" rel="noreferrer">GitHub<GithubIcon width={15} height={15} /></a>
           </nav>
         )}

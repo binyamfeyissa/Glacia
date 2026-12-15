@@ -16,8 +16,8 @@ export function HomeHero({ count }: { count: number }) {
       <span className="rd-hero-veil" aria-hidden="true" />
       <div className="rd-hero-in">
         <h1 className="rd-h-display"><T source="Liquid Glass for web, Android, iOS, and beyond." /></h1>
-        <p className="rd-hero-sub">React and React Native components drawn with real optics.</p>
-        <GlassCard material="clear" live blur={0} tint={0.12} className="rd-hero-card">
+        <p className="rd-hero-sub">Open source liquid glass components for all browsers and devices.</p>
+        <GlassCard material="clear" live blur={0} tint={0.05} className="rd-hero-card">
           <div className="rd-hero-card-in">
             <h2>{count} web components. 47 mobile.</h2>
             <p>Real refraction on the web, real native glass on iOS 26, our own glass engine everywhere else. One API, MIT licensed.</p>

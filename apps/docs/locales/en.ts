@@ -2,6 +2,9 @@
 // source strings; every other language falls back to these.
 export const en: Record<string, string> = {
   "Sponsors": "Sponsors",
+  "Pages": "Pages",
+  "Changelog": "Changelog",
+  "Open source liquid glass components for all browsers and devices.": "Open source liquid glass components for all browsers and devices.",
   ", MIT licensed.": ", MIT licensed.",
   ", or": ", or",
   ", so use them only in code paths that run on the web.": ", so use them only in code paths that run on the web.",

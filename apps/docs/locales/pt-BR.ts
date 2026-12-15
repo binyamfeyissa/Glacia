@@ -2,6 +2,9 @@
 // missing keys fall back to English at runtime.
 export const ptBR: Record<string, string> = {
   "Sponsors": "Patrocinadores",
+  "Pages": "Páginas",
+  "Changelog": "Registro de alterações",
+  "Open source liquid glass components for all browsers and devices.": "Componentes de liquid glass de código aberto para todos os navegadores e dispositivos.",
   ", MIT licensed.": ", licenciado sob MIT.",
   ", or": ", ou",
   ", so use them only in code paths that run on the web.": ", então use-os apenas em caminhos de código executados na web.",

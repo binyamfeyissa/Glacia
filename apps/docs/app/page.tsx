@@ -21,9 +21,9 @@ export default function HomePage() {
           <h2 className="rd-h-display">Built to stay out of your way. <span className="rd-grey">Native where the OS offers it, our own engine where it does not.</span></h2>
         </div>
         <div className="rd-fig-grid">
-          <div className="rd-fig"><div className="rd-fig-label">Fig 0.1</div><div className="rd-fig-big">{COMPONENTS_DATA.length}</div><div className="rd-fig-sub">web components</div><p>Buttons, forms, menus, dialogs, tables, chat and charts, all in glass, from one API.</p></div>
-          <div className="rd-fig"><div className="rd-fig-label">Fig 0.2</div><div className="rd-fig-big">{NATIVE_COMPONENTS.length}</div><div className="rd-fig-sub">mobile components</div><p>Real UIGlassEffect on iOS 26. Older iOS and Android render Glacia&apos;s own glass engine.</p></div>
-          <div className="rd-fig"><div className="rd-fig-label">Fig 0.3</div><div className="rd-fig-big">1</div><div className="rd-fig-sub">API everywhere</div><p>The same props and tokens on web and native. Learn a component once, use it on every surface.</p></div>
+          <div className="rd-fig"><div className="rd-fig-big">{COMPONENTS_DATA.length}</div><div className="rd-fig-sub">web components</div><p>Buttons, forms, menus, dialogs, tables, chat and charts, all in glass, from one API.</p></div>
+          <div className="rd-fig"><div className="rd-fig-big">{NATIVE_COMPONENTS.length}</div><div className="rd-fig-sub">mobile components</div><p>Real UIGlassEffect on iOS 26. Older iOS and Android render Glacia&apos;s own glass engine.</p></div>
+          <div className="rd-fig"><div className="rd-fig-big">1</div><div className="rd-fig-sub">API everywhere</div><p>The same props and tokens on web and native. Learn a component once, use it on every surface.</p></div>
         </div>
       </section>
 

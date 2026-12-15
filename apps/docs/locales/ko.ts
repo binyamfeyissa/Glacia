@@ -2,6 +2,9 @@
 // missing keys fall back to English at runtime.
 export const ko: Record<string, string> = {
   "Sponsors": "후원자",
+  "Pages": "페이지",
+  "Changelog": "변경 로그",
+  "Open source liquid glass components for all browsers and devices.": "모든 브라우저와 기기를 위한 오픈 소스 Liquid Glass 컴포넌트.",
   ", MIT licensed.": ", MIT 라이선스.",
   ", or": ", 또는",
   ", so use them only in code paths that run on the web.": ", 따라서 웹에서 실행되는 코드 경로에서만 사용하세요.",

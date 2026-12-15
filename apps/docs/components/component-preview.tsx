@@ -25,7 +25,7 @@ export function ComponentPreview({ name, slug, children, code, pkg = "glacia" }:
             ))}
           </div>
           <div className="rd-preview-center">
-            {tab === "preview" && (
+            {tab === "preview" && pkg !== "glacia-native" && (
               <GlassSwitch
                 label="Image"
                 checked={backdrop === "image"}
