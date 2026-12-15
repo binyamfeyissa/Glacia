@@ -2,11 +2,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
-import { DocsSidebar } from "../../../../components/docs-sidebar";
+import { PlatformPage } from "../../../../components/platform-page";
 import { CopyBlock } from "../../../../components/copy-block";
 import { HOOK_COUNT, HOOK_GROUPS, hooksMeta } from "../../../../data/hooks-data";
 import { pageMetadata } from "../../../../lib/seo";
-import { PLATFORMS, isPlatform, platformHref } from "../../../../data/platforms";
+import { PLATFORMS, isPlatform } from "../../../../data/platforms";
 
 export function generateStaticParams() {
   return ["web", "mobile"].map((platform) => ({ platform }));
@@ -42,22 +42,13 @@ export default async function HooksPage({ params }: { params: Promise<{ platform
   const pkg = PLATFORMS[platform].pkg;
 
   return (
-    <div className="docs-shell">
-      <DocsSidebar platform={platform} current="hooks" />
-
-      <main className="docs-main">
-        <nav className="breadcrumbs" aria-label="Breadcrumb">
-          <Link href={platformHref(platform)}>{PLATFORMS[platform].label}</Link>
-          <span aria-hidden>/</span>
-          <span aria-current="page">Hooks</span>
-        </nav>
-
-        <header className="docs-header">
-          <span className="docs-kicker">{HOOK_COUNT} hooks · {pkg}</span>
-          <h1>{meta.title}</h1>
-          <p className="docs-desc">{meta.description}</p>
-        </header>
-
+    <PlatformPage
+      platform={platform}
+      current="hooks"
+      title={meta.title}
+      kicker={`${PLATFORMS[platform].label} / Hooks · ${HOOK_COUNT} hooks · ${pkg}`}
+      description={meta.description}
+    >
         <section className="docs-section">
           <h2>Importing</h2>
           <p>
@@ -114,7 +105,6 @@ export default async function HooksPage({ params }: { params: Promise<{ platform
             paths that run on the web.
           </p>
         </section>
-      </main>
-    </div>
+    </PlatformPage>
   );
 }

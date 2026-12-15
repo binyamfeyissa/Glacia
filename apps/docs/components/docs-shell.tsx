@@ -25,12 +25,7 @@ export function DocsShell({ slug, title, description, toc, children }: {
         <aside className="rd-side">
           <h4>Framework</h4>
           <FrameworkTabs platform="web" />
-          <h4>Get started</h4>
-          {DOC_PAGES.map((p) => (
-            <Link key={p.slug} href={`/docs/${p.slug}`} aria-current={p.slug === slug ? "page" : undefined}>{p.title}</Link>
-          ))}
-          <a href="/llms.txt">llms.txt</a>
-          <DocsSidebar platform="web" current="" hideFramework />
+          <DocsSidebar platform="web" current={slug} hideFramework />
         </aside>
         <article className="rd-doc-main">
           <p className="rd-eyebrow">Get started</p>
