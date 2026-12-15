@@ -126,8 +126,8 @@ export function Header() {
 
       {/* Bottom nav: the reference library's GlassTabs, not Glacia's. */}
       <div className="rd-bottom-nav">
-        {/* Phone: ~8% frosting (tint 0.08 + light frost blur) so icons read over content. */}
-        <GlassCard live blur={isPhone ? 2 : 0} tint={isPhone ? 0.08 : 0.14} className="rd-bottom-inner rounded-[30px]">
+        {/* All sizes: ~8% frosting (tint 0.08 + light frost blur) so icons read over content. */}
+        <GlassCard live blur={2} tint={0.08} optics={{ borderAlpha: 0, outlineAlpha: 0 }} className="rd-bottom-inner rounded-[30px]">
           <GlassTabs
             aria-label="Main"
             size="md"
