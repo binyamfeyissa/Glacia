@@ -3112,4 +3112,11 @@ export const ptBR: Record<string, string> = {
   "Download free template": "Baixar modelo gratuito",
   "Free download — the full source code, yours to keep.": "Download gratuito — o código-fonte completo, seu para sempre.",
   "Coloured squircle behind the leading icon, iOS Settings style.": "Coloured squircle behind the leading icon, iOS Settings style.",
+  "Apps": "Apps",
+  "Files": "Arquivos",
+  "People": "Pessoas",
+  "Clear": "Transparente",
+  "Hold and drag": "Segure e arraste",
+  "Stays put": "Fica parado",
+  "Add": "Adicionar",
 };

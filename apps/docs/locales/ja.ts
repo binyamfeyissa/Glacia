@@ -3112,4 +3112,11 @@ export const ja: Record<string, string> = {
   "Download free template": "無料テンプレートをダウンロード",
   "Free download — the full source code, yours to keep.": "無料ダウンロード — ソースコード一式をそのままお持ち帰りいただけます。",
   "Coloured squircle behind the leading icon, iOS Settings style.": "Coloured squircle behind the leading icon, iOS Settings style.",
+  "Apps": "アプリ",
+  "Files": "ファイル",
+  "People": "人",
+  "Clear": "クリア",
+  "Hold and drag": "長押ししてドラッグ",
+  "Stays put": "動きません",
+  "Add": "追加",
 };

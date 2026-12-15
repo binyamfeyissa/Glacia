@@ -3112,4 +3112,11 @@ export const ko: Record<string, string> = {
   "Download free template": "무료 템플릿 다운로드",
   "Free download — the full source code, yours to keep.": "무료 다운로드 — 전체 소스 코드를 영구히 소유하세요.",
   "Coloured squircle behind the leading icon, iOS Settings style.": "Coloured squircle behind the leading icon, iOS Settings style.",
+  "Apps": "앱",
+  "Files": "파일",
+  "People": "사람",
+  "Clear": "투명",
+  "Hold and drag": "길게 눌러 드래그",
+  "Stays put": "제자리에 머무름",
+  "Add": "추가",
 };

@@ -16,7 +16,7 @@ export type { GlassSurface } from "./internal/glass-surface";
 export { useGlass } from "./internal/glass-surface";
 
 // 2. Buttons & Actions
-export { Button, type ButtonProps } from "./button";
+export { Button, type ButtonProps, type ButtonMaterial, type ButtonSize, type ButtonTempo } from "./button";
 
 // 3. Text & Typography
 export { Text, type TextProps, type TextVariant } from "./text";
@@ -39,7 +39,7 @@ export {
 } from "./select";
 export { Slider, type SliderProps } from "./slider";
 export { Switch, type SwitchProps } from "./switch";
-export { SearchField, type SearchFieldProps } from "./search-field";
+export { SearchField, type SearchFieldProps, type SearchItem, type SearchLayer } from "./search-field";
 
 // 5. Showing Things (Cards, Badges, etc.)
 export {

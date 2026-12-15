@@ -4,7 +4,7 @@ import { existsSync } from "fs";
 import path from "path";
 
 import { ComponentPreview } from "../../../../../components/component-preview";
-import { ComponentDemo } from "../../../../../components/demos";
+import { ButtonPropsDemo, ComponentDemo } from "../../../../../components/demos";
 import { DevicePreview } from "../../../../../components/device-preview";
 import { PlatformPage } from "../../../../../components/platform-page";
 import { CopyBlock } from "../../../../../components/copy-block";
@@ -13,6 +13,21 @@ import { NATIVE_COMPONENTS } from "../../../../../data/platform-components";
 import { PLATFORMS, PLATFORM_ORDER, isPlatform } from "../../../../../data/platforms";
 import { pageMetadata } from "../../../../../lib/seo";
 import { BreadcrumbStructuredData } from "../../../../../components/structured-data";
+
+
+const BUTTON_PROPS_CODE = `import { Button } from "glacia";
+
+export default function ButtonProps() {
+  return (
+    <>
+      <Button size="lg">Clear</Button>
+      <Button size="lg" material="tinted" style={{ background: "#2563eb", color: "#fff" }}>Save</Button>
+      <Button size="lg" tint={0.5}>0.5</Button>
+      <Button size="xl" material="tinted" style={{ background: "#059669", color: "#fff" }}>xl</Button>
+      <Button size="lg" pull={false}>Stays put</Button>
+    </>
+  );
+}`;
 
 export function generateStaticParams() {
   return PLATFORM_ORDER.flatMap((platform) =>
@@ -133,7 +148,14 @@ export default async function PlatformComponentPage({
 
         <section className="docs-section">
           <h2 className="docs-section-title" id="examples">Examples</h2>
-          <p className="docs-section-desc">The preview above is live. Switch the stage to the image backdrop to see {component.name} over photography, and open the Code tab for the exact snippet.</p>
+          {component.slug === "button" ? (<>
+            <p className="docs-section-desc">Every prop, side by side. Hold a button and pull it towards its neighbour.</p>
+            <ComponentPreview name="Button props" slug="button" fileName="glass-button-props.tsx" showInstallation={false} code={BUTTON_PROPS_CODE}>
+              <ButtonPropsDemo />
+            </ComponentPreview>
+          </>) : (
+            <p className="docs-section-desc">The preview above is live. Switch the stage to the image backdrop to see {component.name} over photography, and open the Code tab for the exact snippet.</p>
+          )}
         </section>
 
         {component.props.length > 0 && (

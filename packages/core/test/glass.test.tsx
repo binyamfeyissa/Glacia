@@ -93,11 +93,17 @@ test.each([
   );
   const filter = filterOf(marked());
   expect(filter?.getAttribute("filterUnits")).toBe(units);
-  // Two lenses in one filter: each placed, and bent red, green and blue,
-  // across and then down.
-  expect(filter?.querySelectorAll("feImage")).toHaveLength(6);
-  expect(filter?.querySelectorAll("feDisplacementMap")).toHaveLength(12);
-  for (const glass of [screen.getByTestId("glass"), screen.getByRole("button", { name: "Continue" })]) {
+  // Desktop Chrome: two lenses in one filter (Glass + Button), each placed
+  // and bent red, green and blue, across and then down. Safari: the Button
+  // is snapshot-tier GlassLayer glass now, so only the Glass lens bends
+  // the marked content here.
+  const safari = units === "objectBoundingBox";
+  expect(filter?.querySelectorAll("feImage")).toHaveLength(safari ? 3 : 6);
+  expect(filter?.querySelectorAll("feDisplacementMap")).toHaveLength(safari ? 6 : 12);
+  if (safari) {
+    expect(screen.getByRole("button", { name: "Continue" }).hasAttribute("data-glass-host")).toBe(true);
+  }
+  for (const glass of safari ? [screen.getByTestId("glass")] : [screen.getByTestId("glass"), screen.getByRole("button", { name: "Continue" })]) {
     // The glass paints its own lit rim, and frosts what's bent as usual.
     expect(glass.style.getPropertyValue("--gl-rim")).toMatch(/^url\("data:image\/png/);
     expect(glass.style.getPropertyValue("--gl-filter")).toBe("");

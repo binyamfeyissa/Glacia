@@ -5,12 +5,12 @@ import { InstallTabs } from "./install-tabs";
 import { GlassSwitch } from "./liquid-glass/glass-switch";
 
 export interface ComponentPreviewProps {
-  name: string; slug: string; children: React.ReactNode; code: string; pkg?: string;
+  name: string; slug: string; children: React.ReactNode; code: string; pkg?: string; fileName?: string; showInstallation?: boolean;
 }
 
 /** Preview stage: square grid fading from the centre, switchable to an
  *  image backdrop. Backdrop switcher is a switch, centred in the preview bar. */
-export function ComponentPreview({ name, slug, children, code, pkg = "glacia" }: ComponentPreviewProps) {
+export function ComponentPreview({ name, slug, children, code, pkg = "glacia", fileName, showInstallation = true }: ComponentPreviewProps) {
   const [tab, setTab] = useState<"preview" | "code">("preview");
   const [backdrop, setBackdrop] = useState<"grid" | "image">("grid");
   return (
@@ -33,7 +33,7 @@ export function ComponentPreview({ name, slug, children, code, pkg = "glacia" }:
               />
             )}
           </div>
-          <span className="rd-code-file">{slug}.tsx</span>
+          <span className="rd-code-file">{fileName ?? `${slug}.tsx`}</span>
         </div>
         {tab === "preview" ? (
           <div
@@ -45,11 +45,13 @@ export function ComponentPreview({ name, slug, children, code, pkg = "glacia" }:
             <div className="demo-surface">{children}</div>
           </div>
         ) : (
-          <div style={{ background: "var(--code)" }}><CodeBlock code={code} filename={`${slug}.tsx`} /></div>
+          <div style={{ background: "var(--code)" }}><CodeBlock code={code} filename={fileName ?? `${slug}.tsx`} /></div>
         )}
       </div>
-      <h2 id="installation">Installation</h2>
-      <InstallTabs pkg={pkg} />
+      {showInstallation && (<>
+        <h2 id="installation">Installation</h2>
+        <InstallTabs pkg={pkg} />
+      </>)}
     </div>
   );
 }

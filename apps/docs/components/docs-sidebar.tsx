@@ -4,6 +4,7 @@ import { NATIVE_COMPONENTS } from "../data/platform-components";
 import { COMPONENTS_DATA } from "../data/components-data";
 import { ArrowRightIcon } from "./icons";
 import { FrameworkTabs } from "./framework-tabs";
+import { RdSidebarScroll } from "./docs-sidebar-state";
 
 /**
  * The one Get started list (user ruling 2026-12-15: merge the two lists,
@@ -25,6 +26,7 @@ export function DocsSidebar({ platform, current, activeComponent, hideFramework 
 }) {
   const entries = platform === "web" ? COMPONENTS_DATA : NATIVE_COMPONENTS;
   return (
+    <RdSidebarScroll storageKey={platform}>
     <nav className="rd-side-nav" aria-label={`${PLATFORMS[platform].label} documentation`}>
       {!hideFramework && (<>
         <h4>Framework</h4>
@@ -50,5 +52,6 @@ export function DocsSidebar({ platform, current, activeComponent, hideFramework 
         <span className="dot" /> What&apos;s new <span>v0.7.0 <ArrowRightIcon width={13} height={13} /></span>
       </Link>
     </nav>
+    </RdSidebarScroll>
   );
 }

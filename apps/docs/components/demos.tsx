@@ -4,7 +4,11 @@ import { useEffect, useState, type CSSProperties } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import CloudIcon from "@hugeicons/core-free-icons/CloudIcon";
 import NavigationIcon from "@hugeicons/core-free-icons/NavigationIcon";
+import ArrowLeft02Icon from "@hugeicons/core-free-icons/ArrowLeft02Icon";
+import ArrowRight02Icon from "@hugeicons/core-free-icons/ArrowRight02Icon";
+import PlusIcon from "@hugeicons/core-free-icons/PlusIcon";
 import { useLanguage } from "./i18n";
+import { HomeIcon, ToggleRightIcon, ComputerPhoneSyncIcon, StarIcon, GridIcon } from "./icons";
 import {
   Glass,
   Button,
@@ -299,50 +303,22 @@ function TimePickerDemo() {
   );
 }
 
-/* --- Card demo: the reference glass-card-basic demo, on Glacia's Card --- */
+/* --- Card demo: weather + calendar cards over moving Glacia waves --- */
 
-// Two rows of colour slide behind two cards, and the rims bend them as they
-// pass. The rows move, so the cards are `live`: on the snapshot tier they
-// repaint what is behind them every frame; desktop Chrome's exact lens
-// bends the live backdrop already.
-const CARD_DEMO_COLOURS = ["#0a84ff", "#ff6b3d", "#30d158", "#ff375f", "#ffd60a", "#bf5af2"];
-
-function CardDemoRow({ shift, seconds, reverse = false }: { shift: number; seconds: number; reverse?: boolean }) {
-  const pills = [...CARD_DEMO_COLOURS, ...CARD_DEMO_COLOURS].map(
-    (_, i) => CARD_DEMO_COLOURS[(i + shift) % CARD_DEMO_COLOURS.length],
-  );
+// Soft gradient waves drift behind the two cards, and the rims bend them
+// as they pass. The waves move, so the cards are `live`: on the snapshot
+// tier they repaint what is behind them every frame; desktop Chrome's
+// exact lens bends the live backdrop already. Deliberately not the
+// reference site's pill rows: this is Glacia's hero-blob language.
+function CardDemoWaves() {
   return (
-    // Two identical halves slide by exactly one half (it stops under reduced motion).
-    <div
-      data-glass-marquee
-      className="flex w-max"
-      style={{ "--glass-marquee-duration": `${seconds}s`, animationDirection: reverse ? "reverse" : undefined } as CSSProperties}
-    >
-      {[0, 1].map((half) => (
-        <div key={half} className="flex gap-3 pr-3">
-          {pills.map((colour, i) => (
-            <span key={i} className="h-12 w-24 shrink-0 rounded-full" style={{ background: colour }} />
-          ))}
-        </div>
-      ))}
+    <div aria-hidden className="gl-card-demo-waves absolute inset-0 overflow-hidden">
+      <span className="gl-card-demo-wave gl-card-demo-wave-a" />
+      <span className="gl-card-demo-wave gl-card-demo-wave-b" />
+      <span className="gl-card-demo-wave gl-card-demo-wave-c" />
     </div>
   );
 }
-
-// The rows fade in at both sides through a mask: an SVG ramp, clear at the
-// edges and solid from 10% in, stretched over the whole width (narrow
-// enough to stay clear of the cards).
-const CARD_DEMO_FADE = `url("data:image/svg+xml,${encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 1" preserveAspectRatio="none"><linearGradient id="f"><stop offset="0" stop-opacity="0"/><stop offset=".1"/><stop offset=".9"/><stop offset="1" stop-opacity="0"/></linearGradient><rect width="100" height="1" fill="url(#f)"/></svg>',
-)}")`;
-const cardDemoFade: CSSProperties = {
-  maskImage: CARD_DEMO_FADE,
-  WebkitMaskImage: CARD_DEMO_FADE,
-  maskSize: "100% 100%",
-  WebkitMaskSize: "100% 100%",
-  maskRepeat: "no-repeat",
-  WebkitMaskRepeat: "no-repeat",
-};
 
 /** Today, read after mount so a prerendered page doesn't freeze the day it was built. */
 function useToday() {
@@ -377,34 +353,36 @@ function CardDemo() {
         @container (min-width: 452px) {
           .gl-card-demo .gl-card-demo-calendar { display: flex; }
         }
-        .gl-card-demo [data-glass-marquee] { animation: gl-card-demo-marquee var(--glass-marquee-duration, 5s) linear infinite; }
-        @keyframes gl-card-demo-marquee { to { transform: translateX(-50%); } }
+        .gl-card-demo-wave { position: absolute; border-radius: 999px; filter: blur(28px); opacity: .85; will-change: transform; }
+        .gl-card-demo-wave-a { width: 62%; height: 58%; left: -8%; top: 22%; background: radial-gradient(closest-side, #0a84ff, #bf5af2 72%, transparent); animation: gl-card-demo-drift-a 11s ease-in-out infinite alternate; }
+        .gl-card-demo-wave-b { width: 58%; height: 62%; right: -6%; top: 8%; background: radial-gradient(closest-side, #ff6b3d, #ff375f 70%, transparent); animation: gl-card-demo-drift-b 13s ease-in-out infinite alternate; }
+        .gl-card-demo-wave-c { width: 52%; height: 54%; left: 30%; bottom: -18%; background: radial-gradient(closest-side, #30d158, #ffd60a 74%, transparent); opacity: .7; animation: gl-card-demo-drift-c 15s ease-in-out infinite alternate; }
+        @keyframes gl-card-demo-drift-a { from { transform: translate(0, 6%) scale(1); } to { transform: translate(16%, -10%) scale(1.14); } }
+        @keyframes gl-card-demo-drift-b { from { transform: translate(0, -6%) scale(1.08); } to { transform: translate(-15%, 12%) scale(.96); } }
+        @keyframes gl-card-demo-drift-c { from { transform: translate(-8%, 0) scale(.95); } to { transform: translate(12%, -14%) scale(1.12); } }
         @media (prefers-reduced-motion: reduce) {
-          .gl-card-demo [data-glass-marquee] { animation: none; }
+          .gl-card-demo-wave { animation: none; }
         }
       `}</style>
-      <div aria-hidden className="absolute inset-0 flex flex-col justify-center gap-3 overflow-hidden" style={cardDemoFade}>
-        <CardDemoRow shift={0} seconds={40} />
-        <CardDemoRow shift={3} seconds={48} reverse />
-      </div>
+      <CardDemoWaves />
 
       {/* Inline padding/gap: .gl-card's unlayered padding and gap beat the layered p-4. */}
-      <Card live className="flex size-44 flex-col justify-between p-4" style={{ padding: 16, gap: 0 }}>
+      <Card live className="flex h-48 w-44 flex-col justify-between overflow-hidden p-4" style={{ padding: 16, gap: 0 }}>
         <div>
           <p className="flex items-center gap-1 text-[13px] font-semibold">
             {t("Istanbul")}
             <HugeiconsIcon icon={NavigationIcon} className="size-2.5 fill-current" />
           </p>
-          <p className="mt-0.5 text-[44px] leading-none font-light tracking-[-0.04em]">16°</p>
+          <p className="mt-0.5 text-[38px] leading-none font-light tracking-[-0.04em]">16°</p>
         </div>
-        <div className="text-[12px] leading-snug font-semibold">
-          <HugeiconsIcon icon={CloudIcon} className="mb-1 size-4 fill-current" />
+        <div className="text-[12px] leading-tight font-semibold">
+          <HugeiconsIcon icon={CloudIcon} className="mb-0.5 size-4 fill-current" />
           <p>{t("Cloudy")}</p>
           <p className="opacity-60">{t("H:{high}° L:{low}°", { high: 19, low: 15 })}</p>
         </div>
       </Card>
 
-      <Card live className="gl-card-demo-calendar h-44 w-64 flex-col justify-between p-5" style={{ padding: 20, gap: 0 }}>
+      <Card live className="gl-card-demo-calendar h-48 w-64 flex-col justify-between overflow-hidden p-5" style={{ padding: 20, gap: 0 }}>
         <div className="flex items-baseline justify-between">
           <p className="text-[14px] font-semibold">
             {today ? today.toLocaleDateString(language, { weekday: "long" }) : t("Today")}
@@ -427,7 +405,59 @@ function CardDemo() {
   );
 }
 
+function ButtonDemo() {
+  const { t } = useLanguage();
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-2.5">
+      <Button size="lg">{t("Clear")}</Button>
+      <Button size="lg" material="tinted" style={{ background: "#2563eb", color: "#ffffff" }}>{t("Save")}</Button>
+      <Button size="lg" destructive>{t("Delete")}</Button>
+      <Button size="lg" material="tinted" icon={<HugeiconsIcon icon={ArrowRight02Icon} />} iconPosition="end" style={{ background: "#7c3aed", color: "#ffffff" }}>{t("Next")}</Button>
+    </div>
+  );
+}
+
+/** The reference glass-button-props display: one row per prop, values side by side. */
+export function ButtonPropsDemo() {
+  const { t } = useLanguage();
+  const row = (prop: string, children: React.ReactNode) => (
+    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+      <code className="w-20 shrink-0 font-mono text-xs opacity-60">{prop}</code>
+      <div className="relative isolate flex flex-wrap items-center gap-2.5">{children}</div>
+    </div>
+  );
+  return (
+    <div className="flex w-full max-w-xl flex-col gap-10">
+      {row("material", <>
+        <Button size="lg">{t("Clear")}</Button>
+        <Button size="lg" material="tinted" style={{ background: "#2563eb", color: "#ffffff" }}>{t("Save")}</Button>
+        <Button size="lg" material="tinted" style={{ background: "#e11d48", color: "#ffffff" }}>{t("Delete")}</Button>
+        <Button size="lg" material="tinted" style={{ background: "#ffffff", color: "#171717", border: "1px solid rgba(0,0,0,0.15)" }}>{t("Share")}</Button>
+      </>)}
+      {row("tint", [0, 0.25, 0.5, 0.75, 1].map((tint) => (
+        <span key={tint} className="relative isolate">
+          <span aria-hidden className="absolute top-1/2 left-1/2 -z-10 size-16 -translate-x-1/2 -translate-y-1/2 rounded-full" style={{ background: "#ff6b35" }} />
+          <Button size="lg" tint={tint} className="w-20" style={{ paddingLeft: 0, paddingRight: 0 }}>{tint}</Button>
+        </span>
+      )))}
+      {row("size", (["sm", "md", "lg", "xl"] as const).map((size) => (
+        <Button key={size} size={size} material="tinted" style={{ background: "#059669", color: "#ffffff" }}>{size}</Button>
+      )))}
+      {row("icon", <>
+        <Button size="lg" icon={<HugeiconsIcon icon={ArrowLeft02Icon} />}>{t("Back")}</Button>
+        <Button size="lg" material="tinted" icon={<HugeiconsIcon icon={ArrowRight02Icon} />} iconPosition="end" style={{ background: "#7c3aed", color: "#ffffff" }}>{t("Next")}</Button>
+        <Button size="lg" material="tinted" aria-label={t("Add")} icon={<HugeiconsIcon icon={PlusIcon} />} style={{ background: "#f59e0b", color: "#171717" }} />
+      </>)}
+      {row("pull", <>
+        <Button size="lg" material="tinted" className="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900">{t("Hold and drag")}</Button>
+        <Button size="lg" pull={false}>{t("Stays put")}</Button>
+      </>)}
+    </div>
+  );
+}
+
 export function ComponentDemo({ slug }: { slug: string }) {
+  const { t } = useLanguage();
   switch (slug) {
     case "glass":
       return (
@@ -440,16 +470,7 @@ export function ComponentDemo({ slug }: { slug: string }) {
       );
 
     case "button":
-      return (
-        <div className="flex flex-wrap gap-3 items-center justify-center">
-          <Button variant="filled">Prominent Action</Button>
-          <Button variant="glass">Glass Button</Button>
-          <Button variant="ghost">Ghost Button</Button>
-          <Button variant="glass" destructive>Destructive</Button>
-          <Button variant="filled" size="sm">Small</Button>
-          <Button variant="filled" size="lg">Large</Button>
-        </div>
-      );
+      return <ButtonDemo />;
 
     case "text":
       return (
@@ -574,8 +595,23 @@ export function ComponentDemo({ slug }: { slug: string }) {
 
     case "search-field":
       return (
-        <div className="w-full max-w-sm">
-          <SearchField placeholder="Search components, tokens, guides..." />
+        <div style={{ width: 448, maxWidth: "100%" }}>
+          <SearchField
+            label={t("Search")}
+            placeholder={t("Search")}
+            style={{ width: "100%" }}
+            layers={[
+              { value: "apps", label: t("Apps"), icon: <GridIcon width={20} height={20} />, items: [
+                { value: "notes", label: "Notes" }, { value: "calendar", label: "Calendar" }, { value: "mail", label: "Mail" },
+              ] },
+              { value: "files", label: t("Files"), icon: <FolderIcon width={20} height={20} />, items: [
+                { value: "notes-pdf", label: "Notes.pdf" }, { value: "budget", label: "Budget.xlsx" },
+              ] },
+              { value: "people", label: t("People"), icon: <DashboardIcon width={20} height={20} />, items: [
+                { value: "nora", label: "Nora" }, { value: "noah", label: "Noah" },
+              ] },
+            ]}
+          />
         </div>
       );
 
@@ -639,11 +675,13 @@ export function ComponentDemo({ slug }: { slug: string }) {
     case "segmented-control":
       return (
         <SegmentedControl
-          defaultValue="daily"
+          aria-label="Main"
+          defaultValue="home"
           items={[
-            { value: "daily", label: "Daily" },
-            { value: "weekly", label: "Weekly" },
-            { value: "monthly", label: "Monthly" },
+            { value: "home", label: t("Home"), icon: <HomeIcon width={16} height={16} /> },
+            { value: "components", label: t("Components"), icon: <ToggleRightIcon width={16} height={16} /> },
+            { value: "templates", label: t("Templates"), icon: <ComputerPhoneSyncIcon width={16} height={16} /> },
+            { value: "github", label: t("GitHub Star"), icon: <StarIcon width={16} height={16} /> },
           ]}
         />
       );

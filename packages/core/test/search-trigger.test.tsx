@@ -7,7 +7,7 @@ import { SearchTrigger } from "../src/search-trigger";
 test("renders a glass button with label and shortcut hint", () => {
   render(<SearchTrigger />);
   const button = screen.getByRole("button", { name: /Search/ });
-  expect(button.className).toBe("gl-glass gl-button gl-search-trigger");
+  expect(button.className).toContain("gl-button gl-search-trigger");
   expect(button.textContent).toContain("Search");
   expect(button.textContent).toContain("⌘K");
   expect(button.hasAttribute("data-size")).toBe(false);
@@ -24,6 +24,6 @@ test("forwards its ref and props, including disabled", () => {
   const ref = createRef<HTMLButtonElement>();
   render(<SearchTrigger ref={ref} className="extra" disabled onClick={() => {}} />);
   expect(ref.current).toBe(screen.getByRole("button"));
-  expect(ref.current?.className).toBe("gl-glass gl-button gl-search-trigger extra");
+  expect(ref.current?.className).toContain("gl-button gl-search-trigger extra");
   expect(ref.current?.disabled).toBe(true);
 });

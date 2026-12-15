@@ -3112,4 +3112,11 @@ export const hi: Record<string, string> = {
   "Download free template": "मुफ़्त टेम्पलेट डाउनलोड करें",
   "Free download — the full source code, yours to keep.": "मुफ़्त डाउनलोड — पूरा सोर्स कोड, हमेशा के लिए आपका।",
   "Coloured squircle behind the leading icon, iOS Settings style.": "Coloured squircle behind the leading icon, iOS Settings style.",
+  "Apps": "ऐप्स",
+  "Files": "फ़ाइलें",
+  "People": "लोग",
+  "Clear": "पारदर्शी",
+  "Hold and drag": "पकड़कर खींचें",
+  "Stays put": "स्थिर रहता है",
+  "Add": "जोड़ें",
 };

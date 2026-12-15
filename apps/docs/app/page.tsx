@@ -49,11 +49,11 @@ export default function HomePage() {
         </div>
         <div className="rd-comp-grid" style={{ marginTop: 64 }}>
           {featured.map((c) => (
-            <Link key={c.slug} href={`/platform/web/components/${c.slug}`} className="rd-comp-cell">
+            <div key={c.slug} className="rd-comp-cell">
               <div className="rd-comp-stage rd-stage-grid"><ComponentThumb slug={c.slug} /></div>
-              <div className="rd-comp-name">{c.name}</div>
+              <div className="rd-comp-name"><Link href={`/platform/web/components/${c.slug}`}>{c.name}</Link></div>
               <div className="rd-comp-cat">{c.category}{c.nativeStatus === "Yes" ? " · also in React Native" : ""}</div>
-            </Link>
+            </div>
           ))}
         </div>
       </section>

@@ -3112,4 +3112,11 @@ export const id: Record<string, string> = {
   "Download free template": "Unduh templat gratis",
   "Free download — the full source code, yours to keep.": "Unduhan gratis — kode sumber lengkap, milikmu selamanya.",
   "Coloured squircle behind the leading icon, iOS Settings style.": "Coloured squircle behind the leading icon, iOS Settings style.",
+  "Apps": "Aplikasi",
+  "Files": "File",
+  "People": "Orang",
+  "Clear": "Bening",
+  "Hold and drag": "Tahan dan seret",
+  "Stays put": "Tetap diam",
+  "Add": "Tambah",
 };

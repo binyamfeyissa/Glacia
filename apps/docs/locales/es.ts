@@ -3112,4 +3112,11 @@ export const es: Record<string, string> = {
   "Download free template": "Descargar plantilla gratuita",
   "Free download — the full source code, yours to keep.": "Descarga gratuita: el código fuente completo, tuyo para siempre.",
   "Coloured squircle behind the leading icon, iOS Settings style.": "Coloured squircle behind the leading icon, iOS Settings style.",
+  "Apps": "Aplicaciones",
+  "Files": "Archivos",
+  "People": "Personas",
+  "Clear": "Transparente",
+  "Hold and drag": "Mantén y arrastra",
+  "Stays put": "Se queda quieto",
+  "Add": "Añadir",
 };

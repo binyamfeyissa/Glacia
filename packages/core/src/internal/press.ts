@@ -15,10 +15,10 @@ const POINTER: Feel = { grow: 6, press: [417.6, 29.2], release: [230, 23.7] };
 // about 15pt bigger, and bounces back past its resting size on release.
 const TOUCH: Feel = { grow: 15, press: [515, 27.3], release: [250, 11.8] };
 
-export function usePress(ref: RefObject<HTMLElement | null>): void {
+export function usePress(ref: RefObject<HTMLElement | null>, enabled = true): void {
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || !enabled) return;
 
     const value = [1, 1, 0, 0];
     const paint = () => {
@@ -114,5 +114,5 @@ export function usePress(ref: RefObject<HTMLElement | null>): void {
       el.style.removeProperty("scale");
       el.style.removeProperty("translate");
     };
-  }, [ref]);
+  }, [ref, enabled]);
 }

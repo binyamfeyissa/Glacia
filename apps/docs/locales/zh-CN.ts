@@ -3112,4 +3112,11 @@ export const zhCN: Record<string, string> = {
   "Download free template": "免费下载模板",
   "Free download — the full source code, yours to keep.": "免费下载——完整源代码，归你所有。",
   "Coloured squircle behind the leading icon, iOS Settings style.": "Coloured squircle behind the leading icon, iOS Settings style.",
+  "Apps": "应用",
+  "Files": "文件",
+  "People": "人员",
+  "Clear": "透明",
+  "Hold and drag": "按住拖动",
+  "Stays put": "保持不动",
+  "Add": "添加",
 };

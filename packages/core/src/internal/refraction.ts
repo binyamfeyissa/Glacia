@@ -453,11 +453,11 @@ function bend(element: HTMLElement, source: HTMLElement): Fitting {
  * --gl-rim-shine) when it fits, and again each time it renders, so settings
  * set from React, on it or above it, take effect at once.
  */
-export function useRefraction(ref: RefObject<HTMLElement | null>, selection = false, bendsBackdrop = true): void {
+export function useRefraction(ref: RefObject<HTMLElement | null>, selection = false, bendsBackdrop = true, enabled = true): void {
   const refit = useRef<(() => void) | null>(null);
   useEffect(() => {
     const element = ref.current;
-    if (!element) return;
+    if (!element || !enabled) return;
     if (selection) {
       const properties = bendsBackdrop ? SELECTION_PROPERTIES : SELECTION_PROPERTIES.filter((name) => name !== "--gl-filter");
       return refitting(element, () => fitSelection(element, bendsBackdrop && refractsBackdrop()), properties).stop;
@@ -493,7 +493,7 @@ export function useRefraction(ref: RefObject<HTMLElement | null>, selection = fa
       clearRimRefraction(element);
       element.removeAttribute("data-rim");
     };
-  }, [ref, selection, bendsBackdrop]);
+  }, [ref, selection, bendsBackdrop, enabled]);
   // After every render: cheap when nothing changed, as the maps are cached.
   useEffect(() => refit.current?.());
 }

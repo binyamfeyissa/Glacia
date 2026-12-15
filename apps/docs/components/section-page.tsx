@@ -170,11 +170,11 @@ export function PlatformComponentIndex({ platform }: { platform: Platform }) {
             {entries
               .filter((entry) => entry.category === category)
               .map((entry) => (
-                <a key={entry.slug} href={platformHref(platform, "components", entry.slug)} className="rd-comp-cell">
+                <div key={entry.slug} className="rd-comp-cell">
                   {platform === "web" && <div className="rd-comp-stage rd-stage-grid"><ComponentThumb slug={entry.slug} /></div>}
-                  <div className="rd-comp-name">{entry.name}</div>
+                  <div className="rd-comp-name"><a href={platformHref(platform, "components", entry.slug)}>{entry.name}</a></div>
                   <div className="rd-comp-cat">{entry.description}</div>
-                </a>
+                </div>
               ))}
           </div>
         </section>

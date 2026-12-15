@@ -42,25 +42,34 @@ export default function GlassDemo() {
   {
     slug: "button",
     name: "Button",
-    description: "Clickable action trigger with iOS press-spring physics, specular rim lighting, and glass variants.",
+    description: "A button made of liquid glass. It swells under the pointer, grows when pressed, and pulls after a dragging pointer like gel.",
     category: "Buttons & Actions",
     appleStatus: "Apple-faithful",
     nativeStatus: "Yes",
     props: [
-      { name: "variant", type: "'glass' | 'filled' | 'ghost'", default: "'glass'", description: "Visual hierarchy variant." },
-      { name: "size", type: "'sm' | 'md' | 'lg'", default: "'md'", description: "Size preset controlling height and padding." },
-      { name: "destructive", type: "boolean", default: "false", description: "Styles button with destructive tint." },
+      { name: "material", type: "'clear' | 'tinted'", default: "'clear'", description: "Clear bends the page behind; tinted takes the button's own background colour." },
+      { name: "variant", type: "'glass' | 'filled' | 'ghost'", default: "'glass'", description: "Glacia hierarchy: glass = clear, filled = tinted accent, ghost = bare until hovered." },
+      { name: "size", type: "'sm' | 'md' | 'lg' | 'xl'", default: "'md'", description: "Height 32 / 40 / 48 / 64px." },
+      { name: "tint", type: "number | string", description: "Number 0-1: how much tint covers the backdrop (clear). String: a CSS colour fill/label." },
+      { name: "icon", type: "ReactNode", description: "Icon beside the label; alone it makes a circle (give aria-label)." },
+      { name: "iconPosition", type: "'start' | 'end'", default: "'start'", description: "Which side the icon sits on." },
+      { name: "pull", type: "boolean", default: "true", description: "Hold and drag: follows the pointer, stretches, swings back." },
+      { name: "asChild", type: "boolean", default: "false", description: "Render the glass on the single child element, e.g. a link." },
+      { name: "destructive", type: "boolean", default: "false", description: "Tinted red, white label, for delete/undoable actions." },
+      { name: "tempo", type: "'default' | 'quick'", description: "How fast a changing label/icon comes in." },
       { name: "disabled", type: "boolean", default: "false", description: "Prevents interaction and lowers opacity." },
-      { name: "icon", type: "ReactNode", description: "Optional icon placed before the label." },
+      { name: "onClick", type: "(e) => void | Promise", description: "Return a Promise and the button stays pending until it settles." },
     ],
     codeSnippet: `import { Button } from "glacia";
 
 export default function ButtonDemo() {
   return (
     <div className="flex gap-3">
-      <Button variant="filled">Prominent Action</Button>
-      <Button variant="glass">Glass Button</Button>
-      <Button variant="ghost">Ghost</Button>
+      <Button size="lg">Clear</Button>
+      <Button size="lg" material="tinted" style={{ background: "#2563eb", color: "#fff" }}>
+        Save
+      </Button>
+      <Button size="lg" destructive>Delete</Button>
     </div>
   );
 }`,
@@ -340,12 +349,20 @@ export default function SliderDemo() {
   {
     slug: "search-field",
     name: "Search Field",
-    description: "Glass search capsule with magnifying glass glyph and instant reset button.",
+    description: "Layered glass search: droplets, chips, completion and ranked results in one pill. Without layers, a plain search field.",
     category: "Text & Forms",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web first",
     props: [
-      { name: "placeholder", type: "string", default: "'Search...'", description: "Hint text displayed inside field." },
+      { name: "layers", type: "SearchLayer[]", description: "Layers to search (apps, files, people…), each with items or an async search." },
+      { name: "label", type: "string", description: "Accessible name in layered mode." },
+      { name: "placeholder", type: "string", default: "'Search'", description: "Hint text displayed inside field." },
+      { name: "onAction", type: "(item, layer) => unknown", description: "Runs when a result is chosen; a promise keeps it pending." },
+      { name: "onQueryChange", type: "(query: string) => void", description: "Called as the text changes." },
+      { name: "defaultLayer / onLayerChange", type: "string | null", description: "Narrow the search to one layer." },
+      { name: "layersAfter", type: "number", default: "2000", description: "Ms the empty field waits before layer droplets appear." },
+      { name: "material / tint / blur", type: "'clear' | 'tinted' / number / number", description: "Glass look (snapshot tier)." },
+      { name: "value / onValueChange", type: "string / (value) => void", description: "Plain-field controlled value, as before." },
     ],
     codeSnippet: `import { SearchField } from "glacia";
 
@@ -431,12 +448,14 @@ export default function SelectDemo() {
   {
     slug: "tabs",
     name: "Tabs",
-    description: "Segmented panel navigation switching views with smooth glass indicators.",
+    description: "Reference GlassTabs: a frosted track whose selection slides as a liquid lens over the labels.",
     category: "Navigation & Layout",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web first",
     props: [
-      { name: "defaultValue", type: "string", description: "Initial active tab value." },
+      { name: "value / defaultValue / onValueChange", type: "string", description: "Active tab, controlled or not." },
+      { name: "orientation", type: "'horizontal' | 'vertical'", default: "'horizontal'", description: "Track direction; the lens follows." },
+      { name: "TabsTrigger icon", type: "ReactNode", description: "Icon before the label, inside the lens." },
     ],
     codeSnippet: `import { Tabs, TabsList, TabsTrigger, TabsContent } from "glacia";
 
@@ -458,13 +477,16 @@ export default function TabsDemo() {
   {
     slug: "segmented-control",
     name: "Segmented Control",
-    description: "Sliding capsule selector with dynamic lens physics based on iOS HIG.",
+    description: "The website bottom-navigation bar as a control: transparent glass pill, 8% frosting, stacked icon and label, sliding lens.",
     category: "Navigation & Layout",
     appleStatus: "Apple-faithful",
     nativeStatus: "Yes",
     props: [
-      { name: "items", type: "SegmentedControlItem[]", description: "Array of choice items with keys and labels." },
-      { name: "value", type: "string", description: "Controlled selection key." },
+      { name: "items", type: "SegmentedControlItem[]", description: "Choices: value, label, optional icon (stacked above the label)." },
+      { name: "value / defaultValue / onValueChange", type: "string | null", description: "Selected segment, controlled or not." },
+      { name: "orientation", type: "'horizontal' | 'vertical'", default: "'horizontal'", description: "Side by side or stacked." },
+      { name: "size", type: "'sm' | 'md' | 'lg'", default: "'md'", description: "Item padding and label size." },
+      { name: "iconsOnly", type: "boolean", default: "false", description: "Icons only; labels stay as aria-labels." },
     ],
     codeSnippet: `import { SegmentedControl } from "glacia";
 
