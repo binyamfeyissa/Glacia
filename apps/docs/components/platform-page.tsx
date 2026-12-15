@@ -4,6 +4,7 @@ import { DocsSidebar } from "./docs-sidebar";
 import { PLATFORMS, type Platform } from "../data/platforms";
 import { ArrowRightIcon, CopyIcon, GithubIcon } from "./icons";
 import { CopyPageButton } from "./copy-page-button";
+import { OnThisPage } from "./on-this-page";
 
 export interface PlatformPageProps {
   platform: Platform;
@@ -24,12 +25,6 @@ export interface PlatformPageProps {
 
 export function PlatformPage({ platform, current, activeComponent, title, kicker, description, toc, sourceHref, markdownHref, badge, prev, next, latest, children }: PlatformPageProps) {
   const meta = PLATFORMS[platform];
-  const tocItems = toc ?? [
-    { id: "installation", label: "Installation" },
-    { id: "usage", label: "Usage" },
-    { id: "api-reference", label: "API reference" },
-    { id: "platform-notes", label: "Platform notes" },
-  ];
   return (
     <div className="frame">
       <div className="rd-docs">
@@ -62,10 +57,7 @@ export function PlatformPage({ platform, current, activeComponent, title, kicker
           <div className="rd-doc-body">{children}</div>
         </article>
         <aside className="rd-rail">
-          <h4>On this page</h4>
-          <nav className="rd-toc" aria-label="On this page">
-            {tocItems.map((item, i) => <a key={item.id} href={`#${item.id}`} data-active={i === 0}>{item.label}</a>)}
-          </nav>
+          <OnThisPage items={toc} />
           <p style={{ marginTop: 22 }}><a href="#top" style={{ color: "var(--muted-foreground)", textDecoration: "none", fontSize: 14 }}>↑ Back to top</a></p>
           <div className="rd-rail-box">
             <a className="rd-rail-box-head" href="https://github.com/binyamfeyissa/glacia" target="_blank" rel="noreferrer">Star Glacia <ArrowRightIcon width={14} height={14} /></a>

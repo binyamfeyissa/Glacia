@@ -9,27 +9,30 @@ export interface ComponentPreviewProps {
 }
 
 /** Preview stage: square grid fading from the centre, switchable to an
- *  image backdrop. Backdrop switcher is the reference library's GlassTabs. */
+ *  image backdrop. Backdrop switcher is a switch, centred in the preview bar. */
 export function ComponentPreview({ name, slug, children, code, pkg = "glacia" }: ComponentPreviewProps) {
   const [tab, setTab] = useState<"preview" | "code">("preview");
   const [backdrop, setBackdrop] = useState<"grid" | "image">("grid");
   return (
     <div>
       <div className="rd-preview">
-        <div className="rd-preview-bar" role="tablist" aria-label="Preview mode">
-          {(["preview", "code"] as const).map((t) => (
-            <button key={t} type="button" role="tab" aria-selected={tab === t} data-active={tab === t} className="rd-code-tab" onClick={() => setTab(t)}>
-              {t === "preview" ? "Preview" : "Code"}
-            </button>
-          ))}
-          <span className="spacer" />
-          {tab === "preview" && (
-            <GlassSwitch
-              label="Image"
-              checked={backdrop === "image"}
-              onChange={(on) => setBackdrop(on ? "image" : "grid")}
-            />
-          )}
+        <div className="rd-preview-bar">
+          <div className="rd-preview-tabs" role="tablist" aria-label="Preview mode">
+            {(["preview", "code"] as const).map((t) => (
+              <button key={t} type="button" role="tab" aria-selected={tab === t} data-active={tab === t} className="rd-code-tab" onClick={() => setTab(t)}>
+                {t === "preview" ? "Preview" : "Code"}
+              </button>
+            ))}
+          </div>
+          <div className="rd-preview-center">
+            {tab === "preview" && (
+              <GlassSwitch
+                label="Image"
+                checked={backdrop === "image"}
+                onChange={(on) => setBackdrop(on ? "image" : "grid")}
+              />
+            )}
+          </div>
           <span className="rd-code-file">{slug}.tsx</span>
         </div>
         {tab === "preview" ? (

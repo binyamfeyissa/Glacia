@@ -3,7 +3,8 @@ import { docSections } from "../data/doc-nav";
 import { PLATFORMS, platformHref, type Platform } from "../data/platforms";
 import { NATIVE_COMPONENTS } from "../data/platform-components";
 import { COMPONENTS_DATA } from "../data/components-data";
-import { ArrowRightIcon, CodeIcon, PhoneIcon } from "./icons";
+import { ArrowRightIcon } from "./icons";
+import { FrameworkTabs } from "./framework-tabs";
 
 export function DocsSidebar({ platform, current, activeComponent }: {
   platform: Platform; current: string; activeComponent?: string; hideSwitcher?: boolean;
@@ -13,14 +14,7 @@ export function DocsSidebar({ platform, current, activeComponent }: {
   return (
     <nav aria-label={`${PLATFORMS[platform].label} documentation`}>
       <h4>Framework</h4>
-      <Link href="/platform/web/components" aria-current={platform === "web" ? "page" : undefined}>
-        <span className="rd-side-fw"><CodeIcon width={17} height={17} /> React</span>
-        {platform !== "web" && <span className="rd-soon">Web</span>}
-      </Link>
-      <Link href="/platform/mobile/components" aria-current={platform === "mobile" ? "page" : undefined}>
-        <span className="rd-side-fw"><PhoneIcon width={17} height={17} /> React Native</span>
-        {platform !== "mobile" && <span className="rd-soon">Mobile</span>}
-      </Link>
+      <FrameworkTabs platform={platform} />
 
       <h4>Get started</h4>
       {sections.filter((s) => s.slug !== "components").map((s) => (

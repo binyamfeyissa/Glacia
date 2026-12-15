@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { DocsSidebar } from "./docs-sidebar";
 import { ArrowRightIcon, GithubIcon } from "./icons";
 import { CopyPageButton } from "./copy-page-button";
+import { OnThisPage } from "./on-this-page";
 
 export const DOC_PAGES = [
   { slug: "introduction", title: "Introduction", desc: "What Glacia is, and how the glass works." },
@@ -41,10 +42,7 @@ export function DocsShell({ slug, title, description, toc, children }: {
           <div className="rd-doc-body">{children}</div>
         </article>
         <aside className="rd-rail">
-          <h4>On this page</h4>
-          <nav className="rd-toc" aria-label="On this page">
-            {(toc ?? []).map((item, i) => <a key={item.id} href={`#${item.id}`} data-active={i === 0}>{item.label}</a>)}
-          </nav>
+          <OnThisPage items={toc} />
           <div className="rd-rail-box">
             <Link className="rd-rail-box-head" href="/docs/sponsors">Sponsors <ArrowRightIcon width={14} height={14} /></Link>
             <div className="rd-rail-box-body">Glacia is free and open source. Sponsors keep it that way.</div>

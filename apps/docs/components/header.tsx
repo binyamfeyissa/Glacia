@@ -96,10 +96,11 @@ export function Header() {
 
       {/* Bottom nav: the reference library's GlassTabs, not Glacia's. */}
       <div className="rd-bottom-nav">
-        <GlassCard live blur={0} tint={0.14} className="rd-bottom-inner rounded-full">
+        <GlassCard live blur={0} tint={0.14} className="rd-bottom-inner rounded-[30px]">
           <GlassTabs
             aria-label="Main"
             size="md"
+            className="rd-bottom-tabs"
             value={bottomValue}
             onValueChange={(v) => {
               if (v === "github") window.open("https://github.com/binyamfeyissa/glacia", "_blank", "noreferrer");
