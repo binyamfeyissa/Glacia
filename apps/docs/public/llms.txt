@@ -1,6 +1,9 @@
 # Glacia — Liquid Glass UI Kit for React & React Native
 
-> Apple's Liquid Glass, with real refraction — not frosted blur — on web and on iOS, from one API.
+> 105 web components, 47 React Native components, 47 templates (3 free). MIT licensed.
+> Docs: /docs/introduction · /docs/installation · /docs/building-a-screen · /docs/for-ai-agents · /docs/changelog
+> Components: /platform/web/components · /platform/mobile/components · Templates: /templates
+
 
 ## Distribution & Installation
 

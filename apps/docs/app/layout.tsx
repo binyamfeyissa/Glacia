@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./redesign.css";
 import { SITE_URL, SITE_NAME, SOCIAL_IMAGE } from "../lib/seo";
 import { SiteStructuredData } from "../components/structured-data";
 import { Header } from "../components/header";
 import { Footer } from "../components/footer";
-import { GlassDials } from "../components/glass-dials";
-import { StarPrompt } from "../components/star-prompt";
 import { LanguageProvider } from "../components/i18n";
 
 export const metadata: Metadata = {
@@ -95,19 +94,18 @@ export default function RootLayout({
   return (
     <html lang="en" data-theme="dark" suppressHydrationWarning>
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script dangerouslySetInnerHTML={{ __html: clarityScript }} />
       </head>
       <body>
         <LanguageProvider>
         <SiteStructuredData />
-        <div className="site-aurora" aria-hidden="true" />
-        <div className="site-grain" aria-hidden="true" />
         <Header />
         <main className="site-main">{children}</main>
         <Footer />
-        <StarPrompt />
-        <GlassDials />
         </LanguageProvider>
       </body>
     </html>

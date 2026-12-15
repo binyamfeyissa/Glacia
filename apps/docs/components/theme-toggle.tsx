@@ -43,7 +43,7 @@ export function ThemeToggle() {
   return (
     <button
       type="button"
-      className="icon-button"
+      className="rd-icon-btn press"
       onClick={toggle}
       aria-label={theme === "dark" ? "Switch to light appearance" : "Switch to dark appearance"}
       title={theme === "dark" ? "Light appearance" : "Dark appearance"}

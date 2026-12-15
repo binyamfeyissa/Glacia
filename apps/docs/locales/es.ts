@@ -1,6 +1,7 @@
 // Glacia website dictionary — es. Keys are the English source strings;
 // missing keys fall back to English at runtime.
 export const es: Record<string, string> = {
+  "Sponsors": "Patrocinadores",
   ", MIT licensed.": ", con licencia MIT.",
   ", or": ", o",
   ", so use them only in code paths that run on the web.": ", así que úsalos solo en rutas de código que se ejecutan en la web.",

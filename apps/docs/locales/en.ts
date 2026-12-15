@@ -1,6 +1,7 @@
 // Glacia website dictionary — en (source of truth). Keys are the English
 // source strings; every other language falls back to these.
 export const en: Record<string, string> = {
+  "Sponsors": "Sponsors",
   ", MIT licensed.": ", MIT licensed.",
   ", or": ", or",
   ", so use them only in code paths that run on the web.": ", so use them only in code paths that run on the web.",

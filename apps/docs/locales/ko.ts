@@ -1,6 +1,7 @@
 // Glacia website dictionary — ko. Keys are the English source strings;
 // missing keys fall back to English at runtime.
 export const ko: Record<string, string> = {
+  "Sponsors": "후원자",
   ", MIT licensed.": ", MIT 라이선스.",
   ", or": ", 또는",
   ", so use them only in code paths that run on the web.": ", 따라서 웹에서 실행되는 코드 경로에서만 사용하세요.",

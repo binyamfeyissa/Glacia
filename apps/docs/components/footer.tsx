@@ -1,62 +1,21 @@
 import Link from "next/link";
+import { COMPONENTS_DATA } from "../data/components-data";
+import { LanguageSwitcher } from "./language-switcher";
 
-// Credits column hidden for now at the owner's request (2026-12-10):
-// set SHOW_CREDITS to true to restore it.
-const SHOW_CREDITS = false;
-
-const COLUMNS = [
-  {
-    title: "Library",
-    links: [
-      { label: "Components", href: "/platform/web/components" },
-      { label: "Templates", href: "/templates" },
-      { label: "Build report", href: "/build-report" },
-    ],
-  },
-  {
-    title: "Install",
-    links: [
-      { label: "npm install glacia", href: "/#install" },
-      { label: "npm install glacia-native", href: "/#install" },
-      { label: "npm install glacia-tokens", href: "/#install" },
-      { label: "npx glacia add button", href: "/#install" },
-    ],
-  },
-  {
-    title: "Community",
-    links: [
-      {
-        label: "GitHub repository",
-        href: "https://github.com/binyamfeyissa/Glacia",
-        external: true,
-      },
-      { label: "glacia on npm", href: "https://www.npmjs.com/package/glacia", external: true },
-      {
-        label: "glacia-native on npm",
-        href: "https://www.npmjs.com/package/glacia-native",
-        external: true,
-      },
-      {
-        label: "glacia-tokens on npm",
-        href: "https://www.npmjs.com/package/glacia-tokens",
-        external: true,
-      },
-    ],
-  },
-  {
-    title: "Credits",
-    links: [
-      { label: "Glisse by Kelvin Zhang", href: "https://github.com/0kzh/glisse", external: true },
-      {
-        label: "@callstack/liquid-glass",
-        href: "https://github.com/callstack/liquid-glass",
-        external: true,
-      },
-    ],
-  },
+const DOCS = [
+  { label: "Introduction", href: "/platform/web/getting-started" },
+  { label: "Installation", href: "/platform/web/installation" },
+  { label: "Mobile docs", href: "/platform/mobile/getting-started" },
+  { label: "Guides", href: "/guides" },
 ];
-
-const LEGAL_LINKS = [
+const RESOURCES = [
+  { label: "Templates", href: "/templates" },
+  { label: "Build report", href: "/build-report" },
+  { label: "GitHub", href: "https://github.com/binyamfeyissa/glacia", external: true },
+  { label: "glacia on npm", href: "https://www.npmjs.com/package/glacia", external: true },
+  { label: "glacia-native on npm", href: "https://www.npmjs.com/package/glacia-native", external: true },
+];
+const LEGAL = [
   { label: "Terms", href: "/terms" },
   { label: "Privacy Policy", href: "/privacy" },
   { label: "Refund Policy", href: "/refund" },
@@ -64,84 +23,49 @@ const LEGAL_LINKS = [
 ];
 
 export function Footer() {
+  const featured = COMPONENTS_DATA.slice(0, 14);
   return (
-    <footer className="site-footer">
-      {/* Animated glass aura drifting behind the footer, in the page's own
-          colours so the section flows out of the content above it. */}
-      <div className="footer-aura" aria-hidden="true">
-        <span className="footer-aura-blob footer-aura-blob-a" />
-        <span className="footer-aura-blob footer-aura-blob-b" />
-        <span className="footer-aura-blob footer-aura-blob-c" />
-      </div>
-      <div className="footer-card">
-        <div className="footer-top">
-          <div className="footer-brand">
-            <Link href="/" className="brand">
-              <span className="brand-mark">
-                <img
-                  src="/glacia-logo.png"
-                  alt="Glacia"
-                  className="brand-mark-img"
-                  width={22}
-                  height={22}
-                />
-              </span>
-              <span className="brand-name">Glacia</span>
+    <footer className="rd-footer">
+      <div className="rd-footer-in">
+        <span className="rivet rivet-tl" aria-hidden="true" /><span className="rivet rivet-tr" aria-hidden="true" />
+        <div className="rd-footer-grid">
+          <div>
+            <Link href="/" className="rd-brand" aria-label="Glacia home">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/glacia-logo.png" alt="" width={34} height={34} />
+              <span className="rd-brand-name" style={{ fontSize: 24 }}>Glacia</span>
             </Link>
-            <p className="footer-tagline">
-              The optics of Apple&apos;s Liquid Glass, implemented for the open web and React Native.
-            </p>
-            <span className="footer-license">MIT licensed · glacia v0.7.0</span>
+            <p className="rd-footer-tag">Liquid Glass components for React and React Native.</p>
+            <Link href="/platform/web/getting-started" className="rd-version-pill press">
+              <span className="dot" /> v0.7.0 · What&apos;s new
+            </Link>
           </div>
-
-          <nav className="footer-columns" aria-label="Footer">
-            {COLUMNS.filter((column) => SHOW_CREDITS || column.title !== "Credits").map((column) => (
-              <div className="footer-column" key={column.title}>
-                <h3>{column.title}</h3>
-                {column.links.map((link) =>
-                  "external" in link && link.external ? (
-                    <a
-                      key={link.label}
-                      href={link.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className={
-                        column.title === "Install" ? "footer-link footer-link-code" : "footer-link"
-                      }
-                    >
-                      {link.label}
-                    </a>
-                  ) : (
-                    <Link
-                      key={link.label}
-                      href={link.href}
-                      className={
-                        column.title === "Install" ? "footer-link footer-link-code" : "footer-link"
-                      }
-                    >
-                      {link.label}
-                    </Link>
-                  ),
-                )}
-              </div>
-            ))}
+          <nav className="rd-footer-col" aria-label="Docs">
+            <h4>Docs</h4>
+            {DOCS.map((l) => <Link key={l.href} href={l.href}>{l.label}</Link>)}
+          </nav>
+          <nav className="rd-footer-col" aria-label="Components">
+            <h4>Components</h4>
+            {featured.map((c) => <Link key={c.slug} href={`/platform/web/components/${c.slug}`}>{c.name}</Link>)}
+            <Link href="/platform/web/components">All {COMPONENTS_DATA.length} components →</Link>
+          </nav>
+          <nav className="rd-footer-col" aria-label="Resources">
+            <h4>Resources</h4>
+            {RESOURCES.map((l) => l.external
+              ? <a key={l.label} href={l.href} target="_blank" rel="noreferrer">{l.label}</a>
+              : <Link key={l.label} href={l.href}>{l.label}</Link>)}
           </nav>
         </div>
-
-        <div className="footer-legal">
-          <div className="footer-legal-row">
-            <span>© 2026 Glacia Contributors</span>
-            {LEGAL_LINKS.map((link) => (
-              <Link href={link.href} key={link.label}>
-                {link.label}
-              </Link>
-            ))}
-          </div>
-          <p className="footer-disclaimer">
-            Not affiliated with Apple Inc. Liquid Glass is Apple&apos;s design material for iOS 26;
-            Glacia is an independent open-source implementation.
-          </p>
+        <div className="rd-footer-bottom">
+          <span>MIT licensed. Built by Binyam Feyissa in Addis Ababa.</span>
+          {LEGAL.map((l) => <Link key={l.href} href={l.href}>{l.label}</Link>)}
+          <span className="spacer" />
+          <span>React · React Native · WebGL-free optics</span>
+          <LanguageSwitcher />
         </div>
+        <p style={{ fontSize: 12, color: "var(--faint)", paddingBottom: 28, margin: 0 }}>
+          Not affiliated with Apple Inc. Liquid Glass is Apple&apos;s design material for iOS 26; Glacia is an independent open-source implementation. © 2026 Glacia Contributors.
+        </p>
       </div>
     </footer>
   );

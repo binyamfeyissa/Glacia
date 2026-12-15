@@ -1,6 +1,7 @@
 // Glacia website dictionary — ja. Keys are the English source strings;
 // missing keys fall back to English at runtime.
 export const ja: Record<string, string> = {
+  "Sponsors": "スポンサー",
   ", MIT licensed.": "、MIT ライセンス。",
   ", or": "、または",
   ", so use them only in code paths that run on the web.": "、そのため Web で実行されるコードパスでのみ使用してください。",

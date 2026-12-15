@@ -1,6 +1,7 @@
 // Glacia website dictionary — id. Keys are the English source strings;
 // missing keys fall back to English at runtime.
 export const id: Record<string, string> = {
+  "Sponsors": "Sponsor",
   ", MIT licensed.": ", berlisensi MIT.",
   ", or": ", atau",
   ", so use them only in code paths that run on the web.": ", jadi gunakan hanya di jalur kode yang berjalan di web.",

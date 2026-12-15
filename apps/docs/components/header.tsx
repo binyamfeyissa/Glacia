@@ -1,326 +1,135 @@
 "use client";
-
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useMemo, useState, type AnchorHTMLAttributes } from "react";
-import {
-  Dialog,
-  DialogContent,
-  DialogTitle,
-  DialogDescription,
-  SearchField,
-  NavigationTabs,
-} from "glacia";
-import { COMPONENTS_DATA } from "../data/components-data";
-import { platformFromPathname, type Platform } from "../data/platforms";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useMemo, useState } from "react";
+import { Dialog } from "radix-ui";
+import { GlassTabs } from "./liquid-glass/glass-tabs";
 import { ThemeToggle } from "./theme-toggle";
-import { buildSearchIndex, useSearch, SearchResults } from "./search-index";
-import {
-  ArrowUpRightIcon,
-  CloseIcon,
-  GithubIcon,
-  MenuIcon,
-  SearchIcon,
-  GridIcon,
-  CodeIcon,
-  HomeIcon,
-  TemplateIcon,
-  ToggleRightIcon,
-  ComputerPhoneSyncIcon,
-  StarIcon,
-  AdjustIcon,
-} from "./icons";
-import { GlaciaMark } from "./glacia-mark";
-import { useLanguage } from "./i18n";
 import { LanguageSwitcher } from "./language-switcher";
+import { buildSearchIndex, useSearch } from "./search-index";
+import { platformFromPathname, type Platform } from "../data/platforms";
+import { useLanguage } from "./i18n";
+import { ArrowUpRightIcon, ChevronDownIcon, CloseIcon, GithubIcon, MenuIcon, SearchIcon, StarIcon } from "./icons";
+import { DOC_PAGES } from "./docs-shell";
 
 const NAV = [
-  { id: "overview", href: "/", label: "Overview", icon: <HomeIcon width={14} height={14} /> },
-  {
-    id: "components",
-    href: "/platform/web/components",
-    label: "Components",
-    match: "/platform",
-    icon: <GridIcon width={14} height={14} />,
-  },
-  {
-    id: "templates",
-    href: "/templates",
-    label: "Templates",
-    match: "/templates",
-    icon: <TemplateIcon width={14} height={14} />,
-  },
-  {
-    id: "build-report",
-    href: "/build-report",
-    label: "Build report",
-    match: "/build-report",
-    icon: <CodeIcon width={14} height={14} />,
-  },
+  { href: "/platform/web/components", label: "Components", match: "/platform" },
+  { href: "/templates", label: "Templates", match: "/templates" },
+  { href: "/docs/sponsors", label: "Sponsors", match: "/docs/sponsors" },
 ];
-
-// The nav is the library's own NavigationTabs, so the site's primary
-// navigation is the same component developers install.
-// The bottom tab bar drops Build Report (it stays reachable from the
-// mobile menu and search) and ends with a GitHub Star
-// button instead; the other three keep their order.
-const toNavigationItems = (t: (s: string) => string) => [
-  ...NAV.filter((item) => item.id !== "build-report").map((item) => ({
-    value: item.id,
-    label: t(item.label),
-    // Bottom bar icons, per Binyam: Components = ToggleRight,
-    // Templates = ComputerPhoneSync (both Hugeicons free Stroke Rounded).
-    icon:
-      item.id === "components" ? (
-        <ToggleRightIcon width={14} height={14} />
-      ) : item.id === "templates" ? (
-        <ComputerPhoneSyncIcon width={14} height={14} />
-      ) : (
-        item.icon
-      ),
-    href: item.href,
-  })),
-  {
-    value: "github-star",
-    label: t("GitHub Star"),
-    icon: <StarIcon width={14} height={14} />,
-    href: "https://github.com/binyamfeyissa/glacia",
-  },
-];
-
-/**
- * Link renderer for the bottom tab bar: internal destinations use Next's
- * Link, external ones open in a new tab so a tap on GitHub Star never
- * navigates the visitor away from the site.
- */
-function NavLink({
-  href,
-  ...props
-}: AnchorHTMLAttributes<HTMLAnchorElement> & { href?: string }) {
-  if (href && /^https?:\/\//.test(href)) {
-    return <a href={href} target="_blank" rel="noreferrer" {...props} />;
-  }
-  return <Link href={href ?? "/"} {...props} />;
-}
 
 export function Header() {
   const { t } = useLanguage();
   const pathname = usePathname();
+  const router = useRouter();
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
-
+  const [docsOpen, setDocsOpen] = useState(false);
+  useEffect(() => { setMenuOpen(false); setDocsOpen(false); }, [pathname]);
   useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
-        event.preventDefault();
-        setSearchOpen((open) => !open);
-      }
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setSearchOpen((o) => !o); }
     };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
   }, []);
-
-  // The index covers both platform editions, so a
-  // search from either manual can reach everything.
-  const searchIndex = useMemo(
-    () => buildSearchIndex(),
-    [],
-  );
+  const searchIndex = useMemo(() => buildSearchIndex(), []);
   const activePlatform: Platform = platformFromPathname(pathname) ?? "web";
   const results = useSearch(searchIndex, query, activePlatform);
-
-  const isActive = (item: (typeof NAV)[number]) => {
-    if (item.href === "/") return pathname === "/";
-    return pathname.startsWith(item.match ?? item.href);
-  };
-
-  const activeNav =
-    pathname === "/"
-      ? "overview"
-      : pathname.startsWith("/templates")
-        ? "templates"
-        : pathname.startsWith("/platform/web/components") ||
-            pathname.startsWith("/platform/mobile/components")
-          ? "components"
-          : null;
+  const bottomValue = pathname === "/" ? "overview" : pathname.startsWith("/templates") ? "templates" : pathname.startsWith("/platform") ? "components" : null;
 
   return (
     <>
-    <header className="site-header">
-      <div className="header-inner">
-        <div className="header-left">
-          <Link href="/" className="brand" aria-label="Glacia home">
-            <img
-              src="/glacia-logo.png"
-              alt="Glacia"
-              className="brand-mark-img"
-              width={28}
-              height={28}
-            />
-            <span className="brand-name">Glacia</span>
+      <header className="rd-header">
+        <div className="rd-header-in">
+          <span className="rivet rivet-bl" aria-hidden="true" /><span className="rivet rivet-br" aria-hidden="true" />
+          <Link href="/" className="rd-brand" aria-label="Glacia home">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/glacia-logo.png" alt="" width={30} height={30} />
+            <span><span className="rd-brand-name">Glacia</span><span className="rd-brand-sub">v0.7.0</span></span>
           </Link>
-        </div>
-
-        <div className="header-actions">
-          <button
-            type="button"
-            className="search-trigger"
-            onClick={() => setSearchOpen(true)}
-            aria-label="Search components"
-          >
-            <SearchIcon width={15} height={15} />
-            <span className="search-trigger-label">{t("Search")}</span>
-            <kbd className="search-kbd">⌘K</kbd>
-          </button>
-          {/* Glass Optics lives in the header now: it used to float bottom-right
-              and covered the bottom bar's "GitHub Star" on mobile. It opens the
-              same Glass Dials panel (GlassDials listens for this event). */}
-          <button
-            type="button"
-            className="optics-trigger"
-            onClick={(event) => {
-              const rect = event.currentTarget.getBoundingClientRect();
-              window.dispatchEvent(
-                new CustomEvent("glacia:open-dials", {
-                  detail: { right: rect.right, bottom: rect.bottom },
-                }),
-              );
-            }}
-            aria-label="Adjust glass"
-            title="Adjust glass"
-          >
-            <AdjustIcon width={15} height={15} />
-            <span className="optics-trigger-label">{t("Adjust glass")}</span>
-          </button>
-          <LanguageSwitcher />
-          <ThemeToggle />
-          <a
-            href="https://github.com/binyamfeyissa/Glacia"
-            target="_blank"
-            rel="noreferrer"
-            className="icon-button header-github"
-            aria-label="Glacia on GitHub"
-            title="GitHub"
-          >
-            <GithubIcon width={17} height={17} />
-          </a>
-          <button
-            type="button"
-            className="icon-button menu-trigger"
-            onClick={() => setMenuOpen((open) => !open)}
-            aria-expanded={menuOpen}
-            aria-label="Toggle navigation"
-          >
-            {menuOpen ? <CloseIcon width={18} height={18} /> : <MenuIcon width={18} height={18} />}
-          </button>
-        </div>
-      </div>
-
-      {menuOpen && (
-        <div className="mobile-nav">
-          {NAV.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="mobile-nav-link"
-              aria-current={isActive(item) ? "page" : undefined}
-            >
-              {t(item.label)}
-              <ArrowUpRightIcon width={15} height={15} />
-            </Link>
-          ))}
-          <a
-            href="https://github.com/binyamfeyissa/Glacia"
-            target="_blank"
-            rel="noreferrer"
-            className="mobile-nav-link"
-          >
-            GitHub
-            <GithubIcon width={15} height={15} />
-          </a>
-        </div>
-      )}
-
-      <Dialog
-        open={searchOpen}
-        onOpenChange={(open) => {
-          setSearchOpen(open);
-          if (!open) setQuery("");
-        }}
-      >
-        <DialogContent className="search-dialog">
-          <DialogTitle className="visually-hidden">Search Glacia</DialogTitle>
-          <DialogDescription className="visually-hidden">
-            Search every component in the library.
-          </DialogDescription>
-
-          <div className="search-dialog-field">
-            <SearchField
-              placeholder="Search components, props, categories…"
-              value={query}
-              onValueChange={setQuery}
-              autoFocus
-            />
-          </div>
-
-          <div className="search-dialog-body">
-            {query.trim() ? (
-              results.length > 0 ? (
-                <SearchResults hits={results} />
-              ) : (
-                <p className="search-empty">{t("No matches for “{query}”.", { query })}</p>
-              )
-            ) : (
-              <div className="search-suggestions">
-                <p className="search-suggestions-label">Jump to</p>
-                <div className="search-suggestion-grid">
-                  {["button", "card", "dialog", "tab-bar", "segmented-control", "table"].map(
-                    (slug) => {
-                      const component = searchIndex.find((c) => c.kind === "component" && c.key.includes(`:${slug}`) && c.scope.startsWith(activePlatform === "web" ? "Web" : "Mobile"));
-                      if (!component) return null;
-                      return (
-                        <Link
-                          key={slug}
-                          href={`/platform/${activePlatform}/components/${slug}`}
-                          className="search-suggestion"
-                          onClick={() => setSearchOpen(false)}
-                        >
-                          {component.title}
-                        </Link>
-                      );
-                    },
-                  )}
-                </div>
-              </div>
-            )}
-          </div>
-
-          <div className="search-dialog-foot">
-            <span>{COMPONENTS_DATA.length} components</span>
-            <span>
-              <kbd>esc</kbd> to close
+          <nav className="rd-nav-pill" aria-label="Main">
+            <span className="rd-docs-menu" onMouseEnter={() => setDocsOpen(true)} onMouseLeave={() => setDocsOpen(false)}>
+              <button type="button" className="rd-docs-menu-btn" aria-expanded={docsOpen} onClick={() => setDocsOpen((o) => !o)}>
+                {t("Docs")} <ChevronDownIcon width={13} height={13} />
+              </button>
+              {docsOpen && (
+                <span className="rd-docs-panel" role="menu">
+                  {DOC_PAGES.map((page) => (
+                    <Link key={page.slug} href={`/docs/${page.slug}`} role="menuitem">
+                      <span className="t">{page.title}</span><span className="d">{page.desc}</span>
+                    </Link>
+                  ))}
+                  <a href="/llms.txt" className="llms" role="menuitem"><span className="t">llms.txt</span><ArrowUpRightIcon width={14} height={14} /></a>
+                </span>
+              )}
             </span>
+            {NAV.map((item) => (
+              <Link key={item.href} href={item.href} aria-current={pathname.startsWith(item.match) ? "page" : undefined}>{t(item.label)}</Link>
+            ))}
+          </nav>
+          <div className="rd-head-actions">
+            <button type="button" className="rd-icon-btn rd-search-pill press" onClick={() => setSearchOpen(true)} aria-label="Search components">
+              <SearchIcon width={15} height={15} /><span className="rd-search-label">{t("Search")}</span><kbd>⌘K</kbd>
+            </button>
+            <LanguageSwitcher />
+            <ThemeToggle />
+            <a href="https://github.com/binyamfeyissa/glacia" target="_blank" rel="noreferrer" className="rd-icon-btn press" aria-label="Glacia on GitHub">
+              <GithubIcon width={17} height={17} /><StarIcon width={13} height={13} />
+            </a>
+            <button type="button" className="rd-icon-btn rd-menu-btn press" onClick={() => setMenuOpen((o) => !o)} aria-expanded={menuOpen} aria-label="Toggle navigation">
+              {menuOpen ? <CloseIcon width={18} height={18} /> : <MenuIcon width={18} height={18} />}
+            </button>
           </div>
-        </DialogContent>
-      </Dialog>
+        </div>
+        {menuOpen && (
+          <nav className="rd-mobile-nav" aria-label="Mobile">
+            {NAV.map((item) => <Link key={item.href} href={item.href}>{t(item.label)}<ArrowUpRightIcon width={15} height={15} /></Link>)}
+            <a href="https://github.com/binyamfeyissa/glacia" target="_blank" rel="noreferrer">GitHub<GithubIcon width={15} height={15} /></a>
+          </nav>
+        )}
+      </header>
 
-    </header>
-      {/* Phone-style tab bar: pinned to the bottom centre of the viewport.
-          This is the library's own TabBar engine, not a lookalike. */}
-      <div className="bottom-tabbar">
-        <NavigationTabs
-          className="bottom-tabbar-inner"
-          aria-label="Main"
-          items={toNavigationItems(t)}
-          value={activeNav}
-          link={NavLink}
-        />
+      {/* Bottom nav: the reference library's GlassTabs, not Glacia's. */}
+      <div className="rd-bottom-nav">
+        <div className="rd-bottom-inner">
+          <GlassTabs
+            aria-label="Main"
+            size="md"
+            value={bottomValue}
+            onValueChange={(v) => {
+              if (v === "github") window.open("https://github.com/binyamfeyissa/glacia", "_blank", "noreferrer");
+              else router.push(v === "overview" ? "/" : v === "templates" ? "/templates" : "/platform/web/components");
+            }}
+            options={[
+              { value: "overview", label: t("Overview") },
+              { value: "components", label: t("Components") },
+              { value: "templates", label: t("Templates") },
+              { value: "github", label: t("GitHub Star") },
+            ]}
+          />
+        </div>
       </div>
+
+      <Dialog.Root open={searchOpen} onOpenChange={(o) => { setSearchOpen(o); if (!o) setQuery(""); }}>
+        <Dialog.Portal>
+          <Dialog.Overlay className="rd-search-overlay" />
+          <Dialog.Content className="rd-search-panel" aria-describedby={undefined}>
+            <Dialog.Title className="visually-hidden">Search Glacia</Dialog.Title>
+            <input autoFocus placeholder="Search components, props, categories…" value={query} onChange={(e) => setQuery(e.target.value)} />
+            <div className="rd-search-results">
+              {query.trim() ? (results.length ? results.slice(0, 30).map((hit) => (
+                <Link key={hit.key} href={hit.href} onClick={() => setSearchOpen(false)}>{hit.title}<span>{hit.scope}</span></Link>
+              )) : <p style={{ padding: 12, color: "var(--muted-foreground)" }}>{t("No matches for “{query}”.", { query })}</p>)
+              : ["button", "card", "dialog", "tab-bar", "segmented-control", "table"].map((slug) => {
+                  const c = searchIndex.find((x) => x.kind === "component" && x.key.includes(`:${slug}`));
+                  return c ? <Link key={slug} href={c.href} onClick={() => setSearchOpen(false)}>{c.title}<span>{c.scope}</span></Link> : null;
+                })}
+            </div>
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
     </>
   );
 }
