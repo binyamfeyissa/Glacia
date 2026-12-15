@@ -147,6 +147,52 @@ export type GlassOptics = {
   dark?: { tint?: number; tintColor?: string; borderColor?: string; borderAlpha?: number; outlineColor?: string; outlineAlpha?: number }
 }
 
+// Glacia's editable dials (Bend .45, Dispersion .40, Frost 1px, Rim .13 by
+// default) arrive as CSS variables on the host. They scale each component's
+// own reference optics around those defaults, so the reference look is exact
+// at the defaults and every dial still moves every surface.
+type GlassDials = { bend: number; dispersion: number; frost: number; rim: number }
+const DIAL_DEFAULTS: GlassDials = { bend: 0.45, dispersion: 0.4, frost: 1, rim: 0.13 }
+function readGlassDials(style: CSSStyleDeclaration): GlassDials {
+  const read = (name: string, fallback: number) => {
+    const value = Number.parseFloat(style.getPropertyValue(name))
+    return Number.isFinite(value) ? Math.max(0, value) : fallback
+  }
+  return {
+    bend: read('--gl-glass-bend', DIAL_DEFAULTS.bend),
+    dispersion: read('--gl-glass-dispersion', DIAL_DEFAULTS.dispersion),
+    frost: read('--gl-glass-frost', DIAL_DEFAULTS.frost),
+    rim: read('--gl-rim-shine', DIAL_DEFAULTS.rim),
+  }
+}
+function dialGlass(o: GlassOptics | undefined, blur: number, dials: GlassDials) {
+  const bend = dials.bend / DIAL_DEFAULTS.bend
+  const dispersion = dials.dispersion / DIAL_DEFAULTS.dispersion
+  const rim = dials.rim / DIAL_DEFAULTS.rim
+  const baseDispersion = o?.dispersion
+  return {
+    blur: blur > 0 ? blur * dials.frost : Math.max(0, (dials.frost - 1) * 0.5),
+    optics: {
+      ...o,
+      refraction: (o?.refraction ?? 1) * bend,
+      bendDepth:
+        o?.bendMode === 'bezel'
+          ? dials.bend
+          : Math.min(1.5, (o?.bendDepth ?? 1) * bend),
+      dispersion:
+        baseDispersion === undefined
+          ? 0.12 * dispersion
+          : baseDispersion === 0
+            ? dials.dispersion * 0.3
+            : baseDispersion * dispersion,
+      rim: (o?.rim ?? 1) * rim,
+      rimShine: o?.bendMode === 'bezel' ? dials.rim : o?.rimShine,
+      clearBlur: (o?.clearBlur ?? 0.35) * dials.frost,
+      clearBlurEdge: (o?.clearBlurEdge ?? 2.2) * dials.frost,
+    } as GlassOptics,
+  }
+}
+
 export type GlassLayerProps = {
   /**
    * `clear`: transparent glass that bends the page behind it (default).
@@ -584,6 +630,7 @@ export function GlassLayer({
     let outline: { color: Rgb; alpha: number } | null = null
     /** Clear glass: the tint ended up dark (optics.dark applies). */
     let darkGlass = false
+    let dials: GlassDials = { ...DIAL_DEFAULTS }
     let colorT = 1
     let unpaintable = false
     let sampled = false
@@ -758,6 +805,7 @@ export function GlassLayer({
           h = host.offsetHeight
           // The glass takes the host's corners (`rounded-lg`); round enough is a pill.
           const style = getComputedStyle(host)
+          dials = readGlassDials(style)
           const pxOf = (rounding: string) => (rounding.endsWith('%') ? (Math.min(w, h) * parseFloat(rounding)) / 100 : parseFloat(rounding) || 0)
           const px = pxOf(style.borderTopLeftRadius)
           corner = px >= Math.min(w, h) / 2 - 0.5 ? null : px
@@ -883,7 +931,7 @@ export function GlassLayer({
         const melt = swell ? Math.ceil(cohesionSoftness(h) / 4) + 3 : 0
         // A drop shadow tuned softer or further than the kit's own (GlassOptics) needs more room
         // below and beside the glass; the kit's own keeps the room it always had.
-        const tuned = tuneRef.current.optics
+        const tuned = dialGlass(tuneRef.current.optics, tuneRef.current.blur, dials).optics
         const cast = (tuned?.shadow ?? 1) > 0
         const softly = (swell ? 34 : 34 * 0.6) * Math.max(0.05, tuned?.shadowSoftness ?? 1) * 1.5
         const below = ((swell ? 22 : 22 * 0.5) * Math.max(0, tuned?.shadowOffset ?? 1) * 1.6 + softly) / DESIGN_HEIGHT
@@ -921,7 +969,8 @@ export function GlassLayer({
         // Square corners swell with the glass.
         const radius = corner === null ? 999 : corner * (hy / (h / 2))
         const each = corners ? (corners.map((r) => r * (hy / (h / 2))) as [number, number, number, number]) : undefined
-        const { tint, blur, optics: o } = tuneRef.current
+        const { tint } = tuneRef.current
+        const { blur, optics: o } = dialGlass(tuneRef.current.optics, tuneRef.current.blur, dials)
         // The engine scales the shadow with the light too; divide it back out, so they tune apart.
         const strength = Math.max(clamp(o?.light ?? 1, 0, 3), 1e-4)
         // The gooey bridge opens as the droplet leaves and closes once it has snapped.
@@ -1267,6 +1316,7 @@ export function GlassLayer({
     ro.observe(host)
     // The host's owner resized it by hand and says so (see the top of this file).
     host.addEventListener('glass-measure', dirty)
+    addEventListener('glacia:glass-update', dirty)
     // Content changes (label, selected state) re-check the droplet and colours.
     const mo = new MutationObserver(dirty)
     mo.observe(host, {
@@ -1304,6 +1354,7 @@ export function GlassLayer({
       io.disconnect()
       ro.disconnect()
       host.removeEventListener('glass-measure', dirty)
+      removeEventListener('glacia:glass-update', dirty)
       mo.disconnect()
       removeEventListener('scroll', onScroll, { capture: true })
       target.removeEventListener('pointerdown', onDown)

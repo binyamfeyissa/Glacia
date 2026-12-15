@@ -2,105 +2,22 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 import { Slider, Switch, TabBar } from "../src";
-import { resetGlassEngineTier } from "../src/internal/engine-routing";
-import { createLens, lensMap } from "../src/internal/lens";
-
-const light = { angle: 45, glow: 0.4, spread: 0.5, glowPower: 1.5, edge: 0.5, edgeWidth: 2, edgePower: 1.5 };
-const options = { strength: 0.44, dispersion: 1, depth: 2, dome: 6, splay: 0.4 };
-
-test("bends only the rim of the lens, pulling content in from the middle", () => {
-  const map = lensMap({ width: 60, height: 30, radius: 15 }, options, light, 1);
-  const { columns, rows } = map;
-  const at = (data: Uint8ClampedArray, x: number, y: number) => [...data.slice((y * columns + x) * 4, (y * columns + x) * 4 + 4)];
-  const middle = Math.floor(rows / 2);
-
-  // Every pull is a grey, so no display's colours can tilt it.
-  for (const data of [map.across, map.down, map.light]) {
-    for (let i = 0; i < data.length; i += 4) expect(data[i] === data[i + 1] && data[i] === data[i + 2]).toBe(true);
-  }
-
-  // The middle is left as it is, and so is everything outside the shape.
-  expect(at(map.light, columns / 2, middle)[3]).toBe(0);
-  expect(at(map.light, 0, 0)[3]).toBe(0);
-  expect(at(map.across, 0, 0)[0]).toBe(128);
-
-  // At the rim, each side shows what's further in: below 128 pulls from the
-  // left (or above), over 128 from the right (or below).
-  expect(at(map.light, columns - 3, middle)[3]).toBe(255);
-  expect(at(map.across, columns - 3, middle)[0]).toBeLessThan(128);
-  expect(at(map.across, 2, middle)[0]).toBeGreaterThan(128);
-  expect(at(map.down, columns / 2, 2)[0]).toBeGreaterThan(128);
-  expect(at(map.down, columns / 2, rows - 3)[0]).toBeLessThan(128);
-
-  // The pull above and below is the same, mirrored.
-  for (let x = 0; x < columns; x++) {
-    for (let y = 0; y < rows; y++) expect(at(map.down, x, y)[0]! + at(map.down, x, rows - 1 - y)[0]!).toBeCloseTo(255, -0.5);
-  }
-
-  // The light catches the rim, not the middle.
-  const caught = map.light.filter((_, i) => i % 4 === 0);
-  expect(Math.max(...caught)).toBeGreaterThan(160);
-  expect(at(map.light, columns / 2, middle)[0]).toBe(128);
-
-  // The shape's grey is how much the rim bends there: most at the rim, none in the middle.
-  expect(at(map.shape, columns / 2, middle)[0]).toBe(0);
-  expect(at(map.shape, columns - 2, middle)[0]).toBeGreaterThan(128);
-  expect(at(map.shape, columns / 2, middle)[3]).toBe(255);
-});
-
-test("glass's band and dome scale with its size", () => {
-  const glass = { strength: 0.45, dispersion: 0.4, depth: 0.25, dome: 0.5, splay: 1, relative: true, paintsLight: true };
-  const bends = (size: number) => {
-    const map = lensMap({ width: size, height: size, radius: size / 4 }, glass, light, 1);
-    const row = map.across.slice(((size / 2) * size) * 4, ((size / 2) * size + size) * 4);
-    // How far in from the left edge the pull reaches.
-    return [...row.filter((_, i) => i % 4 === 0)].findIndex((grey) => Math.abs(grey - 128) <= 1) / size;
-  };
-  // The band is the same share of a small panel as of a large one.
-  expect(bends(40)).toBeCloseTo(bends(160), 1);
-});
-
-const browse = (userAgent: string) => { resetGlassEngineTier(); return vi.spyOn(navigator, "userAgent", "get").mockReturnValue(userAgent); };
-const SAFARI = "Mozilla/5.0 (Macintosh) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15";
-const CHROME = "Mozilla/5.0 (Macintosh) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
+import { dialControlOptics, sliderOptics } from "../src/internal/snapshot/controls-glass/physics";
 
 beforeEach(() => {
-  // Springs jump straight to where they're going.
   vi.spyOn(window, "matchMedia").mockImplementation(
-    (query: string) => ({ matches: query.includes("reduce"), addEventListener() {}, removeEventListener() {} }) as never,
+    (query: string) =>
+      ({ matches: query.includes("reduce"), addEventListener() {}, removeEventListener() {} }) as never,
   );
-  vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(80);
-  vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(40);
-  // Thumbs sit where their transform puts them; everything else at the origin.
-  vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
-    if (!/thumb/.test(this.className)) return new DOMRect(0, 0, 80, 40);
-    const x = Number(/translate\((-?[\d.]+)px/.exec(this.style.transform)?.[1] ?? 10);
-    return new DOMRect(x, 4, 50, 32);
-  });
-  const context = {
-    createImageData: (width: number, height: number) => ({ data: new Uint8ClampedArray(width * height * 4) }),
-    putImageData() {},
-  };
-  vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(context as never);
-  vi.spyOn(HTMLCanvasElement.prototype, "toDataURL").mockReturnValue("data:image/png;base64,");
 });
 
 afterEach(() => {
   vi.restoreAllMocks();
 });
 
-const filterOf = (element: HTMLElement) => {
-  const id = /url\("#([^"]+)"\)/.exec(element.style.filter)?.[1];
-  return id ? document.getElementById(id) : null;
-};
-
 const pointer = { pointerId: 1, pointerType: "mouse", isPrimary: true, button: 0, clientX: 10, clientY: 12 };
 
-// Switch and Slider are the reference canvas controls (2026-12-15 copy):
-// their glass lens is drawn on canvas in both engine tiers, so the old
-// SVG-lens assertions are replaced by canvas presence + interaction.
 test("switch draws its glass knob on canvas and toggles on press", () => {
-  browse(CHROME);
   const { container } = render(<Switch aria-label="Wi-Fi" />);
   const toggle = screen.getByRole("switch");
   expect(container.querySelector("canvas")).not.toBeNull();
@@ -109,94 +26,34 @@ test("switch draws its glass knob on canvas and toggles on press", () => {
   expect(toggle.getAttribute("aria-checked")).toBe("true");
 });
 
-test("in Safari, switch still draws on canvas (snapshot tier)", () => {
-  browse(SAFARI);
-  const { container } = render(<Switch aria-label="Wi-Fi" />);
-  expect(container.querySelector("canvas")).not.toBeNull();
-  expect(screen.getByRole("switch").getAttribute("data-glacia-snapshot")).toBe("component");
-});
-
-test("slider draws its glass thumb on canvas and reports value", () => {
-  browse(CHROME);
+test("slider draws its glass thumb on canvas", () => {
   const { container } = render(<Slider aria-label="Volume" defaultValue={40} />);
   expect(container.querySelector("canvas")).not.toBeNull();
   expect(screen.getByRole("slider")).not.toBeNull();
 });
 
-test("a lifted tab bar lens shows the labels in full colour, refracted, in place of the labels under it", () => {
-  browse(CHROME);
-  const items = [
-    { value: "day", label: "Day" },
-    { value: "week", label: "Week" },
-  ];
-  const { container } = render(<TabBar aria-label="Range" items={items} defaultValue="day" />);
+test("tab bar selection is the reference lens highlight", () => {
+  const { container } = render(
+    <TabBar
+      aria-label="Range"
+      defaultValue="day"
+      items={[{ value: "day", label: "Day" }, { value: "week", label: "Week" }]}
+    />,
+  );
   const bar = container.querySelector<HTMLElement>(".gl-tab-bar")!;
-  const labels = bar.querySelector<HTMLElement>(".gl-tab-labels:not(.gl-tab-lensed)")!;
-  const lensed = bar.querySelector<HTMLElement>(".gl-tab-lensed")!;
-  // Two 84px tabs in 4px of padding. jsdom can't resolve the padding's var().
-  bar.style.padding = "4px";
-  vi.spyOn(bar, "clientWidth", "get").mockReturnValue(176);
-
-  fireEvent.pointerDown(screen.getByRole("tab", { name: "Week" }), pointer);
-  expect(bar.hasAttribute("data-lensing")).toBe(true);
-  expect(filterOf(lensed)?.querySelector('feImage[result="shape"]')).not.toBeNull();
-  expect(lensed.style.visibility).toBe("visible");
-  expect(labels.style.getPropertyValue("mask-image")).toMatch(/^url\("data:image\/png/);
-
-  fireEvent.pointerUp(window, pointer);
-  expect(bar.hasAttribute("data-lensing")).toBe(false);
-  expect(lensed.style.filter).toBe("");
-  expect(labels.style.getPropertyValue("mask-image")).toBe("");
+  expect(bar.dataset.glaciaSnapshot).toBe("component");
+  expect(bar.querySelector("[data-glass-highlight]")).not.toBeNull();
+  expect(bar.querySelector("canvas")).not.toBeNull();
+  fireEvent.click(screen.getByRole("tab", { name: "Week" }));
+  expect(screen.getByRole("tab", { name: "Week" }).getAttribute("aria-selected")).toBe("true");
 });
 
-test("a lifted tab bar lens splits its labels into colours as ink, drawn with no blend mode", () => {
-  browse(CHROME);
-  const items = [
-    { value: "day", label: "Day" },
-    { value: "week", label: "Week" },
-  ];
-  const { container } = render(<TabBar aria-label="Range" items={items} defaultValue="day" />);
-  const bar = container.querySelector<HTMLElement>(".gl-tab-bar")!;
-  const lens = bar.querySelector<HTMLElement>(".gl-tab-lens")!;
-  const lensed = bar.querySelectorAll<HTMLElement>(".gl-tab-lensed");
-  expect(lensed).toHaveLength(1);
-  bar.style.padding = "4px";
-  vi.spyOn(bar, "clientWidth", "get").mockReturnValue(176);
-
-  // Light, then dark, each on a tab that isn't selected, so it settles at once.
-  for (const [shine, name, page] of [["-1.5", "Week", "1"], ["1", "Day", "0"]] as const) {
-    lens.style.setProperty("--gl-lens-shine", shine);
-    fireEvent.pointerDown(screen.getByRole("tab", { name }), pointer);
-    const filter = filterOf(lensed[0]!)!;
-    // Its alpha is the most any colour covers; the rest is made up from the page, white or black.
-    expect(filter.querySelectorAll('feBlend[mode="lighten"]')).toHaveLength(2);
-    const base = [...filter.querySelectorAll("feColorMatrix")].find((m) => m.getAttribute("result")?.match(/^inked-\d+$/));
-    expect(base?.getAttribute("values")?.split(/\s+/)[4]).toBe(page);
-    expect(lensed[0]!.style.getPropertyValue("mix-blend-mode")).toBe("");
-    // Softened at the rim, and red bends further than blue.
-    expect(filter.querySelector("feGaussianBlur")).not.toBeNull();
-    const scales = [...filter.querySelectorAll("feDisplacementMap")].map((map) => Number(map.getAttribute("scale")));
-    expect(scales[0]! / scales[4]!).toBeCloseTo(1.4);
-    fireEvent.pointerUp(window, pointer);
-    expect(lensed[0]!.style.filter).toBe("");
-  }
-});
-
-test("a lens bends as far as it has lifted", () => {
-  browse(CHROME);
-  const glass = document.createElement("div");
-  const content = document.createElement("div");
-  document.body.append(glass, content);
-  const lens = createLens(glass, content, { strength: 0.3, dispersion: 0, depth: 2, dome: 0, splay: 1 });
-  lens.setActive(true);
-  const reach = () => Number(filterOf(content)!.querySelector("feDisplacementMap")!.getAttribute("scale"));
-  const full = reach();
-  expect(full).toBeGreaterThan(0);
-  lens.update(0.5);
-  expect(reach()).toBeCloseTo(full / 2);
-  lens.update(0);
-  expect(reach()).toBe(0);
-  lens.destroy();
-  glass.remove();
-  content.remove();
+test("control optics scale around the dial defaults", () => {
+  const atDefaults = dialControlOptics(sliderOptics, { bend: 0.45, dispersion: 0.4, frost: 1, rim: 0.13 });
+  expect(atDefaults).toEqual(sliderOptics);
+  const doubled = dialControlOptics(sliderOptics, { bend: 0.9, dispersion: 0.8, frost: 2, rim: 0.26 });
+  expect(doubled.refraction).toBe(sliderOptics.refraction * 2);
+  expect(doubled.dispersion).toBeCloseTo(sliderOptics.dispersion * 2);
+  expect(doubled.frostBlur).toBe(sliderOptics.frostBlur * 2);
+  expect(doubled.rimIntensity).toBeCloseTo(sliderOptics.rimIntensity * 2);
 });

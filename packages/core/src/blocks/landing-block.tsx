@@ -78,10 +78,10 @@ export function LandingBlock({ image }: LandingBlockProps) {
 
         <Glass className="gl-landing-feature-card">
           <div className="gl-feature-icon-squircle">⚡</div>
-          <h3 className="gl-feature-title">Universal Fallback Ladder</h3>
+          <h3 className="gl-feature-title">One Engine, Every Browser</h3>
           <p className="gl-feature-desc">
-            Layer 1 frosted blur renders universally in Safari and Firefox; Layer 2 SVG chromatic refraction
-            activates automatically on Chromium without breaking layout.
+            The same snapshot + WebGL2 refraction runs in Chrome, Safari and Firefox,
+            with CSS frost as the no-WebGL2 fallback.
           </p>
         </Glass>
       </section>

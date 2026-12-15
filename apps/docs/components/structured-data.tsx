@@ -22,7 +22,7 @@ const softwareApplications = [
     applicationSubCategory: "UI Component Library",
     operatingSystem: "Web browser",
     description:
-      "Liquid Glass UI components for React on the web, with SVG backdrop refraction, specular rim light and depth. Copy-in source via the Glacia CLI.",
+      "Liquid Glass UI components for React on the web, with snapshot + WebGL2 refraction in every browser, specular rim light and depth. Copy-in source via the Glacia CLI.",
     url: SITE_URL,
     downloadUrl: "https://www.npmjs.com/package/glacia",
     softwareVersion: "0.3.4",

@@ -10,9 +10,8 @@
 //   <SegmentedControl aria-label="View" value={view} onValueChange={setView}
 //     items={[{ value: "home", label: "Home", icon: <HomeIcon /> }, …]} />
 //
-// Engine routing: desktop Chrome keeps Glacia's exact `.gl-glass` lens;
-// every other browser gets the snapshot GlassLayer (tint 0.08, blur 2).
-// The sliding lens bends the labels it passes in both tiers.
+// The reference GlassLayer (tint 0.08, blur 2) is the glass in every
+// browser; the sliding lens bends the labels it passes. Dials scale both.
 
 import {
   Suspense,
@@ -28,7 +27,7 @@ import {
 
 import { useControllable } from "./internal/controllable";
 import { cx } from "./internal/cx";
-import { useSnapshotTier } from "./internal/engine-routing";
+import { glassDialStyle, type GlassDials } from "./glass-dials";
 import { GlassLens } from "./internal/snapshot/glass-lens";
 
 export interface SegmentedControlItem {
@@ -52,6 +51,8 @@ export interface SegmentedControlProps
   size?: "sm" | "md" | "lg";
   /** Hide labels, icons only (labels stay as aria-labels). */
   iconsOnly?: boolean;
+  /** Editable dials for this control alone. Unset dials inherit. */
+  dials?: Partial<GlassDials>;
 }
 
 const SnapshotGlassLayer = lazy(async () => {
@@ -69,15 +70,14 @@ export const SegmentedControl = forwardRef<HTMLDivElement, SegmentedControlProps
       orientation = "horizontal",
       size = "md",
       iconsOnly = false,
+      dials,
       className,
+      style,
       onKeyDown,
       ...props
     },
     ref,
   ) {
-    const snapshot = useSnapshotTier();
-    const [mounted, setMounted] = useState(false);
-    useEffect(() => setMounted(true), []);
     const [value, setValue] = useControllable<string | null>(
       valueProp,
       defaultValue,
@@ -128,14 +128,14 @@ export const SegmentedControl = forwardRef<HTMLDivElement, SegmentedControlProps
         data-orientation={orientation}
         data-size={size === "md" ? undefined : size}
         data-icons-only={iconsOnly || undefined}
-        {...(snapshot ? { "data-glacia-snapshot": "component" } : null)}
-        className={cx(!snapshot && "gl-glass", "gl-segmented", className)}
+        data-glacia-snapshot="component"
+        className={cx("gl-segmented", className)}
         onKeyDown={handleKeyDown}
+        style={{ ...glassDialStyle(dials), ...style }}
         suppressHydrationWarning
         {...props}
       >
-        {snapshot && mounted ? (
-          <Suspense fallback={null}>
+                  <Suspense fallback={null}>
             <SnapshotGlassLayer
               live
               blur={2}
@@ -145,8 +145,7 @@ export const SegmentedControl = forwardRef<HTMLDivElement, SegmentedControlProps
               optics={{ borderAlpha: 0, outlineAlpha: 0 }}
             />
           </Suspense>
-        ) : null}
-        <GlassLens value={value} orientation={orientation} />
+                <GlassLens value={value} orientation={orientation} />
         {items.map((item) => {
           const selected = item.value === value;
           const labelText = typeof item.label === "string" ? item.label : undefined;

@@ -69,7 +69,7 @@ export function Footer() {
           <span>MIT licensed. Built by Binyam Feyissa in Addis Ababa.</span>
           {LEGAL.map((l) => <Link key={l.href} href={l.href}>{l.label}</Link>)}
           <span className="spacer" />
-          <span>React · React Native · WebGL-free optics</span>
+          <span>React · React Native · Snapshot + WebGL2 glass</span>
           <LanguageSwitcher />
         </div>
         <p className="rd-footer-note">

@@ -1,11 +1,11 @@
-// Imperative snapshot-tier attach for swept `.gl-glass` surfaces.
-// Lazy-loaded only outside desktop Chrome, so the exact-tier bundle never
-// pays for the WebGL engine. GlassLayer is MIT code forked from
-// bilalgursen/liquid-glass (see NOTICE).
+// Imperative reference-engine attach for swept `.gl-glass` surfaces.
+// GlassLayer is MIT code forked from bilalgursen/liquid-glass (see NOTICE).
+// It is lazy-loaded by the sweep, so importing Glacia does not download the
+// WebGL engine until the first glass surface needs it — in every browser.
 
 import { createElement } from "react";
 import { createRoot, type Root } from "react-dom/client";
-import { GLASS_CSS, GlassLayer } from "./glass-layer";
+import { GLASS_CSS, GlassLayer, type GlassMaterial, type GlassOptics } from "./glass-layer";
 
 const roots = new Map<HTMLElement, { root: Root; holder: HTMLElement }>();
 let stylesIn = false;
@@ -20,13 +20,39 @@ function ensureStyles(): void {
 }
 
 export interface SnapshotAttachOptions {
+  material?: GlassMaterial;
   tint?: number;
   blur?: number;
+  live?: boolean;
+  swell?: boolean;
+  pull?: boolean;
+  optics?: GlassOptics;
 }
 
-/** Attach snapshot glass to a host element. Idempotent; returns a detach fn. */
-export function attachSnapshotGlass(element: HTMLElement, options: SnapshotAttachOptions = {}): () => void {
-  if (roots.has(element)) return () => detachSnapshotGlass(element);
+function render(root: Root, options: SnapshotAttachOptions): void {
+  root.render(
+    createElement(GlassLayer, {
+      material: options.material ?? "clear",
+      tint: options.tint ?? 0.1,
+      blur: options.blur ?? 1,
+      live: options.live ?? false,
+      swell: options.swell ?? false,
+      pull: options.pull ?? false,
+      optics: options.optics,
+    }),
+  );
+}
+
+/** Attach reference glass to a host element. Re-attaching updates its optics. */
+export function attachSnapshotGlass(
+  element: HTMLElement,
+  options: SnapshotAttachOptions = {},
+): () => void {
+  const existing = roots.get(element);
+  if (existing) {
+    render(existing.root, options);
+    return () => detachSnapshotGlass(element);
+  }
   ensureStyles();
   element.setAttribute("data-glass-host", "");
   element.setAttribute("data-glacia-snapshot", "sweep");
@@ -36,16 +62,8 @@ export function attachSnapshotGlass(element: HTMLElement, options: SnapshotAttac
   holder.style.display = "contents";
   element.prepend(holder);
   const root = createRoot(holder);
-  root.render(
-    createElement(GlassLayer, {
-      material: "clear",
-      tint: options.tint ?? 0.1,
-      blur: options.blur ?? 2,
-      swell: false,
-      pull: false,
-    }),
-  );
   roots.set(element, { root, holder });
+  render(root, options);
   return () => detachSnapshotGlass(element);
 }
 
@@ -56,6 +74,8 @@ export function detachSnapshotGlass(element: HTMLElement): void {
   entry.root.unmount();
   entry.holder.remove();
   element.removeAttribute("data-glacia-snapshot");
+  element.removeAttribute("data-glass-ready");
+  element.removeAttribute("data-glass-tone");
   if (!element.querySelector("[data-glass-host]")) element.removeAttribute("data-glass-host");
 }
 

@@ -3,7 +3,6 @@
 import type { ReactNode } from "react";
 
 import { useRef } from "react";
-import { useRefraction } from "../internal/refraction";
 
 /**
  * The tooltip surface for charts.
@@ -26,7 +25,6 @@ export function ChartTooltip({
   children: ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  useRefraction(ref);
 
   return (
     <div

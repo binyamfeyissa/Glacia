@@ -19,11 +19,9 @@
 // (no second press, `aria-busy`) until it settles. A label or icon that
 // changes comes in out of a blur, letter by letter for plain text.
 //
-// Engine routing (user ruling 2026-12-15): desktop Google Chrome keeps
-// Glacia's exact live-backdrop lens (`.gl-glass` + useRefraction, pull
-// from usePress). Every other browser gets the reference snapshot +
-// WebGL GlassLayer (lazily loaded), whose own swell/pull physics draw
-// the same motion.
+// The reference snapshot + WebGL GlassLayer (lazily loaded) is the glass in
+// every browser, desktop Chrome included; its swell/pull physics draw the
+// motion, and the editable dials scale its optics.
 
 import {
   Children,
@@ -47,9 +45,7 @@ import {
 } from "react";
 
 import { cx } from "./internal/cx";
-import { useSnapshotTier } from "./internal/engine-routing";
-import { usePress } from "./internal/press";
-import { useRefraction } from "./internal/refraction";
+import { glassDialStyle, type GlassDials } from "./glass-dials";
 import type { GlassMaterial } from "./internal/snapshot/glass-layer";
 
 export type ButtonMaterial = GlassMaterial;
@@ -82,11 +78,13 @@ export interface ButtonProps
   asChild?: boolean;
   /** `quick`: a changing label/icon comes in over 250ms instead of about 400. */
   tempo?: ButtonTempo;
+  /** Editable dials for this button alone. Unset dials inherit. */
+  dials?: Partial<GlassDials>;
   /** Return a Promise and the button stays pending until it settles. */
   onClick?: (event: MouseEvent<HTMLButtonElement>) => unknown;
 }
 
-// Lazily loaded: only the snapshot tier downloads the WebGL engine.
+// Lazily loaded: the WebGL engine downloads when the first glass mounts.
 const SnapshotGlassLayer = lazy(async () => {
   const { GlassLayer } = await import("./internal/snapshot/glass-layer");
   return { default: GlassLayer };
@@ -190,6 +188,7 @@ export const Button: ForwardRefExoticComponent<ButtonProps & RefAttributes<HTMLB
       pull = true,
       asChild = false,
       tempo,
+      dials,
       children,
       className,
       style,
@@ -200,13 +199,8 @@ export const Button: ForwardRefExoticComponent<ButtonProps & RefAttributes<HTMLB
     },
     forwardedRef,
   ) {
-    const snapshot = useSnapshotTier();
     const ref = useRef<HTMLButtonElement>(null);
     useImperativeHandle(forwardedRef, () => ref.current!);
-    // The server paints the exact tier's CSS frost; the snapshot glass
-    // swaps in after mount, so hydration never sees different children.
-    const [mounted, setMounted] = useState(false);
-    useEffect(() => setMounted(true), []);
     const [pending, setPending] = useState(false);
 
     const ghost = variant === "ghost" && material === undefined;
@@ -216,11 +210,6 @@ export const Button: ForwardRefExoticComponent<ButtonProps & RefAttributes<HTMLB
     const tintColour = typeof tint === "string" ? tint : undefined;
     const isDisabled = disabled || pending;
 
-    // Exact tier: Glacia's lens + press/pull springs. Snapshot tier: the
-    // GlassLayer draws swell/pull itself, so neither hook may also run.
-    const exact = !snapshot && !ghost;
-    usePress(ref, !snapshot && pull && !isDisabled);
-    useRefraction(ref, false, true, exact);
 
     const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
       if (pending) {
@@ -247,6 +236,7 @@ export const Button: ForwardRefExoticComponent<ButtonProps & RefAttributes<HTMLB
         : undefined;
 
     const look: CSSProperties = {
+      ...glassDialStyle(dials),
       ...(tintColour ? ({ "--gl-tint": tintColour } as CSSProperties) : null),
       ...(fill ? { backgroundColor: fill } : null),
       ...(fill && !style?.color ? { color: "#ffffff" } : null),
@@ -256,7 +246,7 @@ export const Button: ForwardRefExoticComponent<ButtonProps & RefAttributes<HTMLB
     const label = asChild && isValidElement(children) ? (children.props as { children?: ReactNode }).children : children;
     const content = (
       <>
-        {snapshot && mounted && !ghost ? (
+        {!ghost ? (
           <Suspense fallback={null}>
             <SnapshotGlassLayer material={glassMaterial} tint={tintCover} pull={pull} />
           </Suspense>
@@ -268,7 +258,7 @@ export const Button: ForwardRefExoticComponent<ButtonProps & RefAttributes<HTMLB
     );
 
     const shared = {
-      className: cx(!snapshot && !ghost && "gl-glass", "gl-button", className),
+      className: cx("gl-button", className),
       "data-icon": icon == null ? undefined : label == null ? "only" : "",
       "data-icon-position": icon == null ? undefined : iconPosition,
       "data-variant": variant === "glass" && material === undefined ? undefined : variant,
@@ -278,9 +268,7 @@ export const Button: ForwardRefExoticComponent<ButtonProps & RefAttributes<HTMLB
       "data-tint": tint !== undefined ? "" : undefined,
       "data-pull": pull ? undefined : "false",
       "data-glass-tempo": tempo,
-      ...(snapshot && !ghost
-        ? { "data-glass-host": "", "data-glacia-snapshot": "component" }
-        : null),
+      ...(!ghost ? { "data-glass-host": "", "data-glacia-snapshot": "component" } : null),
       style: look,
       // The engines write data-rim / data-glass-ready / data-glass-tone
       // after hydration; those writes are intentional.

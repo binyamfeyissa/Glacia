@@ -34,9 +34,10 @@ const CODE_EXAMPLE = `import { Glass, Button } from "glacia";
 
 export function LiquidHero() {
   return (
-    <Glass refraction={0.8} specular={0.9}>
+    <Glass surface="panel" dials={{ bend: 0.8, rim: 0.3 }}>
       <Button variant="glass">Liquid Glass</Button>
     </Glass>
+    {/* flat turns the bend off: frost only */}
   );
 }`;
 
@@ -424,12 +425,12 @@ export function MaterialLab() {
       {/* Footer metadata */}
       <div className="lab-meta">
         <div className="lab-meta-item">
-          <span>Layer 1</span>
-          <strong>Frosted blur, rim light, soft depth</strong>
+          <span>Web</span>
+          <strong>Snapshot + WebGL2 refraction in every browser, desktop Chrome included.</strong>
         </div>
         <div className="lab-meta-item">
-          <span>Layer 2</span>
-          <strong>SVG refraction on Chromium</strong>
+          <span>Fallback</span>
+          <strong>CSS frost without WebGL2, no blank boxes</strong>
         </div>
         <div className="lab-meta-item">
           <span>Native</span>

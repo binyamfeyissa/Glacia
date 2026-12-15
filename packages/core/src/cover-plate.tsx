@@ -9,7 +9,6 @@ import {
 } from "react";
 
 import { cx } from "./internal/cx";
-import { useRefraction } from "./internal/refraction";
 
 export interface CoverPlateProps extends HTMLAttributes<HTMLDivElement> {
   /** Media shown flush at the top of the card: an image, video or element. */
@@ -36,7 +35,6 @@ export const CoverPlate: ForwardRefExoticComponent<
   ) {
     const ref = useRef<HTMLDivElement>(null);
     useImperativeHandle(forwardedRef, () => ref.current!);
-    useRefraction(ref);
 
     return (
       <div

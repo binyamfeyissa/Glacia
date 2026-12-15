@@ -238,9 +238,14 @@ body { background: var(--background); color: var(--foreground); font-family: var
 .rd-comp-cell { min-width: 0; border-right: 1px solid var(--rail); border-bottom: 1px solid var(--rail); padding: 18px; text-decoration: none; color: var(--foreground); display: block; }
 .rd-comp-cell:hover { background: var(--muted); }
 .rd-comp-stage { height: 190px; display: grid; place-items: center; position: relative; overflow: hidden; border-radius: 10px; background: var(--stage); }
-.rd-thumb-live { width: 100%; height: 100%; display: grid; place-items: center; overflow: hidden; padding: 12px; box-sizing: border-box; }
-.rd-thumb-scale { display: grid; place-items: center; max-height: 100%; }
-.rd-thumb-scale > * { max-width: 100%; }
+.rd-thumb-live { width: 100%; height: 100%; min-width: 0; display: grid; place-items: center; overflow: hidden; padding: 16px; box-sizing: border-box; }
+.rd-thumb-scale { width: 100%; min-width: 0; display: flex; align-items: center; justify-content: center; max-height: 100%; transform-origin: center; }
+.rd-thumb-scale > * { flex: none; min-width: 0; box-sizing: border-box; }
+.rd-thumb-scale .gl-segmented { max-width: none; }
+@media (max-width: 860px) {
+  .rd-thumb-scale { transform: scale(.62) !important; }
+  .rd-thumb-scale-small { transform: scale(.48) !important; }
+}
 .rd-thumb-wait { width: 46%; height: 38px; border-radius: 999px; background: var(--muted); opacity: .55; }
 .rd-comp-name a { color: inherit; text-decoration: none; }
 .rd-comp-name a:hover { text-decoration: underline; }
@@ -312,7 +317,7 @@ body { background: var(--background); color: var(--foreground); font-family: var
   .rd-header-in { padding: 0 18px; height: 64px; }
   .rd-nav-pill { display: none; }
   .rd-menu-btn { display: inline-flex; }
-  .rd-search-pill, .rd-head-actions .language-switcher { display: none; }
+  .rd-search-pill, .rd-head-actions .language-switcher, .optics-trigger { display: none; }
   .rd-mobile-menu-row { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 13px 4px; color: var(--foreground); background: transparent; border: 0; border-bottom: 1px solid var(--border); font-size: 16px; font-family: inherit; cursor: pointer; text-align: left; }
   .rd-mobile-nav { display: block; border-top: 1px solid var(--rail); padding: 10px 18px 16px; }
   .rd-mobile-nav a { display: flex; justify-content: space-between; padding: 13px 4px; color: var(--foreground); text-decoration: none; font-size: 16px; border-bottom: 1px solid var(--border); }
@@ -462,7 +467,7 @@ a[data-glass-host] { text-decoration: none !important; }
 [data-theme='light'] .rd-hero-sub { color: var(--muted-foreground); }
 /* No Tailwind preflight (would break Glacia demos): reset chrome controls */
 [data-glass-host] button, .rd-header button, .rd-search-dialog button { background: transparent; border: 0; font: inherit; color: inherit; }
-[data-glass-host] input { position: absolute; opacity: 0; pointer-events: none; }
+[data-glass-host] input[type='radio'], [data-glass-host] input[type='checkbox'] { position: absolute; opacity: 0; pointer-events: none; }
 
 .rd-frameworks { grid-template-columns: repeat(6, 1fr); }
 @media (max-width: 900px) { .rd-frameworks { grid-template-columns: repeat(3, 1fr); } }
@@ -490,7 +495,8 @@ a[data-glass-host] { text-decoration: none !important; }
 .rd-showcase { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 36px 0; }
 .rd-showcase-card { min-width: 0; display: flex; flex-direction: column; gap: 6px; text-decoration: none; border: 1px solid var(--border); border-radius: 20px; padding: 14px; background: var(--surface); }
 .rd-showcase-card:hover { border-color: var(--border-strong); }
-.rd-showcase-stage { position: relative; display: flex; align-items: center; justify-content: center; min-height: 190px; border-radius: 14px; padding: 24px 16px; overflow: hidden; pointer-events: none; }
+.rd-showcase-stage { position: relative; display: flex; align-items: center; justify-content: center; min-height: 190px; min-width: 0; border-radius: 14px; padding: 24px 16px; overflow: hidden; pointer-events: none; }
+.rd-showcase-stage > * { max-width: 100%; min-width: 0; box-sizing: border-box; }
 .rd-showcase-name { font-size: 16px; font-weight: 600; color: var(--foreground); margin-top: 8px; }
 .rd-showcase-desc { font-size: 13.5px; line-height: 1.55; color: var(--muted-foreground); }
 @media (max-width: 860px) { .rd-showcase { grid-template-columns: minmax(0, 1fr); } }

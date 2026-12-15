@@ -3,9 +3,8 @@
 // ButtonGroup — related actions in one body of liquid glass. The buttons share a
 // single lens: point at any of them and the whole body swells, press one and it
 // grows. Adapted from bilalgursen/liquid-glass (MIT, see NOTICE); the toolbar
-// behaviour UI SDK owned there is Radix Toolbar here, and the glass is routed by
-// engine tier: desktop Chrome keeps Glacia's exact `.gl-glass` lens, every other
-// browser gets the snapshot GlassLayer as the host's first child.
+// behaviour UI SDK owned there is Radix Toolbar here, and the reference
+// GlassLayer is the host's first child in every browser.
 //
 //   <ButtonGroup aria-label="Message">
 //     <ButtonGroupItem>Archive</ButtonGroupItem>
@@ -63,7 +62,7 @@ import {
 } from "react";
 
 import { cx } from "./internal/cx";
-import { useSnapshotTier } from "./internal/engine-routing";
+import { glassDialStyle, type GlassDials } from "./glass-dials";
 import { GlassLayer, followGlass, type GlassMaterial } from "./internal/snapshot/glass-layer";
 
 export type ButtonGroupSize = "sm" | "md" | "lg";
@@ -85,7 +84,7 @@ export interface ButtonGroupProps extends HTMLAttributes<HTMLDivElement> {
   variant?: ButtonGroupVariant;
   /** Glass look (segmented only). Default `tinted`: white, or your own background. `clear` bends the page behind it. */
   material?: ButtonGroupMaterial;
-  /** Clear glass: how much tint covers the backdrop (0–1, snapshot tier). */
+  /** Clear glass: how much tint covers the backdrop (0–1). */
   tint?: number;
   /** Stops every item from being used. They stay reachable with the arrow keys, so the group keeps its tab stop. */
   disabled?: boolean;
@@ -93,6 +92,8 @@ export interface ButtonGroupProps extends HTMLAttributes<HTMLDivElement> {
   loop?: boolean;
   /** `quick`: a label or an icon that changes comes in over 250ms instead of about 400. Set on the outermost group. */
   tempo?: ButtonGroupTempo;
+  /** Editable dials for this group alone. Unset dials inherit. */
+  dials?: Partial<GlassDials>;
 }
 
 export interface ButtonGroupItemProps
@@ -220,6 +221,7 @@ export const ButtonGroup: ForwardRefExoticComponent<
     disabled,
     loop,
     tempo,
+    dials,
     className,
     style,
     children,
@@ -229,7 +231,6 @@ export const ButtonGroup: ForwardRefExoticComponent<
   forwardedRef,
 ) {
   const parent = useContext(GroupContext);
-  const snapshot = useSnapshotTier();
   const vertical = orientation === "vertical";
   const groupDisabled = Boolean(disabled || parent.disabled);
   const group: Group = { size, vertical, disabled: groupDisabled, tempo: tempo ?? parent.tempo };
@@ -240,7 +241,7 @@ export const ButtonGroup: ForwardRefExoticComponent<
   const [tone, setTone] = useState<"light" | "dark" | null>(null);
   useEffect(() => {
     const host = hostRef.current;
-    if (!host || !snapshot || material !== "clear") return;
+    if (!host || material !== "clear") return;
     const read = () => {
       const next = host.getAttribute("data-glass-tone");
       setTone(next === "dark" || next === "light" ? next : null);
@@ -249,7 +250,7 @@ export const ButtonGroup: ForwardRefExoticComponent<
     const watch = new MutationObserver(read);
     watch.observe(host, { attributes: true, attributeFilter: ["data-glass-tone"] });
     return () => watch.disconnect();
-  }, [snapshot, material]);
+  }, [material]);
 
   const setHostRef = (node: HTMLDivElement | null) => {
     hostRef.current = node;
@@ -325,12 +326,8 @@ export const ButtonGroup: ForwardRefExoticComponent<
           boxShadow: "0 1px 2px var(--gl-drop)",
           color:
             tone === "dark" ? "#ffffff" : tone === "light" ? "#171717" : "var(--gl-foreground)",
-          ...(snapshot
-            ? {
-                backdropFilter: "blur(12px) saturate(1.5)",
-                WebkitBackdropFilter: "blur(12px) saturate(1.5)",
-              }
-            : null),
+          backdropFilter: "blur(12px) saturate(1.5)",
+          WebkitBackdropFilter: "blur(12px) saturate(1.5)",
         }
       : {
           backgroundColor: customBackground
@@ -338,9 +335,8 @@ export const ButtonGroup: ForwardRefExoticComponent<
             : "var(--gl-button-group-bg, #ffffff)",
           color: "var(--gl-button-group-color, #171717)",
           border: "none",
-          // The snapshot glass draws its own shadow; the exact tier's
-          // `.gl-glass` shadow stands. Before the glass draws, tinted is flat.
-          ...(snapshot ? { boxShadow: "none" } : null),
+          // The glass draws its own shadow; before it draws, tinted is flat.
+          boxShadow: "none",
         };
 
   return (
@@ -350,16 +346,16 @@ export const ButtonGroup: ForwardRefExoticComponent<
       disabled={groupDisabled}
       loop={loop}
       dir={dir}
-      data-glass-host={snapshot ? "" : undefined}
-      data-glacia-snapshot={snapshot ? "component" : undefined}
+      data-glass-host=""
+      data-glacia-snapshot="component"
       data-glass-tempo={tempo}
-      className={cx("gl-button-group", !snapshot && "gl-glass", className)}
+      className={cx("gl-button-group", className)}
       data-orientation={orientation}
       data-size={size}
       data-variant={variant}
       data-material={material}
-      // The engine writes data-glass-ready / data-glass-tone on the host, and
-      // the tier itself is decided on the client: neither is server-known.
+      // The engine writes data-glass-ready / data-glass-tone on the host:
+      // neither is server-known.
       suppressHydrationWarning
       style={{
         ...layout,
@@ -373,15 +369,13 @@ export const ButtonGroup: ForwardRefExoticComponent<
         userSelect: "none",
         WebkitUserSelect: "none",
         ...body,
+        ...glassDialStyle(dials),
         ...style,
       }}
       {...rest}
     >
-      {/* The glass layer must be the host's first child (snapshot tier only;
-          desktop Chrome refracts through `.gl-glass` instead). */}
-      {snapshot ? (
-        <GlassLayer material={material} tint={tint} optics={vertical ? STACKED : undefined} />
-      ) : null}
+      {/* The glass layer must be the host's first child. */}
+      <GlassLayer material={material} tint={tint} optics={vertical ? STACKED : undefined} />
       <GroupContext.Provider value={group}>{children}</GroupContext.Provider>
     </Frame>
   );
@@ -424,8 +418,7 @@ function sameLook(a: ReactNode, b: ReactNode): boolean {
  * out of a blur and the dark, and anything else (an icon) rises in as one
  * piece out of a soft blur. Nothing plays for what was there from the start.
  * This is the engine's GlassSwap with its Tailwind classes and keyframes
- * spelled out inline (WAAPI), so it works in the exact tier too, where no
- * GlassLayer injects the engine's stylesheet.
+ * spelled out inline (WAAPI), so it needs no engine stylesheet.
  */
 function SwapFace({
   children,
@@ -644,7 +637,6 @@ export const ButtonGroupItem: ForwardRefExoticComponent<
 ) {
   const { size, disabled: groupDisabled, tempo } = useContext(GroupContext);
   const bar = useContext(BarContext);
-  const snapshot = useSnapshotTier();
   const reduced = useReducedMotion();
   const isDisabled = Boolean(disabled || groupDisabled);
   const metric = items[size];
@@ -661,11 +653,7 @@ export const ButtonGroupItem: ForwardRefExoticComponent<
     window.clearTimeout(closing.current);
     const go = () => {
       setOpen(next);
-      // Only the snapshot glass needs telling it moved; the exact tier's lens
-      // is a backdrop filter on the host and travels with it. (Calling
-      // followGlass in the exact tier would wake the snapshot engine.)
-      if (snapshot)
-        followGlass(el.closest('[role="toolbar"]') ?? el.closest("[data-glass-host]") ?? el);
+      followGlass(el.closest('[role="toolbar"]') ?? el.closest("[data-glass-host]") ?? el);
     };
     if (after) closing.current = window.setTimeout(go, after);
     else go();

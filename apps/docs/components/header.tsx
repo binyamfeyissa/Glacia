@@ -10,7 +10,7 @@ import { LanguageSwitcher } from "./language-switcher";
 import { buildSearchIndex, useSearch } from "./search-index";
 import { platformFromPathname, type Platform } from "../data/platforms";
 import { useLanguage } from "./i18n";
-import { ArrowUpRightIcon, ChevronDownIcon, CloseIcon, ComputerPhoneSyncIcon, GithubIcon, HomeIcon, MenuIcon, SearchIcon, StarIcon, ToggleRightIcon } from "./icons";
+import { AdjustIcon, ArrowUpRightIcon, ChevronDownIcon, CloseIcon, ComputerPhoneSyncIcon, GithubIcon, HomeIcon, MenuIcon, SearchIcon, StarIcon, ToggleRightIcon } from "./icons";
 import { DOC_PAGES } from "./docs-shell";
 
 const NAV = [
@@ -103,6 +103,17 @@ export function Header() {
           <div className="rd-head-actions">
             <button type="button" className="rd-icon-btn rd-search-pill press" onClick={() => setSearchOpen(true)} aria-label="Search components">
               <SearchIcon width={15} height={15} /><span className="rd-search-label">{t("Search")}</span><kbd>⌘K</kbd>
+            </button>
+            <button
+              type="button"
+              className="rd-icon-btn optics-trigger press"
+              aria-label={t("Adjust glass")}
+              onClick={(event) => {
+                const rect = event.currentTarget.getBoundingClientRect();
+                window.dispatchEvent(new CustomEvent("glacia:open-dials", { detail: { right: rect.right, bottom: rect.bottom } }));
+              }}
+            >
+              <AdjustIcon width={15} height={15} /><span className="optics-trigger-label">{t("Adjust glass")}</span>
             </button>
             <LanguageSwitcher />
             <ThemeToggle />

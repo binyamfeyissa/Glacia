@@ -5,6 +5,15 @@ export const metadata: Metadata = { title: "Changelog", description: "What chang
 type Kind = "New" | "Improved" | "Fixed" | "Removed";
 const ENTRIES: { version: string; date: string; title: string; items: { kind: Kind; text: string }[] }[] = [
   {
+    version: "Unreleased", date: "15 December 2026", title: "One web glass engine",
+    items: [
+      { kind: "Improved", text: "On the web, every browser — desktop Chrome included — uses the same engine: Glacia pictures what lies behind the glass and bends that picture in WebGL2." },
+      { kind: "New", text: "Four dials edit the glass: Bend 0.45, Dispersion 0.40, Frost 1px and Rim 0.13 by default. Set them for a subtree with GlassProvider, for the page with setGlassDials, in CSS with --gl-glass-bend, --gl-glass-dispersion, --gl-glass-frost (in px) and --gl-rim-shine, or on one component with its dials prop." },
+      { kind: "Removed", text: "Engine routing is gone: no browser gets a different glass engine." },
+      { kind: "Fixed", text: "Without WebGL2 the glass falls back to CSS frost — same layout, no blank boxes. The snapshot has limits: iframes, cross-origin images, some shadows and pseudo-elements may be missing or approximate, and an animated backdrop needs live on Card so it repaints every frame." },
+    ],
+  },
+  {
     version: "0.7.0", date: "12 December 2026", title: "Both packages, one breaking minor",
     items: [
       { kind: "New", text: "glacia 0.7.0 and glacia-native 0.7.0 published on npm." },

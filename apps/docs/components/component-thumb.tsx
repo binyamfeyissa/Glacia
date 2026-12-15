@@ -46,8 +46,8 @@ export function ComponentThumb({ slug }: { slug: string; name?: string }) {
     <div ref={host} className="rd-thumb-live" data-slug={slug}>
       {near ? (
         <div
-          className="rd-thumb-scale"
-          style={{ transform: `scale(${scale})`, width: `${100 / scale}%` }}
+          className={`rd-thumb-scale demo-surface${scale < 0.82 ? " rd-thumb-scale-small" : ""}`}
+          style={{ transform: `scale(${scale})` }}
         >
           <ComponentDemo slug={slug} />
         </div>

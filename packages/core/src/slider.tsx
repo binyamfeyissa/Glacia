@@ -11,19 +11,19 @@ import {
 
 import { useControllable } from "./internal/controllable";
 import { cx } from "./internal/cx";
-import { useSnapshotTier } from "./internal/engine-routing";
+import { glassDialStyle, useGlassDials, type GlassDials } from "./glass-dials";
 import { drawTrack } from "./internal/snapshot/controls-glass/draw";
 import {
   PRESS,
   pressedLens,
   saturate,
   sliderOptics,
+  dialControlOptics,
   stepSpring,
   type Spring,
 } from "./internal/snapshot/controls-glass/physics";
 import { useGlassCanvas } from "./internal/snapshot/controls-glass/useGlassCanvas";
 import { useElementSize } from "./internal/snapshot/controls-shared";
-import { GlassLayer } from "./internal/snapshot/glass-layer";
 
 export interface SliderProps
   extends Omit<
@@ -36,6 +36,8 @@ export interface SliderProps
   min?: number;
   max?: number;
   step?: number;
+  /** Editable dials for this slider alone. Unset dials inherit. */
+  dials?: Partial<GlassDials>;
 }
 
 // Adapted from the reference RangeSlider (MIT, see NOTICE): the drag, springs
@@ -43,11 +45,8 @@ export interface SliderProps
 // since Glacia's API has no size/label/icon/optics props. The reference's
 // UI SDK slider is replaced by Glacia's native range input (kept for the
 // forwarded ref, form value, keyboard steps and ARIA), made pointer-transparent
-// so the reference drag owns the pointer. The control's own canvas glass is
-// the look in both engine tiers — it refracts the track it draws, not the
-// page, so it needs no snapshot; GlassLayer is added only in the snapshot
-// tier, behind the track, still (no swell/pull: the drag physics is the
-// control's own).
+// so the reference drag owns the pointer. The control's own canvas glass
+// refracts the track it draws; the editable dials scale its optics.
 //
 // The hero slider's design units (params.ts / engine.ts).
 const TRACK = 32;
@@ -68,6 +67,7 @@ export const Slider: ForwardRefExoticComponent<SliderProps & RefAttributes<HTMLI
     min = 0,
     max = 100,
     step = 1,
+    dials: dialsProp,
     className,
     style,
     disabled,
@@ -80,7 +80,7 @@ export const Slider: ForwardRefExoticComponent<SliderProps & RefAttributes<HTMLI
   },
   forwardedRef,
 ) {
-  const snapshot = useSnapshotTier();
+  const dials = useGlassDials(dialsProp);
   const inputRef = useRef<HTMLInputElement>(null);
   const [value, setValue] = useControllable(valueProp, defaultValue ?? min, onValueChange);
   const [areaRef, { width: areaW }] = useElementSize<HTMLDivElement>();
@@ -97,7 +97,7 @@ export const Slider: ForwardRefExoticComponent<SliderProps & RefAttributes<HTMLI
 
   const glassCenter = () => {
     const s = sim.current;
-    const lens = pressedLens(s.press.x, REST, LENS, 1, sliderOptics);
+    const lens = pressedLens(s.press.x, REST, LENS, 1, dialControlOptics(sliderOptics, dials));
     const pc = saturate(s.press.x);
     const inset = lens.hx * (1 - 0.44 * pc);
     return { lens, x: Math.min(length - inset, Math.max(inset, s.value.x * length - PRESS_LEAD * pc)) };
@@ -211,6 +211,7 @@ export const Slider: ForwardRefExoticComponent<SliderProps & RefAttributes<HTMLI
       }}
       style={
         {
+          ...glassDialStyle(dialsProp),
           ...style,
           height: areaH,
           cursor: disabled ? "default" : "grab",
@@ -221,25 +222,6 @@ export const Slider: ForwardRefExoticComponent<SliderProps & RefAttributes<HTMLI
         } as CSSProperties
       }
     >
-      {snapshot && (
-        <span
-          aria-hidden
-          data-glass-host
-          data-glacia-snapshot="component"
-          style={{
-            position: "absolute",
-            left: 0,
-            right: 0,
-            top: "50%",
-            height: TRACK * unit,
-            transform: "translateY(-50%)",
-            borderRadius: 999,
-            pointerEvents: "none",
-          }}
-        >
-          <GlassLayer swell={false} pull={false} tint={0} optics={{ shadow: 0, rim: 0, light: 0, refraction: 0, mirror: 0 }} />
-        </span>
-      )}
       {/* Invisible: carries the existing .gl-slider focus-visible ring at the thumb's rest place. */}
       <span
         aria-hidden

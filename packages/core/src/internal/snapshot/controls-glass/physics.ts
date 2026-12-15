@@ -150,3 +150,22 @@ export function pressedLens(
   }
 }
 
+
+/** Scale reference control optics by the editable dials, around their defaults. */
+export function dialControlOptics(
+  o: GlassOptics,
+  dials: { bend: number; dispersion: number; frost: number; rim: number },
+): GlassOptics {
+  const bend = dials.bend / 0.45
+  return {
+    ...o,
+    refraction: o.refraction * bend,
+    restRefraction: o.restRefraction * bend,
+    bevelWidth: o.bevelWidth * bend,
+    dispersion: o.dispersion * (dials.dispersion / 0.4),
+    blurCenter: o.blurCenter * dials.frost,
+    blurEdge: o.blurEdge * dials.frost,
+    frostBlur: o.frostBlur * dials.frost,
+    rimIntensity: o.rimIntensity * (dials.rim / 0.13),
+  }
+}

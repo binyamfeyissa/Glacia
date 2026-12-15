@@ -9,7 +9,6 @@ import {
 } from "react";
 
 import { cx } from "./internal/cx";
-import { useRefraction } from "./internal/refraction";
 
 export type BannerTone = "info" | "success" | "warning" | "danger";
 
@@ -56,7 +55,6 @@ export const Banner: ForwardRefExoticComponent<
 ) {
   const ref = useRef<HTMLDivElement>(null);
   useImperativeHandle(forwardedRef, () => ref.current!);
-  useRefraction(ref);
 
   return (
     <div

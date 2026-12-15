@@ -15,8 +15,8 @@
 //
 // Without `layers` it is the plain search field it always was — value /
 // onChange / onValueChange, placeholder, clear button — in the same pill.
-// Engine routing: desktop Chrome exact `.gl-glass`; every other browser
-// the snapshot GlassLayer with the reference search optics.
+// The reference GlassLayer with the reference search optics is the glass in
+// every browser, scaled by the editable dials.
 
 import {
   Suspense,
@@ -35,7 +35,7 @@ import {
 } from "react";
 
 import { cx } from "./internal/cx";
-import { useSnapshotTier } from "./internal/engine-routing";
+import { glassDialStyle, type GlassDials } from "./glass-dials";
 import type { GlassMaterial, GlassOptics } from "./internal/snapshot/glass-layer";
 import type { InputProps } from "./input";
 
@@ -70,10 +70,12 @@ export interface SearchFieldProps extends Omit<InputProps, "type"> {
   empty?: ReactNode;
   limit?: number;
   material?: GlassMaterial;
-  /** Clear glass tint cover 0-1 (layered mode, snapshot tier). */
+  /** Clear glass tint cover 0-1. */
   tint?: number;
   blur?: number;
   optics?: GlassOptics;
+  /** Editable dials for this field alone. Unset dials inherit. */
+  dials?: Partial<GlassDials>;
 }
 
 const SnapshotGlassLayer = lazy(async () => {
@@ -136,6 +138,7 @@ export const SearchField: ForwardRefExoticComponent<
     tint = 0.74,
     blur = 3.5,
     optics,
+    dials,
     icon,
     placeholder = "Search",
     value,
@@ -149,9 +152,6 @@ export const SearchField: ForwardRefExoticComponent<
   },
   forwardedRef,
 ) {
-  const snapshot = useSnapshotTier();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
   const inputRef = useRef<HTMLInputElement>(null);
   const setRef = (node: HTMLInputElement | null) => {
     inputRef.current = node;
@@ -275,15 +275,15 @@ export const SearchField: ForwardRefExoticComponent<
 
   return (
     <div
-      className={cx(!snapshot && "gl-glass", "gl-search", className)}
+      className={cx("gl-search", className)}
       data-material={material}
       data-state={open ? "open" : "closed"}
-      {...(snapshot ? { "data-glass-host": "", "data-glacia-snapshot": "component" } : null)}
-      style={style}
+      data-glass-host=""
+      data-glacia-snapshot="component"
+      style={{ ...glassDialStyle(dials), ...style }}
       suppressHydrationWarning
     >
-      {snapshot && mounted ? (
-        <Suspense fallback={null}>
+              <Suspense fallback={null}>
           <SnapshotGlassLayer
             material={material}
             tint={tint}
@@ -295,8 +295,7 @@ export const SearchField: ForwardRefExoticComponent<
             optics={{ ...SEARCH_OPTICS, ...optics }}
           />
         </Suspense>
-      ) : null}
-      <div className="gl-search-row">
+            <div className="gl-search-row">
         <span className="gl-search-icon" aria-hidden>{icon ?? magnifier}</span>
         {chosen && (
           <button type="button" className="gl-search-chip" aria-pressed="true" aria-label={chosen.label} onClick={() => pick(null)}>

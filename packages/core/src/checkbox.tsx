@@ -9,30 +9,27 @@ import { Checkbox as RadixCheckbox } from "radix-ui";
 
 import { useControllable } from "./internal/controllable";
 import { cx } from "./internal/cx";
-import { useSnapshotTier } from "./internal/engine-routing";
+import { glassDialStyle, useGlassDials, type GlassDials } from "./glass-dials";
 import { roundRect, scaleOptics } from "./internal/snapshot/controls-glass/draw";
 import {
   PRESS,
   pressedLens,
   saturate,
   sliderOptics,
+  dialControlOptics,
   stepSpring,
   type Spring,
 } from "./internal/snapshot/controls-glass/physics";
 import type { GlassTokens } from "./internal/snapshot/controls-glass/tokens";
 import { useGlassCanvas } from "./internal/snapshot/controls-glass/useGlassCanvas";
-import { GlassLayer } from "./internal/snapshot/glass-layer";
 
 // Adapted from the reference Checkbox (MIT, see NOTICE): glass cap, springs
 // and check-draw copied as-is, at its default ("md", rounded) size, since
 // Glacia's API is Radix Checkbox.Root's props exactly — no label/size/shape/
 // colour props. The reference's UI SDK checkbox is replaced by Radix, which
 // keeps role, keyboard, indeterminate state and the hidden form input. The
-// control's own canvas glass is the look in both engine tiers — it refracts
-// the box it draws, not the page, so it needs no snapshot; GlassLayer is
-// added only in the snapshot tier, behind the box, still (no swell/pull:
-// the press physics is the control's own). The old .gl-glass class is gone:
-// the cap is the glass now, and the sweep must not fit a second lens to it.
+// control's own canvas glass refracts the box it draws; the editable dials
+// scale its optics.
 
 const BOX_SIZE = 22; // reference size "md"
 const SWELL = 1.18;
@@ -46,6 +43,7 @@ const RADIUS = 30; // reference shape "rounded", in design units
 
 /** A glass cap over a recessed box whose mark draws beneath it. (The reference shares this with its RadioGroup; kept private here to preserve Glacia's exports.) */
 function useGlassCap({
+  dials,
   box,
   radius,
   on,
@@ -53,6 +51,7 @@ function useGlassCap({
   swell,
   drawMark,
 }: {
+  dials: GlassDials;
   box: number;
   radius: number;
   on: boolean;
@@ -98,7 +97,7 @@ function useGlassCap({
         drawMark(bg, p, x + box / 2, y + box / 2, box, tokens);
         bg.restore();
       }
-      const scaled = scaleOptics(sliderOptics, (BOX * CAP * swell) / 120);
+      const scaled = scaleOptics(dialControlOptics(sliderOptics, dials), (BOX * CAP * swell) / 120);
       const o = { ...scaled, restRefraction: scaled.refraction * REST_BEND, cornerRadius: radius * CAP * swell };
       const lens = pressedLens(s.press.x, { w: BOX * CAP, h: BOX * CAP }, { w: BOX * CAP * swell, h: BOX * CAP * swell }, 0, o);
       lens.radius = radius * (lens.hy / (BOX / 2));
@@ -118,16 +117,19 @@ function useGlassCap({
 
 type CheckedState = boolean | "indeterminate";
 
-export const Checkbox = forwardRef<
-  ElementRef<typeof RadixCheckbox.Root>,
-  ComponentPropsWithoutRef<typeof RadixCheckbox.Root>
->(function Checkbox(
+export interface CheckboxProps extends ComponentPropsWithoutRef<typeof RadixCheckbox.Root> {
+  /** Editable dials for this checkbox alone. Unset dials inherit. */
+  dials?: Partial<GlassDials>;
+}
+
+export const Checkbox = forwardRef<ElementRef<typeof RadixCheckbox.Root>, CheckboxProps>(function Checkbox(
   {
     className,
     style,
     checked: checkedProp,
     defaultChecked,
     onCheckedChange,
+    dials: dialsProp,
     disabled,
     onPointerDown,
     onPointerUp,
@@ -138,13 +140,14 @@ export const Checkbox = forwardRef<
   },
   ref,
 ) {
-  const snapshot = useSnapshotTier();
+  const dials = useGlassDials(dialsProp);
   // Mirrored through useControllable so the canvas can read the state Radix
   // would otherwise keep to itself when uncontrolled.
   const [checked, setChecked] = useControllable<CheckedState>(checkedProp, defaultChecked ?? false, onCheckedChange);
   const pressedRef = useRef(false);
   const indeterminate = checked === "indeterminate";
   const canvas = useGlassCap({
+    dials,
     box: BOX_SIZE,
     radius: RADIUS,
     on: checked === true || indeterminate,
@@ -213,8 +216,8 @@ export const Checkbox = forwardRef<
         onPointerCancel?.(e);
         pressedRef.current = false;
       }}
-      {...(snapshot ? { "data-glass-host": true, "data-glacia-snapshot": "component" } : {})}
       style={{
+        ...glassDialStyle(dialsProp),
         ...style,
         position: "relative",
         flexShrink: 0,
@@ -226,9 +229,6 @@ export const Checkbox = forwardRef<
         opacity: disabled ? 0.4 : undefined,
       }}
     >
-      {snapshot && (
-        <GlassLayer swell={false} pull={false} tint={0} optics={{ shadow: 0, rim: 0, light: 0, refraction: 0, mirror: 0 }} />
-      )}
       {canvas}
     </RadixCheckbox.Root>
   );

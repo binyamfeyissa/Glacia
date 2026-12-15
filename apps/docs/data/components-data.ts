@@ -20,13 +20,14 @@ export const COMPONENTS_DATA: ComponentMeta[] = [
   {
     slug: "glass",
     name: "Glass",
-    description: "The core liquid glass primitive container providing real optical refraction and specular highlight.",
+    description: "The core liquid glass primitive: it pictures what lies behind it and bends that picture in WebGL2, in every browser.",
     category: "Showing Things",
     appleStatus: "Apple-faithful",
     nativeStatus: "Yes",
     props: [
-      { name: "effect", type: "'regular' | 'clear' | 'none'", default: "'regular'", description: "The liquid glass material style (regular is frosted; clear is transparent)." },
-      { name: "tintColor", type: "string", description: "Custom background tint color applied to the glass substrate." },
+      { name: "surface", type: "'panel' | 'control' | 'field' | 'overlay' | 'hint' | 'rail'", default: "'panel'", description: "The physical surface this glass is; it selects the optics profile, so a tooltip stays a thin pane and a dialog reads as a thick slab." },
+      { name: "flat", type: "boolean", default: "false", description: "Turn the bend off, leaving flat frosted glass." },
+      { name: "dials", type: "Partial<GlassDials>", description: "Editable dials for this component alone: bend, dispersion, frost (px) and rim. Unset dials inherit." },
       { name: "className", type: "string", description: "Additional CSS classes." },
     ],
     codeSnippet: `import { Glass } from "glacia";
@@ -34,7 +35,7 @@ export const COMPONENTS_DATA: ComponentMeta[] = [
 export default function GlassDemo() {
   return (
     <Glass className="p-6 rounded-2xl max-w-sm">
-      <p className="font-medium">Real optical refraction on the live backdrop.</p>
+      <p className="font-medium">Snapshot + WebGL2 refraction, in every browser.</p>
     </Glass>
   );
 }`,
@@ -59,6 +60,7 @@ export default function GlassDemo() {
       { name: "tempo", type: "'default' | 'quick'", description: "How fast a changing label/icon comes in." },
       { name: "disabled", type: "boolean", default: "false", description: "Prevents interaction and lowers opacity." },
       { name: "onClick", type: "(e) => void | Promise", description: "Return a Promise and the button stays pending until it settles." },
+      { name: "dials", type: "Partial<GlassDials>", description: "Editable dials for this component alone: bend, dispersion, frost (px) and rim. Unset dials inherit." },
     ],
     codeSnippet: `import { Button } from "glacia";
 
@@ -158,7 +160,7 @@ export default function LabelDemo() {
   {
     slug: "card",
     name: "Card",
-    description: "Elevated glass panel with Header, Title, Description, Body, and Footer layout slots.",
+    description: "Elevated glass panel with Header, Title, Description, Body, and Footer layout slots. In the demo, colourful vertical shapes fall top-to-bottom behind the live cards; reduced motion holds them still.",
     category: "Showing Things",
     appleStatus: "Glacia extension",
     nativeStatus: "Yes",
@@ -166,9 +168,10 @@ export default function LabelDemo() {
       { name: "variant", type: "'glass' | 'clear'", default: "'glass'", description: "Glass opacity style." },
       { name: "material", type: "'clear' | 'tinted'", default: "'clear'", description: "Clear glass bends the backdrop; tinted paints the card colour." },
       { name: "tint", type: "number", description: "How much tint covers the backdrop, 0 to 1." },
-      { name: "blur", type: "number", default: "3", description: "Frost blur in px." },
-      { name: "live", type: "boolean", description: "Repaint the backdrop every frame, for animated content behind the card." },
-      { name: "optics", type: "CardOptics", description: "Fine-tuning: bend, rim, light and shadow." },
+      { name: "blur", type: "number", default: "3", description: "Frost blur in px, scaled by the Frost dial." },
+      { name: "live", type: "boolean", default: "false", description: "Repaint the backdrop every frame, for animated content behind the card. Works in every browser." },
+      { name: "optics", type: "CardOptics", description: "Fine-tuning: bend, rim, light and shadow. Universal: the same in every browser." },
+      { name: "dials", type: "Partial<GlassDials>", description: "Editable dials for this component alone: bend, dispersion, frost (px) and rim. Unset dials inherit." },
     ],
     codeSnippet: `import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, Button } from "glacia";
 
@@ -320,6 +323,7 @@ export default function ProgressDemo() {
       { name: "checked", type: "boolean", description: "Controlled switch state." },
       { name: "defaultChecked", type: "boolean", default: "false", description: "Uncontrolled initial state." },
       { name: "onCheckedChange", type: "(checked: boolean) => void", description: "State toggle handler." },
+      { name: "dials", type: "Partial<GlassDials>", description: "Editable dials for this component alone: bend, dispersion, frost (px) and rim. Unset dials inherit." },
     ],
     codeSnippet: `import { Switch } from "glacia";
 
@@ -339,6 +343,7 @@ export default function SwitchDemo() {
       { name: "min", type: "number", default: "0", description: "Minimum range bound." },
       { name: "max", type: "number", default: "100", description: "Maximum range bound." },
       { name: "step", type: "number", default: "1", description: "Stepping increment." },
+      { name: "dials", type: "Partial<GlassDials>", description: "Editable dials for this component alone: bend, dispersion, frost (px) and rim. Unset dials inherit." },
     ],
     codeSnippet: `import { Slider } from "glacia";
 
@@ -361,8 +366,9 @@ export default function SliderDemo() {
       { name: "onQueryChange", type: "(query: string) => void", description: "Called as the text changes." },
       { name: "defaultLayer / onLayerChange", type: "string | null", description: "Narrow the search to one layer." },
       { name: "layersAfter", type: "number", default: "2000", description: "Ms the empty field waits before layer droplets appear." },
-      { name: "material / tint / blur", type: "'clear' | 'tinted' / number / number", description: "Glass look (snapshot tier)." },
+      { name: "material / tint / blur", type: "'clear' | 'tinted' / number / number", description: "Glass look: clear bends the backdrop, tinted takes the field colour; tint and blur tune the frost." },
       { name: "value / onValueChange", type: "string / (value) => void", description: "Plain-field controlled value, as before." },
+      { name: "dials", type: "Partial<GlassDials>", description: "Editable dials for this component alone: bend, dispersion, frost (px) and rim. Unset dials inherit." },
     ],
     codeSnippet: `import { SearchField } from "glacia";
 
@@ -379,6 +385,7 @@ export default function SearchFieldDemo() {
     nativeStatus: "Yes",
     props: [
       { name: "checked", type: "boolean", description: "Controlled check status." },
+      { name: "dials", type: "Partial<GlassDials>", description: "Editable dials for this component alone: bend, dispersion, frost (px) and rim. Unset dials inherit." },
     ],
     codeSnippet: `import { Checkbox, Label } from "glacia";
 
@@ -487,6 +494,7 @@ export default function TabsDemo() {
       { name: "orientation", type: "'horizontal' | 'vertical'", default: "'horizontal'", description: "Side by side or stacked." },
       { name: "size", type: "'sm' | 'md' | 'lg'", default: "'md'", description: "Item padding and label size." },
       { name: "iconsOnly", type: "boolean", default: "false", description: "Icons only; labels stay as aria-labels." },
+      { name: "dials", type: "Partial<GlassDials>", description: "Editable dials for this component alone: bend, dispersion, frost (px) and rim. Unset dials inherit." },
     ],
     codeSnippet: `import { SegmentedControl } from "glacia";
 
@@ -512,6 +520,7 @@ export default function SegmentedDemo() {
     nativeStatus: "Yes",
     props: [
       { name: "items", type: "TabBarItem[]", description: "List of tab destinations with label and optional icon." },
+      { name: "dials", type: "Partial<GlassDials>", description: "Editable dials for this component alone: bend, dispersion, frost (px) and rim. Unset dials inherit." },
     ],
     codeSnippet: `import { TabBar } from "glacia";
 
@@ -548,8 +557,8 @@ export default function AccordionDemo() {
         <AccordionContent>A Liquid Glass UI kit with real refraction for web and iOS.</AccordionContent>
       </AccordionItem>
       <AccordionItem value="item-2">
-        <AccordionTrigger>How does browser fallback work?</AccordionTrigger>
-        <AccordionContent>Chromium renders real SVG displacement; Safari & Firefox use Layer 1 frosted blur.</AccordionContent>
+        <AccordionTrigger>How does the glass work in each browser?</AccordionTrigger>
+        <AccordionContent>Every browser uses the same snapshot + WebGL2 engine, desktop Chrome included. Without WebGL2, CSS frost takes over — no blank boxes.</AccordionContent>
       </AccordionItem>
     </Accordion>
   );
@@ -838,7 +847,8 @@ export default function ScrollAreaDemo() {
     props: [
       { name: "orientation", type: "'horizontal' | 'vertical'", default: "'horizontal'", description: "Layout axis of buttons in the group." },
       { name: "variant", type: "'segmented' | 'attached' | 'ghost'", default: "'segmented'", description: "Border and glass container styling." },
-      { name: "size", type: "'sm' | 'md' | 'lg'", default: "'md'", description: "Button size in the group." }
+      { name: "size", type: "'sm' | 'md' | 'lg'", default: "'md'", description: "Button size in the group." },
+      { name: "dials", type: "Partial<GlassDials>", description: "Editable dials for this component alone: bend, dispersion, frost (px) and rim. Unset dials inherit." },
     ],
     codeSnippet: `import { ButtonGroup, Button } from "glacia";
 
@@ -1300,7 +1310,7 @@ export default function CollapsibleDemo() {
         <Button variant="ghost">Developer Options</Button>
       </CollapsibleTrigger>
       <CollapsibleContent className="mt-2 text-sm opacity-80">
-        WebGL2 and SVG refraction displacement diagnostics.
+        WebGL2 snapshot refraction diagnostics. The same engine runs in every browser; CSS frost is the no-WebGL2 fallback.
       </CollapsibleContent>
     </Collapsible>
   );

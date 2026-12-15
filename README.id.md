@@ -45,7 +45,7 @@
 
 Sebagian besar pustaka "glassmorphism" hanyalah `backdrop-filter: blur(12px)` yang datar. Glacia membelokkan cahaya:
 
-- **Pembiasan optik yang sesungguhnya.** Konten yang bergulir di bawah permukaan kaca terlihat membelok dan terdistorsi di sepanjang tepi membulatnya, seperti melalui kaca asli — dengan cahaya tepi spekular dan dispersi kromatik yang halus.
+- **Pembiasan optik yang sesungguhnya.** Konten yang bergulir di bawah permukaan kaca terlihat membelok dan terdistorsi di sepanjang tepi membulatnya, seperti melalui kaca asli — dengan cahaya tepi spekular dan dispersi kromatik yang halus. Di web, setiap browser — termasuk Chrome desktop — menggunakan mesin snapshot + WebGL2 yang sama.
 - **Satu bahasa desain, semua platform.** Komponen, geometri, dan token yang sama di React (web) dan React Native (iOS dan Android).
 - **Tidak terkunci pada iPhone terbaru.** Di iOS 26+, Glacia menggunakan kaca natif asli Apple. Di versi iOS sebelumnya, Glacia me-render pembiasan dari tangkapan tampilan di belakang permukaan. Di Android 13+, Glacia menggunakan pembiasan shader AGSL; di bawahnya, Glacia menurun dengan anggun menjadi blur dan warna.
 - **Sudah lengkap.** 105 komponen web, 47 komponen React Native, token desain, dan 47 templat siap pakai yang dibangun sepenuhnya dari komponen Glacia.
@@ -118,14 +118,16 @@ export default function App() {
 
 | Platform | Rendering |
 | :--- | :--- |
-| Chromium (Chrome, Edge, Brave, Arc) | Blur buram + pembiasan perpindahan SVG langsung |
-| Safari, Firefox | Blur buram, sorotan tepi spekular, kedalaman lembut |
+| Semua browser (Chrome, Safari, Firefox, seluler) | Snapshot + WebGL2: apa yang ada di belakang kaca digambarkan, lalu dibelokkan. Termasuk Chrome desktop — satu mesin, tanpa perutean |
+| Browser tanpa WebGL2 | Fallback frost CSS, tata letak sama, tanpa kotak kosong |
 | iOS 26+ | `UIGlassEffect` natif asli Apple |
 | iOS 16.4–25 | Pembiasan, dispersi, keburaman, dan batas bercahaya yang di-render dari tangkapan tampilan di belakangnya |
 | Android 13+ | Pembiasan shader AGSL di atas latar belakang langsung |
 | Android di bawah 13, Expo Go | Fallback blur-ke-warna yang anggun, geometri yang sama |
 
-Setiap tingkatan mempertahankan tata letak, tipografi, dan kontras yang sama — tidak ada lompatan, tidak ada kerusakan, tidak ada permukaan kosong.
+Setiap platform mempertahankan tata letak, tipografi, dan kontras yang sama — tidak ada lompatan, tidak ada kerusakan, tidak ada permukaan kosong. Batas snapshot: iframe, gambar lintas asal, sebagian bayangan, dan pseudo-elemen dapat hilang atau hanya perkiraan pada latar yang digambarkan, dan latar beranimasi memerlukan `live` pada `Card` agar digambar ulang setiap frame.
+
+Empat dial mengedit kaca web — Bend 0.45, Dispersion 0.40, Frost 1px, dan Rim 0.13 secara default. Atur untuk subpohon dengan `GlassProvider`, untuk halaman dengan `setGlassDials`, di CSS dengan `--gl-glass-bend`, `--gl-glass-dispersion`, `--gl-glass-frost` (dalam px), dan `--gl-rim-shine`, atau pada satu komponen dengan prop `dials`-nya (`Glass`, `Button`, `Card`, `SearchField`, `SegmentedControl`, `ButtonGroup`, `TabBar`, `NavigationTabs`, `Slider`, `Switch`, `Checkbox`).
 
 ## Dokumentasi
 

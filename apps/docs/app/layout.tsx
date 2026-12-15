@@ -11,6 +11,7 @@ import { SiteStructuredData } from "../components/structured-data";
 import { Header } from "../components/header";
 import { Footer } from "../components/footer";
 import { LanguageProvider } from "../components/i18n";
+import { GlassDials } from "../components/glass-dials";
 
 export const metadata: Metadata = {
   title: {
@@ -106,6 +107,7 @@ export default function RootLayout({
         <LanguageProvider>
         <SiteStructuredData />
         <Header />
+        <GlassDials />
         <main className="site-main">{children}</main>
         <Footer />
         </LanguageProvider>

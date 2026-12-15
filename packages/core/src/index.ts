@@ -4,8 +4,8 @@ import css from "./styles.css?inline";
 
 insertStyles(css);
 
-// Every `.gl-glass` on the page gets the live backdrop lens, not only the
-// components that ask for it: a class alone would buy a blur and nothing more.
+// Every `.gl-glass` on the page gets the reference liquid-glass engine, not
+// only the components that ask for it: a class alone would buy a blur.
 watchGlass();
 
 export { resweepGlass, watchGlass } from "./internal/auto-glass";
@@ -13,7 +13,19 @@ export { resweepGlass, watchGlass } from "./internal/auto-glass";
 // 1. Primitive Glass
 export { Glass, type GlassProps } from "./glass";
 export type { GlassSurface } from "./internal/glass-surface";
-export { useGlass } from "./internal/glass-surface";
+export { useGlass, type UseGlassOptions } from "./internal/glass-surface";
+export {
+  GlassProvider,
+  useGlassDials,
+  setGlassDials,
+  glassDialStyle,
+  normalizeGlassDials,
+  GLASS_DIAL_DEFAULTS,
+  GLASS_DIALS_EVENT,
+  type GlassDials,
+  type GlassProviderProps,
+} from "./glass-dials";
+export type { GlassOptics, GlassMaterial } from "./internal/snapshot/glass-layer";
 
 // 2. Buttons & Actions
 export { Button, type ButtonProps, type ButtonMaterial, type ButtonSize, type ButtonTempo } from "./button";
@@ -25,7 +37,7 @@ export { Text, type TextProps, type TextVariant } from "./text";
 export { Input, type InputProps } from "./input";
 export { Textarea, type TextareaProps } from "./textarea";
 export { Label, type LabelProps } from "./label";
-export { Checkbox } from "./checkbox";
+export { Checkbox, type CheckboxProps } from "./checkbox";
 export { RadioGroup, RadioGroupItem } from "./radio-group";
 export {
   Select,

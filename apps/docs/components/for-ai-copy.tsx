@@ -51,10 +51,21 @@ export function Example() {
 - Keep a backdrop behind glass: colour, photo, or content. Glass over an
   empty page shows nothing.
 - Icons: Hugeicons only. No emoji icons, no Lucide.
-- Engine routing is automatic: desktop Google Chrome uses Glacia's exact
-  live-backdrop refraction; Safari, Firefox, and every mobile browser use
-  the snapshot + WebGL tier that bends a picture of the page. Do not add
-  your own backdrop-filter refraction on top.
+- One web engine in every browser, desktop Chrome included: Glacia
+  pictures what lies behind the glass and bends that picture in WebGL2.
+  There is no engine routing and no second path. Do not add your own
+  backdrop-filter refraction on top.
+- Four dials edit the glass: Bend 0.45, Dispersion 0.40, Frost 1px and
+  Rim 0.13 by default. Set them with GlassProvider (subtree),
+  setGlassDials (page), the CSS variables --gl-glass-bend,
+  --gl-glass-dispersion, --gl-glass-frost (in px) and --gl-rim-shine,
+  or a dials prop on Glass, Button, Card, SearchField,
+  SegmentedControl, ButtonGroup, TabBar, NavigationTabs, Slider,
+  Switch and Checkbox.
+- Without WebGL2 the glass falls back to CSS frost: same layout, no
+  blank boxes. Snapshot limits: iframes, cross-origin images, some
+  shadows and pseudo-elements may be missing or approximate; an
+  animated backdrop needs live on Card.
 - Light and dark both work; respect the page theme instead of hard-coding
   glass colours.
 `;

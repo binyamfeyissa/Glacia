@@ -201,6 +201,22 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
     let selectedColor = 'white'
     /** The track the options sit on, as the clear lens shows it. */
     let track: Rgb = [1, 1, 1]
+    // Editable dials, scaled around Bend .45 / Dispersion .40 / Frost 1px / Rim .13.
+    let dials = { bend: 1, dispersion: 1, frost: 1, rim: 1 }
+    const readDials = () => {
+      const style = getComputedStyle(root)
+      const read = (name: string, fallback: number) => {
+        const value = Number.parseFloat(style.getPropertyValue(name))
+        return Number.isFinite(value) ? Math.max(0, value) : fallback
+      }
+      dials = {
+        bend: read('--gl-glass-bend', 0.45) / 0.45,
+        dispersion: read('--gl-glass-dispersion', 0.4) / 0.4,
+        frost: read('--gl-glass-frost', 1),
+        rim: read('--gl-rim-shine', 0.13) / 0.13,
+      }
+    }
+    readDials()
     const luminance = (c: readonly number[]) => {
       const [r, g, b] = c.map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
       return 0.2126 * r + 0.7152 * g + 0.0722 * b
@@ -233,7 +249,7 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
       mx.v = my.v = mw.v = mh.v = mr.v = 0
     }
     const options = () =>
-      [...root.querySelectorAll<HTMLElement>('[role="radio"], [role="tab"]')].map((el) => {
+      [...root.querySelectorAll<HTMLElement>('[role="radio"], [role="tab"], [data-glass-option]')].map((el) => {
         const a = root.getBoundingClientRect()
         const b = el.getBoundingClientRect()
         return { el, x: b.left - a.left + b.width / 2, y: b.top - a.top + b.height / 2, w: b.width, h: b.height }
@@ -388,6 +404,7 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
           shadowSoftness: 34 * OPTICS * lerp(0.6, 1, pc),
           shadowOffset: 22 * OPTICS * lerp(0.5, 1, pc),
           strength: pc,
+          tune: { rim: dials.rim, bendDepth: dials.bend },
           color,
           surface,
           edgeClear: 0,
@@ -400,11 +417,11 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
                 engine.wake()
               })
             },
-            refract: lerp(6, 37, pc) * OPTICS * lerp(0.06, 1, pc),
+            refract: lerp(6, 37, pc) * OPTICS * lerp(0.06, 1, pc) * dials.bend,
             magnify: 0.12 * pc,
-            dispersion: 0.12 * pc,
-            blurCenter: lerp(0.35, 4, frost),
-            blurEdge: lerp(2.2, 4, frost),
+            dispersion: 0.12 * pc * dials.dispersion,
+            blurCenter: lerp(0.35, 4, frost) * dials.frost,
+            blurEdge: lerp(2.2, 4, frost) * dials.frost,
             frost,
           },
           cursorLight: true,
@@ -577,7 +594,7 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
     const onDown = (e: PointerEvent) => {
       byKey = false
       if (e.button !== 0 || finger !== -1 || reduced.matches || !target || !view.visible) return
-      const option = e.target instanceof Element ? e.target.closest('[role="radio"], [role="tab"]') : null
+      const option = e.target instanceof Element ? e.target.closest('[role="radio"], [role="tab"], [data-glass-option]') : null
       if (!option) return
       clearTimeout(holdTimer)
       clearTimeout(graceTimer)
@@ -606,6 +623,8 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
     const onDragStart = (e: DragEvent) => {
       if (finger !== -1) e.preventDefault()
     }
+    const onDials = () => { readDials(); view.dirty = true; engine.wake() }
+    addEventListener('glacia:glass-update', onDials)
     root.addEventListener('pointerdown', onDown)
     root.addEventListener('keydown', onKey, { capture: true })
     root.addEventListener('dragstart', onDragStart)
@@ -630,6 +649,7 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
       io.disconnect()
       ro.disconnect()
       mo.disconnect()
+      removeEventListener('glacia:glass-update', onDials)
       root.removeEventListener('pointerdown', onDown)
       root.removeEventListener('keydown', onKey, { capture: true })
       root.removeEventListener('dragstart', onDragStart)

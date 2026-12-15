@@ -21,15 +21,15 @@ const WEB_CATEGORIES = ["Buttons & Actions", "Text & Forms", "Showing Things", "
 const NATIVE_CATEGORIES = ["Buttons & Actions", "Text & Forms", "Showing Things", "Navigation & Layout", "Popups & Menus"] as const;
 const LANGUAGES = ["English", "简体中文", "Español", "Português (Brasil)", "हिन्दी", "日本語", "Deutsch", "Français", "Bahasa Indonesia", "한국어"] as const;
 const PLATFORMS = [
-  { platform: "Chromium browsers", rendering: "Frosted blur with live SVG displacement refraction over the page behind the glass.", status: "Full refraction" },
-  { platform: "Safari and Firefox", rendering: "Frosted blur, specular rim light, and depth. Key floating surfaces also refract their own rim through a regular element filter; the live page behind them does not bend.", status: "Graceful fallback" },
+  { platform: "All browsers", rendering: "Snapshot + WebGL2 refraction in every browser, desktop Chrome included.", status: "Full refraction" },
+  { platform: "Browsers without WebGL2", rendering: "Without WebGL2 the glass falls back to CSS frost — same layout, no blank boxes.", status: "CSS frost fallback" },
   { platform: "iOS 26 and later", rendering: "Apple's real native UIGlassEffect through the native engine.", status: "Native glass" },
   { platform: "iOS 16.4–25", rendering: "Refraction, dispersion, frost, tint, and a lit border rendered from a capture of the views behind the glass.", status: "Capture refraction" },
   { platform: "Android 13 and later", rendering: "AGSL shader refraction over a live backdrop.", status: "Shader refraction" },
   { platform: "Android below 13 and Expo Go", rendering: "Blur-to-tint fallback with the same geometry, layout, and contrast.", status: "Graceful fallback" },
 ] as const;
 const LIMITATIONS = [
-  { title: "WebKit cannot bend the live backdrop", body: "Safari and every iOS browser drop SVG displacement from backdrop-filter. The tab bar, Adjust glass panel, and star prompt now refract their borders through a regular element filter, but the arbitrary page behind them still cannot bend there. Chromium keeps the full live backdrop bend." },
+  { title: "Snapshot limits", body: "The snapshot has limits: iframes, cross-origin images, some shadows and pseudo-elements may be missing or approximate, and an animated backdrop needs live on Card so it repaints every frame." },
   { title: "Translation starts after first paint", body: "The site is a static export, so the first paint can be English before the detected language applies. Search still searches the English index, and social preview metadata stays in English." },
   { title: "Captured refraction can lag while scrolling", body: "On iOS 16.4–25 the glass refracts a capture of the views behind it. Fast scrolling can make that capture briefly stale until it refreshes." },
   { title: "The website can be ahead of npm", body: "This site builds from the workspace source. A fix can therefore appear here before the next published package release reaches npm." },
@@ -85,7 +85,7 @@ export default function BuildReportPage() {
         </div>
       </section>
       <section className="report-card">
-        <div className="report-card-head"><div><h2><T source="Platform support" /></h2><p><T source="Every tier keeps the same layout and contrast. What changes is how honestly the glass can bend light on that platform." /></p></div><ShieldIcon width={16} height={16} style={{ color: "var(--text-3)" }} /></div>
+        <div className="report-card-head"><div><h2><T source="Platform support" /></h2><p><T source="One web engine in every browser, native glass where the OS offers it, and the same layout and contrast everywhere." /></p></div><ShieldIcon width={16} height={16} style={{ color: "var(--text-3)" }} /></div>
         <div className="report-table-wrap"><table className="report-table status-platform-table"><thead><tr><th><T source="Platform" /></th><th><T source="Rendering" /></th><th><T source="Status" /></th></tr></thead><tbody>{PLATFORMS.map((row) => <tr key={row.platform}><td className="cell-name"><T source={row.platform} /></td><td><T source={row.rendering} /></td><td><T source={row.status} /></td></tr>)}</tbody></table></div>
       </section>
       <section className="report-card">

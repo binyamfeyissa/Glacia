@@ -10,24 +10,26 @@ import {
 
 import { useControllable } from "./internal/controllable";
 import { cx } from "./internal/cx";
-import { useSnapshotTier } from "./internal/engine-routing";
+import { glassDialStyle, useGlassDials, type GlassDials } from "./glass-dials";
 import { drawTrack, scaleOptics } from "./internal/snapshot/controls-glass/draw";
 import {
   PRESS,
   pressedLens,
   saturate,
   sliderOptics,
+  dialControlOptics,
   stepSpring,
   type Spring,
 } from "./internal/snapshot/controls-glass/physics";
 import { useGlassCanvas } from "./internal/snapshot/controls-glass/useGlassCanvas";
-import { GlassLayer } from "./internal/snapshot/glass-layer";
 
 export interface SwitchProps
   extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "value" | "defaultValue" | "defaultChecked" | "onChange"> {
   checked?: boolean;
   defaultChecked?: boolean;
   onCheckedChange?: (checked: boolean) => void;
+  /** Editable dials for this switch alone. Unset dials inherit. */
+  dials?: Partial<GlassDials>;
 }
 
 // Adapted from the reference Switch (MIT, see NOTICE): drag, flick, springs
@@ -36,10 +38,7 @@ export interface SwitchProps
 // is replaced by Glacia's own button (role="switch"); pointer presses toggle
 // on pointerup as in the reference, and the click that follows is swallowed,
 // while keyboard and label clicks toggle through onClick. The control's own
-// canvas glass is the look in both engine tiers — it refracts the track it
-// draws, not the page, so it needs no snapshot; GlassLayer is added only in
-// the snapshot tier, behind the track, still (no swell/pull: the drag
-// physics is the control's own).
+// canvas glass refracts the track it draws; the editable dials scale it.
 //
 // Design units: a 60-unit-tall track with a 51-unit frosted knob (iOS proportions).
 const TRACK = { w: 137, h: 60 };
@@ -61,6 +60,7 @@ export const Switch: ForwardRefExoticComponent<SwitchProps & RefAttributes<HTMLB
     checked: checkedProp,
     defaultChecked = false,
     onCheckedChange,
+    dials: dialsProp,
     className,
     style,
     disabled,
@@ -74,7 +74,7 @@ export const Switch: ForwardRefExoticComponent<SwitchProps & RefAttributes<HTMLB
   },
   forwardedRef,
 ) {
-  const snapshot = useSnapshotTier();
+  const dials = useGlassDials(dialsProp);
   const ref = useRef<HTMLButtonElement>(null);
   const [on, setOn] = useControllable(checkedProp, defaultChecked, onCheckedChange);
   useImperativeHandle(forwardedRef, () => ref.current!);
@@ -126,7 +126,7 @@ export const Switch: ForwardRefExoticComponent<SwitchProps & RefAttributes<HTMLB
         fillOpacity: saturate(s.pos.x),
       });
       const k = (KNOB.h * LENS_SCALE) / 120;
-      const o = { ...scaleOptics(sliderOptics, k), refraction: REFRACTION, cornerRadius: 999 };
+      const o = { ...scaleOptics(dialControlOptics(sliderOptics, dials), k), refraction: REFRACTION * (dials.bend / 0.45), cornerRadius: 999 };
       const lens = pressedLens(s.press.x, KNOB, { w: KNOB.w * LENS_SCALE, h: KNOB.h * LENS_SCALE }, 1, o);
       return {
         ...lens,
@@ -228,8 +228,8 @@ export const Switch: ForwardRefExoticComponent<SwitchProps & RefAttributes<HTMLB
           pointerToggled.current = true;
         }
       }}
-      {...(snapshot ? { "data-glass-host": true, "data-glacia-snapshot": "component" } : {})}
       style={{
+        ...glassDialStyle(dialsProp),
         ...style,
         position: "relative",
         flexShrink: 0,
@@ -242,9 +242,6 @@ export const Switch: ForwardRefExoticComponent<SwitchProps & RefAttributes<HTMLB
         opacity: disabled ? 0.4 : undefined,
       }}
     >
-      {snapshot && (
-        <GlassLayer swell={false} pull={false} tint={0} optics={{ shadow: 0, rim: 0, light: 0, refraction: 0, mirror: 0 }} />
-      )}
       <canvas
         ref={canvasRef}
         aria-hidden="true"

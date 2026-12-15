@@ -45,7 +45,7 @@
 
 대부분의 "glassmorphism" 라이브러리는 평평한 `backdrop-filter: blur(12px)`에 불과합니다. Glacia는 빛을 굴절시킵니다:
 
-- **진정한 광학 굴절.** 유리 표면 아래로 스크롤되는 콘텐츠가 실제 유리를 통과할 때처럼 둥근 테두리를 따라 눈에 띄게 휘어지고 왜곡됩니다 — 반사 테두리 빛과 은은한 색 분산과 함께요.
+- **진정한 광학 굴절.** 유리 표면 아래로 스크롤되는 콘텐츠가 실제 유리를 통과할 때처럼 둥근 테두리를 따라 눈에 띄게 휘어지고 왜곡됩니다 — 반사 테두리 빛과 은은한 색 분산과 함께요. 웹에서는 데스크톱 Chrome을 포함해 모든 브라우저가 동일한 snapshot + WebGL2 엔진을 사용합니다.
 - **하나의 디자인 언어, 모든 플랫폼.** React(웹)와 React Native(iOS 및 Android)에서 동일한 컴포넌트, 기하 구조, 토큰을 사용합니다.
 - **최신 iPhone에만 묶이지 않습니다.** iOS 26+에서는 Glacia가 Apple의 실제 네이티브 유리를 사용합니다. 이전 iOS 버전에서는 표면 뒤 뷰를 캡처한 것으로 굴절을 렌더링합니다. Android 13+에서는 AGSL 셰이더 굴절을 사용하며, 그 이하에서는 블러와 틴트로 자연스럽게 저하됩니다.
 - **필요한 모든 것이 포함되어 있습니다.** 웹 컴포넌트 105개, React Native 컴포넌트 47개, 디자인 토큰, 그리고 Glacia 컴포넌트만으로 만든 기성 템플릿 47개.
@@ -118,14 +118,16 @@ export default function App() {
 
 | 플랫폼 | 렌더링 |
 | :--- | :--- |
-| Chromium (Chrome, Edge, Brave, Arc) | 프로스트 블러 + 실시간 SVG 디스플레이스먼트 굴절 |
-| Safari, Firefox | 프로스트 블러, 반사 테두리 하이라이트, 부드러운 깊이감 |
+| 모든 브라우저 (Chrome, Safari, Firefox, 모바일) | Snapshot + WebGL2: 유리 뒤에 있는 것을 그림으로 만든 뒤 휘게 합니다. 데스크톱 Chrome 포함 — 엔진은 하나, 라우팅 없음 |
+| WebGL2가 없는 브라우저 | CSS 프로스트 폴백, 동일한 레이아웃, 빈 상자 없음 |
 | iOS 26+ | Apple의 실제 네이티브 `UIGlassEffect` |
 | iOS 16.4–25 | 뒤쪽 뷰를 캡처한 것으로 렌더링한 굴절, 분산, 프로스트, 빛나는 테두리 |
 | Android 13+ | 실시간 배경 위의 AGSL 셰이더 굴절 |
 | Android 13 미만, Expo Go | 자연스러운 블러-틴트 폴백, 동일한 기하 구조 |
 
-모든 단계에서 동일한 레이아웃, 타이포그래피, 대비를 유지합니다 — 점프도, 충돌도, 빈 표면도 없습니다.
+모든 플랫폼에서 동일한 레이아웃, 타이포그래피, 대비를 유지합니다 — 점프도, 충돌도, 빈 표면도 없습니다. Snapshot의 한계: 그림으로 만든 배경에서는 iframe, 교차 출처 이미지, 일부 그림자와 의사 요소가 빠지거나 근사값일 수 있으며, 애니메이션 배경은 매 프레임 다시 그리려면 `Card`에 `live`가 필요합니다.
+
+네 개의 다이얼로 웹 유리를 조정합니다 — 기본값은 Bend 0.45, Dispersion 0.40, Frost 1px, Rim 0.13입니다. 하위 트리에는 `GlassProvider`, 페이지에는 `setGlassDials`, CSS에서는 `--gl-glass-bend`, `--gl-glass-dispersion`, `--gl-glass-frost`(px 단위), `--gl-rim-shine`, 단일 컴포넌트에는 그 `dials` prop으로 설정하세요 (`Glass`, `Button`, `Card`, `SearchField`, `SegmentedControl`, `ButtonGroup`, `TabBar`, `NavigationTabs`, `Slider`, `Switch`, `Checkbox`).
 
 ## 문서
 

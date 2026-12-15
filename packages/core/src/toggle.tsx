@@ -9,7 +9,6 @@ import {
 } from "react";
 import { cx } from "./internal/cx";
 import { usePress } from "./internal/press";
-import { useRefraction } from "./internal/refraction";
 import { useControllable } from "./internal/controllable";
 
 export interface ToggleProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "onChange"> {
@@ -48,7 +47,6 @@ export const Toggle: ForwardRefExoticComponent<
     const ref = useRef<HTMLButtonElement>(null);
     useImperativeHandle(forwardedRef, () => ref.current!);
     usePress(ref);
-    useRefraction(ref);
 
     const [isPressed, setIsPressed] = useControllable(
       controlledPressed,

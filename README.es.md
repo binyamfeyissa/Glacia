@@ -45,7 +45,7 @@
 
 La mayoría de las bibliotecas de «glassmorphism» son solo un `backdrop-filter: blur(12px)` plano. Glacia curva la luz:
 
-- **Refracción óptica real.** El contenido que se desplaza bajo una superficie de cristal se curva y se distorsiona visiblemente a lo largo de sus bordes redondeados, como lo haría a través de un cristal de verdad, con luz especular en los bordes y una sutil dispersión cromática.
+- **Refracción óptica real.** El contenido que se desplaza bajo una superficie de cristal se curva y se distorsiona visiblemente a lo largo de sus bordes redondeados, como lo haría a través de un cristal de verdad, con luz especular en los bordes y una sutil dispersión cromática. En la web, todos los navegadores —Chrome de escritorio incluido— usan el mismo motor de snapshot + WebGL2.
 - **Un lenguaje de diseño, todas las plataformas.** Los mismos componentes, geometría y tokens en React (web) y React Native (iOS y Android).
 - **Sin limitarse al iPhone más reciente.** En iOS 26+ Glacia usa el cristal nativo real de Apple. En versiones anteriores de iOS renderiza la refracción a partir de una captura de las vistas detrás de la superficie. En Android 13+ usa refracción con shaders AGSL; por debajo de eso, degrada con elegancia a desenfoque y tinte.
 - **Todo incluido.** 105 componentes web, 47 componentes de React Native, tokens de diseño y 47 plantillas listas para usar, construidas enteramente con componentes de Glacia.
@@ -118,14 +118,16 @@ export default function App() {
 
 | Plataforma | Renderizado |
 | :--- | :--- |
-| Chromium (Chrome, Edge, Brave, Arc) | Desenfoque esmerilado + refracción en vivo por desplazamiento SVG |
-| Safari, Firefox | Desenfoque esmerilado, brillo especular en los bordes, profundidad suave |
+| Todos los navegadores (Chrome, Safari, Firefox, móvil) | Snapshot + WebGL2: lo que hay detrás del cristal se captura en una imagen y luego se curva. Chrome de escritorio incluido: un solo motor, sin enrutamiento |
+| Navegadores sin WebGL2 | Respaldo de esmerilado CSS, mismo diseño, sin cajas en blanco |
 | iOS 26+ | El `UIGlassEffect` nativo real de Apple |
 | iOS 16.4–25 | Refracción, dispersión, esmerilado y borde iluminado renderizados a partir de una captura de las vistas de detrás |
 | Android 13+ | Refracción con shaders AGSL sobre un fondo en vivo |
 | Android por debajo de 13, Expo Go | Degradación elegante de desenfoque a tinte, misma geometría |
 
-Cada nivel mantiene el mismo diseño, tipografía y contraste: sin saltos, sin fallos, sin superficies en blanco.
+Cada plataforma mantiene el mismo diseño, tipografía y contraste: sin saltos, sin fallos, sin superficies en blanco. Límites del snapshot: los iframes, las imágenes de otro origen, algunas sombras y los pseudoelementos pueden faltar o ser aproximados en el fondo capturado, y un fondo animado necesita `live` en `Card` para repintarse en cada fotograma.
+
+Cuatro controles editan el cristal web: Bend 0.45, Dispersion 0.40, Frost 1px y Rim 0.13 por defecto. Ajústalos para un subárbol con `GlassProvider`, para la página con `setGlassDials`, en CSS con `--gl-glass-bend`, `--gl-glass-dispersion`, `--gl-glass-frost` (en px) y `--gl-rim-shine`, o en un componente con su prop `dials` (`Glass`, `Button`, `Card`, `SearchField`, `SegmentedControl`, `ButtonGroup`, `TabBar`, `NavigationTabs`, `Slider`, `Switch`, `Checkbox`).
 
 ## Documentación
 

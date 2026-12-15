@@ -44,7 +44,6 @@ import {
   Tabs,
   TabsList,
   TabsTrigger,
-  TabsContent,
   SegmentedControl,
   TabBar,
   Accordion,
@@ -303,19 +302,41 @@ function TimePickerDemo() {
   );
 }
 
-/* --- Card demo: weather + calendar cards over moving Glacia waves --- */
+/* --- Card demo: weather + calendar cards over falling colour --- */
 
-// Soft gradient waves drift behind the two cards, and the rims bend them
-// as they pass. The waves move, so the cards are `live`: on the snapshot
-// tier they repaint what is behind them every frame; desktop Chrome's
-// exact lens bends the live backdrop already. Deliberately not the
-// reference site's pill rows: this is Glacia's hero-blob language.
+// Colourful vertical shapes fall from top to bottom behind the two cards,
+// and the rims bend them as they pass. The shapes move, so the cards are
+// `live`: they repaint what is behind them every frame. Deliberately not
+// the reference site's pill rows: these are Glacia's hero-blob colours as
+// falling ribbons. Reduced motion holds them still.
+const CARD_FALLERS = [
+  { left: "2%", width: 54, height: 150, background: "linear-gradient(180deg,#0a84ff,#bf5af2)", duration: "7s", delay: "-1s" },
+  { left: "14%", width: 34, height: 104, background: "linear-gradient(180deg,#ffd60a,#ff9f0a)", duration: "5.6s", delay: "-3.4s" },
+  { left: "27%", width: 66, height: 176, background: "linear-gradient(180deg,#ff375f,#ff6b3d)", duration: "8.4s", delay: "-5s" },
+  { left: "43%", width: 40, height: 118, background: "linear-gradient(180deg,#30d158,#64d2ff)", duration: "6.2s", delay: "-2.2s" },
+  { left: "58%", width: 58, height: 164, background: "linear-gradient(180deg,#bf5af2,#0a84ff)", duration: "7.8s", delay: "-6.1s" },
+  { left: "72%", width: 36, height: 108, background: "linear-gradient(180deg,#ff9f0a,#ff375f)", duration: "5.9s", delay: "-.6s" },
+  { left: "84%", width: 62, height: 156, background: "linear-gradient(180deg,#64d2ff,#30d158)", duration: "8.8s", delay: "-4.3s" },
+  { left: "94%", width: 30, height: 96, background: "linear-gradient(180deg,#ffd60a,#30d158)", duration: "6.6s", delay: "-2.9s" },
+] as const;
+
 function CardDemoWaves() {
   return (
     <div aria-hidden className="gl-card-demo-waves absolute inset-0 overflow-hidden">
-      <span className="gl-card-demo-wave gl-card-demo-wave-a" />
-      <span className="gl-card-demo-wave gl-card-demo-wave-b" />
-      <span className="gl-card-demo-wave gl-card-demo-wave-c" />
+      {CARD_FALLERS.map((shape, i) => (
+        <span
+          key={i}
+          className="gl-card-demo-faller"
+          style={{
+            left: shape.left,
+            width: shape.width,
+            height: shape.height,
+            background: shape.background,
+            animationDuration: shape.duration,
+            animationDelay: shape.delay,
+          }}
+        />
+      ))}
     </div>
   );
 }
@@ -353,15 +374,11 @@ function CardDemo() {
         @container (min-width: 452px) {
           .gl-card-demo .gl-card-demo-calendar { display: flex; }
         }
-        .gl-card-demo-wave { position: absolute; border-radius: 999px; filter: blur(28px); opacity: .85; will-change: transform; }
-        .gl-card-demo-wave-a { width: 62%; height: 58%; left: -8%; top: 22%; background: radial-gradient(closest-side, #0a84ff, #bf5af2 72%, transparent); animation: gl-card-demo-drift-a 11s ease-in-out infinite alternate; }
-        .gl-card-demo-wave-b { width: 58%; height: 62%; right: -6%; top: 8%; background: radial-gradient(closest-side, #ff6b3d, #ff375f 70%, transparent); animation: gl-card-demo-drift-b 13s ease-in-out infinite alternate; }
-        .gl-card-demo-wave-c { width: 52%; height: 54%; left: 30%; bottom: -18%; background: radial-gradient(closest-side, #30d158, #ffd60a 74%, transparent); opacity: .7; animation: gl-card-demo-drift-c 15s ease-in-out infinite alternate; }
-        @keyframes gl-card-demo-drift-a { from { transform: translate(0, 6%) scale(1); } to { transform: translate(16%, -10%) scale(1.14); } }
-        @keyframes gl-card-demo-drift-b { from { transform: translate(0, -6%) scale(1.08); } to { transform: translate(-15%, 12%) scale(.96); } }
-        @keyframes gl-card-demo-drift-c { from { transform: translate(-8%, 0) scale(.95); } to { transform: translate(12%, -14%) scale(1.12); } }
+        .gl-card-demo-waves { background: radial-gradient(60% 90% at 18% 20%, rgba(10,132,255,.20), transparent 70%), radial-gradient(55% 85% at 84% 26%, rgba(255,55,95,.18), transparent 70%), radial-gradient(50% 80% at 52% 96%, rgba(48,209,88,.16), transparent 70%); }
+        .gl-card-demo-faller { position: absolute; top: -42%; border-radius: 999px; opacity: .82; filter: blur(2px); will-change: transform; animation-name: gl-card-demo-fall; animation-timing-function: linear; animation-iteration-count: infinite; }
+        @keyframes gl-card-demo-fall { from { transform: translateY(0); } to { transform: translateY(460%); } }
         @media (prefers-reduced-motion: reduce) {
-          .gl-card-demo-wave { animation: none; }
+          .gl-card-demo-faller { animation: none; top: 18%; }
         }
       `}</style>
       <CardDemoWaves />
@@ -565,31 +582,18 @@ export function ComponentDemo({ slug }: { slug: string }) {
 
     case "progress":
       return (
-        <div className="w-full max-w-sm space-y-2">
-          <div className="flex justify-between text-xs">
-            <span>Optimizing shaders...</span>
-            <span>72%</span>
-          </div>
-          <Progress value={72} />
+        <div className="w-full max-w-sm">
+          <Progress value={72} aria-label="Progress" />
         </div>
       );
 
     case "switch":
-      return (
-        <div className="gl-glass p-6 rounded-2xl flex items-center gap-4">
-          <Switch aria-label="Enable Liquid Refraction" defaultChecked />
-          <span className="text-sm font-medium">Liquid Refraction</span>
-        </div>
-      );
+      return <Switch aria-label="Enable Liquid Refraction" defaultChecked />;
 
     case "slider":
       return (
-        <div className="gl-glass p-6 rounded-2xl w-full max-w-sm space-y-3">
-          <div className="flex justify-between text-xs">
-            <span>Refraction Strength</span>
-            <span>65%</span>
-          </div>
-          <Slider defaultValue={65} />
+        <div className="w-full max-w-sm">
+          <Slider aria-label="Refraction strength" defaultValue={65} />
         </div>
       );
 
@@ -644,9 +648,9 @@ export function ComponentDemo({ slug }: { slug: string }) {
             <SelectValue placeholder="Select platform" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="chromeweb">Chromium (SVG Refraction)</SelectItem>
-            <SelectItem value="safari">Safari (Layer 1 Blur)</SelectItem>
-            <SelectItem value="firefox">Firefox (Layer 1 Blur)</SelectItem>
+            <SelectItem value="chromeweb">Chrome (WebGL refraction)</SelectItem>
+            <SelectItem value="safari">Safari (WebGL refraction)</SelectItem>
+            <SelectItem value="firefox">Firefox (WebGL refraction)</SelectItem>
             <SelectItem value="ios">iOS 26+ (UIGlassEffect)</SelectItem>
           </SelectContent>
         </Select>
@@ -660,15 +664,6 @@ export function ComponentDemo({ slug }: { slug: string }) {
             <TabsTrigger value="features">Features</TabsTrigger>
             <TabsTrigger value="specs">Specs</TabsTrigger>
           </TabsList>
-          <TabsContent value="overview" className="pt-2 text-sm">
-            Overview: Liquid Glass engineered with real physics.
-          </TabsContent>
-          <TabsContent value="features" className="pt-2 text-sm">
-            Features: Chromium refraction, iOS 26 UIGlassEffect, universal fallbacks.
-          </TabsContent>
-          <TabsContent value="specs" className="pt-2 text-sm">
-            Specs: Zero external CSS framework requirements, standalone React primitives.
-          </TabsContent>
         </Tabs>
       );
 
@@ -705,13 +700,13 @@ export function ComponentDemo({ slug }: { slug: string }) {
           <AccordionItem value="item-1">
             <AccordionTrigger>What makes Glacia different?</AccordionTrigger>
             <AccordionContent>
-              Unlike simple backdrop-blur kits, Glacia implements genuine SVG refraction on Chromium and native UIGlassEffect on iOS 26.
+              Unlike simple backdrop-blur kits, Glacia bends a picture of the page in WebGL2 in every browser, and uses native UIGlassEffect on iOS 26.
             </AccordionContent>
           </AccordionItem>
           <AccordionItem value="item-2">
             <AccordionTrigger>What is the Browser Rule?</AccordionTrigger>
             <AccordionContent>
-              Safari & Firefox receive Layer 1 (frosted blur + specular rim + soft shadow) via @supports so nothing breaks.
+              Chrome, Safari and Firefox all run the same reference engine. Without WebGL2 the glass keeps its CSS frost, so nothing breaks.
             </AccordionContent>
           </AccordionItem>
         </Accordion>
@@ -842,13 +837,13 @@ export function ComponentDemo({ slug }: { slug: string }) {
           <TableBody>
             <TableRow>
               <TableCell className="font-medium">Chromium</TableCell>
-              <TableCell>SVG Filter</TableCell>
+              <TableCell>WebGL2</TableCell>
               <TableCell>Real Bend</TableCell>
             </TableRow>
             <TableRow>
               <TableCell className="font-medium">Safari</TableCell>
-              <TableCell>Layer 1</TableCell>
-              <TableCell>Frosted Blur</TableCell>
+              <TableCell>WebGL2</TableCell>
+              <TableCell>Real Bend</TableCell>
             </TableRow>
             <TableRow>
               <TableCell className="font-medium">iOS 26+</TableCell>
@@ -897,8 +892,8 @@ export function ComponentDemo({ slug }: { slug: string }) {
           <div className="space-y-3 text-sm">
             <p className="font-medium">Apple's Liquid Glass</p>
             <p>Real optical refraction on web and iOS from one API.</p>
-            <p>Layer 1 frosted blur supported in all browsers.</p>
-            <p>Layer 2 Chromium bend behind @supports.</p>
+            <p>The same WebGL glass in Chrome, Safari and Firefox.</p>
+            <p>Editable Bend, Dispersion, Frost and Rim dials.</p>
             <p>Native iOS 26 UIGlassEffect integration.</p>
             <p>Independent, open-source under MIT.</p>
           </div>
@@ -1164,7 +1159,7 @@ export function ComponentDemo({ slug }: { slug: string }) {
             </Button>
           </CollapsibleTrigger>
           <CollapsibleContent className="mt-2 text-xs opacity-80 leading-relaxed">
-            WebGL2 and SVG refraction displacement diagnostics. Layer 1 frosted blur supported in Safari/Firefox.
+            WebGL2 refraction diagnostics. The same engine runs in Chrome, Safari and Firefox; CSS frost is the no-WebGL2 fallback.
           </CollapsibleContent>
         </Collapsible>
       );

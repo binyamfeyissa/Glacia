@@ -10,7 +10,6 @@ import {
 
 import { cx } from "./internal/cx";
 import { usePress } from "./internal/press";
-import { useRefraction } from "./internal/refraction";
 
 export interface FileTileProps extends Omit<HTMLAttributes<HTMLDivElement>, "onSelect"> {
   /** Leading icon, shown in the icon plate when no thumb is given. */
@@ -42,7 +41,6 @@ export const FileTile: ForwardRefExoticComponent<FileTileProps & RefAttributes<H
     const ref = useRef<HTMLDivElement>(null);
     useImperativeHandle(forwardedRef, () => ref.current!);
     usePress(ref);
-    useRefraction(ref);
 
     // Always a div, as ListItem is: a tile may or may not be interactive,
     // and mixing element types would make the prop types incompatible.

@@ -34,7 +34,7 @@ export default function DocsShowcase() {
       <div className="rd-showcase" id="showcase">
         {items.map((c) => (
           <Link key={c.slug} href={`/platform/web/components/${c.slug}`} className="rd-showcase-card">
-            <span className="rd-showcase-stage rd-stage-grid">
+            <span className="rd-showcase-stage rd-stage-grid demo-surface">
               <ComponentDemo slug={c.slug} />
             </span>
             <span className="rd-showcase-name">{c.name}</span>

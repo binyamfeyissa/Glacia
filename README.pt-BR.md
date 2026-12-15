@@ -45,7 +45,7 @@
 
 A maioria das bibliotecas de "glassmorphism" é apenas um `backdrop-filter: blur(12px)` plano. Glacia curva a luz:
 
-- **Refração óptica de verdade.** O conteúdo que rola sob uma superfície de vidro se curva e se distorce visivelmente ao longo de suas bordas arredondadas, como aconteceria através de vidro de verdade — com luz especular nas bordas e dispersão cromática sutil.
+- **Refração óptica de verdade.** O conteúdo que rola sob uma superfície de vidro se curva e se distorce visivelmente ao longo de suas bordas arredondadas, como aconteceria através de vidro de verdade — com luz especular nas bordas e dispersão cromática sutil. Na web, todos os navegadores — Chrome de desktop incluído — usam o mesmo motor de snapshot + WebGL2.
 - **Uma linguagem de design, todas as plataformas.** Os mesmos componentes, geometria e tokens no React (web) e no React Native (iOS e Android).
 - **Sem ficar preso ao iPhone mais recente.** No iOS 26+, Glacia usa o vidro nativo real da Apple. Em versões anteriores do iOS, renderiza a refração a partir de uma captura das views atrás da superfície. No Android 13+, usa refração com shaders AGSL; abaixo disso, degrada graciosamente para desfoque e tonalidade.
 - **Tudo incluído.** 105 componentes web, 47 componentes React Native, tokens de design e 47 templates prontos, construídos inteiramente com componentes Glacia.
@@ -118,14 +118,16 @@ export default function App() {
 
 | Plataforma | Renderização |
 | :--- | :--- |
-| Chromium (Chrome, Edge, Brave, Arc) | Desfoque fosco + refração ao vivo por deslocamento SVG |
-| Safari, Firefox | Desfoque fosco, brilho especular nas bordas, profundidade suave |
+| Todos os navegadores (Chrome, Safari, Firefox, celular) | Snapshot + WebGL2: o que está atrás do vidro é capturado em imagem e depois curvado. Chrome de desktop incluído — um só motor, sem roteamento |
+| Navegadores sem WebGL2 | Fallback de fosco em CSS, mesmo layout, sem caixas vazias |
 | iOS 26+ | O `UIGlassEffect` nativo real da Apple |
 | iOS 16.4–25 | Refração, dispersão, fosco e borda iluminada renderizados a partir de uma captura das views de trás |
 | Android 13+ | Refração com shaders AGSL sobre um fundo ao vivo |
 | Android abaixo de 13, Expo Go | Degradação graciosa de desfoque para tonalidade, mesma geometria |
 
-Cada nível mantém o mesmo layout, tipografia e contraste — sem saltos, sem travamentos, sem superfícies em branco.
+Cada plataforma mantém o mesmo layout, tipografia e contraste — sem saltos, sem travamentos, sem superfícies em branco. Limites do snapshot: iframes, imagens de outra origem, algumas sombras e pseudoelementos podem faltar ou ser aproximados no fundo capturado, e um fundo animado precisa de `live` no `Card` para ser repintado a cada quadro.
+
+Quatro controles editam o vidro web — Bend 0.45, Dispersion 0.40, Frost 1px e Rim 0.13 por padrão. Defina-os para uma subárvore com `GlassProvider`, para a página com `setGlassDials`, em CSS com `--gl-glass-bend`, `--gl-glass-dispersion`, `--gl-glass-frost` (em px) e `--gl-rim-shine`, ou em um componente com sua prop `dials` (`Glass`, `Button`, `Card`, `SearchField`, `SegmentedControl`, `ButtonGroup`, `TabBar`, `NavigationTabs`, `Slider`, `Switch`, `Checkbox`).
 
 ## Documentação
 

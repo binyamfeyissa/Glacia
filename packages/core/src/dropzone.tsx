@@ -11,7 +11,6 @@ import {
 } from "react";
 
 import { cx } from "./internal/cx";
-import { useRefraction } from "./internal/refraction";
 
 export interface DropzoneProps extends Omit<HTMLAttributes<HTMLDivElement>, "onDrop"> {
   /** Primary label, e.g. "Drop files here". */
@@ -52,7 +51,6 @@ export const Dropzone: ForwardRefExoticComponent<DropzoneProps & RefAttributes<H
   ) {
     const ref = useRef<HTMLDivElement>(null);
     useImperativeHandle(forwardedRef, () => ref.current!);
-    useRefraction(ref);
     const inputRef = useRef<HTMLInputElement>(null);
     const [dragging, setDragging] = useState(false);
     // Drag events fire per child element, so a plain onDragLeave would clear

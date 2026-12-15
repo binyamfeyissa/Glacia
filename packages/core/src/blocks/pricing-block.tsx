@@ -42,7 +42,7 @@ export function PricingBlock({ image }: PricingBlockProps) {
       features: [
         "Everything in Community",
         "12 pre-composed blocks",
-        "Custom SVG refraction displacement maps",
+        "Editable Bend, Dispersion, Frost and Rim dials",
         "Figma design kit with Apple tokens",
         "Direct engineer Slack & GitHub priority",
         "Commercial enterprise SLA support",

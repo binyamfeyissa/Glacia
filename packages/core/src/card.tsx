@@ -12,8 +12,7 @@ import {
   type ReactNode,
 } from "react";
 import { cx } from "./internal/cx";
-import { useSnapshotTier } from "./internal/engine-routing";
-import { useRefraction } from "./internal/refraction";
+import { glassDialStyle, type GlassDials } from "./glass-dials";
 import type { GlassMaterial, GlassOptics } from "./internal/snapshot/glass-layer";
 
 // Card — a card made of liquid glass, adapted from bilalgursen/liquid-glass's
@@ -26,11 +25,9 @@ import type { GlassMaterial, GlassOptics } from "./internal/snapshot/glass-layer
 //   <Card blur={0} tint={0.3} className="w-64 p-5">…</Card>           // clearer glass
 //   <Card material="tinted" className="bg-sky-500 p-5 text-white">…</Card>
 //
-// Engine routing (user ruling 2026-12-15): desktop Google Chrome keeps
-// Glacia's exact live-backdrop lens through `.gl-glass` + useRefraction.
-// Every other browser gets the reference snapshot + WebGL glass (GlassLayer,
-// lazily loaded so the exact tier never pays for the engine), with the
-// reference card optics below. The glass takes the card's corners (28px
+// The reference snapshot + WebGL glass (GlassLayer, lazily loaded) is the
+// glass in every browser, desktop Chrome included, with the reference card
+// optics below scaled by the editable dials. The glass takes the card's corners (28px
 // unless you bring a `rounded-*` class or your own borderRadius) and stays
 // still under the pointer: a card holds content, it is not a button. Size
 // and padding are yours, with classes or style; the Header / Title /
@@ -49,10 +46,12 @@ export interface CardProps extends HTMLAttributes<HTMLDivElement> {
   tint?: number;
   /** Clear glass: how much the backdrop is frosted, in px like CSS `blur()` (default 3). `0` shows it sharp. */
   blur?: number;
-  /** Repaint the backdrop every frame, for content that moves behind the card. Snapshot tier only; the exact tier's backdrop is already live. */
+  /** Repaint the backdrop every frame, for content that moves behind the card. */
   live?: boolean;
-  /** Fine-tuning of the glass: tint colour, a rim line, frost mix, bend, light and shadow. Merged over the card's own. Snapshot tier only. */
+  /** Fine-tuning of the glass: tint colour, a rim line, frost mix, bend, light and shadow. Merged over the card's own. */
   optics?: CardOptics;
+  /** Editable dials for this card alone. Unset dials inherit. */
+  dials?: Partial<GlassDials>;
 }
 
 // The card's own glass (reference values, unchanged): the rim pulls the
@@ -95,25 +94,18 @@ const BLUR = 3;
 /** Glacia's `variant="clear"` cover, light and dark, as `.gl-card[data-variant="clear"]` has always painted it. */
 const CLEAR_TINT = { light: 0.25, dark: 0.35 };
 
-// Lazily loaded: only the snapshot tier downloads the WebGL engine.
+// Lazily loaded: the WebGL engine downloads when the first glass mounts.
 const SnapshotGlassLayer = lazy(async () => {
   const { GlassLayer } = await import("./internal/snapshot/glass-layer");
   return { default: GlassLayer };
 });
 
 export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
-  { className, variant = "glass", material = "clear", tint, blur, live = false, optics, style, children, ...props },
+  { className, variant = "glass", material = "clear", tint, blur, live = false, optics, dials, style, children, ...props },
   forwardedRef,
 ) {
   const ref = useRef<HTMLDivElement>(null);
   useImperativeHandle(forwardedRef, () => ref.current!);
-  useRefraction(ref);
-
-  const snapshot = useSnapshotTier();
-  // The server paints the exact tier's CSS frost; the snapshot glass swaps
-  // in after mount, so hydration never sees different children.
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
 
   const lightTint = tint ?? (variant === "clear" ? CLEAR_TINT.light : TINT);
   const darkTint = tint ?? (variant === "clear" ? CLEAR_TINT.dark : DARK.tint);
@@ -122,9 +114,10 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
   // The look before the glass draws (first paint, and the permanent look
   // without WebGL2): the same tint and frost in CSS, through
   // --glass-card-tint (-dark) and --glass-card-blur. An explicit `blur`
-  // also sets `--gl-blur`, which `.gl-glass` already reads, so it lands on
-  // the exact tier too; left unset, the Glass Dials frost keeps control.
+  // also sets `--gl-blur` for the CSS fallback; left unset, the Frost dial
+  // scales the card's own 3px.
   const look = {
+    ...glassDialStyle(dials),
     "--glass-card-tint": `${Math.min(1, Math.max(0, lightTint)) * 100}%`,
     "--glass-card-tint-dark": `${Math.min(1, Math.max(0, darkTint)) * 100}%`,
     "--glass-card-blur": `${Math.max(0, frost)}px`,
@@ -164,12 +157,12 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
       suppressHydrationWarning
       data-variant={variant === "glass" ? undefined : variant}
       data-material={material === "clear" ? undefined : material}
-      {...(snapshot ? { "data-glass-host": "", "data-glacia-snapshot": "component" } : {})}
+      data-glass-host=""
+      data-glacia-snapshot="component"
       style={{ ...corners, ...look, ...style }}
       {...props}
     >
-      {snapshot && mounted ? (
-        <>
+      <>
           {/* The glass layer must be the host's first child. */}
           <Suspense fallback={null}>
             <SnapshotGlassLayer material={material} tint={lightTint} blur={frost} live={live} swell={false} optics={glass} />
@@ -187,7 +180,6 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
             }}
           />
         </>
-      ) : null}
       {children}
     </div>
   );
