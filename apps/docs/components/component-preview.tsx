@@ -1,115 +1,63 @@
 "use client";
-
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CodeBlock } from "./code-block";
-import { CheckIcon, CopyIcon } from "./icons";
-import { CliBlock } from "./install-command";
-
-const SURFACES = [
-  { id: "tahoe", label: "Tahoe" },
-  { id: "fluted", label: "Fluted" },
-  { id: "aurora", label: "Aurora" },
-  { id: "graphite", label: "Graphite" },
-] as const;
-
-type Surface = (typeof SURFACES)[number]["id"];
+import { InstallTabs } from "./install-tabs";
+import { GlassSwitch } from "./liquid-glass/glass-switch";
 
 export interface ComponentPreviewProps {
-  name: string;
-  slug: string;
-  children: React.ReactNode;
-  code: string;
+  name: string; slug: string; children: React.ReactNode; code: string; pkg?: string; fileName?: string; showInstallation?: boolean;
 }
 
-export function ComponentPreview({ name, slug, children, code }: ComponentPreviewProps) {
+/** Preview stage: square grid fading from the centre, switchable to an
+ *  image backdrop. Backdrop switcher is a switch, centred in the preview bar. */
+export function ComponentPreview({ name, slug, children, code, pkg = "glacia", fileName, showInstallation = true }: ComponentPreviewProps) {
   const [tab, setTab] = useState<"preview" | "code">("preview");
-  const [surface, setSurface] = useState<Surface>("tahoe");
-  const [copied, setCopied] = useState(false);
-
-  const command = "npm install glacia";
-
-  const copyInstall = async () => {
-    try {
-      await navigator.clipboard.writeText(command);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      /* clipboard can be unavailable */
-    }
-  };
-
+  const [backdrop, setBackdrop] = useState<"grid" | "image">("grid");
+  // The glass pictures what lies behind it; when the backdrop changes the
+  // picture is stale until the engine is told to repaint.
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => window.dispatchEvent(new Event("glacia:glass-update")));
+    return () => cancelAnimationFrame(frame);
+  }, [backdrop, tab]);
   return (
-    <div className="preview">
-      <div className="preview-bar">
-        <div className="preview-tabs" role="tablist" aria-label="Preview mode">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={tab === "preview"}
-            data-active={tab === "preview"}
-            className="preview-tab"
-            onClick={() => setTab("preview")}
-          >
-            Preview
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={tab === "code"}
-            data-active={tab === "code"}
-            className="preview-tab"
-            onClick={() => setTab("code")}
-          >
-            Code
-          </button>
-        </div>
-
-        {tab === "preview" && (
-          <div className="preview-surfaces">
-            <span className="preview-surfaces-label">Surface</span>
-            {SURFACES.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                className={`surface-swatch swatch-${item.id}`}
-                data-active={surface === item.id}
-                onClick={() => setSurface(item.id)}
-                aria-label={`${item.label} surface`}
-                title={item.label}
-              />
+    <div>
+      <div className="rd-preview">
+        <div className="rd-preview-bar">
+          <div className="rd-preview-tabs" role="tablist" aria-label="Preview mode">
+            {(["preview", "code"] as const).map((t) => (
+              <button key={t} type="button" role="tab" aria-selected={tab === t} data-active={tab === t} className="rd-code-tab" onClick={() => setTab(t)}>
+                {t === "preview" ? "Preview" : "Code"}
+              </button>
             ))}
           </div>
+          <div className="rd-preview-center">
+            {tab === "preview" && pkg !== "glacia-native" && (
+              <GlassSwitch
+                label="Image"
+                checked={backdrop === "image"}
+                onChange={(on) => setBackdrop(on ? "image" : "grid")}
+              />
+            )}
+          </div>
+          <span className="rd-code-file">{fileName ?? `${slug}.tsx`}</span>
+        </div>
+        {tab === "preview" ? (
+          <div
+            className={backdrop === "grid" ? "rd-stage rd-stage-grid" : "rd-stage rd-stage-image"}
+            style={backdrop === "image" ? { backgroundImage: "url(/hero/tahoe-dark.jpg)" } : undefined}
+            data-glacia-backdrop="true" data-glisse-backdrop="true"
+            aria-label={`${name} preview`}
+          >
+            <div className="demo-surface">{children}</div>
+          </div>
+        ) : (
+          <div style={{ background: "var(--code)" }}><CodeBlock code={code} filename={fileName ?? `${slug}.tsx`} /></div>
         )}
       </div>
-
-      {tab === "preview" ? (
-        <div
-          className={`preview-stage surface-${surface}`}
-          data-glacia-backdrop="true"
-          data-glisse-backdrop="true"
-        >
-          <span className="preview-stage-label">
-            {name} · {SURFACES.find((item) => item.id === surface)?.label}
-          </span>
-          <div className="demo-surface">{children}</div>
-        </div>
-      ) : (
-        <div className="preview-code">
-          <CodeBlock code={code} filename={`${slug}.tsx`} />
-        </div>
-      )}
-
-      <div className="preview-foot">
-        <span className="preview-foot-label">Install</span>
-        <div className="preview-command">
-          <code>{command}</code>
-          <button type="button" onClick={copyInstall}>
-            {copied ? <CheckIcon width={13} height={13} /> : <CopyIcon width={13} height={13} />}
-            {copied ? "Copied" : "Copy"}
-          </button>
-        </div>
-      </div>
-      <CliBlock slug={slug} />
+      {showInstallation && (<>
+        <h2 id="installation">Installation</h2>
+        <InstallTabs pkg={pkg} />
+      </>)}
     </div>
   );
 }

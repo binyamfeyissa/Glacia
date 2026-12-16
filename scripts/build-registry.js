@@ -101,7 +101,7 @@ function sourceFor(name) {
   }
   let code = fs.readFileSync(file, "utf-8");
 
-  code = code.replace(/from "(\.\.?\/)+internal\/([a-z0-9-]+)"/g, 'from "glacia/internal/$2"');
+  code = code.replace(/from "(\.\.?\/)+internal\/([a-z0-9-/]+)"/g, 'from "glacia/internal/$2"');
   // Sub-directory siblings (charts/scales, ai helpers) are not shipped per item.
   code = code.replace(/from "\.\/(scales|chart-frame|chart-tooltip|use-chart-width)"/g, 'from "glacia"');
   // Cross-component imports resolve from the package entry point.

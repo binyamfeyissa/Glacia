@@ -45,16 +45,16 @@
 
 大多数“玻璃拟态”库只是一个扁平的 `backdrop-filter: blur(12px)`。Glacia 则会弯折光线：
 
-- **真正的光学折射。** 在玻璃表面下滚动的内容会沿着其圆角边缘明显弯曲和变形，就像透过真实玻璃看到的一样——同时带有镜面边缘高光和细腻的色散效果。
+- **真正的光学折射。** 在玻璃表面下滚动的内容会沿着其圆角边缘明显弯曲和变形，就像透过真实玻璃看到的一样——同时带有镜面边缘高光和细腻的色散效果。在 Web 上，所有浏览器——包括桌面版 Chrome——都使用同一个 snapshot + WebGL2 引擎。
 - **一套设计语言，覆盖所有平台。** React（Web）和 React Native（iOS 与 Android）使用相同的组件、几何形状和设计令牌。
 - **不受限于最新的 iPhone。** 在 iOS 26+ 上，Glacia 使用 Apple 真正的原生玻璃效果。在更早的 iOS 版本上，它会根据表面后方视图的捕获画面渲染折射效果。在 Android 13+ 上，它使用 AGSL 着色器折射；在更低版本上则优雅降级为模糊和色调效果。
-- **开箱即用。** 105 个 Web 组件、47 个 React Native 组件、设计令牌，以及 47 个完全由 Glacia 组件构建的现成模板。
+- **开箱即用。** 106 个 Web 组件、47 个 React Native 组件、设计令牌，以及 47 个完全由 Glacia 组件构建的现成模板。
 
 ## 包含内容
 
 | 包 | 说明 |
 | :--- | :--- |
-| [`glacia`](https://www.npmjs.com/package/glacia) | 面向 Web 端 React 的 105 个 Liquid Glass 组件 |
+| [`glacia`](https://www.npmjs.com/package/glacia) | 面向 Web 端 React 的 106 个 Liquid Glass 组件 |
 | [`glacia-native`](https://www.npmjs.com/package/glacia-native) | 面向 React Native 和 Expo 的 47 个 Liquid Glass 组件 |
 | [`glacia-tokens`](https://www.npmjs.com/package/glacia-tokens) | 共享设计令牌：模糊、折射、圆角、弹簧动画、颜色 |
 
@@ -118,20 +118,22 @@ export default function App() {
 
 | 平台 | 渲染方式 |
 | :--- | :--- |
-| Chromium（Chrome、Edge、Brave、Arc） | 磨砂模糊 + 实时 SVG 位移折射 |
-| Safari、Firefox | 磨砂模糊、镜面边缘高光、柔和深度 |
+| 所有浏览器（Chrome、Safari、Firefox、移动端） | Snapshot + WebGL2：将玻璃后面的内容成像，然后弯折该图像。包括桌面版 Chrome——只有一个引擎，没有路由分流 |
+| 不支持 WebGL2 的浏览器 | CSS 磨砂回退，布局相同，没有空白框 |
 | iOS 26+ | Apple 真正的原生 `UIGlassEffect` |
 | iOS 16.4–25 | 根据后方视图的捕获画面渲染折射、色散、磨砂和发光边框 |
 | Android 13+ | 在实时背景上使用 AGSL 着色器折射 |
 | Android 13 以下、Expo Go | 优雅的模糊到色调降级方案，保持相同几何形状 |
 
-每个层级都保持相同的布局、排版和对比度——没有跳动、没有崩溃、没有空白表面。
+每个平台都保持相同的布局、排版和对比度——没有跳动、没有崩溃、没有空白表面。Snapshot 的限制：在成像的背景中，iframe、跨域图片、部分阴影和伪元素可能缺失或只是近似；动画背景需要在 `Card` 上设置 `live`，才能每帧重绘。
+
+四个旋钮可调节 Web 玻璃——默认值为 Bend 0.45、Dispersion 0.40、Frost 1px 和 Rim 0.13。用 `GlassProvider` 为子树设置，用 `setGlassDials` 为整个页面设置，在 CSS 中用 `--gl-glass-bend`、`--gl-glass-dispersion`、`--gl-glass-frost`（以 px 为单位）和 `--gl-rim-shine` 设置，或用单个组件的 `dials` prop 设置（`Glass`、`Button`、`Card`、`SearchField`、`SegmentedControl`、`ButtonGroup`、`TabBar`、`NavigationTabs`、`Slider`、`Switch`、`Checkbox`）。
 
 ## 文档
 
 所有内容都在 **[glacia.binyamfeyissa.dev](https://glacia.binyamfeyissa.dev)** 上配有在线演示：
 
-- [Web 组件](https://glacia.binyamfeyissa.dev/platform/web/components)——全部 105 个，附在线预览和代码
+- [Web 组件](https://glacia.binyamfeyissa.dev/platform/web/components)——全部 106 个，附在线预览和代码
 - [React Native 组件](https://glacia.binyamfeyissa.dev/platform/mobile/components)——全部 47 个，在真实手机上录制
 - [模板](https://glacia.binyamfeyissa.dev/templates)——47 个由 Glacia 组件构建的完整应用
 - [快速开始](https://glacia.binyamfeyissa.dev/platform/web/getting-started)

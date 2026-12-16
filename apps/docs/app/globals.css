@@ -37,10 +37,13 @@
   --white-btn-text: #07080c;
   --card-shadow: 0 20px 60px rgb(0 0 0 / 0.28);
 
-  /* Glass Dials defaults (Frost 1px): the first paint uses 1px frost until
-     a dial is touched; --gl-glass-frost is frost/3, matching the dials. */
+  /* Glass dial defaults: Bend 0.45, Dispersion 0.40, Frost 1px, Rim 0.13.
+     Frost is in px everywhere. */
+  --gl-glass-bend: 0.45;
+  --gl-glass-dispersion: 0.4;
   --gl-blur: 1px;
-  --gl-glass-frost: 0.333;
+  --gl-glass-frost: 1;
+  --gl-rim-shine: 0.13;
 }
 
 [data-theme="light"] {
@@ -4391,11 +4394,17 @@ body {
   color: var(--gl-muted);
 }
 
+.glass-dials-panel > * {
+  position: relative;
+  z-index: 1;
+}
+
 .glass-dial-slider {
   width: 100%;
   accent-color: var(--gl-fill);
   cursor: pointer;
-  height: 4px;
+  height: 18px;
+  margin: 0;
 }
 
 .glass-dials-foot {

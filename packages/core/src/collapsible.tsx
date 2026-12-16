@@ -5,7 +5,6 @@ import {
 } from "react";
 import { Collapsible as CollapsiblePrimitive } from "radix-ui";
 import { cx } from "./internal/cx";
-import { useRefraction } from "./internal/refraction";
 import { useImperativeHandle, useRef } from "react";
 
 /* The root is the surface, as AccordionItem is: standard glass
@@ -20,7 +19,6 @@ export const Collapsible = forwardRef<
 >(function Collapsible({ className, style, ...props }, ref) {
   const innerRef = useRef<HTMLDivElement>(null);
   useImperativeHandle(ref, () => innerRef.current as never);
-  useRefraction(innerRef);
   return (
     <CollapsiblePrimitive.Root
       ref={innerRef}

@@ -1,6 +1,9 @@
+"use client";
+
 import type { ElementType, HTMLAttributes, JSX, ReactNode } from "react";
 
-import { Segments } from "./internal/segments";
+import type { GlassDials } from "./glass-dials";
+import { GlassBar } from "./tab-bar";
 
 export interface NavigationItem {
   value: string;
@@ -20,16 +23,15 @@ export interface NavigationTabsProps
   onValueChange?: (value: string) => void;
   /** The component used to render links, such as Next.js's `Link`. */
   link?: ElementType;
+  /** Editable dials for this bar alone. Unset dials inherit. */
+  dials?: Partial<GlassDials>;
 }
 
 /**
- * A floating navigation bar in the reference implementation's style: a glass
- * rail whose selection is a lens that springs between items, follows a drag,
- * and lifts while held.
- *
- * Structurally the same engine as `TabBar`, but marked as site navigation and
- * built for links, so it can carry a whole application's top-level routes.
+ * A floating navigation bar on reference liquid glass: a glass rail whose
+ * selection is a lens that springs between items, follows a drag, and lifts
+ * while held. Built for links, so it can carry an application's routes.
  */
 export function NavigationTabs(props: NavigationTabsProps): JSX.Element {
-  return <Segments kind="tab-bar" {...props} />;
+  return <GlassBar kind="navigation" {...props} />;
 }

@@ -20,13 +20,14 @@ export const COMPONENTS_DATA: ComponentMeta[] = [
   {
     slug: "glass",
     name: "Glass",
-    description: "The core liquid glass primitive container providing real optical refraction and specular highlight.",
+    description: "The core liquid glass primitive: it pictures what lies behind it and bends that picture in WebGL2, in every browser.",
     category: "Showing Things",
     appleStatus: "Apple-faithful",
     nativeStatus: "Yes",
     props: [
-      { name: "effect", type: "'regular' | 'clear' | 'none'", default: "'regular'", description: "The liquid glass material style (regular is frosted; clear is transparent)." },
-      { name: "tintColor", type: "string", description: "Custom background tint color applied to the glass substrate." },
+      { name: "surface", type: "'panel' | 'control' | 'field' | 'overlay' | 'hint' | 'rail'", default: "'panel'", description: "The physical surface this glass is; it selects the optics profile, so a tooltip stays a thin pane and a dialog reads as a thick slab." },
+      { name: "flat", type: "boolean", default: "false", description: "Turn the bend off, leaving flat frosted glass." },
+      { name: "dials", type: "Partial<GlassDials>", description: "Editable dials for this component alone: bend, dispersion, frost (px) and rim. Unset dials inherit." },
       { name: "className", type: "string", description: "Additional CSS classes." },
     ],
     codeSnippet: `import { Glass } from "glacia";
@@ -34,7 +35,7 @@ export const COMPONENTS_DATA: ComponentMeta[] = [
 export default function GlassDemo() {
   return (
     <Glass className="p-6 rounded-2xl max-w-sm">
-      <p className="font-medium">Real optical refraction on the live backdrop.</p>
+      <p className="font-medium">Snapshot + WebGL2 refraction, in every browser.</p>
     </Glass>
   );
 }`,
@@ -42,25 +43,35 @@ export default function GlassDemo() {
   {
     slug: "button",
     name: "Button",
-    description: "Clickable action trigger with iOS press-spring physics, specular rim lighting, and glass variants.",
+    description: "A button made of liquid glass. It swells under the pointer, grows when pressed, and pulls after a dragging pointer like gel.",
     category: "Buttons & Actions",
     appleStatus: "Apple-faithful",
     nativeStatus: "Yes",
     props: [
-      { name: "variant", type: "'glass' | 'filled' | 'ghost'", default: "'glass'", description: "Visual hierarchy variant." },
-      { name: "size", type: "'sm' | 'md' | 'lg'", default: "'md'", description: "Size preset controlling height and padding." },
-      { name: "destructive", type: "boolean", default: "false", description: "Styles button with destructive tint." },
+      { name: "material", type: "'clear' | 'tinted'", default: "'clear'", description: "Clear bends the page behind; tinted takes the button's own background colour." },
+      { name: "variant", type: "'glass' | 'filled' | 'ghost'", default: "'glass'", description: "Glacia hierarchy: glass = clear, filled = tinted accent, ghost = bare until hovered." },
+      { name: "size", type: "'sm' | 'md' | 'lg' | 'xl'", default: "'md'", description: "Height 32 / 40 / 48 / 64px." },
+      { name: "tint", type: "number | string", description: "Number 0-1: how much tint covers the backdrop (clear). String: a CSS colour fill/label." },
+      { name: "icon", type: "ReactNode", description: "Icon beside the label; alone it makes a circle (give aria-label)." },
+      { name: "iconPosition", type: "'start' | 'end'", default: "'start'", description: "Which side the icon sits on." },
+      { name: "pull", type: "boolean", default: "true", description: "Hold and drag: follows the pointer, stretches, swings back." },
+      { name: "asChild", type: "boolean", default: "false", description: "Render the glass on the single child element, e.g. a link." },
+      { name: "destructive", type: "boolean", default: "false", description: "Tinted red, white label, for delete/undoable actions." },
+      { name: "tempo", type: "'default' | 'quick'", description: "How fast a changing label/icon comes in." },
       { name: "disabled", type: "boolean", default: "false", description: "Prevents interaction and lowers opacity." },
-      { name: "icon", type: "ReactNode", description: "Optional icon placed before the label." },
+      { name: "onClick", type: "(e) => void | Promise", description: "Return a Promise and the button stays pending until it settles." },
+      { name: "dials", type: "Partial<GlassDials>", description: "Editable dials for this component alone: bend, dispersion, frost (px) and rim. Unset dials inherit." },
     ],
     codeSnippet: `import { Button } from "glacia";
 
 export default function ButtonDemo() {
   return (
     <div className="flex gap-3">
-      <Button variant="filled">Prominent Action</Button>
-      <Button variant="glass">Glass Button</Button>
-      <Button variant="ghost">Ghost</Button>
+      <Button size="lg">Clear</Button>
+      <Button size="lg" material="tinted" style={{ background: "#2563eb", color: "#fff" }}>
+        Save
+      </Button>
+      <Button size="lg" destructive>Delete</Button>
     </div>
   );
 }`,
@@ -149,12 +160,18 @@ export default function LabelDemo() {
   {
     slug: "card",
     name: "Card",
-    description: "Elevated glass panel with Header, Title, Description, Body, and Footer layout slots.",
+    description: "Elevated glass panel with Header, Title, Description, Body, and Footer layout slots. In the demo, colourful vertical shapes fall top-to-bottom behind the live cards; reduced motion holds them still.",
     category: "Showing Things",
     appleStatus: "Glacia extension",
     nativeStatus: "Yes",
     props: [
       { name: "variant", type: "'glass' | 'clear'", default: "'glass'", description: "Glass opacity style." },
+      { name: "material", type: "'clear' | 'tinted'", default: "'clear'", description: "Clear glass bends the backdrop; tinted paints the card colour." },
+      { name: "tint", type: "number", description: "How much tint covers the backdrop, 0 to 1." },
+      { name: "blur", type: "number", default: "3", description: "Frost blur in px, scaled by the Frost dial." },
+      { name: "live", type: "boolean", default: "false", description: "Repaint the backdrop every frame, for animated content behind the card. Works in every browser." },
+      { name: "optics", type: "CardOptics", description: "Fine-tuning: bend, rim, light and shadow. Universal: the same in every browser." },
+      { name: "dials", type: "Partial<GlassDials>", description: "Editable dials for this component alone: bend, dispersion, frost (px) and rim. Unset dials inherit." },
     ],
     codeSnippet: `import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, Button } from "glacia";
 
@@ -306,6 +323,7 @@ export default function ProgressDemo() {
       { name: "checked", type: "boolean", description: "Controlled switch state." },
       { name: "defaultChecked", type: "boolean", default: "false", description: "Uncontrolled initial state." },
       { name: "onCheckedChange", type: "(checked: boolean) => void", description: "State toggle handler." },
+      { name: "dials", type: "Partial<GlassDials>", description: "Editable dials for this component alone: bend, dispersion, frost (px) and rim. Unset dials inherit." },
     ],
     codeSnippet: `import { Switch } from "glacia";
 
@@ -325,6 +343,7 @@ export default function SwitchDemo() {
       { name: "min", type: "number", default: "0", description: "Minimum range bound." },
       { name: "max", type: "number", default: "100", description: "Maximum range bound." },
       { name: "step", type: "number", default: "1", description: "Stepping increment." },
+      { name: "dials", type: "Partial<GlassDials>", description: "Editable dials for this component alone: bend, dispersion, frost (px) and rim. Unset dials inherit." },
     ],
     codeSnippet: `import { Slider } from "glacia";
 
@@ -335,12 +354,21 @@ export default function SliderDemo() {
   {
     slug: "search-field",
     name: "Search Field",
-    description: "Glass search capsule with magnifying glass glyph and instant reset button.",
+    description: "Layered glass search: droplets, chips, completion and ranked results in one pill. Without layers, a plain search field.",
     category: "Text & Forms",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web first",
     props: [
-      { name: "placeholder", type: "string", default: "'Search...'", description: "Hint text displayed inside field." },
+      { name: "layers", type: "SearchLayer[]", description: "Layers to search (apps, files, people…), each with items or an async search." },
+      { name: "label", type: "string", description: "Accessible name in layered mode." },
+      { name: "placeholder", type: "string", default: "'Search'", description: "Hint text displayed inside field." },
+      { name: "onAction", type: "(item, layer) => unknown", description: "Runs when a result is chosen; a promise keeps it pending." },
+      { name: "onQueryChange", type: "(query: string) => void", description: "Called as the text changes." },
+      { name: "defaultLayer / onLayerChange", type: "string | null", description: "Narrow the search to one layer." },
+      { name: "layersAfter", type: "number", default: "2000", description: "Ms the empty field waits before layer droplets appear." },
+      { name: "material / tint / blur", type: "'clear' | 'tinted' / number / number", description: "Glass look: clear bends the backdrop, tinted takes the field colour; tint and blur tune the frost." },
+      { name: "value / onValueChange", type: "string / (value) => void", description: "Plain-field controlled value, as before." },
+      { name: "dials", type: "Partial<GlassDials>", description: "Editable dials for this component alone: bend, dispersion, frost (px) and rim. Unset dials inherit." },
     ],
     codeSnippet: `import { SearchField } from "glacia";
 
@@ -357,6 +385,7 @@ export default function SearchFieldDemo() {
     nativeStatus: "Yes",
     props: [
       { name: "checked", type: "boolean", description: "Controlled check status." },
+      { name: "dials", type: "Partial<GlassDials>", description: "Editable dials for this component alone: bend, dispersion, frost (px) and rim. Unset dials inherit." },
     ],
     codeSnippet: `import { Checkbox, Label } from "glacia";
 
@@ -426,12 +455,16 @@ export default function SelectDemo() {
   {
     slug: "tabs",
     name: "Tabs",
-    description: "Segmented panel navigation switching views with smooth glass indicators.",
+    description: "Reference GlassTabs: a frosted track whose selection slides as a liquid lens over the labels.",
     category: "Navigation & Layout",
     appleStatus: "Apple-faithful",
     nativeStatus: "Web first",
     props: [
-      { name: "defaultValue", type: "string", description: "Initial active tab value." },
+      { name: "value / defaultValue / onValueChange", type: "string", description: "Active tab, controlled or not." },
+      { name: "orientation", type: "'horizontal' | 'vertical'", default: "'horizontal'", description: "Track direction; the lens follows." },
+      { name: "TabsList size", type: "'sm' | 'md' | 'lg'", default: "'md'", description: "Item height: 28, 32 or 40px." },
+      { name: "TabsTrigger icon", type: "ReactNode", description: "Icon before the label, inside the lens." },
+      { name: "GlassTabs options", type: "{ value, label, icon?, aria-label? }[]", description: "The reference options form: no panels, radiogroup behaviour, name submits with a form." },
     ],
     codeSnippet: `import { Tabs, TabsList, TabsTrigger, TabsContent } from "glacia";
 
@@ -453,24 +486,30 @@ export default function TabsDemo() {
   {
     slug: "segmented-control",
     name: "Segmented Control",
-    description: "Sliding capsule selector with dynamic lens physics based on iOS HIG.",
+    description: "The website bottom-navigation bar as a control: transparent glass pill, 8% frosting, stacked icon and label, sliding lens.",
     category: "Navigation & Layout",
     appleStatus: "Apple-faithful",
     nativeStatus: "Yes",
     props: [
-      { name: "items", type: "SegmentedControlItem[]", description: "Array of choice items with keys and labels." },
-      { name: "value", type: "string", description: "Controlled selection key." },
+      { name: "items", type: "SegmentedControlItem[]", description: "Choices: value, label, optional icon (stacked above the label)." },
+      { name: "value / defaultValue / onValueChange", type: "string | null", description: "Selected segment, controlled or not." },
+      { name: "orientation", type: "'horizontal' | 'vertical'", default: "'horizontal'", description: "Side by side or stacked." },
+      { name: "size", type: "'sm' | 'md' | 'lg'", default: "'md'", description: "Item padding and label size." },
+      { name: "iconsOnly", type: "boolean", default: "false", description: "Icons only; labels stay as aria-labels." },
+      { name: "dials", type: "Partial<GlassDials>", description: "Editable dials for this component alone: bend, dispersion, frost (px) and rim. Unset dials inherit." },
     ],
     codeSnippet: `import { SegmentedControl } from "glacia";
 
 export default function SegmentedDemo() {
   return (
     <SegmentedControl
-      defaultValue="day"
+      aria-label="Main"
+      defaultValue="home"
+      iconsOnly
       items={[
-        { value: "day", label: "Day" },
-        { value: "week", label: "Week" },
-        { value: "month", label: "Month" },
+        { value: "home", label: "Home", icon: <HomeIcon /> },
+        { value: "components", label: "Components", icon: <ToggleIcon /> },
+        { value: "templates", label: "Templates", icon: <GridIcon /> },
       ]}
     />
   );
@@ -485,6 +524,7 @@ export default function SegmentedDemo() {
     nativeStatus: "Yes",
     props: [
       { name: "items", type: "TabBarItem[]", description: "List of tab destinations with label and optional icon." },
+      { name: "dials", type: "Partial<GlassDials>", description: "Editable dials for this component alone: bend, dispersion, frost (px) and rim. Unset dials inherit." },
     ],
     codeSnippet: `import { TabBar } from "glacia";
 
@@ -521,8 +561,8 @@ export default function AccordionDemo() {
         <AccordionContent>A Liquid Glass UI kit with real refraction for web and iOS.</AccordionContent>
       </AccordionItem>
       <AccordionItem value="item-2">
-        <AccordionTrigger>How does browser fallback work?</AccordionTrigger>
-        <AccordionContent>Chromium renders real SVG displacement; Safari & Firefox use Layer 1 frosted blur.</AccordionContent>
+        <AccordionTrigger>How does the glass work in each browser?</AccordionTrigger>
+        <AccordionContent>Every browser uses the same snapshot + WebGL2 engine, desktop Chrome included. Without WebGL2, CSS frost takes over — no blank boxes.</AccordionContent>
       </AccordionItem>
     </Accordion>
   );
@@ -811,17 +851,25 @@ export default function ScrollAreaDemo() {
     props: [
       { name: "orientation", type: "'horizontal' | 'vertical'", default: "'horizontal'", description: "Layout axis of buttons in the group." },
       { name: "variant", type: "'segmented' | 'attached' | 'ghost'", default: "'segmented'", description: "Border and glass container styling." },
-      { name: "size", type: "'sm' | 'md' | 'lg'", default: "'md'", description: "Button size in the group." }
+      { name: "size", type: "'sm' | 'md' | 'lg'", default: "'md'", description: "Button size in the group." },
+      { name: "dials", type: "Partial<GlassDials>", description: "Editable dials for this component alone: bend, dispersion, frost (px) and rim. Unset dials inherit." },
     ],
-    codeSnippet: `import { ButtonGroup, Button } from "glacia";
+    codeSnippet: `import { useState } from "react";
+import { ButtonGroup, ButtonGroupItem } from "glacia";
 
 export default function ButtonGroupDemo() {
+  const [range, setRange] = useState("week");
   return (
-    <ButtonGroup variant="segmented">
-      <Button size="sm">Day</Button>
-      <Button size="sm" variant="filled">Week</Button>
-      <Button size="sm">Month</Button>
-      <Button size="sm">Year</Button>
+    <ButtonGroup aria-label="Range">
+      {["Day", "Week", "Month", "Year"].map((label) => (
+        <ButtonGroupItem
+          key={label}
+          aria-pressed={range === label.toLowerCase()}
+          onClick={() => setRange(label.toLowerCase())}
+        >
+          {label}
+        </ButtonGroupItem>
+      ))}
     </ButtonGroup>
   );
 }`
@@ -1273,7 +1321,7 @@ export default function CollapsibleDemo() {
         <Button variant="ghost">Developer Options</Button>
       </CollapsibleTrigger>
       <CollapsibleContent className="mt-2 text-sm opacity-80">
-        WebGL2 and SVG refraction displacement diagnostics.
+        WebGL2 snapshot refraction diagnostics. The same engine runs in every browser; CSS frost is the no-WebGL2 fallback.
       </CollapsibleContent>
     </Collapsible>
   );
@@ -2512,6 +2560,29 @@ export default function LessonListRowDemo() {
 export default function DateBlockDemo() {
   return <DateBlock date={new Date(2026, 10, 25)} />;
 }`,
+  },
+  {
+    slug: "date-reel",
+    name: "Date Reel",
+    description: "Spinning glass reels for date and time: drag, flick, scroll or type. The band in the middle is the value.",
+    category: "Text & Forms",
+    appleStatus: "Glacia extension",
+    nativeStatus: "Web only",
+    props: [
+      { name: "mode", type: "'datetime' | 'date' | 'time'", default: "'datetime'", description: "Which reels to show." },
+      { name: "value", type: "string | null", description: "Controlled ISO value, e.g. 2026-12-10T09:00." },
+      { name: "defaultValue", type: "string | null", description: "Starting value when uncontrolled." },
+      { name: "onValueChange", type: "(value: string | null) => void", description: "Runs when a reel comes to rest on a new entry." },
+      { name: "min / max", type: "string", description: "Earliest and latest ISO values." },
+      { name: "hourCycle", type: "12 | 24", description: "Clock style. Defaults to the locale's." },
+      { name: "minuteStep", type: "1 | 5 | 10 | 15 | 30", default: "1", description: "Minutes between minute-reel entries." },
+    ],
+    codeSnippet: `import { DateReel } from "glacia";
+
+export default function DateReelDemo() {
+  return <DateReel defaultValue="2026-12-15T09:00" aria-label="Date and time" />;
+}
+`,
   },
   {
     slug: "timeline",

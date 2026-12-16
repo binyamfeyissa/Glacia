@@ -11,7 +11,6 @@ import {
   type ReactNode,
 } from "react";
 import { cx } from "./internal/cx";
-import { useRefraction } from "./internal/refraction";
 import { effectiveZoom } from "./popover";
 
 const useIsoLayoutEffect =
@@ -83,8 +82,6 @@ export const Combobox: ForwardRefExoticComponent<
     );
     const inputRef = useRef<HTMLInputElement>(null);
     const popoverRef = useRef<HTMLDivElement>(null);
-
-    useRefraction(popoverRef);
 
     useEffect(() => {
       if (controlledValue !== undefined) {

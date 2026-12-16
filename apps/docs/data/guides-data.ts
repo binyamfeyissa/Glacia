@@ -67,16 +67,24 @@ export const GUIDES: Guide[] = [
       { type: "h2", text: "Why the edge is the hard part" },
       {
         type: "p",
-        text: "A blur is a uniform operation: every pixel of the backdrop is mixed the same way. Refraction is not. The displacement of the backdrop depends on where you sample relative to the surface normal, so the transformation varies across the shape and increases near the boundary. On the web this is done with an SVG feDisplacementMap filter driven by a generated normal map, applied as a backdrop-filter. Because the filter is expressed in device-independent units, it stays consistent across display densities.",
+        text: "A blur is a uniform operation: every pixel of the backdrop is mixed the same way. Refraction is not. The displacement of the backdrop depends on where you sample relative to the surface normal, so the transformation varies across the shape and increases near the boundary. A generic CSS/SVG implementation does this with an SVG feDisplacementMap filter driven by a generated normal map, applied as a backdrop-filter. That is not how Glacia works.",
       },
       {
         type: "note",
-        text: "One consequence worth knowing before you build this: displacement filters operate on the backdrop, so the element needs a real backdrop to sample. On a flat solid background the bend is invisible. Glass is only convincing over content.",
+        text: "One consequence worth knowing before you build this: the glass needs a real backdrop to picture. On a flat solid background the bend is invisible. Glass is only convincing over content.",
       },
       { type: "h2", text: "Implementing it on the web" },
       {
         type: "p",
-        text: "Chromium supports SVG filters referenced from backdrop-filter, which makes real refraction possible in a browser. Safari and Firefox currently support the blur portion of the filter chain but not the displacement map, so the material degrades to frosted glass there. This is a characteristic of the platforms, not of any one library: no amount of CSS will make a browser composite a displacement filter it does not implement.",
+        text: "On the web, every browser — desktop Chrome included — uses the same engine: Glacia pictures what lies behind the glass and bends that picture in WebGL2.",
+      },
+      {
+        type: "p",
+        text: "Without WebGL2 the glass falls back to CSS frost — same layout, no blank boxes.",
+      },
+      {
+        type: "p",
+        text: "The snapshot has limits: iframes, cross-origin images, some shadows and pseudo-elements may be missing or approximate, and an animated backdrop needs live on Card so it repaints every frame.",
       },
       {
         type: "code",
@@ -85,7 +93,7 @@ export const GUIDES: Guide[] = [
 
 export function Toolbar() {
   return (
-    <Glass effect="regular" radius={22}>
+    <Glass surface="panel" dials={{ bend: 0.45, dispersion: 0.40, frost: 1, rim: 0.13 }}>
       <nav>...</nav>
     </Glass>
   );
@@ -106,7 +114,7 @@ export function Toolbar() {
     slug: "liquid-glass-vs-glassmorphism",
     title: "Liquid Glass vs glassmorphism: what actually differs in the CSS",
     description:
-      "Glassmorphism is backdrop blur plus a translucent tint. Liquid Glass adds displacement and a specular rim. A side-by-side comparison of both implementations in CSS and SVG.",
+      "Glassmorphism is backdrop blur plus a translucent tint. Liquid Glass adds displacement and a specular rim. A side-by-side comparison, and how Glacia builds it with a snapshot and WebGL2.",
     lede: "The two styles look related and are built differently. Here is the actual difference, and when each one is the right choice.",
     datePublished: "2025-07-10",
     readingMinutes: 7,
@@ -138,7 +146,7 @@ export function Toolbar() {
       { type: "h2", text: "The Liquid Glass implementation" },
       {
         type: "p",
-        text: "Two things are added. First, the backdrop is displaced rather than blended, using an SVG filter:",
+        text: "Two things are added. First, the backdrop is displaced rather than blended. A generic CSS/SVG version does it with an SVG filter — this is not how Glacia works:",
       },
       {
         type: "code",
@@ -157,13 +165,13 @@ export function Toolbar() {
       },
       {
         type: "p",
-        text: "Second, the rim is generated rather than drawn as a border. The specular highlight follows the same normal map, so it is brightest along the steepest part of the bevel. Solving the whole filter chain with one shape function is what keeps the edge continuous around a rounded rectangle.",
+        text: "Second, the rim is generated rather than drawn as a border, brightest along the steepest part of the bevel. Glacia does both in one engine: on the web, every browser — desktop Chrome included — uses the same engine: Glacia pictures what lies behind the glass and bends that picture in WebGL2.",
       },
       { type: "h2", text: "Where each belongs" },
       {
         type: "list",
         items: [
-          "Use glassmorphism when you need many stacked translucent surfaces, when the target browsers include Safari and Firefox, or when the panel is large and mostly a background.",
+          "Use glassmorphism when you need many stacked translucent surfaces, or when the panel is large and mostly a background.",
           "Use a refracting material for floating controls: toolbars, tab bars, buttons, dialogs, and anything that is conceptually a physical object above the page.",
           "Never use either to fix a contrast problem. Both reduce text contrast; pick foreground colours that survive the worst-case backdrop.",
         ],
@@ -171,11 +179,11 @@ export function Toolbar() {
       { type: "h2", text: "The cost" },
       {
         type: "p",
-        text: "A backdrop blur is a separable convolution and is heavily optimised by every browser. A displacement filter is not: it requires the backdrop to be rasterised, sampled through a lookup, and recomposited, and it invalidates when the backdrop changes. This is why a refracting surface is worth spending on a few floating elements and not on a scrolling list of two hundred rows.",
+        text: "A backdrop blur is a separable convolution and is heavily optimised by every browser. Bending a pictured backdrop in WebGL2 is not: the backdrop must be pictured, sampled through the bend, and recomposited, and the picture must refresh when the backdrop changes. This is why a refracting surface is worth spending on a few floating elements and not on a scrolling list of two hundred rows.",
       },
       {
         type: "note",
-        text: "Displacement maps do not work on a cheap surface. If you apply the effect to a large element that scrolls with content, you will see the cost in compositing on mid-range hardware long before you see it on a developer laptop.",
+        text: "Bent backdrops do not come free. If you apply the effect to a large element that scrolls with content, you will see the cost on mid-range hardware long before you see it on a developer laptop.",
       },
     ],
   },
@@ -183,7 +191,7 @@ export function Toolbar() {
     slug: "liquid-glass-react",
     title: "How to build a Liquid Glass interface in React",
     description:
-      "A practical walkthrough: installing Glacia, wrapping a layout in glass, handling the browser support gap, and keeping the effect readable and accessible.",
+      "A practical walkthrough: installing Glacia, wrapping a layout in glass, handling the snapshot limits, and keeping the effect readable and accessible.",
     lede: "From an empty React app to a floating glass toolbar, with the trade-offs that matter at each step.",
     datePublished: "2025-07-18",
     readingMinutes: 9,
@@ -232,8 +240,8 @@ export function Toolbar() {
       <section className="content">...</section>
 
       <Glass
-        effect="regular"
-        radius={24}
+        surface="rail"
+        dials={{ bend: 0.45, rim: 0.13 }}
         style={{ position: "fixed", bottom: 24, left: "50%", translate: "-50%" }}
       >
         <div className="row">
@@ -249,24 +257,32 @@ export function Toolbar() {
         type: "note",
         text: "A glass element on a flat background renders as a barely-visible pane. Put it over text, imagery, or a gradient if you want the effect to read.",
       },
-      { type: "h2", text: "The blur radius in the filter chain matters" },
+      { type: "h2", text: "The Frost dial matters" },
       {
         type: "p",
-        text: "The refracting layer already softens the backdrop. Adding a large blur on top removes the detail the displacement is supposed to bend, and the result looks like frosted plastic. A small blur, or none, keeps the bend legible. Glacia exposes this as the `blur` parameter on the glass primitive.",
+        text: "The glass already softens the backdrop. Turning Frost up too far removes the detail the bend is supposed to show, and the result looks like frosted plastic. Keep Frost near its 1px default to keep the bend legible; Card blur defaults to 3px and scales with the Frost dial.",
       },
-      { type: "h2", text: "Handle the browser gap honestly" },
+      { type: "h2", text: "One engine in every browser" },
       {
         type: "p",
-        text: "Chromium renders the displacement. Safari and Firefox render the blur and the rim but not the bend. There is no polyfill: a browser that does not implement the filter cannot be made to. What you control is whether the interface still works when the bend is missing. In practice that means not putting critical affordances in a place that only becomes legible when refracted.",
+        text: "On the web, every browser — desktop Chrome included — uses the same engine: Glacia pictures what lies behind the glass and bends that picture in WebGL2.",
+      },
+      {
+        type: "p",
+        text: "Without WebGL2 the glass falls back to CSS frost — same layout, no blank boxes.",
+      },
+      {
+        type: "p",
+        text: "The snapshot has limits: iframes, cross-origin images, some shadows and pseudo-elements may be missing or approximate, and an animated backdrop needs live on Card so it repaints every frame.",
       },
       { type: "h2", text: "Rendering cost and where to draw the line" },
       {
         type: "p",
-        text: "A refracting surface has to re-sample its backdrop. Every one you add is another composited layer that must be kept in sync with the page. Reasonable places for glass: a toolbar, a tab bar, a single floating action cluster, a dialog overlay, a card that is the focal point of a screen. Unreasonable: a hundred list rows, a large scrolling panel, or an element that animates its size every frame.",
+        text: "A glass surface has to picture its backdrop and bend that picture in WebGL2. Every one you add is another picture that must be kept in sync with the page. Reasonable places for glass: a toolbar, a tab bar, a single floating action cluster, a dialog overlay, a card that is the focal point of a screen. Unreasonable: a hundred list rows, a large scrolling panel, or an element that animates its size every frame.",
       },
       {
         type: "p",
-        text: "If you do need many small glass surfaces, prefer the cheaper effect variant. Glacia's `effect` prop switches the material intensity per instance, so the focal element can refract while supporting elements stay frosted.",
+        text: "If you do need many small glass surfaces, prefer flat glass or gentler dials. The flat prop keeps the frost without the bend, and a smaller bend in dials softens one surface, so the focal element can bend while supporting elements stay quiet.",
       },
       { type: "h2", text: "Accessibility is not optional here" },
       {
@@ -432,7 +448,7 @@ export function FloatingBar() {
       {
         type: "list",
         items: [
-          "`glacia` is for the web: React 18 or 19, any bundler. It renders SVG-filter refraction in the browser.",
+          "`glacia` is for the web: React 18 or 19, any bundler. It pictures the backdrop and bends that picture in WebGL2, in every browser.",
           "`glacia-native` is for React Native and Expo: iOS 26 native glass, tinted fallback elsewhere.",
           "They are separate packages with separate component APIs. A React Native app does not use the web package.",
         ],
@@ -481,8 +497,8 @@ npx expo run:ios    # required to see the native material`,
         type: "list",
         items: [
           "Glass with nothing behind it. The effect needs a backdrop to refract. Over a flat colour it is nearly invisible.",
-          "Too much blur. A large blur on top of the refracting layer destroys the detail the displacement bends. Keep it small.",
-          "Glass everywhere. Each refracting surface is a composited layer. Use it for floating controls, not for every container.",
+          "Too much frost. Turning the Frost dial up destroys the detail the bend shows. Keep it near the 1px default.",
+          "Glass everywhere. Each glass surface pictures its backdrop. Use it for floating controls, not for every container.",
         ],
       },
     ],

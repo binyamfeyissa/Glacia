@@ -53,13 +53,18 @@ export const SECTION_COPY: Copy = {
         },
       ],
       body: [
-        "Glacia renders refraction with an SVG displacement lens that is fitted to each element's exact size and corner radius. That means the glass bends whatever is behind it — text, imagery, a moving background — rather than blurring a flat colour.",
-        "Because the lens follows the element's geometry, glass looks right at any size. A 34px button and a full-width panel each get their own map, so corners stay circular and edges stay crisp.",
+        "On the web, every browser — desktop Chrome included — uses the same engine: Glacia pictures what lies behind the glass and bends that picture in WebGL2.",
+        "Because the picture is taken from the page itself, glass looks right at any size: a 34px button and a full-width panel bend the same backdrop, so corners stay circular and edges stay crisp.",
+        "Four dials edit the glass: Bend 0.45, Dispersion 0.40, Frost 1px and Rim 0.13 by default. Set them for a subtree with GlassProvider, for the page with setGlassDials, in CSS with --gl-glass-bend, --gl-glass-dispersion, --gl-glass-frost (in px) and --gl-rim-shine, or on one component with its dials prop.",
       ],
       notes: [
         {
           title: "Browser support",
-          text: "Refraction uses backdrop-filter: url(), which needs Chrome 111+, Safari 18+ or Firefox 113+. Where it is unsupported the glass falls back to a frosted blur with the same layout and rim.",
+          text: "Without WebGL2 the glass falls back to CSS frost — same layout, no blank boxes.",
+        },
+        {
+          title: "Snapshot limits",
+          text: "The snapshot has limits: iframes, cross-origin images, some shadows and pseudo-elements may be missing or approximate, and an animated backdrop needs live on Card so it repaints every frame.",
         },
       ],
     },
@@ -121,7 +126,7 @@ export const SECTION_COPY: Copy = {
         {
           label: "css",
           language: "css",
-          code: `:root {\n  --gl-glass-bend: 0.45;        /* how far the glass bends */\n  --gl-glass-dispersion: 0.4;   /* chromatic split */\n  --gl-glass-frost: 1;          /* frost multiplier */\n  --gl-rim-shine: 0.3;          /* light on the rim */\n}`,
+          code: `:root {\n  --gl-glass-bend: 0.45;        /* Bend: how far the glass bends */\n  --gl-glass-dispersion: 0.40;  /* Dispersion: chromatic split */\n  --gl-glass-frost: 1;          /* Frost: frost blur, in px */\n  --gl-rim-shine: 0.13;         /* Rim: light on the rim */\n}`,
         },
         {
           label: "tsx",
@@ -130,8 +135,8 @@ export const SECTION_COPY: Copy = {
         },
       ],
       body: [
-        "Themes are custom properties, not a provider. Set them on :root for the whole page, or on any element to rescope a subtree. Setting data-theme=\"light\" or \"dark\" switches the palette below it.",
-        "The four optical dials — bend, dispersion, frost and rim shine — are read live by the lens, so changing one refits the displacement map immediately rather than requiring a rebuild.",
+        "Themes are custom properties. Set them on :root for the whole page, or on any element to rescope a subtree; GlassProvider does the same for a React subtree, and setGlassDials changes the page. Setting data-theme=\"light\" or \"dark\" switches the palette below it.",
+        "Four dials edit the glass: Bend 0.45, Dispersion 0.40, Frost 1px and Rim 0.13 by default. Set them for a subtree with GlassProvider, for the page with setGlassDials, in CSS with --gl-glass-bend, --gl-glass-dispersion, --gl-glass-frost (in px) and --gl-rim-shine, or on one component with its dials prop.",
       ],
     },
 
@@ -142,6 +147,7 @@ export const SECTION_COPY: Copy = {
       body: [
         "Every component accepts className. Glacia does not use CSS-in-JS or a styling runtime, so your own stylesheet, Tailwind or CSS Modules all apply normally.",
         "Component geometry is exposed as custom properties, which means you can change a control's height or radius without overriding its rules.",
+        "Four dials edit the glass: Bend 0.45, Dispersion 0.40, Frost 1px and Rim 0.13 by default. Set them for a subtree with GlassProvider, for the page with setGlassDials, in CSS with --gl-glass-bend, --gl-glass-dispersion, --gl-glass-frost (in px) and --gl-rim-shine, or on one component with its dials prop.",
       ],
       codes: [
         {
@@ -174,14 +180,14 @@ export const SECTION_COPY: Copy = {
       kicker: "Web · glacia",
       description: "Keeping refraction cheap on large pages.",
       body: [
-        "Each glass element owns a displacement map drawn for its exact size. The work happens once per size change and is cached, so scrolling and hover cost nothing extra. Still, a page with hundreds of distinct glass sizes does more work than one with a few.",
-        "Where a surface is decorative and already sits on a contrasting backdrop, set flat to keep the frosted layer without a lens.",
+        "Each glass surface pictures the backdrop behind it and bends that picture in WebGL2. The picture refreshes when the page behind it changes, so a page with many glass surfaces does more work than one with a few; keep the strongest glass for floating controls.",
+        "Where a surface is decorative and already sits on a contrasting backdrop, set flat to keep the frosted layer without the bend.",
       ],
       codes: [
         {
           label: "tsx",
           language: "tsx",
-          code: `<Glass flat>Frosted only — no lens is fitted.</Glass>`,
+          code: `<Glass flat>Frosted only — no bend.</Glass>`,
         },
       ],
     },
@@ -197,7 +203,7 @@ export const SECTION_COPY: Copy = {
       faq: [
         {
           question: "Does refraction break screen readers?",
-          answer: "No. The lens is a backdrop-filter on a decorative layer; the accessibility tree is unaffected.",
+          answer: "No. The glass is a decorative layer over the page; the accessibility tree is unaffected.",
         },
         {
           question: "Can I reduce motion?",
@@ -214,7 +220,11 @@ export const SECTION_COPY: Copy = {
         {
           question: "The glass looks like plain blur.",
           answer:
-            "That is the fallback. It means backdrop-filter: url() is unsupported in the browser, or the element is inside an ancestor with filter, transform or will-change that creates a containing block the filter cannot sample through.",
+            "That is the CSS frost fallback. It means WebGL2 is unavailable in the browser. The layout is unchanged and no box is left blank; check that hardware acceleration is on.",
+        },
+        {
+          question: "Part of the backdrop is missing inside the glass.",
+          answer: "The snapshot has limits: iframes, cross-origin images, some shadows and pseudo-elements may be missing or approximate, and an animated backdrop needs live on Card so it repaints every frame.",
         },
         {
           question: "Styles are missing entirely.",
@@ -265,7 +275,7 @@ export const SECTION_COPY: Copy = {
       notes: [
         {
           title: "Be precise about the difference",
-          text: "Native glass is the system material. It does not perform per-element backdrop displacement the way the web package does. This is a platform capability difference, not a bug, and the library does not pretend otherwise.",
+          text: "Native glass is the system material. It does not picture and bend the backdrop the way the web package does. This is a platform capability difference, not a bug, and the library does not pretend otherwise.",
         },
       ],
     },

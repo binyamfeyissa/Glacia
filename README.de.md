@@ -45,16 +45,16 @@
 
 Die meisten „Glassmorphism“-Bibliotheken sind nur ein flaches `backdrop-filter: blur(12px)`. Glacia bricht Licht:
 
-- **Echte optische Brechung.** Inhalte, die unter einer Glasoberfläche scrollen, biegen und verzerren sich sichtbar entlang ihrer abgerundeten Kanten, so wie durch echtes Glas — mit spiegelnder Randbeleuchtung und subtiler chromatischer Dispersion.
+- **Echte optische Brechung.** Inhalte, die unter einer Glasoberfläche scrollen, biegen und verzerren sich sichtbar entlang ihrer abgerundeten Kanten, so wie durch echtes Glas — mit spiegelnder Randbeleuchtung und subtiler chromatischer Dispersion. Im Web nutzt jeder Browser — Desktop-Chrome eingeschlossen — dieselbe Snapshot-+WebGL2-Engine.
 - **Eine Designsprache, jede Plattform.** Dieselben Komponenten, dieselbe Geometrie und dieselben Tokens in React (Web) und React Native (iOS und Android).
 - **Nicht an das neueste iPhone gebunden.** Auf iOS 26+ nutzt Glacia Apples echtes natives Glas. Auf früheren iOS-Versionen rendert es die Brechung aus einer Aufnahme der Ansichten hinter der Oberfläche. Auf Android 13+ nutzt es AGSL-Shader-Brechung; darunter geht es elegant zu Unschärfe und Tönung über.
-- **Alles inklusive.** 105 Web-Komponenten, 47 React-Native-Komponenten, Design-Tokens und 47 fertige Vorlagen, die vollständig aus Glacia-Komponenten gebaut sind.
+- **Alles inklusive.** 106 Web-Komponenten, 47 React-Native-Komponenten, Design-Tokens und 47 fertige Vorlagen, die vollständig aus Glacia-Komponenten gebaut sind.
 
 ## Was enthalten ist
 
 | Paket | Was es ist |
 | :--- | :--- |
-| [`glacia`](https://www.npmjs.com/package/glacia) | 105 Liquid-Glass-Komponenten für React im Web |
+| [`glacia`](https://www.npmjs.com/package/glacia) | 106 Liquid-Glass-Komponenten für React im Web |
 | [`glacia-native`](https://www.npmjs.com/package/glacia-native) | 47 Liquid-Glass-Komponenten für React Native und Expo |
 | [`glacia-tokens`](https://www.npmjs.com/package/glacia-tokens) | Gemeinsame Design-Tokens: Unschärfe, Brechung, Radien, Federn, Farben |
 
@@ -118,20 +118,22 @@ export default function App() {
 
 | Plattform | Darstellung |
 | :--- | :--- |
-| Chromium (Chrome, Edge, Brave, Arc) | Mattierte Unschärfe + Live-SVG-Verschiebungsbrechung |
-| Safari, Firefox | Mattierte Unschärfe, spiegelnde Kantenaufhellung, weiche Tiefe |
+| Alle Browser (Chrome, Safari, Firefox, mobil) | Snapshot + WebGL2: Was hinter dem Glas liegt, wird abgebildet und dann gebogen. Desktop-Chrome eingeschlossen — eine Engine, kein Routing |
+| Browser ohne WebGL2 | CSS-Mattierung als Fallback, gleiches Layout, keine leeren Boxen |
 | iOS 26+ | Apples echtes natives `UIGlassEffect` |
 | iOS 16.4–25 | Brechung, Dispersion, Mattierung und beleuchteter Rand, gerendert aus einer Aufnahme der Ansichten dahinter |
 | Android 13+ | AGSL-Shader-Brechung über einem Live-Hintergrund |
 | Android unter 13, Expo Go | Eleganter Übergang von Unschärfe zu Tönung, gleiche Geometrie |
 
-Jede Stufe behält dasselbe Layout, dieselbe Typografie und denselben Kontrast — keine Sprünge, keine Abstürze, keine leeren Oberflächen.
+Jede Plattform behält dasselbe Layout, dieselbe Typografie und denselben Kontrast — keine Sprünge, keine Abstürze, keine leeren Oberflächen. Grenzen des Snapshots: iframes, Bilder von fremden Origins, manche Schatten und Pseudo-Elemente können im abgebildeten Hintergrund fehlen oder nur annähernd sein, und ein animierter Hintergrund braucht `live` auf `Card`, damit er jeden Frame neu gezeichnet wird.
+
+Vier Regler stellen das Web-Glas ein — Bend 0.45, Dispersion 0.40, Frost 1px und Rim 0.13 als Standard. Setze sie für einen Teilbaum mit `GlassProvider`, für die Seite mit `setGlassDials`, in CSS mit `--gl-glass-bend`, `--gl-glass-dispersion`, `--gl-glass-frost` (in px) und `--gl-rim-shine`, oder an einer Komponente über ihre `dials`-Prop (`Glass`, `Button`, `Card`, `SearchField`, `SegmentedControl`, `ButtonGroup`, `TabBar`, `NavigationTabs`, `Slider`, `Switch`, `Checkbox`).
 
 ## Dokumentation
 
 Alles ist mit Live-Demos auf **[glacia.binyamfeyissa.dev](https://glacia.binyamfeyissa.dev)** dokumentiert:
 
-- [Web-Komponenten](https://glacia.binyamfeyissa.dev/platform/web/components) — alle 105, mit Live-Vorschauen und Code
+- [Web-Komponenten](https://glacia.binyamfeyissa.dev/platform/web/components) — alle 106, mit Live-Vorschauen und Code
 - [React-Native-Komponenten](https://glacia.binyamfeyissa.dev/platform/mobile/components) — alle 47, auf einem echten Telefon aufgezeichnet
 - [Vorlagen](https://glacia.binyamfeyissa.dev/templates) — 47 vollständige Apps, gebaut aus Glacia-Teilen
 - [Erste Schritte](https://glacia.binyamfeyissa.dev/platform/web/getting-started)

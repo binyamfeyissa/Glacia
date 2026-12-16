@@ -1,158 +1,47 @@
 "use client";
-
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { TEMPLATES, thumbnailPath, type TemplateItem } from "../data/templates";
-
-type PlatformFilter = "All" | "Web" | "Mobile";
-type PriceFilter = "All" | "Free" | "Paid";
-
-const PLATFORM_FILTERS: PlatformFilter[] = ["All", "Web", "Mobile"];
-const PRICE_FILTERS: PriceFilter[] = ["All", "Free", "Paid"];
-
-function matchesQuery(template: TemplateItem, query: string): boolean {
-  const q = query.trim().toLowerCase();
-  if (!q) return true;
-  return `${template.name} ${template.tagline} ${template.description}`
-    .toLowerCase()
-    .includes(q);
-}
+import { TEMPLATES, thumbnailPath } from "../data/templates";
+import { GlassTabs } from "./liquid-glass/glass-tabs";
 
 export function TemplatesCatalog() {
-  const [platform, setPlatform] = useState<PlatformFilter>("All");
-  const [price, setPrice] = useState<PriceFilter>("All");
+  const [platform, setPlatform] = useState<"All" | "Web" | "Mobile">("All");
+  const [price, setPrice] = useState<"All" | "Free" | "Paid">("All");
   const [query, setQuery] = useState("");
-
-  const visible = useMemo(
-    () =>
-      TEMPLATES.filter(
-        (t) =>
-          (platform === "All" || t.platform === platform) &&
-          (price === "All" || t.kind === price) &&
-          matchesQuery(t, query),
-      ),
-    [platform, price, query],
-  );
-
-  const filtered =
-    platform !== "All" || price !== "All" || query.trim() !== "";
-
-  const reset = () => {
-    setPlatform("All");
-    setPrice("All");
-    setQuery("");
-  };
+  const visible = useMemo(() => TEMPLATES.filter((t) =>
+    (platform === "All" || t.platform === platform) &&
+    (price === "All" || t.kind === price) &&
+    (!query.trim() || `${t.name} ${t.tagline} ${t.description}`.toLowerCase().includes(query.trim().toLowerCase())),
+  ), [platform, price, query]);
 
   return (
-    <section className="mkt-catalog" aria-label="Template catalogue">
-      <div className="mkt-toolbar" role="search">
-        <label className="mkt-search">
-          <span className="mkt-search-label">Search</span>
-          <input
-            type="search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search by name or keyword"
-            aria-label="Search templates"
-          />
-        </label>
-        <div className="mkt-filter-groups">
-          <div className="mkt-segment" role="group" aria-label="Filter by platform">
-            {PLATFORM_FILTERS.map((value) => (
-              <button
-                key={value}
-                type="button"
-                className="mkt-segment-btn"
-                aria-pressed={platform === value}
-                onClick={() => setPlatform(value)}
-              >
-                {value === "All" ? "All platforms" : value}
-              </button>
-            ))}
-          </div>
-          <div className="mkt-segment" role="group" aria-label="Filter by price">
-            {PRICE_FILTERS.map((value) => (
-              <button
-                key={value}
-                type="button"
-                className="mkt-segment-btn"
-                aria-pressed={price === value}
-                onClick={() => setPrice(value)}
-              >
-                {value === "All" ? "Any price" : value}
-              </button>
-            ))}
-          </div>
-          {filtered && (
-            <button type="button" className="mkt-reset" onClick={reset}>
-              Reset
-            </button>
-          )}
-        </div>
-        <p className="mkt-count" role="status">
-          {visible.length} {visible.length === 1 ? "template" : "templates"}
-        </p>
+    <section aria-label="Template catalogue">
+      <div style={{ display: "flex", gap: 14, flexWrap: "wrap", alignItems: "center", padding: "0 0 28px" }}>
+        <GlassTabs aria-label="Filter by platform" size="sm" value={platform} onValueChange={setPlatform}
+          options={[{ value: "All", label: "All platforms" }, { value: "Web", label: "Web" }, { value: "Mobile", label: "Mobile" }]} />
+        <GlassTabs aria-label="Filter by price" size="sm" value={price} onValueChange={setPrice}
+          options={[{ value: "All", label: "Any price" }, { value: "Free", label: "Free" }, { value: "Paid", label: "Paid" }]} />
+        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search templates" aria-label="Search templates"
+          style={{ marginLeft: "auto", height: 36, padding: "0 14px", borderRadius: 999, border: "1px solid var(--border)", background: "transparent", color: "var(--foreground)", fontFamily: "inherit", fontSize: 14, minWidth: 200 }} />
+        <span role="status" style={{ color: "var(--muted-foreground)", fontSize: 13 }}>{visible.length} templates</span>
       </div>
-
-      {visible.length > 0 ? (
-        <ul className="mkt-grid">
-          {visible.map((template) => (
-            <li key={template.id} className="mkt-card">
-              <Link
-                href={`/templates/${template.id}`}
-                className="mkt-card-preview-link"
-                tabIndex={-1}
-                aria-hidden="true"
-              >
+      {visible.length ? (
+        <div className="rd-tpl-grid">
+          {visible.map((t) => (
+            <Link key={t.id} href={`/templates/${t.id}`} className="rd-tpl-cell">
+              <div className="rd-tpl-shot">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  className={`mkt-card-preview${
-                    template.platform === "Mobile"
-                      ? " mkt-card-preview-mobile"
-                      : ""
-                  }`}
-                  src={thumbnailPath(template)}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                />
-              </Link>
-              <div className="mkt-card-body">
-                <div className="mkt-card-titles">
-                  <h2 className="mkt-card-name">
-                    <Link href={`/templates/${template.id}`}>
-                      {template.name}
-                    </Link>
-                  </h2>
-                  <p className="mkt-card-price">
-                    {template.kind === "Free" ? (
-                      <span className="mkt-price-free">Free</span>
-                    ) : (
-                      `$${template.price}`
-                    )}
-                  </p>
-                </div>
-                <p className="mkt-card-desc">
-                  {template.tagline || template.description}
-                </p>
-                <p className="mkt-card-meta">
-                  <span>
-                    {template.platform} · {template.screens}
-                  </span>
-                  <span className="mkt-card-view">Details →</span>
-                </p>
+                <img src={thumbnailPath(t)} alt={`${t.name} preview`} loading="lazy" decoding="async" />
               </div>
-            </li>
+              <div className="rd-comp-name">{t.name}
+                <span className="rd-price">{t.kind === "Free" ? <span className="rd-badge rd-badge-free">Free</span> : <><s>$20</s>${t.price}<span className="launch">Launch price</span></>}</span>
+              </div>
+              <div className="rd-comp-cat">{t.tagline || t.description}</div>
+              <div className="rd-comp-cat">{t.platform} · {t.screens}</div>
+            </Link>
           ))}
-        </ul>
-      ) : (
-        <div className="mkt-empty">
-          <p>No templates match those filters.</p>
-          <button type="button" className="mkt-reset" onClick={reset}>
-            Clear search and filters
-          </button>
         </div>
-      )}
+      ) : <p style={{ color: "var(--muted-foreground)" }}>No templates match those filters.</p>}
     </section>
   );
 }

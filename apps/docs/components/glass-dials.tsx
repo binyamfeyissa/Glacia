@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { resweepGlass } from "glacia";
+import { GLASS_DIAL_DEFAULTS, setGlassDials } from "glacia";
+import { useLanguage } from "./i18n";
 import { AdjustIcon, CloseIcon } from "./icons";
 
 export function GlassDials() {
+  const { t } = useLanguage();
   const [open, setOpen] = useState(false);
   const [panelPosition, setPanelPosition] = useState<{ top: number; right: number } | null>(null);
   const [bend, setBend] = useState(0.45);
@@ -31,14 +33,7 @@ export function GlassDials() {
     nextFrost: number,
     nextRim: number,
   ) => {
-    const root = document.documentElement;
-    root.style.setProperty("--gl-glass-bend", String(nextBend));
-    root.style.setProperty("--gl-glass-dispersion", String(nextDispersion));
-    root.style.setProperty("--gl-blur", `${nextFrost}px`);
-    root.style.setProperty("--gl-glass-frost", String(nextFrost / 3));
-    root.style.setProperty("--gl-rim-shine", String(nextRim));
-    window.dispatchEvent(new Event("glacia:glass-update"));
-    resweepGlass();
+    setGlassDials({ bend: nextBend, dispersion: nextDispersion, frost: nextFrost, rim: nextRim });
   };
 
   const handleBend = (v: number) => {
@@ -62,13 +57,16 @@ export function GlassDials() {
   };
 
   const resetDefaults = () => {
-    const isLight = document.documentElement.getAttribute("data-theme") === "light";
-    const defaultRim = isLight ? 0.30 : 0.13;
-    setBend(0.45);
-    setDispersion(0.40);
-    setFrost(1);
-    setRim(defaultRim);
-    update(0.45, 0.40, 1, defaultRim);
+    setBend(GLASS_DIAL_DEFAULTS.bend);
+    setDispersion(GLASS_DIAL_DEFAULTS.dispersion);
+    setFrost(GLASS_DIAL_DEFAULTS.frost);
+    setRim(GLASS_DIAL_DEFAULTS.rim);
+    update(
+      GLASS_DIAL_DEFAULTS.bend,
+      GLASS_DIAL_DEFAULTS.dispersion,
+      GLASS_DIAL_DEFAULTS.frost,
+      GLASS_DIAL_DEFAULTS.rim,
+    );
   };
 
   // The trigger lives in the site header now (it used to float bottom-right
@@ -107,20 +105,20 @@ export function GlassDials() {
 
   return (
     <div className="glass-dials-widget" style={panelPosition ?? undefined}>
-      <div className="gl-glass glass-dials-panel" data-rim-refraction="">
+      <div className="gl-glass glass-dials-panel">
           <div className="glass-dials-head">
             <div className="glass-dials-title">
               <AdjustIcon width={14} height={14} />
-              <span>Adjust glass</span>
+              <span>{t("Adjust glass")}</span>
             </div>
             <div className="glass-dials-actions">
               <button
                 type="button"
                 className="glass-dials-reset"
                 onClick={resetDefaults}
-                title="Reset to Glisse reference defaults"
+                title={t("Reset")}
               >
-                Reset
+                {t("Reset")}
               </button>
               <button
                 type="button"
@@ -137,7 +135,7 @@ export function GlassDials() {
             {/* Bend Dial */}
             <div className="glass-dial-row">
               <div className="glass-dial-label">
-                <span>Bend</span>
+                <span>{t("Bend")}</span>
                 <span className="glass-dial-value">{bend.toFixed(2)}</span>
               </div>
               <input
@@ -155,7 +153,7 @@ export function GlassDials() {
             {/* Dispersion Dial */}
             <div className="glass-dial-row">
               <div className="glass-dial-label">
-                <span>Dispersion</span>
+                <span>{t("Dispersion")}</span>
                 <span className="glass-dial-value">{dispersion.toFixed(2)}</span>
               </div>
               <input
@@ -173,7 +171,7 @@ export function GlassDials() {
             {/* Frost Dial */}
             <div className="glass-dial-row">
               <div className="glass-dial-label">
-                <span>Frost</span>
+                <span>{t("Frost")}</span>
                 <span className="glass-dial-value">{frost}px</span>
               </div>
               <input
@@ -191,7 +189,7 @@ export function GlassDials() {
             {/* Rim Dial */}
             <div className="glass-dial-row">
               <div className="glass-dial-label">
-                <span>Rim</span>
+                <span>{t("Rim")}</span>
                 <span className="glass-dial-value">{rim.toFixed(2)}</span>
               </div>
               <input
@@ -208,7 +206,7 @@ export function GlassDials() {
           </div>
 
           <div className="glass-dials-foot">
-            <span>Updates all 105 components live</span>
+            <span>{t("Updates all 106 components live")}</span>
           </div>
       </div>
     </div>

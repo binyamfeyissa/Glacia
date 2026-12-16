@@ -11,7 +11,6 @@ import {
 
 import { cx } from "./internal/cx";
 import { usePress } from "./internal/press";
-import { useRefraction } from "./internal/refraction";
 
 export interface KanbanCardData {
   /** Stable id, used for selection. */
@@ -102,7 +101,6 @@ export const KanbanColumn: ForwardRefExoticComponent<
 ) {
   const ref = useRef<HTMLDivElement>(null);
   useImperativeHandle(forwardedRef, () => ref.current!);
-  useRefraction(ref);
 
   // When composed from children there is no `cards` array to count.
   const derivedCount = count ?? cards?.length ?? Children.count(children);
@@ -161,7 +159,6 @@ export const KanbanCard: ForwardRefExoticComponent<KanbanCardProps & RefAttribut
     const ref = useRef<HTMLDivElement>(null);
     useImperativeHandle(forwardedRef, () => ref.current!);
     usePress(ref);
-    useRefraction(ref);
 
     const interactive = Boolean(onSelect) && !disabled;
     const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {

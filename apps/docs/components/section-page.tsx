@@ -8,6 +8,7 @@ import { NATIVE_COMPONENTS, webComponentCount } from "../data/platform-component
 import { PLATFORMS, PLATFORM_ORDER, isPlatform, platformHref, type Platform } from "../data/platforms";
 import { pageMetadata } from "../lib/seo";
 import { sectionCopy } from "../data/section-copy";
+import { ComponentThumb } from "./component-thumb";
 
 /**
  * One renderer for every non-component documentation section.
@@ -165,18 +166,15 @@ export function PlatformComponentIndex({ platform }: { platform: Platform }) {
               <h2 className="docs-section-title">{category}</h2>
             </div>
           </div>
-          <div className="doc-index-grid">
+          <div className="rd-comp-grid rd-comp-grid-2">
             {entries
               .filter((entry) => entry.category === category)
               .map((entry) => (
-                <a
-                  key={entry.slug}
-                  href={platformHref(platform, "components", entry.slug)}
-                  className="doc-index-card"
-                >
-                  <span className="doc-index-title">{entry.name}</span>
-                  <span className="doc-index-desc">{entry.description}</span>
-                </a>
+                <div key={entry.slug} className="rd-comp-cell">
+                  {platform === "web" && <div className="rd-comp-stage rd-stage-grid"><ComponentThumb slug={entry.slug} /></div>}
+                  <div className="rd-comp-name"><a href={platformHref(platform, "components", entry.slug)}>{entry.name}</a></div>
+                  <div className="rd-comp-cat">{entry.description}</div>
+                </div>
               ))}
           </div>
         </section>

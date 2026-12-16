@@ -31,7 +31,7 @@ export const PLATFORMS: Record<Platform, PlatformMeta> = {
     pkg: "glacia",
     importExample: 'import { Button, Card } from "glacia";',
     install: "npm install glacia",
-    runtime: "React 18+ · browser with backdrop-filter: url() for refraction",
+    runtime: "React 18+ · WebGL2 for refraction, CSS frost without it",
   },
   mobile: {
     id: "mobile",

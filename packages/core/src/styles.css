@@ -5,8 +5,8 @@
      on :root, or on a single element, and the lens refits to it at once. */
   --gl-glass-bend: 0.45;        /* rim band width: how far the glass bends    */
   --gl-glass-dispersion: 0.4;   /* chromatic split: red bends 8% further      */
-  --gl-glass-frost: 1;          /* frost strength: 0 clear glass, 1 reference  */
-  --gl-rim-shine: 0.3;          /* light caught on the rim                     */
+  --gl-glass-frost: 1;          /* frost blur in px: 0 clear, 1 reference      */
+  --gl-rim-shine: 0.13;         /* light caught on the rim                     */
   --gl-glass: rgb(255 255 255 / 0.6);
   --gl-glass-active: rgb(236 236 240 / 0.85);
   --gl-edge: rgb(0 0 0 / 0.08);
@@ -124,19 +124,13 @@
 .gl-glass {
   position: relative;
   background-color: var(--gl-glass);
-  background-image: var(--gl-rim, none);
-  background-size: 100% 100%;
-  -webkit-backdrop-filter: blur(var(--gl-blur, calc(3px * var(--gl-glass-frost, 1)))) var(--gl-filter, saturate(1.5));
-  backdrop-filter: blur(var(--gl-blur, calc(3px * var(--gl-glass-frost, 1)))) var(--gl-filter, saturate(1.5));
+  /* First paint / no-WebGL2 fallback only: the reference engine draws the
+     glass itself and clears this once ready. Frost is in px. */
+  -webkit-backdrop-filter: blur(var(--gl-blur, calc(var(--gl-glass-frost, 1) * 1px))) saturate(1.5);
+  backdrop-filter: blur(var(--gl-blur, calc(var(--gl-glass-frost, 1) * 1px))) saturate(1.5);
   box-shadow:
     inset 0 0 0 0.5px var(--gl-edge),
     0 1px 3px var(--gl-drop);
-}
-
-/* Glass that paints its rim (see refraction.ts) draws its edge line there,
-   under the light, which an inset shadow would cover. */
-.gl-glass[data-rim] {
-  box-shadow: 0 1px 3px var(--gl-drop);
 }
 
 .gl-glass::after {
@@ -155,18 +149,6 @@
   transition: opacity 220ms ease-in-out;
 }
 
-/* WebKit rim-refraction overlay (see refraction.ts): regular-filtered rim
-   artwork inside opt-in glass, below its controls and labels. */
-.gl-rim-refraction {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  border-radius: inherit;
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-  pointer-events: none;
-}
-
 .gl-glass[data-pressed]::after {
   opacity: 1;
   transition-duration: 0s;
@@ -178,9 +160,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  height: var(--gl-control-md);
-  padding: 0 var(--gl-control-pad);
+  gap: 8px;
+  height: 40px;
+  padding: 0 20px;
   border: 0;
   /* A pill: the radius is always half the height, so the ends stay circular
      at every size, as in the reference kit. */
@@ -188,6 +170,7 @@
   color: var(--gl-foreground);
   font: inherit;
   font-size: 14px;
+  font-weight: 600;
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
@@ -202,19 +185,22 @@
 
 /* The label is inset a little more when an icon leads it, so the optical gap
    between icon and text matches the trailing padding. */
-.gl-button[data-icon] {
-  padding-left: calc(var(--gl-control-pad) - 4px);
+.gl-button[data-icon][data-icon-position="start"] {
+  padding-left: 16px;
+}
+.gl-button[data-icon][data-icon-position="end"] {
+  padding-right: 16px;
 }
 
 .gl-button[data-icon="only"] {
-  width: var(--gl-control-md);
+  width: 40px;
   padding: 0;
 }
 
-.gl-button > svg {
+.gl-button svg {
   flex: none;
-  width: var(--gl-icon-md);
-  height: var(--gl-icon-md);
+  width: 16px;
+  height: 16px;
 }
 
 /* Lights up at once when pressed, as on iOS, and fades on release. */
@@ -275,388 +261,76 @@
   outline-offset: 2px;
 }
 
-/* Tab bar */
-
-/* The bar's padding is --gl-tab-inset. The selection fills its slot, less
-   --gl-thumb-inset on every side: none here, 2px on a segmented control. */
+/* Tab bar / navigation tabs — reference GlassLayer body + GlassLens selection */
 .gl-tab-bar {
   --gl-tab-width: 84px;
   --gl-tab-height: 32px;
-  --gl-tab-inset: 4px;
-  --gl-thumb-inset: 0px;
-  --gl-lens-grow-x: 27px;
-  --gl-lens-grow-y: 20px;
   position: relative;
+  isolation: isolate;
   display: inline-flex;
-  padding: var(--gl-tab-inset);
-  border-radius: calc(var(--gl-tab-height) / 2 + var(--gl-tab-inset));
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: rgb(255 255 255 / 0.35);
+  color: var(--gl-foreground);
   touch-action: pan-y;
   -webkit-tap-highlight-color: transparent;
   user-select: none;
   -webkit-user-select: none;
-  /* Never wider than the screen, and never so short that two tabs cannot
-     share it. The script measures the real slots, so a shrink here is
-     picked up on the next paint. */
   max-width: 100%;
-  min-width: min(100%, 160px);
 }
-
-.gl-tab-bar-glass {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
+:where([data-theme="dark"]) .gl-tab-bar { background: rgb(40 40 40 / 0.35); border-color: rgb(255 255 255 / 0.45); }
+@media (prefers-color-scheme: dark) {
+  :where(:root:not([data-theme="light"])) .gl-tab-bar { background: rgb(40 40 40 / 0.35); border-color: rgb(255 255 255 / 0.45); }
 }
-
-.gl-tab-bar-glass::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(
-    circle 260px at var(--gl-x, 20%) 50%,
-    rgb(255 255 255 / 0.09),
-    rgb(255 255 255 / 0.045) 60%,
-    transparent
-  );
-  opacity: 0;
-  transition: opacity 160ms ease;
-}
-
-:is(.gl-tab-bar, .gl-segmented)[data-lifted] .gl-tab-bar-glass::before {
-  opacity: 1;
-  transition-duration: 120ms;
-}
-
-/* The labels, with room around them for the whole lifted lens, which
-   refracts them (see lens.ts): Safari paints none of a filter outside its
-   element. The room hangs outside the bar and takes no clicks. */
-.gl-tab-labels {
-  --gl-room-x: calc(var(--gl-lens-grow-x) / 2 + 4px);
-  --gl-room-y: calc(var(--gl-lens-grow-y) / 2 + 4px);
-  position: relative;
-  z-index: 1;
-  display: flex;
-  margin: calc(var(--gl-room-y) * -1) calc(var(--gl-room-x) * -1);
-  padding: var(--gl-room-y) var(--gl-room-x);
-  pointer-events: none;
-}
-
-/* What the lifted lens shows in place of the labels: the same labels in full
-   colour, laid exactly over them and seen only through the lens. */
-.gl-tab-lensed {
-  position: absolute;
-  top: var(--gl-tab-inset);
-  left: var(--gl-tab-inset);
-  color: var(--gl-tab-selected, var(--gl-foreground));
-  visibility: hidden;
-}
-
-:is(.gl-tab-bar, .gl-segmented)[data-lensing] .gl-tab-tint {
-  visibility: hidden;
-}
-
-.gl-tab,
-.gl-tab-copy {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: var(--gl-tab-width);
-  height: var(--gl-tab-height);
-  font: inherit;
-  font-size: 14px;
-}
-
 .gl-tab {
   position: relative;
-  z-index: 1;
-  padding: 0;
+  display: inline-flex;
+  flex: 0 1 var(--gl-tab-width);
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  width: var(--gl-tab-width);
+  height: var(--gl-tab-height);
+  padding: 0 10px;
   border: 0;
-  border-radius: calc(var(--gl-tab-height) / 2);
+  border-radius: 999px;
+  background: transparent;
   color: var(--gl-muted);
-  background: none;
+  font: inherit;
+  font-size: 14px;
   text-decoration: none;
   cursor: pointer;
-  pointer-events: auto;
   -webkit-touch-callout: none;
   transition: color 200ms ease;
 }
-
-.gl-tab:focus-visible {
-  outline-offset: -2px;
-}
-
-/* A tab's own label, wrapped so its colour can change at once, without the
-   tab's colour transition. While the selection is over the selected tab (no
-   data-away), it draws that tab's label alone: drawn twice, the copy on its
-   own layer lands a fraction of a pixel off and the label beneath fringes it.
-   Transparent, not hidden, so the tab keeps its name. */
-.gl-tab-face {
-  display: contents;
-}
-
-.gl-tab-bar:not([data-away]) .gl-tab[data-selected] > .gl-tab-face {
-  color: transparent;
-}
-
-/* A label alone, centred by its letters: its box is trimmed to the height of
-   the capitals above the baseline, so neither the font's ascent and descent
-   nor the page's line height moves it off centre. Browsers without text-box
-   centre its line box instead. */
-.gl-tab-text {
-  display: block;
-  text-box: trim-both cap alphabetic;
-}
-
-/* Tabs with icons, as in an iOS tab bar: each icon over a small label, the
-   others in full colour and the selected one in --gl-tab-selected. */
-.gl-tab-bar[data-icons] {
-  --gl-tab-width: 72px;
-  --gl-tab-height: 52px;
-  --gl-lens-grow-x: 24px;
-  --gl-lens-grow-y: 16px;
-  --gl-tab-selected: var(--gl-fill);
-}
-
-.gl-tab-bar[data-icons] :is(.gl-tab, .gl-tab-copy) {
-  flex-direction: column;
-  gap: 1px;
-  font-size: 10px;
-  font-weight: 500;
-}
-
-.gl-tab-bar[data-icons] .gl-tab {
-  color: var(--gl-foreground);
-}
-
-.gl-tab-icon {
-  display: flex;
-}
-
-.gl-tab-icon > svg {
-  width: 26px;
-  height: 26px;
-}
-
+.gl-tab-bar[data-icons] { --gl-tab-width: 72px; --gl-tab-height: 52px; border-radius: 30px; }
+.gl-tab-bar[data-icons] .gl-tab { border-radius: 24px; font-size: 10px; font-weight: 500; color: var(--gl-foreground); }
+.gl-navigation-tabs .gl-tab { flex-direction: row; gap: 6px; width: auto; min-width: var(--gl-tab-width); }
+.gl-navigation-tabs[data-icons] { --gl-tab-height: 40px; }
+.gl-navigation-tabs[data-icons] .gl-tab { font-size: 13px; font-weight: 600; }
+.gl-tab[data-selected] { color: var(--gl-foreground); font-weight: 600; }
+.gl-tab-bar[data-icons] .gl-tab[data-selected] { color: var(--gl-fill); }
+.gl-navigation-tabs .gl-tab[data-selected] { color: var(--gl-foreground); }
+[data-glass-traveling] .gl-tab[data-selected] { color: var(--gl-muted); }
 @media (hover: hover) and (pointer: fine) {
-  .gl-tab:hover {
-    color: var(--gl-foreground);
-  }
+  .gl-tab:hover { color: var(--gl-foreground); }
 }
-
-.gl-tab-lens,
-.gl-tab-tint,
-.gl-segmented-thumb {
-  position: absolute;
-  top: calc(var(--gl-tab-inset) + var(--gl-thumb-inset));
-  left: calc(var(--gl-tab-inset) + var(--gl-thumb-inset));
-  width: calc(var(--gl-tab-width) - 2 * var(--gl-thumb-inset));
-  height: calc(var(--gl-tab-height) - 2 * var(--gl-thumb-inset));
-  border-radius: calc(var(--gl-tab-height) / 2 - var(--gl-thumb-inset));
-  pointer-events: none;
-  transform: translateX(calc(var(--gl-tab-width) * var(--gl-index, 0)));
-  transition: opacity 140ms ease;
-  will-change: transform;
+.gl-tab:focus-visible { outline: 2px solid var(--gl-ring); outline-offset: 2px; }
+.gl-tab-highlight { position: absolute; inset: 0; border-radius: inherit; background: rgb(0 0 0 / 0.06); }
+:where([data-theme="dark"]) .gl-tab-highlight { background: rgb(255 255 255 / 0.14); }
+@media (prefers-color-scheme: dark) {
+  :where(:root:not([data-theme="light"])) .gl-tab-highlight { background: rgb(255 255 255 / 0.14); }
 }
-
-.gl-tab-tint {
-  z-index: 1;
-  overflow: hidden;
-  color: var(--gl-tab-selected, var(--gl-foreground));
-}
-
-/* A segmented control's segments share the track evenly, so the resting width
-   of its thumb is the track divided by the number of segments rather than the
-   fixed tab width. The script writes the measured transform on paint; this is
-   only the shape before the first measurement. Left and top stay on the
-   shared rule above (bar padding plus thumb inset), so the thumb sits 2px
-   inside its tab on every side and its centre is its label's centre, as
-   Tabs centres its pill on its trigger. */
-.gl-segmented :is(.gl-tab-lens, .gl-tab-tint, .gl-segmented-thumb) {
-  width: calc(
-    (100% - 2 * var(--gl-thumb-inset)) / var(--gl-tabs, 1) - 2 * var(--gl-thumb-inset)
-  );
-}
-
-/* The labels again, set back by the tint's inset so they line up. */
-.gl-tab-row {
-  display: flex;
-  height: var(--gl-tab-height);
-  margin: calc(var(--gl-thumb-inset) * -1) 0 0 calc(var(--gl-thumb-inset) * -1);
-  transform: translateX(calc(var(--gl-tab-width) * var(--gl-index, 0) * -1));
-  transform-origin: 0 0;
-  will-change: transform;
-}
-
-/* Lifted, the lens casts iOS's shadow (fitted to iOS 26.1), faded in with its
-   lift (--gl-lift) and kept to iOS's size against its own stretch
-   (--gl-lift-y). The page's --gl-lens-drop colours it: none on a dark page. */
-.gl-tab-lens.gl-glass {
-  z-index: 2;
-  background-color: transparent;
-  background-image: none;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-  box-shadow: 0 calc(7px / var(--gl-lift-y, 1)) calc(11px / var(--gl-lift-y, 1))
-    color-mix(in srgb, var(--gl-lens-drop) calc(var(--gl-lift, 0) * 100%), transparent);
-  transition:
-    opacity 140ms ease,
-    background-color 140ms ease;
-}
-
-.gl-tab-bar[data-lifted] .gl-tab-lens.gl-glass {
-  background-color: var(--gl-lens);
-  transition-duration: 100ms;
-}
-
-.gl-tab-lens::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: var(--gl-selection);
-  transition: opacity 140ms ease;
-}
-
-.gl-tab-lens[data-pressed]::after {
-  opacity: 0.2;
-}
-
-.gl-tab-bar[data-lifted] .gl-tab-lens::before {
-  opacity: 0;
-  transition-duration: 100ms;
-}
-
-:is(.gl-tab-bar, .gl-segmented)[data-refracting] .gl-tab-lens.gl-glass {
-  background-image: var(--gl-rim, none);
-}
-
-/* On a light page (data-light), where a faint lens is lost against light
-   glass, the lifted lens stands out as iOS 26.1's does: it drops under the
-   labels and bends the bar's glass and the page behind it, where the browser
-   can (--gl-filter), and takes iOS's brighter rim. The labels it bends on its
-   own, so they bend once. At rest it lies over the labels, as before. */
-:is(.gl-tab-bar, .gl-segmented)[data-refracting][data-light] .gl-tab-lens.gl-glass {
-  background-image: var(--gl-rim-bright, var(--gl-rim, none));
-}
-
-.gl-segmented[data-refracting][data-light] .gl-tab-lens.gl-glass,
-.gl-tab-bar[data-under][data-light] .gl-tab-lens.gl-glass {
-  z-index: 0;
-  -webkit-backdrop-filter: var(--gl-filter, none);
-  backdrop-filter: var(--gl-filter, none);
-}
-
-/* A tab bar's lens on a light page changes over with its lift, so the
-   selected label never changes colour at once: the grey of the selection,
-   which lies over the label at rest, fades as the lens lifts (--gl-rest),
-   the lens drops under the labels once it's gone (data-under), and only then
-   does its fill come in (--gl-under), as its bend does. Settling, the same
-   in reverse. */
-.gl-tab-bar[data-light] .gl-tab-lens::before {
-  opacity: var(--gl-rest, 1);
-  transition: none;
-}
-
-.gl-tab-bar[data-light] .gl-tab-lens.gl-glass {
-  background-color: color-mix(in srgb, var(--gl-lens) calc(var(--gl-under, 0) * 100%), transparent);
-  transition: opacity 140ms ease;
-}
-
-:is(.gl-tab-bar, .gl-segmented)[data-hidden] :is(.gl-tab-lens, .gl-tab-tint, .gl-segmented-thumb),
-:is(.gl-tab-bar, .gl-segmented):not([data-ready]):not(:has([data-selected])) :is(.gl-tab-lens, .gl-tab-tint, .gl-segmented-thumb) {
-  opacity: 0;
-}
-
-/* Segmented control, sized as iOS 26.1's, measured from UIKit: a 32px
-   capsule, segments of 13px labels, and under the selected one a thumb inset
-   2px on every side. Held, the thumb fades and the lens lifts in its place,
-   24px wider and 16px taller. Its track is the tab bar's glass. On a light
-   page it's tinted with iOS's track fill (--gl-segment-track), or the white
-   thumb would vanish against a white page; on a dark one it's the glass
-   alone, exactly as the tab bar's. */
-.gl-segmented {
-  --gl-tab-width: 84px;
-  --gl-tab-height: 32px;
-  --gl-tab-inset: 2px;
-  --gl-thumb-inset: 2px;
-  --gl-lens-grow-x: 24px;
-  --gl-lens-grow-y: 16px;
-  --gl-tab-selected: var(--gl-segment-label);
-  position: relative;
-  display: inline-flex;
-  border-radius: var(--gl-pill);
-  touch-action: pan-y;
-  -webkit-tap-highlight-color: transparent;
-  user-select: none;
-  -webkit-user-select: none;
-  /* Room for the thumb's 2px inset, so the first and last labels are not
-     pushed under the capsule's curve. The padding is --gl-tab-inset, as on
-     a tab bar, so the selection's left and top (bar padding plus thumb
-     inset, see below) put it 2px inside its tab on every side. */
-  padding: var(--gl-tab-inset);
-  max-width: 100%;
-}
-
-/* Segments share the track evenly and never overflow it. A fixed 84px per
-   segment gave every label the same width whatever it said, so a short label
-   floated in space and a long one ran into its neighbour. */
-.gl-segmented > .gl-tab {
-  flex: 1 1 0;
-  width: auto;
-  min-width: 0;
-  padding: 0 12px;
-}
-
-.gl-segmented > .gl-tab > span,
-.gl-segmented > .gl-tab {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.gl-segmented > .gl-tab-bar-glass {
-  background-image: var(--gl-rim, none), linear-gradient(var(--gl-segment-track) 0 0);
-}
-
-.gl-segmented :is(.gl-tab, .gl-tab-copy) {
-  font-size: 13px;
-}
-
-/* Every label in full colour, the selected one in medium, as UIKit sets it.
-   With no colour to change under the thumb, there's no tint: a second copy
-   of a label drawn over it would thicken it. */
-.gl-segmented .gl-tab,
-.gl-segmented .gl-tab:hover {
-  color: var(--gl-segment-label);
-}
-
-.gl-segmented :is(.gl-tab, .gl-tab-copy)[data-selected] {
-  font-weight: 500;
-}
-
-.gl-segmented .gl-tab-tint {
-  display: none;
-}
-
-.gl-segmented-thumb {
-  background: var(--gl-segment-thumb);
-}
-
-.gl-segmented[data-lifted] .gl-segmented-thumb {
-  opacity: 0;
-  transition-duration: 100ms;
-}
-
-.gl-segmented .gl-tab-lens::before {
-  content: none;
-}
-
-.gl-segmented[data-lifted] .gl-tab-lens.gl-glass {
-  background-color: var(--gl-segment-lens);
-  transition-duration: 100ms;
-}
+[data-glass-moving] .gl-tab-highlight { opacity: 0; }
+.gl-tab-icon { position: relative; z-index: 40; display: flex; }
+.gl-tab-icon > svg { width: 26px; height: 26px; }
+.gl-navigation-tabs .gl-tab-icon > svg { width: 18px; height: 18px; }
+.gl-tab-label { position: relative; z-index: 20; white-space: nowrap; }
 
 /* Input */
 
@@ -1217,37 +891,84 @@
 
 
 .gl-button[data-size="sm"] {
-  height: var(--gl-control-sm);
-  padding: 0 11px;
+  height: 32px;
+  padding: 0 16px;
   font-size: 13px;
-  gap: 5px;
+  gap: 6px;
 }
 
 .gl-button[data-size="sm"][data-icon="only"] {
-  width: var(--gl-control-sm);
+  width: 32px;
   padding: 0;
 }
 
-.gl-button[data-size="sm"] > svg {
-  width: var(--gl-icon-sm);
-  height: var(--gl-icon-sm);
+.gl-button[data-size="sm"] svg {
+  width: 14px;
+  height: 14px;
 }
 
 .gl-button[data-size="lg"] {
-  height: var(--gl-control-lg);
-  padding: 0 20px;
-  font-size: 16px;
+  height: 48px;
+  padding: 0 24px;
+  font-size: 15px;
   gap: 8px;
 }
 
 .gl-button[data-size="lg"][data-icon="only"] {
-  width: var(--gl-control-lg);
+  width: 48px;
   padding: 0;
 }
 
-.gl-button[data-size="lg"] > svg {
-  width: var(--gl-icon-lg);
-  height: var(--gl-icon-lg);
+.gl-button[data-size="lg"] svg {
+  width: 18px;
+  height: 18px;
+}
+
+.gl-button[data-size="xl"] {
+  height: 64px;
+  padding: 0 32px;
+  font-size: 18px;
+  gap: 10px;
+}
+
+.gl-button[data-size="xl"][data-icon="only"] {
+  width: 64px;
+  padding: 0;
+}
+
+.gl-button[data-size="xl"] svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Reference GlassButton materials. Clear: CSS frost before the glass
+   draws (and the permanent look without WebGL2); text follows the tone
+   the glass reports. Tinted: the host background is the colour, the
+   glass draws light/shadow over it, so no CSS border/shadow of its own. */
+.gl-button[data-material="clear"] {
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background-color: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.gl-button[data-material="clear"][data-glass-tone="dark"] {
+  color: #ffffff;
+}
+.gl-button[data-material="clear"][data-glass-tone="light"] {
+  color: #171717;
+}
+.gl-button[data-material="tinted"] {
+  border: 0;
+}
+:where([data-theme="dark"]) .gl-button[data-material="clear"],
+.dark .gl-button[data-material="clear"] {
+  border-color: rgba(255, 255, 255, 0.15);
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+.gl-button[aria-busy="true"] {
+  cursor: progress;
 }
 
 /* Typography (Text) */
@@ -1331,28 +1052,33 @@
   width: 100%;
   box-sizing: border-box;
   min-height: 84px;
-  padding: 10px 14px;
-  border: 0;
   border-radius: 18px;
   color: var(--gl-foreground);
+  transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+.gl-textarea-field {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 84px;
+  box-sizing: border-box;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
   font: inherit;
   font-size: 15px;
   line-height: 1.45;
   resize: vertical;
   outline: none;
-  transition: background-color 200ms ease, box-shadow 200ms ease;
 }
-
-.gl-textarea:focus-visible {
+.gl-textarea-field::placeholder { color: var(--gl-muted); }
+.gl-textarea:focus-within {
   outline: 2px solid var(--gl-ring);
   outline-offset: 2px;
 }
-
-.gl-textarea:disabled {
-  opacity: 0.38;
-  cursor: default;
-}
-
+.gl-textarea[data-disabled] { opacity: 0.38; cursor: default; }
 .gl-textarea[data-error] {
   box-shadow: inset 0 0 0 1px var(--gl-destructive);
 }
@@ -1727,66 +1453,6 @@
   margin: 4px 6px;
 }
 
-/* Tabs */
-.gl-tabs {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.gl-tabs-list {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px;
-  border-radius: var(--gl-pill);
-  align-self: flex-start;
-  /* A long list scrolls inside its own track rather than widening the page.
-     Without this the triggers overflowed the viewport on a phone. */
-  max-width: 100%;
-  overflow-x: auto;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  overscroll-behavior-x: contain;
-  -webkit-overflow-scrolling: touch;
-}
-
-.gl-tabs-list::-webkit-scrollbar {
-  display: none;
-}
-
-.gl-tabs-trigger {
-  padding: 6px 14px;
-  font-size: 13px;
-  font-weight: 500;
-  flex: none;
-  white-space: nowrap;
-  border: 0;
-  border-radius: var(--gl-pill);
-  background: transparent;
-  color: var(--gl-muted);
-  cursor: pointer;
-  outline: none;
-  transition: background-color 150ms ease, color 150ms ease;
-}
-
-.gl-tabs-trigger:hover {
-  color: var(--gl-foreground);
-}
-
-.gl-tabs-trigger[data-state="active"] {
-  background-color: var(--gl-selection);
-  color: var(--gl-foreground);
-}
-
-.gl-tabs-trigger:focus-visible {
-  outline: 2px solid var(--gl-ring);
-  outline-offset: 2px;
-}
-
-.gl-tabs-content {
-  outline: none;
-}
 
 /* Accordion */
 .gl-accordion-item {
@@ -2158,7 +1824,7 @@
 
 .gl-table-head {
   padding: 10px 16px;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   font-weight: 600;
   color: var(--gl-muted);
   font-size: 12px;
@@ -2201,7 +1867,8 @@
 .gl-table-cell {
   padding: 12px 16px;
   color: var(--gl-foreground);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 @media (max-width: 520px) {
@@ -2626,9 +2293,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  height: var(--gl-control-md);
-  padding: 0 var(--gl-control-pad);
+  gap: 8px;
+  height: 40px;
+  padding: 0 20px;
   border: 0;
   border-radius: 999px;
   color: var(--gl-foreground);
@@ -3438,7 +3105,8 @@
   align-items: center;
   gap: 12px;
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
-  min-width: 240px;
+  min-width: min(240px, calc(100vw - 48px));
+  max-width: calc(100vw - 32px);
   animation: gl-toast-hud-in 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
@@ -6281,6 +5949,9 @@
 }
 
 .gl-page-dot {
+  position: relative;
+  z-index: 1;
+  flex: none;
   width: 9px;
   height: 9px;
   padding: 0;
@@ -8567,3 +8238,106 @@
   font-variant-numeric: tabular-nums;
   color: var(--gl-foreground);
 }
+
+/* Reference card tint: CSS fallback before the engine draws / without WebGL2. */
+.gl-card { background-color: rgb(255 255 255 / var(--glass-card-tint, 85%)); }
+:where([data-theme="dark"]) .gl-card { background-color: rgb(40 40 40 / var(--glass-card-tint-dark, 62%)); }
+@media (prefers-color-scheme: dark) {
+  :where(:root:not([data-theme="light"])) .gl-card { background-color: rgb(40 40 40 / var(--glass-card-tint-dark, 62%)); }
+}
+.gl-card[data-glass-tone="dark"] { color: rgb(255 255 255); }
+.gl-card[data-glass-tone="light"] { color: rgb(23 23 23); }
+
+/* Tabs — the reference GlassTabs, exact: frosted track, pill items, lens.
+   The track never scrolls (no overflow either axis): the lens canvas paints
+   past the track while travelling and must not make the texts scrollable. */
+.gl-tabs{display:flex;flex-direction:column;gap:16px}
+.gl-tabs[data-orientation="vertical"]{flex-direction:row}
+.gl-tabs-list{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:4px;padding:4px;border-radius:999px;background:rgba(0,0,0,.05);border:0;box-shadow:none;align-self:flex-start;max-width:100%;box-sizing:border-box;overflow:visible}
+[data-theme="dark"] .gl-tabs-list,.dark .gl-tabs-list{background:rgba(255,255,255,.08)}
+.gl-tabs-list[data-orientation="vertical"]{flex-direction:column;align-items:stretch;border-radius:20px}
+.gl-tabs-list[data-orientation="vertical"][data-size="sm"]{border-radius:18px}
+.gl-tabs-list[data-orientation="vertical"][data-size="lg"]{border-radius:24px}
+.gl-tabs-list .gl-tabs-trigger{position:relative;display:inline-flex;flex:0 1 auto;min-width:0;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 14px;border:0;border-radius:999px;background:transparent;font-family:inherit;font-size:13px;line-height:1;font-weight:600;letter-spacing:normal;color:#737373;white-space:nowrap;cursor:pointer;outline:none;user-select:none;-webkit-user-select:none;transition:color 200ms ease}
+[data-theme="dark"] .gl-tabs-list .gl-tabs-trigger,.dark .gl-tabs-list .gl-tabs-trigger{color:#a3a3a3}
+.gl-tabs-list[data-size="sm"] .gl-tabs-trigger{height:28px;padding:0 12px;font-size:12px;gap:6px}
+.gl-tabs-list[data-size="lg"] .gl-tabs-trigger{height:40px;padding:0 16px;font-size:14px;gap:8px}
+.gl-tabs-list .gl-tabs-trigger:hover{color:#171717}
+[data-theme="dark"] .gl-tabs-list .gl-tabs-trigger:hover,.dark .gl-tabs-list .gl-tabs-trigger:hover{color:#fff}
+.gl-tabs-list .gl-tabs-trigger[data-state="active"]{background:transparent;color:#171717}
+[data-theme="dark"] .gl-tabs-list .gl-tabs-trigger[data-state="active"],.dark .gl-tabs-list .gl-tabs-trigger[data-state="active"]{color:#fff}
+.gl-tabs-list[data-glass-traveling] .gl-tabs-trigger[data-state="active"]{color:#737373}
+[data-theme="dark"] .gl-tabs-list[data-glass-traveling] .gl-tabs-trigger[data-state="active"],.dark .gl-tabs-list[data-glass-traveling] .gl-tabs-trigger[data-state="active"]{color:#a3a3a3}
+.gl-tabs-list[data-glass-moving] .gl-tabs-trigger{transition:none}
+.gl-tabs-list .gl-tabs-trigger:focus-visible{outline:2px solid #3291ff;outline-offset:0}
+.gl-tabs-list .gl-tabs-trigger:disabled{opacity:.4;cursor:not-allowed}
+.gl-tabs-highlight{position:absolute;inset:0;border-radius:999px;background:#fff}
+[data-theme="dark"] .gl-tabs-highlight,.dark .gl-tabs-highlight{background:#404040}
+[data-glass-moving] .gl-tabs-highlight{opacity:0}
+.gl-tabs-icon{position:relative;z-index:20;display:flex;flex:none}
+.gl-tabs-icon svg{width:16px;height:16px;flex:none}
+.gl-tabs-list[data-size="sm"] .gl-tabs-icon svg{width:14px;height:14px}
+.gl-tabs-label{position:relative;z-index:20;overflow:hidden;text-overflow:ellipsis}
+.gl-tabs-radio{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.gl-tabs-content{outline:none}
+
+/* SegmentedControl — website bottom-nav glass pill */
+.gl-segmented{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:4px;padding:4px;border-radius:30px;border:1px solid transparent;color:var(--gl-foreground);max-width:100%;box-sizing:border-box}
+.gl-segmented[data-orientation="vertical"]{flex-direction:column;align-items:stretch}
+[data-theme="dark"] .gl-segmented,.dark .gl-segmented{border:1px solid rgba(255,255,255,.45)}
+.gl-segmented:not([data-glacia-snapshot]){background:transparent}
+.gl-segmented-item{position:relative;display:inline-flex;flex:0 1 auto;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px clamp(10px,4vw,20px) 7px;border:0;border-radius:24px;background:transparent;color:inherit;font:inherit;font-size:11px;line-height:1.2;font-weight:600;cursor:pointer;white-space:nowrap;outline:none}
+.gl-segmented[data-size="sm"] .gl-segmented-item{padding:6px 14px 5px;font-size:10px}
+.gl-segmented[data-size="lg"] .gl-segmented-item{padding:10px 26px 9px;font-size:12px}
+.gl-segmented[data-icons-only] .gl-segmented-item{width:54px;height:46px;padding:0;gap:0}
+.gl-segmented-item:focus-visible{outline:2px solid var(--gl-ring);outline-offset:2px}
+.gl-segmented-item:disabled{opacity:.4;cursor:not-allowed}
+.gl-segmented-highlight{position:absolute;inset:0;border-radius:24px;background:rgba(0,0,0,.06)}
+[data-theme="dark"] .gl-segmented-highlight,.dark .gl-segmented-highlight{background:rgba(255,255,255,.14)}
+[data-glass-moving] .gl-segmented-highlight{opacity:0}
+.gl-segmented-icon{position:relative;z-index:40;display:flex}
+.gl-segmented-icon svg{width:16px;height:16px}
+/* Selected lens is a white blob in dark mode: icon above it must be dark. */
+[data-theme="dark"] .gl-segmented-item[aria-checked="true"] .gl-segmented-icon,.dark .gl-segmented-item[aria-checked="true"] .gl-segmented-icon{color:#171717}
+.gl-segmented-label{position:relative;z-index:20;display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+
+/* SearchField — reference GlassSearch pill */
+.gl-search{position:relative;width:320px;max-width:100%;border-radius:24px;color:var(--gl-foreground)}
+.gl-search[data-material="clear"]{border:1px solid rgba(0,0,0,.1);background:rgba(255,255,255,.7);backdrop-filter:blur(12px);box-shadow:0 1px 2px rgba(0,0,0,.05)}
+[data-theme="dark"] .gl-search[data-material="clear"],.dark .gl-search[data-material="clear"]{border-color:rgba(255,255,255,.15);background:rgba(23,23,23,.7)}
+.gl-search[data-glass-ready]{background:transparent;backdrop-filter:none;box-shadow:none}
+.gl-search[data-glass-tone="dark"]{color:#fff}
+.gl-search[data-glass-tone="light"]{color:#171717}
+.gl-search-row{position:relative;z-index:1;display:flex;align-items:center;gap:10px;height:48px;padding:0 14px 0 16px}
+.gl-search-icon{display:grid;place-items:center;opacity:.6;flex:none}
+.gl-search-inputwrap{position:relative;flex:1;min-width:0;height:100%}
+.gl-search input{width:100%;height:100%;border:0;background:transparent;color:inherit;font:inherit;font-size:16px;font-weight:500;outline:none}
+.gl-search input::placeholder{color:currentColor;opacity:.5}
+.gl-search input::-webkit-search-cancel-button{display:none}
+.gl-search-completion{position:absolute;inset:0;display:flex;align-items:center;overflow:hidden;white-space:pre;pointer-events:none;font-size:16px;font-weight:500}
+.gl-search-completion-text{border-radius:5px;background:color-mix(in srgb,currentColor 15%,transparent)}
+.gl-search-completion-layer{opacity:.5;font-weight:400;overflow:hidden;text-overflow:ellipsis}
+.gl-search-clear{border:0;background:transparent;color:inherit;font-size:18px;cursor:pointer;opacity:.6;padding:4px}
+.gl-search-chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 8px;border:0;border-radius:999px;background:color-mix(in srgb,currentColor 10%,transparent);color:inherit;font:inherit;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap}
+.gl-search-chip svg{width:14px;height:14px}
+.gl-search-chip:hover{background:color-mix(in srgb,currentColor 15%,transparent)}
+.gl-search-droplet{width:40px;height:40px;flex:none;display:grid;place-items:center;border:0;border-radius:999px;background:color-mix(in srgb,currentColor 8%,transparent);color:inherit;cursor:pointer}
+.gl-search-droplet svg{width:20px;height:20px}
+.gl-search-results{position:relative;z-index:1;border-top:1px solid color-mix(in srgb,currentColor 10%,transparent);margin:0 16px;padding:6px 0}
+.gl-search-chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0 6px;scrollbar-width:none}
+.gl-search-list{list-style:none;margin:0;padding:0;max-height:min(20rem,60vh);overflow-y:auto}
+.gl-search-item{display:flex;align-items:center;gap:12px;min-height:44px;padding:6px 10px;border-radius:16px;cursor:pointer}
+.gl-search-item[data-highlighted]{background:color-mix(in srgb,currentColor 10%,transparent)}
+.gl-search-item[aria-disabled="true"]{opacity:.4;cursor:not-allowed}
+.gl-search-item-icon{display:grid;place-items:center;width:28px;height:28px;flex:none}
+.gl-search-item-icon svg{width:20px;height:20px}
+.gl-search-item-copy{flex:1;min-width:0}
+.gl-search-item-label{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px;line-height:20px;font-weight:500}
+.gl-search-item-desc{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;opacity:.6}
+.gl-search-item-layer{font-size:12px;opacity:.5;flex:none}
+.gl-search-empty{padding:24px 16px;text-align:center;font-size:14px;opacity:.6}
+
+.gl-search-placeholder{position:absolute;inset:0;display:flex;align-items:center;pointer-events:none;font-size:16px;font-weight:500;opacity:.5;white-space:nowrap;overflow:hidden}
+.gl-search input::placeholder{color:transparent}
+.gl-search.gl-glass{background:rgba(255,255,255,.55)}
+[data-theme="dark"] .gl-search.gl-glass,.dark .gl-search.gl-glass{background:rgba(23,23,23,.55)}

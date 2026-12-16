@@ -1,286 +1,89 @@
 import Link from "next/link";
 import { COMPONENTS_DATA } from "../data/components-data";
+import { NATIVE_COMPONENTS } from "../data/platform-components";
+import { TEMPLATES } from "../data/templates";
+import { HomeHero } from "../components/home-hero";
+import { InstallTabs } from "../components/install-tabs";
 import { ComponentThumb } from "../components/component-thumb";
-import { InstallCommand } from "../components/install-command";
-import { HeroWaves } from "../components/gradient-waves";
-import { StackMarquee } from "../components/stack-marquee";
-import { WholeSites } from "../components/whole-sites";
-import { LovedByDevelopers } from "../components/loved-by-developers";
-import { T } from "../components/i18n";
-import {
-  ArrowRightIcon,
-  ArrowUpRightIcon,
-  CodeIcon,
-  LayersIcon,
-  PhoneIcon,
-  ShieldIcon,
-} from "../components/icons";
+import { FRAMEWORKS, PLATFORMS, FrameworkMark } from "../components/frameworks";
 
-const FEATURED = [
-  "button",
-  "segmented-control",
-  "switch",
-  "slider",
-  "search-field",
-  "tabs",
-  "progress",
-  "badge",
-  "avatar",
-];
-
-const CATEGORY_ORDER = [
-  "Buttons & Actions",
-  "Text & Forms",
-  "Showing Things",
-  "Navigation & Layout",
-  "Popups & Menus",
-  "Chat & AI",
-  "Charts",
-] as const;
-
-const FEATURES = [
-  {
-    icon: LayersIcon,
-    title: "Real optics",
-    body: "A two-layer engine: universal frosted glass, plus SVG displacement that actually bends the backdrop on Chromium.",
-  },
-  {
-    icon: CodeIcon,
-    title: "One API",
-    body: "The same props and tokens on web and native. Learn a component once and use it across every surface.",
-  },
-  {
-    icon: PhoneIcon,
-    title: "Native where it counts",
-    body: "On iOS 26 the material becomes Apple's real UIGlassEffect. Older devices fall back without layout shifts.",
-  },
-  {
-    icon: ShieldIcon,
-    title: "Accessible defaults",
-    body: "Keyboard-operable controls, visible focus rings, reduced-motion support, and text colours chosen for contrast in both themes.",
-  },
-] as const;
+const FEATURED = ["button", "segmented-control", "switch", "slider", "search-field", "tabs", "progress", "badge", "avatar"];
 
 export default function HomePage() {
-  const featured = FEATURED.map((slug) => COMPONENTS_DATA.find((c) => c.slug === slug)).filter(
-    (component): component is (typeof COMPONENTS_DATA)[number] => Boolean(component),
-  );
-
+  const featured = FEATURED.map((s) => COMPONENTS_DATA.find((c) => c.slug === s)).filter(Boolean) as typeof COMPONENTS_DATA;
+  const free = TEMPLATES.filter((t) => t.kind === "Free").length;
   return (
-    <div>
-      {/* Hero */}
-      <section className="hero hero-waves">
-        <div className="hero-backdrop" aria-hidden="true">
-          {/* React Bits GradientWaves (Dusk preset, theme-aware): the hero's
-              whole surface is the animated waves — no photo, no glass text. */}
-          <HeroWaves />
+    <div className="frame">
+      <HomeHero count={COMPONENTS_DATA.length} />
+
+      <section className="rd-section" aria-label="How Glacia works">
+        <div className="rd-center-head">
+          <h2 className="rd-h-display">Built to stay out of your way. <span className="rd-grey">Native where the OS offers it, our own engine where it does not.</span></h2>
         </div>
-        <span className="hero-backdrop-veil" aria-hidden="true" />
-
-        <div className="hero-inner">
-
-
-          <h1 className="hero-title">
-            <T source="Liquid Glass for web, Android, iOS, and beyond." />
-          </h1>
-
-          <p className="hero-sub">
-            A React and React Native component library built on the real optics of Apple&apos;s
-            Liquid Glass. Refraction, specular rim light, and depth — not a blur filter.
-          </p>
-
-          <div className="hero-actions">
-            <Link href="/platform/web/components" className="btn btn-primary">
-              <T source="Explore {count} components" vars={{ count: COMPONENTS_DATA.length }} />
-              <ArrowRightIcon className="arrow" />
-            </Link>
-            <a
-              href="https://github.com/binyamfeyissa/Glacia"
-              target="_blank"
-              rel="noreferrer"
-              className="btn btn-quiet"
-            >
-              GitHub
-              <ArrowUpRightIcon />
-            </a>
-          </div>
-
-          <div className="hero-install" id="install">
-            <InstallCommand />
-            <p className="hero-note">
-              <span>Web package</span>
-              <a className="hero-note-link" href="#packages">
-                Building for React Native or Expo?
-                <span aria-hidden="true">→</span>
-              </a>
-            </p>
-          </div>
+        <div className="rd-fig-grid">
+          <div className="rd-fig"><div className="rd-fig-big">{COMPONENTS_DATA.length}</div><div className="rd-fig-sub">web components</div><p>Buttons, forms, menus, dialogs, tables, chat and charts, all in glass, from one API.</p></div>
+          <div className="rd-fig"><div className="rd-fig-big">{NATIVE_COMPONENTS.length}</div><div className="rd-fig-sub">mobile components</div><p>Real UIGlassEffect on iOS 26. Older iOS and Android render Glacia&apos;s own glass engine.</p></div>
+          <div className="rd-fig"><div className="rd-fig-big">1</div><div className="rd-fig-sub">API everywhere</div><p>The same props and tokens on web and native. Learn a component once, use it on every surface.</p></div>
         </div>
       </section>
 
-      {/* Ecosystem & Platforms */}
-      <section className="section section-spaced ecosystem-section" id="ecosystem" aria-labelledby="ecosystem-heading">
-        <div className="section-head">
-          <div className="section-head-copy">
-            <h2 className="section-title">Where Glacia runs.</h2>
-            <p className="section-desc">
-              Native liquid glass on Apple platforms, hardware-accelerated displacement on Chromium, and fallbacks for other browsers. The marks below name supported platforms and tools, not endorsements.
-            </p>
-          </div>
-        </div>
-
-        <div className="ecosystem-card">
-          <StackMarquee />
-        </div>
-      </section>
-
-      {/* Features */}
-      <section className="section section-spaced">
-        <div className="feature-grid">
-          {FEATURES.map((feature) => {
-            const Icon = feature.icon;
-            return (
-              <div className="feature-card" key={feature.title}>
-                <span className="feature-icon">
-                  <Icon width={16} height={16} />
-                </span>
-                <h3>{feature.title}</h3>
-                <p>{feature.body}</p>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* Component gallery */}
-      <section className="section section-spaced" id="components">
-        <div className="section-head">
-          <div className="section-head-copy">
-
-            <h2 className="section-title">
-              {COMPONENTS_DATA.length} primitives. One language.
-            </h2>
-            <p className="section-desc">
-              Controls, forms, navigation, overlays, data, and AI, following Apple&apos;s
-              Human Interface Guidelines where the platform pattern applies. Interactive
-              components use native elements or established accessibility primitives.
-            </p>
-          </div>
-          <Link href="/platform/web/components" className="section-link">
-            Browse the catalog
-            <ArrowRightIcon />
-          </Link>
-        </div>
-
-        <div className="component-grid">
-          {featured.map((component) => (
-            <article key={component.slug} className="component-card">
-              <div
-                className="component-card-stage surface-tahoe"
-                data-glacia-backdrop="true"
-                data-glisse-backdrop="true"
-              >
-                <div className="demo-surface">
-                  <ComponentThumb slug={component.slug} />
-                </div>
-              </div>
-              <div className="component-card-foot">
-                <span>
-                  <Link
-                    href={`/platform/web/components/${component.slug}`}
-                    className="component-card-name"
-                  >
-                    {component.name}
-                  </Link>
-                  <span className="component-card-cat">{component.category}</span>
-                </span>
-                <Link
-                  href={`/platform/web/components/${component.slug}`}
-                  className="component-card-arrow-link"
-                  aria-label={component.name}
-                >
-                  <ArrowUpRightIcon width={15} height={15} className="component-card-arrow" />
-                </Link>
-              </div>
-            </article>
+      <section aria-label="Platforms and browsers">
+        <div className="rd-frameworks">
+          {PLATFORMS.map((f) => (
+            <div key={f.id} className="rd-framework">
+              <FrameworkMark id={f.id} className="rd-framework-mark" />
+              <div className="rd-framework-name">{f.name}</div>
+              <div className="rd-framework-state">{f.state}</div>
+            </div>
           ))}
         </div>
       </section>
 
-
-      {/* Full catalog */}
-      <section className="section section-spaced">
-        <div className="section-head">
-          <div className="section-head-copy">
-            <p className="eyebrow">Catalogue</p>
-            <h2 className="section-title">
-              All {COMPONENTS_DATA.length} components.
-            </h2>
+      <section className="rd-section" id="components">
+        <div className="rd-names">
+          <h2 className="rd-h-display">The components. <span className="rd-grey">Each one bends the page behind it, or it does not ship.</span></h2>
+          <div className="rd-name-list">
+            {COMPONENTS_DATA.slice(0, 28).map((c) => <Link key={c.slug} href={`/platform/web/components/${c.slug}`}>{c.name}</Link>)}
+            <Link href="/platform/web/components" style={{ color: "var(--foreground)" }}>All components →</Link>
           </div>
         </div>
+        <div className="rd-comp-grid" style={{ marginTop: 64 }}>
+          {featured.map((c) => (
+            <div key={c.slug} className="rd-comp-cell">
+              <div className="rd-comp-stage rd-stage-grid"><ComponentThumb slug={c.slug} /></div>
+              <div className="rd-comp-name"><Link href={`/platform/web/components/${c.slug}`}>{c.name}</Link></div>
+              <div className="rd-comp-cat">{c.category}{c.nativeStatus === "Yes" ? " · also in React Native" : ""}</div>
+            </div>
+          ))}
+        </div>
+      </section>
 
-        <p className="catalog-legend">
-          <span className="catalog-native-dot" aria-hidden="true" /> Also available in React Native
-        </p>
-        <div className="catalog-rows">
-          {CATEGORY_ORDER.map((category) => {
-            const items = COMPONENTS_DATA.filter((component) => component.category === category);
-            return (
-              <div className="catalog-row" key={category}>
-                <div className="catalog-row-head">
-                  <h3>{category}</h3>
-                  <span className="catalog-group-count">{items.length}</span>
-                </div>
-                <div className="catalog-chips">
-                  {items.map((component) => (
-                    <Link
-                      key={component.slug}
-                      href={`/platform/web/components/${component.slug}`}
-                      className="catalog-link"
-                    >
-                      {component.name}
-                      {component.nativeStatus === "Yes" && (
-                        <span className="catalog-native-dot" title="React Native support" />
-                      )}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            );
+      <section aria-label="Platforms">
+        <div className="rd-frameworks">
+          {FRAMEWORKS.map((f) => {
+            const href = f.id === "react" ? "/platform/web/components" : f.id === "react-native" ? "/platform/mobile/components" : undefined;
+            const inner = (<>
+              <FrameworkMark id={f.id} className={f.state === "Available" ? "rd-framework-mark" : "rd-framework-mark rd-framework-mark-dim"} />
+              <div className="rd-framework-name">{f.name}</div>
+              <div className="rd-framework-state">{f.state}</div>
+            </>);
+            return href
+              ? <Link key={f.id} href={href} className="rd-framework" style={{ textDecoration: "none", color: "inherit" }}>{inner}</Link>
+              : <div key={f.id} className="rd-framework">{inner}</div>;
           })}
         </div>
       </section>
 
-      <WholeSites />
-
-      <LovedByDevelopers />
-
-      {/* CTA — "Build something people remember." (reactbits.dev) */}
-      <section className="section section-spaced" id="packages">
-        <div className="cta-remember">
-          <div className="cta-remember-waves" aria-hidden="true">
-            <HeroWaves tilt={58} />
-          </div>
-          <div className="cta-remember-content">
-            <h2>Build something people remember.</h2>
-            <p>
-              Start with the free library. When you need the full apps, templates and tools to
-              ship it, the Glacia store is ready.
-            </p>
-            <div className="cta-remember-actions">
-              <Link href="/templates" className="cta-remember-btn cta-remember-btn-primary">
-                Browse templates
-                <ArrowRightIcon />
-              </Link>
-              <Link
-                href="/platform/web/components"
-                className="cta-remember-btn cta-remember-btn-ghost"
-              >
-                Explore components
-              </Link>
-            </div>
-          </div>
+      <section className="rd-section">
+        <div className="rd-center-head">
+          <h2 className="rd-h-display">Install in one command.</h2>
+          <p>Install the package, or copy components in one by one with <code style={{ fontFamily: "var(--font-mono)" }}>npx glacia add button</code>. MIT licensed.</p>
         </div>
+        <div style={{ maxWidth: 640, margin: "0 auto" }}><InstallTabs /></div>
+        <p style={{ textAlign: "center", marginTop: 28 }}>
+          <Link href="/templates" className="rd-btn-square press">Browse {TEMPLATES.length} templates</Link>{" "}
+          <a href="https://github.com/binyamfeyissa/glacia" target="_blank" rel="noreferrer" className="rd-btn-square press">Star on GitHub</a>
+        </p>
       </section>
     </div>
   );

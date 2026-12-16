@@ -45,16 +45,16 @@
 
 Most "glassmorphism" libraries are just a flat `backdrop-filter: blur(12px)`. Glacia bends light:
 
-- **True optical refraction.** Content scrolling under a glass surface visibly bends and distorts along its rounded edges, the way it does through real glass — with specular rim light and subtle chromatic dispersion.
+- **True optical refraction.** Content scrolling under a glass surface visibly bends and distorts along its rounded edges, the way it does through real glass — with specular rim light and subtle chromatic dispersion. On the web, every browser — desktop Chrome included — uses the same snapshot + WebGL2 engine.
 - **One design language, every platform.** The same components, geometry, and tokens on React (web) and React Native (iOS and Android).
 - **Not locked to the newest iPhone.** On iOS 26+ Glacia uses Apple's real native glass. On earlier iOS versions it renders refraction from a capture of the views behind the surface. On Android 13+ it uses AGSL shader refraction; below that it degrades gracefully to blur and tint.
-- **Batteries included.** 105 web components, 47 React Native components, design tokens, and 47 ready-made templates built entirely from Glacia components.
+- **Batteries included.** 106 web components, 47 React Native components, design tokens, and 47 ready-made templates built entirely from Glacia components.
 
 ## What's inside
 
 | Package | What it is |
 | :--- | :--- |
-| [`glacia`](https://www.npmjs.com/package/glacia) | 105 Liquid Glass components for React on the web |
+| [`glacia`](https://www.npmjs.com/package/glacia) | 106 Liquid Glass components for React on the web |
 | [`glacia-native`](https://www.npmjs.com/package/glacia-native) | 47 Liquid Glass components for React Native and Expo |
 | [`glacia-tokens`](https://www.npmjs.com/package/glacia-tokens) | Shared design tokens: blur, refraction, radii, springs, colors |
 
@@ -118,20 +118,22 @@ export default function App() {
 
 | Platform | Rendering |
 | :--- | :--- |
-| Chromium (Chrome, Edge, Brave, Arc) | Frosted blur + live SVG displacement refraction |
-| Safari, Firefox | Frosted blur, specular edge highlight, soft depth |
+| All browsers (Chrome, Safari, Firefox, mobile) | Snapshot + WebGL2: what lies behind the glass is pictured, then bent. Desktop Chrome included — one engine, no routing |
+| Browsers without WebGL2 | CSS frost fallback, same layout, no blank boxes |
 | iOS 26+ | Apple's real native `UIGlassEffect` |
 | iOS 16.4–25 | Refraction, dispersion, frost, and lit border rendered from a capture of the views behind |
 | Android 13+ | AGSL shader refraction over a live backdrop |
 | Android below 13, Expo Go | Graceful blur-to-tint fallback, same geometry |
 
-Every tier keeps the same layout, typography, and contrast — no jumps, no crashes, no blank surfaces.
+Every platform keeps the same layout, typography, and contrast — no jumps, no crashes, no blank surfaces. Snapshot limits: iframes, cross-origin images, some shadows and pseudo-elements may be missing or approximate in the pictured backdrop, and an animated backdrop needs `live` on `Card` so it repaints every frame.
+
+Four dials edit the web glass — Bend 0.45, Dispersion 0.40, Frost 1px and Rim 0.13 by default. Set them for a subtree with `GlassProvider`, for the page with `setGlassDials`, in CSS with `--gl-glass-bend`, `--gl-glass-dispersion`, `--gl-glass-frost` (in px) and `--gl-rim-shine`, or on one component with its `dials` prop (`Glass`, `Button`, `Card`, `SearchField`, `SegmentedControl`, `ButtonGroup`, `TabBar`, `NavigationTabs`, `Slider`, `Switch`, `Checkbox`).
 
 ## Documentation
 
 Everything is documented with live demos at **[glacia.binyamfeyissa.dev](https://glacia.binyamfeyissa.dev)**:
 
-- [Web components](https://glacia.binyamfeyissa.dev/platform/web/components) — all 105, with live previews and code
+- [Web components](https://glacia.binyamfeyissa.dev/platform/web/components) — all 106, with live previews and code
 - [React Native components](https://glacia.binyamfeyissa.dev/platform/mobile/components) — all 47, recorded on a real phone
 - [Templates](https://glacia.binyamfeyissa.dev/templates) — 47 complete apps built from Glacia pieces
 - [Getting started](https://glacia.binyamfeyissa.dev/platform/web/getting-started)

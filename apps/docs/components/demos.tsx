@@ -1,6 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import CloudIcon from "@hugeicons/core-free-icons/CloudIcon";
+import NavigationIcon from "@hugeicons/core-free-icons/NavigationIcon";
+import ArrowLeft02Icon from "@hugeicons/core-free-icons/ArrowLeft02Icon";
+import ArrowRight02Icon from "@hugeicons/core-free-icons/ArrowRight02Icon";
+import PlusIcon from "@hugeicons/core-free-icons/PlusIcon";
+import { useLanguage } from "./i18n";
+import { HomeIcon, ToggleRightIcon, ComputerPhoneSyncIcon, StarIcon, GridIcon } from "./icons";
 import {
   Glass,
   Button,
@@ -36,7 +44,6 @@ import {
   Tabs,
   TabsList,
   TabsTrigger,
-  TabsContent,
   SegmentedControl,
   TabBar,
   Accordion,
@@ -95,6 +102,7 @@ import {
   SidebarInset,
   ScrollArea,
   ButtonGroup,
+  ButtonGroupItem,
   Toggle,
   InputGroup,
   InputGroupAddon,
@@ -215,6 +223,7 @@ import {
   UptimeStrip,
   LessonListRow,
   DateBlock,
+  DateReel,
   Timeline,
   SuccessState,
   TicketEntry,
@@ -294,7 +303,196 @@ function TimePickerDemo() {
   );
 }
 
+/* --- Card demo: weather + calendar cards over falling colour --- */
+
+// Colourful vertical shapes fall from top to bottom behind the two cards,
+// and the rims bend them as they pass. The shapes move, so the cards are
+// `live`: they repaint what is behind them every frame. Deliberately not
+// the reference site's pill rows: these are Glacia's hero-blob colours as
+// falling ribbons. Reduced motion holds them still.
+const CARD_FALLERS = [
+  { left: "2%", width: 54, height: 150, background: "linear-gradient(180deg,#0a84ff,#bf5af2)", duration: "7s", delay: "-1s" },
+  { left: "14%", width: 34, height: 104, background: "linear-gradient(180deg,#ffd60a,#ff9f0a)", duration: "5.6s", delay: "-3.4s" },
+  { left: "27%", width: 66, height: 176, background: "linear-gradient(180deg,#ff375f,#ff6b3d)", duration: "8.4s", delay: "-5s" },
+  { left: "43%", width: 40, height: 118, background: "linear-gradient(180deg,#30d158,#64d2ff)", duration: "6.2s", delay: "-2.2s" },
+  { left: "58%", width: 58, height: 164, background: "linear-gradient(180deg,#bf5af2,#0a84ff)", duration: "7.8s", delay: "-6.1s" },
+  { left: "72%", width: 36, height: 108, background: "linear-gradient(180deg,#ff9f0a,#ff375f)", duration: "5.9s", delay: "-.6s" },
+  { left: "84%", width: 62, height: 156, background: "linear-gradient(180deg,#64d2ff,#30d158)", duration: "8.8s", delay: "-4.3s" },
+  { left: "94%", width: 30, height: 96, background: "linear-gradient(180deg,#ffd60a,#30d158)", duration: "6.6s", delay: "-2.9s" },
+] as const;
+
+function CardDemoWaves() {
+  return (
+    <div aria-hidden className="gl-card-demo-waves absolute inset-0 overflow-hidden">
+      {CARD_FALLERS.map((shape, i) => (
+        <span
+          key={i}
+          className="gl-card-demo-faller"
+          style={{
+            left: shape.left,
+            width: shape.width,
+            height: shape.height,
+            background: shape.background,
+            animationDuration: shape.duration,
+            animationDelay: shape.delay,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+/** Today, read after mount so a prerendered page doesn't freeze the day it was built. */
+function useToday() {
+  const [today, setToday] = useState<Date | null>(null);
+  useEffect(() => setToday(new Date()), []);
+  return today;
+}
+
+function CardDemo() {
+  const { language, t } = useLanguage();
+  const today = useToday();
+  const events = [
+    { title: t("Design review"), note: t("10:00 · Studio"), colour: "#0a84ff" },
+    { title: t("Team standup"), note: t("14:30 · Room 4"), colour: "#ff6b3d" },
+  ];
+  return (
+    // Where the two cards do not fit side by side (a phone, the /docs
+    // showcase cell), only the first one shows, centred on the two rows.
+    // The rows run from one side of the stage to the other: the scoped
+    // style below drops the stage's side padding for this demo (the
+    // reference site's `data-bleed`), stretches the demo surface to the
+    // stage, carries the marquee (the glass CSS only ships with a mounted
+    // GlassLayer), and hides the calendar card under 452px — `.gl-card`'s
+    // unlayered `display: flex` would beat Tailwind's layered `hidden`.
+    <div data-bleed className="gl-card-demo @container relative flex w-full items-center justify-center gap-5 py-14">
+      <style>{`
+        .demo-surface:has(> .gl-card-demo) { width: 100%; }
+        .rd-stage:has(.gl-card-demo) { padding-left: 0; padding-right: 0; }
+        .rd-showcase-stage:has(> .gl-card-demo) { padding-left: 0; padding-right: 0; }
+        .rd-showcase-stage .gl-card-demo { padding-top: 24px; padding-bottom: 24px; }
+        .gl-card-demo .gl-card-demo-calendar { display: none; }
+        @container (min-width: 452px) {
+          .gl-card-demo .gl-card-demo-calendar { display: flex; }
+        }
+        .gl-card-demo-waves { background: radial-gradient(60% 90% at 18% 20%, rgba(10,132,255,.20), transparent 70%), radial-gradient(55% 85% at 84% 26%, rgba(255,55,95,.18), transparent 70%), radial-gradient(50% 80% at 52% 96%, rgba(48,209,88,.16), transparent 70%); }
+        .gl-card-demo-faller { position: absolute; top: -42%; border-radius: 999px; opacity: .82; filter: blur(2px); will-change: transform; animation-name: gl-card-demo-fall; animation-timing-function: linear; animation-iteration-count: infinite; }
+        @keyframes gl-card-demo-fall { from { transform: translateY(0); } to { transform: translateY(460%); } }
+        @media (prefers-reduced-motion: reduce) {
+          .gl-card-demo-faller { animation: none; top: 18%; }
+        }
+      `}</style>
+      <CardDemoWaves />
+
+      {/* Inline padding/gap: .gl-card's unlayered padding and gap beat the layered p-4. */}
+      <Card live className="flex h-48 w-44 flex-col justify-between overflow-hidden p-4" style={{ padding: 16, gap: 0 }}>
+        <div>
+          <p className="flex items-center gap-1 text-[13px] font-semibold">
+            {t("Istanbul")}
+            <HugeiconsIcon icon={NavigationIcon} className="size-2.5 fill-current" />
+          </p>
+          <p className="mt-0.5 text-[38px] leading-none font-light tracking-[-0.04em]">16°</p>
+        </div>
+        <div className="text-[12px] leading-tight font-semibold">
+          <HugeiconsIcon icon={CloudIcon} className="mb-0.5 size-4 fill-current" />
+          <p>{t("Cloudy")}</p>
+          <p className="opacity-60">{t("H:{high}° L:{low}°", { high: 19, low: 15 })}</p>
+        </div>
+      </Card>
+
+      <Card live className="gl-card-demo-calendar h-48 w-64 flex-col justify-between overflow-hidden p-5" style={{ padding: 20, gap: 0 }}>
+        <div className="flex items-baseline justify-between">
+          <p className="text-[14px] font-semibold">
+            {today ? today.toLocaleDateString(language, { weekday: "long" }) : t("Today")}
+          </p>
+          <p className="text-[34px] leading-none font-semibold tracking-[-0.05em] tabular-nums">{today?.getDate()}</p>
+        </div>
+        <ul className="flex flex-col gap-2">
+          {events.map((e) => (
+            <li key={e.title} className="flex items-stretch gap-2.5">
+              <span className="w-1 shrink-0 rounded-full" style={{ background: e.colour }} />
+              <span>
+                <span className="block text-[13px] leading-tight font-semibold">{e.title}</span>
+                <span className="block text-[11px] font-medium opacity-60">{e.note}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </Card>
+    </div>
+  );
+}
+
+function ButtonDemo() {
+  const { t } = useLanguage();
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-2.5">
+      <Button size="lg">{t("Clear")}</Button>
+      <Button size="lg" material="tinted" style={{ background: "#2563eb", color: "#ffffff" }}>{t("Save")}</Button>
+      <Button size="lg" destructive>{t("Delete")}</Button>
+      <Button size="lg" material="tinted" icon={<HugeiconsIcon icon={ArrowRight02Icon} />} iconPosition="end" style={{ background: "#7c3aed", color: "#ffffff" }}>{t("Next")}</Button>
+    </div>
+  );
+}
+
+/** The reference glass-button-props display: one row per prop, values side by side. */
+export function ButtonPropsDemo() {
+  const { t } = useLanguage();
+  const row = (prop: string, children: React.ReactNode) => (
+    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+      <code className="w-20 shrink-0 font-mono text-xs opacity-60">{prop}</code>
+      <div className="relative isolate flex flex-wrap items-center gap-2.5">{children}</div>
+    </div>
+  );
+  return (
+    <div className="flex w-full max-w-xl flex-col gap-10">
+      {row("material", <>
+        <Button size="lg">{t("Clear")}</Button>
+        <Button size="lg" material="tinted" style={{ background: "#2563eb", color: "#ffffff" }}>{t("Save")}</Button>
+        <Button size="lg" material="tinted" style={{ background: "#e11d48", color: "#ffffff" }}>{t("Delete")}</Button>
+        <Button size="lg" material="tinted" style={{ background: "#ffffff", color: "#171717", border: "1px solid rgba(0,0,0,0.15)" }}>{t("Share")}</Button>
+      </>)}
+      {row("tint", [0, 0.25, 0.5, 0.75, 1].map((tint) => (
+        <span key={tint} className="relative isolate">
+          <span aria-hidden className="absolute top-1/2 left-1/2 -z-10 size-16 -translate-x-1/2 -translate-y-1/2 rounded-full" style={{ background: "#ff6b35" }} />
+          <Button size="lg" tint={tint} className="w-20" style={{ paddingLeft: 0, paddingRight: 0 }}>{tint}</Button>
+        </span>
+      )))}
+      {row("size", (["sm", "md", "lg", "xl"] as const).map((size) => (
+        <Button key={size} size={size} material="tinted" style={{ background: "#059669", color: "#ffffff" }}>{size}</Button>
+      )))}
+      {row("icon", <>
+        <Button size="lg" icon={<HugeiconsIcon icon={ArrowLeft02Icon} />}>{t("Back")}</Button>
+        <Button size="lg" material="tinted" icon={<HugeiconsIcon icon={ArrowRight02Icon} />} iconPosition="end" style={{ background: "#7c3aed", color: "#ffffff" }}>{t("Next")}</Button>
+        <Button size="lg" material="tinted" aria-label={t("Add")} icon={<HugeiconsIcon icon={PlusIcon} />} style={{ background: "#f59e0b", color: "#171717" }} />
+      </>)}
+      {row("pull", <>
+        <Button size="lg" material="tinted" className="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900">{t("Hold and drag")}</Button>
+        <Button size="lg" pull={false}>{t("Stays put")}</Button>
+      </>)}
+    </div>
+  );
+}
+
+function ButtonGroupDemo() {
+  const [range, setRange] = useState("week");
+  return (
+    <ButtonGroup aria-label="Range">
+      {["Day", "Week", "Month", "Year"].map((label) => (
+        <ButtonGroupItem
+          key={label}
+          aria-pressed={range === label.toLowerCase()}
+          onClick={() => setRange(label.toLowerCase())}
+        >
+          {label}
+        </ButtonGroupItem>
+      ))}
+    </ButtonGroup>
+  );
+}
+
 export function ComponentDemo({ slug }: { slug: string }) {
+  const { t } = useLanguage();
   switch (slug) {
     case "glass":
       return (
@@ -307,16 +505,7 @@ export function ComponentDemo({ slug }: { slug: string }) {
       );
 
     case "button":
-      return (
-        <div className="flex flex-wrap gap-3 items-center justify-center">
-          <Button variant="filled">Prominent Action</Button>
-          <Button variant="glass">Glass Button</Button>
-          <Button variant="ghost">Ghost Button</Button>
-          <Button variant="glass" destructive>Destructive</Button>
-          <Button variant="filled" size="sm">Small</Button>
-          <Button variant="filled" size="lg">Large</Button>
-        </div>
-      );
+      return <ButtonDemo />;
 
     case "text":
       return (
@@ -355,23 +544,7 @@ export function ComponentDemo({ slug }: { slug: string }) {
       );
 
     case "card":
-      return (
-        <Card className="max-w-md w-full">
-          <CardHeader>
-            <CardTitle>Liquid Glass Card</CardTitle>
-            <CardDescription>Glacia Extension: Putting glass on content layers with real refraction.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <p className="text-sm">
-              While Apple reserves glass for navigation, Glacia brings Liquid Glass to cards and dashboards.
-            </p>
-          </CardContent>
-          <CardFooter>
-            <Button variant="glass" size="sm">Dismiss</Button>
-            <Button variant="filled" size="sm">Save</Button>
-          </CardFooter>
-        </Card>
-      );
+      return <CardDemo />;
 
     case "badge":
       return (
@@ -427,38 +600,40 @@ export function ComponentDemo({ slug }: { slug: string }) {
 
     case "progress":
       return (
-        <div className="w-full max-w-sm space-y-2">
-          <div className="flex justify-between text-xs">
-            <span>Optimizing shaders...</span>
-            <span>72%</span>
-          </div>
-          <Progress value={72} />
+        <div className="w-full max-w-sm">
+          <Progress value={72} aria-label="Progress" />
         </div>
       );
 
     case "switch":
-      return (
-        <div className="gl-glass p-6 rounded-2xl flex items-center gap-4">
-          <Switch aria-label="Enable Liquid Refraction" defaultChecked />
-          <span className="text-sm font-medium">Liquid Refraction</span>
-        </div>
-      );
+      return <Switch aria-label="Enable Liquid Refraction" defaultChecked />;
 
     case "slider":
       return (
-        <div className="gl-glass p-6 rounded-2xl w-full max-w-sm space-y-3">
-          <div className="flex justify-between text-xs">
-            <span>Refraction Strength</span>
-            <span>65%</span>
-          </div>
-          <Slider defaultValue={65} />
+        <div className="w-full max-w-sm">
+          <Slider aria-label="Refraction strength" defaultValue={65} />
         </div>
       );
 
     case "search-field":
       return (
-        <div className="w-full max-w-sm">
-          <SearchField placeholder="Search components, tokens, guides..." />
+        <div style={{ width: 448, maxWidth: "100%" }}>
+          <SearchField
+            label={t("Search")}
+            placeholder={t("Search")}
+            style={{ width: "100%" }}
+            layers={[
+              { value: "apps", label: t("Apps"), icon: <GridIcon width={20} height={20} />, items: [
+                { value: "notes", label: "Notes" }, { value: "calendar", label: "Calendar" }, { value: "mail", label: "Mail" },
+              ] },
+              { value: "files", label: t("Files"), icon: <FolderIcon width={20} height={20} />, items: [
+                { value: "notes-pdf", label: "Notes.pdf" }, { value: "budget", label: "Budget.xlsx" },
+              ] },
+              { value: "people", label: t("People"), icon: <DashboardIcon width={20} height={20} />, items: [
+                { value: "nora", label: "Nora" }, { value: "noah", label: "Noah" },
+              ] },
+            ]}
+          />
         </div>
       );
 
@@ -491,9 +666,9 @@ export function ComponentDemo({ slug }: { slug: string }) {
             <SelectValue placeholder="Select platform" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="chromeweb">Chromium (SVG Refraction)</SelectItem>
-            <SelectItem value="safari">Safari (Layer 1 Blur)</SelectItem>
-            <SelectItem value="firefox">Firefox (Layer 1 Blur)</SelectItem>
+            <SelectItem value="chromeweb">Chrome (WebGL refraction)</SelectItem>
+            <SelectItem value="safari">Safari (WebGL refraction)</SelectItem>
+            <SelectItem value="firefox">Firefox (WebGL refraction)</SelectItem>
             <SelectItem value="ios">iOS 26+ (UIGlassEffect)</SelectItem>
           </SelectContent>
         </Select>
@@ -501,32 +676,25 @@ export function ComponentDemo({ slug }: { slug: string }) {
 
     case "tabs":
       return (
-        <Tabs defaultValue="overview" className="w-full max-w-sm">
-          <TabsList>
-            <TabsTrigger value="overview">Overview</TabsTrigger>
-            <TabsTrigger value="features">Features</TabsTrigger>
-            <TabsTrigger value="specs">Specs</TabsTrigger>
+        <Tabs defaultValue="week">
+          <TabsList aria-label="Range">
+            <TabsTrigger value="day">Day</TabsTrigger>
+            <TabsTrigger value="week">Week</TabsTrigger>
+            <TabsTrigger value="month">Month</TabsTrigger>
           </TabsList>
-          <TabsContent value="overview" className="pt-2 text-sm">
-            Overview: Liquid Glass engineered with real physics.
-          </TabsContent>
-          <TabsContent value="features" className="pt-2 text-sm">
-            Features: Chromium refraction, iOS 26 UIGlassEffect, universal fallbacks.
-          </TabsContent>
-          <TabsContent value="specs" className="pt-2 text-sm">
-            Specs: Zero external CSS framework requirements, standalone React primitives.
-          </TabsContent>
         </Tabs>
       );
 
     case "segmented-control":
       return (
         <SegmentedControl
-          defaultValue="daily"
+          aria-label="Main"
+          defaultValue="home"
+          iconsOnly
           items={[
-            { value: "daily", label: "Daily" },
-            { value: "weekly", label: "Weekly" },
-            { value: "monthly", label: "Monthly" },
+            { value: "home", label: t("Home"), icon: <HomeIcon width={20} height={20} /> },
+            { value: "components", label: t("Components"), icon: <ToggleRightIcon width={20} height={20} /> },
+            { value: "templates", label: t("Templates"), icon: <ComputerPhoneSyncIcon width={20} height={20} /> },
           ]}
         />
       );
@@ -550,13 +718,13 @@ export function ComponentDemo({ slug }: { slug: string }) {
           <AccordionItem value="item-1">
             <AccordionTrigger>What makes Glacia different?</AccordionTrigger>
             <AccordionContent>
-              Unlike simple backdrop-blur kits, Glacia implements genuine SVG refraction on Chromium and native UIGlassEffect on iOS 26.
+              Unlike simple backdrop-blur kits, Glacia bends a picture of the page in WebGL2 in every browser, and uses native UIGlassEffect on iOS 26.
             </AccordionContent>
           </AccordionItem>
           <AccordionItem value="item-2">
             <AccordionTrigger>What is the Browser Rule?</AccordionTrigger>
             <AccordionContent>
-              Safari & Firefox receive Layer 1 (frosted blur + specular rim + soft shadow) via @supports so nothing breaks.
+              Chrome, Safari and Firefox all run the same reference engine. Without WebGL2 the glass keeps its CSS frost, so nothing breaks.
             </AccordionContent>
           </AccordionItem>
         </Accordion>
@@ -676,7 +844,7 @@ export function ComponentDemo({ slug }: { slug: string }) {
 
     case "table":
       return (
-        <Table className="max-w-md">
+        <Table className="w-full max-w-md">
           <TableHeader>
             <TableRow>
               <TableHead>Platform</TableHead>
@@ -687,13 +855,13 @@ export function ComponentDemo({ slug }: { slug: string }) {
           <TableBody>
             <TableRow>
               <TableCell className="font-medium">Chromium</TableCell>
-              <TableCell>SVG Filter</TableCell>
+              <TableCell>WebGL2</TableCell>
               <TableCell>Real Bend</TableCell>
             </TableRow>
             <TableRow>
               <TableCell className="font-medium">Safari</TableCell>
-              <TableCell>Layer 1</TableCell>
-              <TableCell>Frosted Blur</TableCell>
+              <TableCell>WebGL2</TableCell>
+              <TableCell>Real Bend</TableCell>
             </TableRow>
             <TableRow>
               <TableCell className="font-medium">iOS 26+</TableCell>
@@ -742,8 +910,8 @@ export function ComponentDemo({ slug }: { slug: string }) {
           <div className="space-y-3 text-sm">
             <p className="font-medium">Apple's Liquid Glass</p>
             <p>Real optical refraction on web and iOS from one API.</p>
-            <p>Layer 1 frosted blur supported in all browsers.</p>
-            <p>Layer 2 Chromium bend behind @supports.</p>
+            <p>The same WebGL glass in Chrome, Safari and Firefox.</p>
+            <p>Editable Bend, Dispersion, Frost and Rim dials.</p>
             <p>Native iOS 26 UIGlassEffect integration.</p>
             <p>Independent, open-source under MIT.</p>
           </div>
@@ -752,18 +920,11 @@ export function ComponentDemo({ slug }: { slug: string }) {
 
 
     case "button-group":
-      return (
-        <ButtonGroup variant="segmented">
-          <Button size="sm">Day</Button>
-          <Button size="sm" variant="filled">Week</Button>
-          <Button size="sm">Month</Button>
-          <Button size="sm">Year</Button>
-        </ButtonGroup>
-      );
+      return <ButtonGroupDemo />;
 
     case "toggle":
       return (
-        <div className="flex gap-3">
+        <div className="flex flex-wrap justify-center gap-3">
           <Toggle defaultPressed variant="glass">Live Photos</Toggle>
           <Toggle variant="glass">Night Mode</Toggle>
           <Toggle variant="glass">Spatial Audio</Toggle>
@@ -940,14 +1101,14 @@ export function ComponentDemo({ slug }: { slug: string }) {
 
     case "toast":
       return (
-        <ToastProvider>
-          <Toast defaultOpen>
+        <ToastProvider duration={Infinity}>
+          <Toast defaultOpen duration={Infinity}>
             <div>
               <ToastTitle>AirPods Pro (2nd Gen)</ToastTitle>
               <ToastDescription>Connected · 98% Battery</ToastDescription>
             </div>
           </Toast>
-          <ToastViewport className="!relative !inset-auto !bottom-auto !right-auto" />
+          <ToastViewport className="!relative !inset-auto !bottom-auto !right-auto ![transform:none]" />
         </ToastProvider>
       );
 
@@ -1009,7 +1170,7 @@ export function ComponentDemo({ slug }: { slug: string }) {
             </Button>
           </CollapsibleTrigger>
           <CollapsibleContent className="mt-2 text-xs opacity-80 leading-relaxed">
-            WebGL2 and SVG refraction displacement diagnostics. Layer 1 frosted blur supported in Safari/Firefox.
+            WebGL2 refraction diagnostics. The same engine runs in Chrome, Safari and Firefox; CSS frost is the no-WebGL2 fallback.
           </CollapsibleContent>
         </Collapsible>
       );
@@ -1417,6 +1578,9 @@ export function ComponentDemo({ slug }: { slug: string }) {
 
     case "date-block":
       return <DateBlock date={new Date(2026, 10, 25)} />;
+
+    case "date-reel":
+      return <DateReel defaultValue="2026-12-15T09:00" aria-label="Date and time" />;
 
     case "timeline":
       return (

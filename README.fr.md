@@ -45,16 +45,16 @@
 
 La plupart des bibliothèques de « glassmorphism » ne sont qu'un simple `backdrop-filter: blur(12px)` plat. Glacia courbe la lumière :
 
-- **Une vraie réfraction optique.** Le contenu qui défile sous une surface de verre se courbe et se déforme visiblement le long de ses bords arrondis, comme à travers du vrai verre — avec une lumière spéculaire sur les bords et une subtile dispersion chromatique.
+- **Une vraie réfraction optique.** Le contenu qui défile sous une surface de verre se courbe et se déforme visiblement le long de ses bords arrondis, comme à travers du vrai verre — avec une lumière spéculaire sur les bords et une subtile dispersion chromatique. Sur le web, tous les navigateurs — Chrome de bureau inclus — utilisent le même moteur snapshot + WebGL2.
 - **Un seul langage de design, toutes les plateformes.** Les mêmes composants, la même géométrie et les mêmes tokens sur React (web) et React Native (iOS et Android).
 - **Pas limité au dernier iPhone.** Sur iOS 26+, Glacia utilise le vrai verre natif d'Apple. Sur les versions antérieures d'iOS, il rend la réfraction à partir d'une capture des vues situées derrière la surface. Sur Android 13+, il utilise la réfraction par shader AGSL ; en dessous, il se dégrade en douceur vers le flou et la teinte.
-- **Tout est inclus.** 105 composants web, 47 composants React Native, des tokens de design et 47 modèles prêts à l'emploi, construits entièrement à partir de composants Glacia.
+- **Tout est inclus.** 106 composants web, 47 composants React Native, des tokens de design et 47 modèles prêts à l'emploi, construits entièrement à partir de composants Glacia.
 
 ## Ce qu'il contient
 
 | Package | Description |
 | :--- | :--- |
-| [`glacia`](https://www.npmjs.com/package/glacia) | 105 composants Liquid Glass pour React sur le web |
+| [`glacia`](https://www.npmjs.com/package/glacia) | 106 composants Liquid Glass pour React sur le web |
 | [`glacia-native`](https://www.npmjs.com/package/glacia-native) | 47 composants Liquid Glass pour React Native et Expo |
 | [`glacia-tokens`](https://www.npmjs.com/package/glacia-tokens) | Tokens de design partagés : flou, réfraction, rayons, ressorts, couleurs |
 
@@ -118,20 +118,22 @@ export default function App() {
 
 | Plateforme | Rendu |
 | :--- | :--- |
-| Chromium (Chrome, Edge, Brave, Arc) | Flou givré + réfraction en direct par déplacement SVG |
-| Safari, Firefox | Flou givré, reflet spéculaire sur les bords, profondeur douce |
+| Tous les navigateurs (Chrome, Safari, Firefox, mobile) | Snapshot + WebGL2 : ce qui se trouve derrière le verre est capturé en image, puis courbé. Chrome de bureau inclus — un seul moteur, aucun routage |
+| Navigateurs sans WebGL2 | Repli en givre CSS, même mise en page, aucune boîte vide |
 | iOS 26+ | Le vrai `UIGlassEffect` natif d'Apple |
 | iOS 16.4–25 | Réfraction, dispersion, givre et bordure éclairée rendus à partir d'une capture des vues situées derrière |
 | Android 13+ | Réfraction par shader AGSL sur un arrière-plan en direct |
 | Android inférieur à 13, Expo Go | Repli gracieux du flou vers la teinte, même géométrie |
 
-Chaque niveau conserve la même mise en page, la même typographie et le même contraste — aucun saut, aucun plantage, aucune surface vide.
+Chaque plateforme conserve la même mise en page, la même typographie et le même contraste — aucun saut, aucun plantage, aucune surface vide. Limites du snapshot : les iframes, les images d'une autre origine, certaines ombres et les pseudo-éléments peuvent être absents ou approximatifs dans l'arrière-plan capturé, et un arrière-plan animé a besoin de `live` sur `Card` pour être repeint à chaque image.
+
+Quatre réglages modifient le verre web — Bend 0.45, Dispersion 0.40, Frost 1px et Rim 0.13 par défaut. Réglez-les pour un sous-arbre avec `GlassProvider`, pour la page avec `setGlassDials`, en CSS avec `--gl-glass-bend`, `--gl-glass-dispersion`, `--gl-glass-frost` (en px) et `--gl-rim-shine`, ou sur un composant avec sa prop `dials` (`Glass`, `Button`, `Card`, `SearchField`, `SegmentedControl`, `ButtonGroup`, `TabBar`, `NavigationTabs`, `Slider`, `Switch`, `Checkbox`).
 
 ## Documentation
 
 Tout est documenté avec des démos en direct sur **[glacia.binyamfeyissa.dev](https://glacia.binyamfeyissa.dev)** :
 
-- [Composants web](https://glacia.binyamfeyissa.dev/platform/web/components) — les 105, avec aperçus en direct et code
+- [Composants web](https://glacia.binyamfeyissa.dev/platform/web/components) — les 106, avec aperçus en direct et code
 - [Composants React Native](https://glacia.binyamfeyissa.dev/platform/mobile/components) — les 47, enregistrés sur un vrai téléphone
 - [Modèles](https://glacia.binyamfeyissa.dev/templates) — 47 applications complètes construites à partir de pièces Glacia
 - [Pour commencer](https://glacia.binyamfeyissa.dev/platform/web/getting-started)

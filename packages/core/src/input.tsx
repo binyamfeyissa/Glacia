@@ -11,7 +11,6 @@ import {
 
 import { useControllable } from "./internal/controllable";
 import { cx } from "./internal/cx";
-import { useRefraction } from "./internal/refraction";
 
 export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultValue"> {
   value?: string;
@@ -31,7 +30,6 @@ export const Input: ForwardRefExoticComponent<InputProps & RefAttributes<HTMLInp
   const inputRef = useRef<HTMLInputElement>(null);
   const [value, setValue] = useControllable(valueProp, defaultValue, onValueChange);
   useImperativeHandle(forwardedRef, () => inputRef.current!);
-  useRefraction(rootRef);
 
   return (
     <div

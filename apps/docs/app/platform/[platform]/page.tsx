@@ -43,7 +43,7 @@ export default async function PlatformIndex({ params }: { params: Promise<{ plat
       kicker={`${meta.label} documentation`}
       description={
         platform === "web"
-          ? "Liquid Glass components for React on the web, with real optical refraction in the browser."
+          ? "Liquid Glass components for React on the web, with snapshot + WebGL2 refraction in every browser."
           : "Liquid Glass components for React Native and Expo, with the native glass material on iOS 26 and above."
       }
     >
@@ -83,7 +83,7 @@ export default async function PlatformIndex({ params }: { params: Promise<{ plat
             <dt>Glass</dt>
             <dd>
               {platform === "web"
-                ? "SVG displacement lens fitted per element, with chromatic split and a painted rim."
+                ? "Snapshot + WebGL2 refraction in every browser, desktop Chrome included."
                 : "iOS 26+ UIGlassEffect via @callstack/liquid-glass; translucent tint elsewhere."}
             </dd>
           </div>

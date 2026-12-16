@@ -418,6 +418,10 @@ export default function GradientWaves({
       depth: false,
       stencil: false,
       premultipliedAlpha: true,
+      // The hero glass card snapshots the page behind it (dom-snapshot draws
+      // this canvas); without a preserved buffer some browsers hand it a
+      // black rectangle and the card renders solid instead of transparent.
+      preserveDrawingBuffer: true,
       powerPreference: "high-performance",
     });
     if (!gl) {

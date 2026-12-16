@@ -225,3 +225,66 @@ export function DocsMobileNav({
     </details>
   );
 }
+
+/**
+ * Redesign sidebar (.rd-side is the scroll container): persist its scroll
+ * position in sessionStorage across component-page navigation, restore
+ * before paint, and keep the active component visible. Saving happens on
+ * scroll and synchronously on link click, before navigation starts.
+ */
+export function RdSidebarScroll({ storageKey, children }: { storageKey: string; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const key = `glacia:rd-sidebar-scroll:${storageKey}`;
+  const container = () => ref.current?.closest<HTMLElement>(".rd-side") ?? ref.current;
+
+  useLayoutEffect(() => {
+    const el = container();
+    if (!el || el.scrollTop !== 0) return;
+    let saved: number | null = null;
+    try {
+      const raw = sessionStorage.getItem(key);
+      saved = raw === null ? null : Number(raw);
+    } catch { /* storage unavailable */ }
+    if (saved !== null && Number.isFinite(saved) && saved > 0) {
+      el.scrollTop = saved;
+    }
+    // Active item must be visible either way.
+    const active = el.querySelector<HTMLElement>("a[aria-current='page']:last-of-type") ??
+      el.querySelector<HTMLElement>("a[aria-current='page']");
+    if (active) {
+      const box = el.getBoundingClientRect();
+      const rect = active.getBoundingClientRect();
+      if (rect.top < box.top || rect.bottom > box.bottom) {
+        el.scrollTop += rect.top - box.top - 96;
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
+
+  useEffect(() => {
+    const el = container();
+    if (!el) return;
+    let raf = 0;
+    let pending = false;
+    const save = () => {
+      try { sessionStorage.setItem(key, String(Math.max(0, Math.round(el.scrollTop)))); } catch { /* ignore */ }
+    };
+    const onScroll = () => {
+      if (pending) return;
+      pending = true;
+      raf = requestAnimationFrame(() => { pending = false; save(); });
+    };
+    el.addEventListener("scroll", onScroll, { passive: true });
+    el.addEventListener("click", save, { capture: true });
+    window.addEventListener("pagehide", save);
+    return () => {
+      cancelAnimationFrame(raf);
+      el.removeEventListener("scroll", onScroll);
+      el.removeEventListener("click", save, { capture: true });
+      window.removeEventListener("pagehide", save);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
+
+  return <div ref={ref}>{children}</div>;
+}

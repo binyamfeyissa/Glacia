@@ -8,7 +8,6 @@ import {
 } from "react";
 
 import { cx } from "./internal/cx";
-import { useRefraction } from "./internal/refraction";
 
 export interface LinkCardProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   /** Destination. Required: a card that goes nowhere is a Card, not a link. */
@@ -31,7 +30,6 @@ export const LinkCard: ForwardRefExoticComponent<
   ) {
     const ref = useRef<HTMLAnchorElement>(null);
     useImperativeHandle(forwardedRef, () => ref.current!);
-    useRefraction(ref);
 
     return (
       <a

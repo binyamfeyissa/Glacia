@@ -7,7 +7,6 @@ import {
   type RefAttributes,
 } from "react";
 import { cx } from "./internal/cx";
-import { useRefraction } from "./internal/refraction";
 
 export type UptimeStatus = "up" | "degraded" | "down";
 
@@ -42,7 +41,6 @@ export const UptimeStrip: ForwardRefExoticComponent<
   ) {
     const ref = useRef<HTMLDivElement>(null);
     useImperativeHandle(forwardedRef, () => ref.current!);
-    useRefraction(ref);
 
     const computed =
       segments.length === 0

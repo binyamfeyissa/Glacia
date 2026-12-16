@@ -1,5 +1,16 @@
+"use client";
+
+// Toggle — a two-state glass button. It owns its reference GlassLayer
+// (like Button): pressed, the glass is tinted with the accent fill;
+// unpressed, it is clear glass bending the page behind it. Owning the
+// layer matters: as a swept `.gl-glass` surface the canvas painted
+// neutral glass over the pressed fill, so on and off looked identical
+// ("the toggle doesn't work", 2026-12-16).
+
 import {
+  Suspense,
   forwardRef,
+  lazy,
   useImperativeHandle,
   useRef,
   type ButtonHTMLAttributes,
@@ -9,8 +20,14 @@ import {
 } from "react";
 import { cx } from "./internal/cx";
 import { usePress } from "./internal/press";
-import { useRefraction } from "./internal/refraction";
 import { useControllable } from "./internal/controllable";
+import { glassDialStyle, type GlassDials } from "./glass-dials";
+import { GLASS_BLUR, GLASS_TINT, glassOptics } from "./internal/glass-optics";
+
+const SnapshotGlassLayer = lazy(async () => {
+  const { GlassLayer } = await import("./internal/snapshot/glass-layer");
+  return { default: GlassLayer };
+});
 
 export interface ToggleProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "onChange"> {
   /** Controlled pressed state. */
@@ -25,6 +42,8 @@ export interface ToggleProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
   size?: "sm" | "md" | "lg";
   /** Optional leading icon. */
   icon?: ReactNode;
+  /** Editable dials for this toggle alone. Unset dials inherit. */
+  dials?: Partial<GlassDials>;
 }
 
 export const Toggle: ForwardRefExoticComponent<
@@ -38,9 +57,11 @@ export const Toggle: ForwardRefExoticComponent<
       variant = "glass",
       size = "md",
       icon,
+      dials,
       className,
       children,
       onClick,
+      style,
       ...props
     },
     forwardedRef
@@ -48,7 +69,6 @@ export const Toggle: ForwardRefExoticComponent<
     const ref = useRef<HTMLButtonElement>(null);
     useImperativeHandle(forwardedRef, () => ref.current!);
     usePress(ref);
-    useRefraction(ref);
 
     const [isPressed, setIsPressed] = useControllable(
       controlledPressed,
@@ -63,6 +83,9 @@ export const Toggle: ForwardRefExoticComponent<
       }
     };
 
+    const tinted = isPressed || variant === "filled";
+    const ownBackground = style?.background ?? style?.backgroundColor;
+
     return (
       <button
         ref={ref}
@@ -72,11 +95,29 @@ export const Toggle: ForwardRefExoticComponent<
         data-state={isPressed ? "on" : "off"}
         data-variant={variant}
         data-size={size}
+        data-glass-host=""
+        data-glacia-snapshot="component"
         className={cx("gl-glass gl-toggle", className)}
         suppressHydrationWarning
         onClick={handleClick}
+        style={{
+          ...glassDialStyle(dials),
+          ...(tinted && !ownBackground
+            ? { backgroundColor: "var(--gl-fill)", color: "#ffffff" }
+            : null),
+          ...style,
+        }}
         {...props}
       >
+        <Suspense fallback={null}>
+          <SnapshotGlassLayer
+            material={tinted ? "tinted" : "clear"}
+            tint={tinted ? undefined : GLASS_TINT}
+            blur={GLASS_BLUR}
+            swell={false}
+            optics={glassOptics()}
+          />
+        </Suspense>
         {icon && <span className="gl-toggle-icon">{icon}</span>}
         {children && <span className="gl-toggle-label">{children}</span>}
       </button>

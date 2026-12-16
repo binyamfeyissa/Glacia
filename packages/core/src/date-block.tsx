@@ -7,7 +7,6 @@ import {
   type RefAttributes,
 } from "react";
 import { cx } from "./internal/cx";
-import { useRefraction } from "./internal/refraction";
 
 const MONTHS = [
   "Jan",
@@ -41,8 +40,7 @@ export interface DateBlockProps extends HTMLAttributes<HTMLDivElement> {
 
 /**
  * A compact glass date block — day numeral, month, weekday — the kind
- * shown on calendar and event cards. Reference is Card (glass surface,
- * useRefraction) sized like Badge: small, stacked, tabular numerals.
+ * shown on calendar and event cards. Reference is Card glass, sized like Badge: small, stacked, tabular numerals.
  */
 export const DateBlock: ForwardRefExoticComponent<
   DateBlockProps & RefAttributes<HTMLDivElement>
@@ -53,7 +51,6 @@ export const DateBlock: ForwardRefExoticComponent<
   ) {
     const ref = useRef<HTMLDivElement>(null);
     useImperativeHandle(forwardedRef, () => ref.current!);
-    useRefraction(ref);
 
     const dayValue = day ?? date?.getDate();
     const monthValue = month ?? (date ? MONTHS[date.getMonth()] : undefined);

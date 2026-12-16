@@ -1,19 +1,29 @@
 import {
   forwardRef,
-  useEffect,
   useImperativeHandle,
-  useLayoutEffect,
   useRef,
   type CSSProperties,
   type ForwardRefExoticComponent,
   type InputHTMLAttributes,
+  type PointerEvent,
   type RefAttributes,
 } from "react";
 
 import { useControllable } from "./internal/controllable";
 import { cx } from "./internal/cx";
-import { createLens, type Lens, type LensOptions } from "./internal/lens";
-import { createSpring } from "./internal/spring";
+import { glassDialStyle, useGlassDials, type GlassDials } from "./glass-dials";
+import { drawTrack } from "./internal/snapshot/controls-glass/draw";
+import {
+  PRESS,
+  pressedLens,
+  saturate,
+  sliderOptics,
+  dialControlOptics,
+  stepSpring,
+  type Spring,
+} from "./internal/snapshot/controls-glass/physics";
+import { useGlassCanvas } from "./internal/snapshot/controls-glass/useGlassCanvas";
+import { useElementSize } from "./internal/snapshot/controls-shared";
 
 export interface SliderProps
   extends Omit<
@@ -26,93 +36,221 @@ export interface SliderProps
   min?: number;
   max?: number;
   step?: number;
+  /** Editable dials for this slider alone. Unset dials inherit. */
+  dials?: Partial<GlassDials>;
 }
 
-// Lifted, the thumb is a lens. As in Aave's slider, it shows the track
-// thicker, as if magnified, bent at its rim.
-// --gl-slider-bend overrides the strength.
-const LENS: LensOptions = {
-  strength: 0.75,
-  strengthProperty: "--gl-slider-bend",
-  dispersion: 0.65,
-  depth: 2,
-  dome: 5,
-  splay: 0.5,
-};
+// Adapted from the reference RangeSlider (MIT, see NOTICE): the drag, springs
+// and canvas lens are copied as-is, at its default ("md") size and optics,
+// since Glacia's API has no size/label/icon/optics props. The reference's
+// UI SDK slider is replaced by Glacia's native range input (kept for the
+// forwarded ref, form value, keyboard steps and ARIA), made pointer-transparent
+// so the reference drag owns the pointer. The control's own canvas glass
+// refracts the track it draws; the editable dials scale its optics.
+//
+// The hero slider's design units (params.ts / engine.ts).
+const TRACK = 32;
+const LENS = { w: 245, h: 120 };
+const REST = { w: 132, h: 68 };
+const PRESS_LEAD = 22;
+const MARGIN = { x: 80, top: 80, bottom: 220 };
+const TRACK_HEIGHT = 12; // reference size "md"
 
 export const Slider: ForwardRefExoticComponent<SliderProps & RefAttributes<HTMLInputElement>> = /* @__PURE__ */ forwardRef<
   HTMLInputElement,
   SliderProps
 >(function Slider(
-  { value: valueProp, defaultValue, onValueChange, min = 0, max = 100, step = 1, className, style, ...props },
+  {
+    value: valueProp,
+    defaultValue,
+    onValueChange,
+    min = 0,
+    max = 100,
+    step = 1,
+    dials: dialsProp,
+    className,
+    style,
+    disabled,
+    onPointerDown,
+    onPointerMove,
+    onPointerUp,
+    onPointerCancel,
+    onClick,
+    ...props
+  },
   forwardedRef,
 ) {
-  const rootRef = useRef<HTMLDivElement>(null);
+  const dials = useGlassDials(dialsProp);
   const inputRef = useRef<HTMLInputElement>(null);
-  const bedRef = useRef<HTMLSpanElement>(null);
-  const magnifiedRef = useRef<HTMLSpanElement>(null);
-  const thumbRef = useRef<HTMLSpanElement>(null);
-  const lensRef = useRef<Lens | null>(null);
-  const faceRef = useRef<HTMLSpanElement>(null);
   const [value, setValue] = useControllable(valueProp, defaultValue ?? min, onValueChange);
-  const progress = max > min ? Math.min(1, Math.max(0, (value - min) / (max - min))) : 0;
+  const [areaRef, { width: areaW }] = useElementSize<HTMLDivElement>();
   useImperativeHandle(forwardedRef, () => inputRef.current!);
 
-  useEffect(() => {
-    const input = inputRef.current!;
-    const thumb = thumbRef.current!;
-    const face = faceRef.current!;
-    const root = rootRef.current!;
-    const lens = createLens(thumb, magnifiedRef.current!, LENS, bedRef.current!);
-    lensRef.current = lens;
-    const lift = createSpring(0, 2000, 80, (amount) => {
-      const lifted = Math.min(1, Math.max(0, amount));
-      thumb.style.scale = String(0.6 + 0.4 * amount);
-      root.style.setProperty("--gl-lift", String(lifted));
-      face.style.opacity = String(1 - 0.85 * lifted);
-      lens.setActive(amount > 0.01);
-      lens.update();
-    });
+  const unit = TRACK_HEIGHT / TRACK;
+  const length = Math.max(areaW / unit, 1);
+  const areaH = REST.h * unit + 8;
+  const fraction = max > min ? saturate((value - min) / (max - min)) : 0;
 
-    const hold = () => {
-      if (!input.disabled) lift.set(1);
-    };
-    const release = () => lift.set(0);
-    const ends = ["pointerup", "pointercancel", "lostpointercapture", "blur"] as const;
+  const sim = useRef({ value: { x: fraction, v: 0 } as Spring, press: { x: 0, v: 0 } as Spring, stretch: 0, pressed: false });
+  // One pointer at a time (a second finger changes nothing). `before`: the value the press found, put back if the browser takes the touch for a scroll before it has moved the thumb.
+  const drag = useRef<{ id: number; startX: number; startFraction: number; before: number; moved: boolean } | null>(null);
 
-    input.addEventListener("pointerdown", hold);
-    ends.forEach((type) => input.addEventListener(type, release));
-    window.addEventListener("pointerup", release);
-    return () => {
-      lift.stop();
-      lens.destroy();
-      lensRef.current = null;
-      input.removeEventListener("pointerdown", hold);
-      ends.forEach((type) => input.removeEventListener(type, release));
-      window.removeEventListener("pointerup", release);
-    };
-  }, []);
+  const glassCenter = () => {
+    const s = sim.current;
+    const lens = pressedLens(s.press.x, REST, LENS, 1, dialControlOptics(sliderOptics, dials));
+    const pc = saturate(s.press.x);
+    const inset = lens.hx * (1 - 0.44 * pc);
+    return { lens, x: Math.min(length - inset, Math.max(inset, s.value.x * length - PRESS_LEAD * pc)) };
+  };
 
-  // The thumb follows the value through layout; keep the lens under it.
-  useLayoutEffect(() => {
-    lensRef.current?.update();
-  }, [progress]);
+  const { canvasRef } = useGlassCanvas({
+    width: areaW + MARGIN.x * 2 * unit,
+    height: (MARGIN.top + MARGIN.bottom) * unit,
+    unit,
+    cursorLight: true,
+    step(dt, reduced) {
+      const s = sim.current;
+      const pressTarget = s.pressed ? 1 : 0;
+      if (reduced) {
+        s.value = { x: fraction, v: 0 };
+        s.press = { x: pressTarget, v: 0 };
+        s.stretch = 0;
+        return false;
+      }
+      const moving = stepSpring(s.value, fraction, 30, 1, dt);
+      // Velocity-driven squash & stretch
+      const speed = s.value.v * length;
+      const stretch = Math.max(-0.04, Math.min(0.04, speed * 3e-5 * 3));
+      s.stretch += (stretch - s.stretch) * Math.min(1, dt * 18);
+      const pressing = stepSpring(s.press, pressTarget, PRESS.omega, PRESS.zeta, dt);
+      return moving || pressing || Math.abs(s.stretch) > 1e-4;
+    },
+    draw(bg, _fg, tokens) {
+      const s = sim.current;
+      drawTrack(bg, {
+        x: MARGIN.x * unit,
+        y: MARGIN.top * unit,
+        length: areaW,
+        height: TRACK * unit,
+        fillEnd: (MARGIN.x + s.value.x * length) * unit,
+        track: tokens.track,
+        accent: tokens.accent,
+      });
+      const { lens, x } = glassCenter();
+      return {
+        ...lens,
+        x: MARGIN.x + x,
+        y: MARGIN.top,
+        stretchX: 1 + Math.abs(s.stretch),
+        stretchY: 1 - Math.abs(s.stretch) * 0.45,
+        shiftX: s.stretch * -60,
+        // The resting thumb is a white pill in both themes; it turns to glass only while held.
+        frostCenter: "#ffffff",
+        frostEdge: "#e9ebef",
+      };
+    },
+  });
+
+  const setFraction = (f: number) => {
+    const raw = min + saturate(f) * (max - min);
+    // Snap from `min`, as the native input's keyboard steps do (the reference
+    // snaps from 0, which disagrees with its own keyboard when min % step).
+    const snapped = step > 0 ? min + Math.round((raw - min) / step) * step : raw;
+    setValue(Math.min(max, Math.max(min, Number(snapped.toFixed(10)))));
+  };
+  const localX = (e: PointerEvent<HTMLDivElement>) => e.clientX - e.currentTarget.getBoundingClientRect().left;
+
+  const handlePointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    if (disabled) return;
+    onPointerDown?.(e as unknown as PointerEvent<HTMLInputElement>);
+    if (e.button !== 0 || drag.current) return;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    sim.current.pressed = true;
+    inputRef.current?.focus({ preventScroll: true });
+    const x = localX(e);
+    const { lens, x: gx } = glassCenter();
+    let start = fraction;
+    // Clicked the track rather than the glass: jump there, then drag relative to it.
+    if (Math.abs(x / unit - gx) > lens.hx + 8) {
+      start = x / areaW;
+      setFraction(start);
+    }
+    drag.current = { id: e.pointerId, startX: x, startFraction: start, before: value, moved: false };
+    e.preventDefault();
+  };
+  const handlePointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (disabled) return;
+    onPointerMove?.(e as unknown as PointerEvent<HTMLInputElement>);
+    const d = drag.current;
+    if (!d || e.pointerId !== d.id) return;
+    const dx = localX(e) - d.startX;
+    if (Math.abs(dx) > 3) d.moved = true;
+    setFraction(d.startFraction + dx / areaW);
+  };
+  const handlePointerUp = (e: PointerEvent<HTMLDivElement>) => {
+    if (disabled) return;
+    (e.type === "pointercancel" ? onPointerCancel : onPointerUp)?.(e as unknown as PointerEvent<HTMLInputElement>);
+    const d = drag.current;
+    if (d && e.pointerId !== d.id) return;
+    // A touch the page took for a scroll leaves the value as it found it.
+    if (d && e.type === "pointercancel" && !d.moved) setValue(d.before);
+    drag.current = null;
+    sim.current.pressed = false;
+  };
 
   return (
-    <div ref={rootRef} className={cx("gl-slider", className)} style={{ ...style, "--gl-progress": progress } as CSSProperties}>
-      <span ref={bedRef} className="gl-slider-bed" aria-hidden>
-        <span className="gl-slider-track">
-          <span className="gl-slider-fill" />
-        </span>
-      </span>
-      <span ref={magnifiedRef} className="gl-slider-bed gl-slider-magnified" aria-hidden>
-        <span className="gl-slider-track">
-          <span className="gl-slider-fill" />
-        </span>
-      </span>
-      <span ref={thumbRef} className="gl-slider-thumb" aria-hidden>
-        <span ref={faceRef} className="gl-thumb-face" />
-      </span>
+    <div
+      ref={areaRef}
+      className={cx("gl-slider", className)}
+      onPointerDown={handlePointerDown}
+      onPointerMove={handlePointerMove}
+      onPointerUp={handlePointerUp}
+      onPointerCancel={handlePointerUp}
+      onClick={(e) => {
+        if (!disabled) onClick?.(e as unknown as PointerEvent<HTMLInputElement>);
+      }}
+      style={
+        {
+          ...glassDialStyle(dialsProp),
+          ...style,
+          height: areaH,
+          cursor: disabled ? "default" : "grab",
+          touchAction: "pan-y",
+          WebkitTapHighlightColor: "transparent",
+          userSelect: "none",
+          "--gl-progress": fraction,
+        } as CSSProperties
+      }
+    >
+      {/* Invisible: carries the existing .gl-slider focus-visible ring at the thumb's rest place. */}
+      <span
+        aria-hidden
+        className="gl-slider-thumb"
+        style={{
+          top: "50%",
+          left: `clamp(0px, calc(var(--gl-progress) * 100% - ${(REST.w * unit) / 2}px), calc(100% - ${REST.w * unit}px))`,
+          width: REST.w * unit,
+          height: REST.h * unit,
+          transform: "translateY(-50%)",
+          scale: "1",
+          boxShadow: "none",
+          backdropFilter: "none",
+          WebkitBackdropFilter: "none",
+        }}
+      />
+      <canvas
+        ref={canvasRef}
+        aria-hidden="true"
+        style={{
+          pointerEvents: "none",
+          position: "absolute",
+          left: -MARGIN.x * unit,
+          top: areaH / 2 - MARGIN.top * unit,
+          width: areaW + MARGIN.x * 2 * unit,
+          height: (MARGIN.top + MARGIN.bottom) * unit,
+        }}
+      />
+      {/* The input carries focus, keyboard steps, the form value and ARIA; the canvas draws the glass. */}
       <input
         ref={inputRef}
         type="range"
@@ -120,8 +258,18 @@ export const Slider: ForwardRefExoticComponent<SliderProps & RefAttributes<HTMLI
         max={max}
         step={step}
         value={value}
+        disabled={disabled}
         onChange={(event) => setValue(event.currentTarget.valueAsNumber)}
         {...props}
+        style={{
+          position: "absolute",
+          inset: 0,
+          width: "100%",
+          height: "100%",
+          margin: 0,
+          opacity: 0,
+          pointerEvents: "none",
+        }}
       />
     </div>
   );
