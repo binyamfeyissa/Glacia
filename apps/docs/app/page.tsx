@@ -69,7 +69,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="rd-section" aria-label="Build with your AI agent" style={{ overflow: "hidden" }}>
+      <section className="rd-section" aria-label="Build with your AI agent">
         <div className="rd-center-head">
           <h2 className="rd-h-display">Liquid Glass screens your AI agent can build.</h2>
           <p>Paste into Claude Code, Cursor or Codex. Real mobile templates, real glass, one prompt.</p>
