@@ -114,7 +114,7 @@ export function GlassBar({
       suppressHydrationWarning
       {...props}
     >
-      <GlassLayer live blur={2} tint={0.12} swell={false} pull={false} optics={{ borderAlpha: 0, outlineAlpha: 0 }} />
+      <GlassLayer live blur={2} tint={0.12} swell={false} pull={false} optics={{ borderAlpha: 0, outlineAlpha: 0, bevel: 0.5, bendDepth: 0.5, rim: 0.7, rimWidth: 0.7, fresnel: 0.6, inner: 0.5 }} />
       <GlassLens value={value} orientation="horizontal" />
       {items.map((item) => {
         const selected = item.value === value;

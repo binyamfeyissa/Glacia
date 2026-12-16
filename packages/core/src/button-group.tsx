@@ -155,6 +155,8 @@ const TOUCH_HOLD = 1200;
 // The glass sizes its shadow by its height. A stack is several items tall:
 // bring the shadow back to about one item's.
 const STACKED = { shadowOffset: 0.35, shadowSoftness: 0.35 };
+// Thin elegant edge, not the engine's thick pill bevel (2026-12-16).
+const THIN_EDGE = { bevel: 0.55, bendDepth: 0.55, rim: 0.8, rimWidth: 0.7, fresnel: 0.65, inner: 0.55 };
 
 /** How a button changes between its icon and its word: 320ms that begin as gently as they end. */
 const REVEAL_MS = 320;
@@ -375,7 +377,7 @@ export const ButtonGroup: ForwardRefExoticComponent<
       {...rest}
     >
       {/* The glass layer must be the host's first child. */}
-      <GlassLayer material={material} tint={tint} optics={vertical ? STACKED : undefined} />
+      <GlassLayer material={material} tint={tint} optics={vertical ? { ...THIN_EDGE, ...STACKED } : THIN_EDGE} />
       <GroupContext.Provider value={group}>{children}</GroupContext.Provider>
     </Frame>
   );
@@ -639,6 +641,7 @@ export const ButtonGroupItem: ForwardRefExoticComponent<
   const bar = useContext(BarContext);
   const reduced = useReducedMotion();
   const isDisabled = Boolean(disabled || groupDisabled);
+  const pressed = rest["aria-pressed"] === true || rest["aria-pressed"] === "true";
   const metric = items[size];
 
   // An icon whose word comes in beside it (`reveal`): square at rest, with its
@@ -720,7 +723,7 @@ export const ButtonGroupItem: ForwardRefExoticComponent<
     paddingBlock: 0,
     border: "none",
     borderRadius: 999,
-    background: "transparent",
+    background: pressed ? "color-mix(in srgb, currentColor 14%, transparent)" : "transparent",
     color: "inherit",
     fontFamily: "inherit",
     fontSize: metric.fontSize,

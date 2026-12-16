@@ -503,11 +503,13 @@ export default function TabsDemo() {
 export default function SegmentedDemo() {
   return (
     <SegmentedControl
-      defaultValue="day"
+      aria-label="Main"
+      defaultValue="home"
+      iconsOnly
       items={[
-        { value: "day", label: "Day" },
-        { value: "week", label: "Week" },
-        { value: "month", label: "Month" },
+        { value: "home", label: "Home", icon: <HomeIcon /> },
+        { value: "components", label: "Components", icon: <ToggleIcon /> },
+        { value: "templates", label: "Templates", icon: <GridIcon /> },
       ]}
     />
   );
@@ -852,15 +854,22 @@ export default function ScrollAreaDemo() {
       { name: "size", type: "'sm' | 'md' | 'lg'", default: "'md'", description: "Button size in the group." },
       { name: "dials", type: "Partial<GlassDials>", description: "Editable dials for this component alone: bend, dispersion, frost (px) and rim. Unset dials inherit." },
     ],
-    codeSnippet: `import { ButtonGroup, Button } from "glacia";
+    codeSnippet: `import { useState } from "react";
+import { ButtonGroup, ButtonGroupItem } from "glacia";
 
 export default function ButtonGroupDemo() {
+  const [range, setRange] = useState("week");
   return (
-    <ButtonGroup variant="segmented">
-      <Button size="sm">Day</Button>
-      <Button size="sm" variant="filled">Week</Button>
-      <Button size="sm">Month</Button>
-      <Button size="sm">Year</Button>
+    <ButtonGroup aria-label="Range">
+      {["Day", "Week", "Month", "Year"].map((label) => (
+        <ButtonGroupItem
+          key={label}
+          aria-pressed={range === label.toLowerCase()}
+          onClick={() => setRange(label.toLowerCase())}
+        >
+          {label}
+        </ButtonGroupItem>
+      ))}
     </ButtonGroup>
   );
 }`

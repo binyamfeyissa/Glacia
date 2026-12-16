@@ -288,7 +288,8 @@
 .gl-tab {
   position: relative;
   display: inline-flex;
-  flex: none;
+  flex: 0 1 var(--gl-tab-width);
+  min-width: 0;
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -326,7 +327,7 @@
   :where(:root:not([data-theme="light"])) .gl-tab-highlight { background: rgb(255 255 255 / 0.14); }
 }
 [data-glass-moving] .gl-tab-highlight { opacity: 0; }
-.gl-tab-icon { position: relative; z-index: 20; display: flex; }
+.gl-tab-icon { position: relative; z-index: 40; display: flex; }
 .gl-tab-icon > svg { width: 26px; height: 26px; }
 .gl-navigation-tabs .gl-tab-icon > svg { width: 18px; height: 18px; }
 .gl-tab-label { position: relative; z-index: 20; white-space: nowrap; }
@@ -1823,7 +1824,7 @@
 
 .gl-table-head {
   padding: 10px 16px;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   font-weight: 600;
   color: var(--gl-muted);
   font-size: 12px;
@@ -1866,7 +1867,8 @@
 .gl-table-cell {
   padding: 12px 16px;
   color: var(--gl-foreground);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 @media (max-width: 520px) {
@@ -3103,7 +3105,8 @@
   align-items: center;
   gap: 12px;
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
-  min-width: 240px;
+  min-width: min(240px, calc(100vw - 48px));
+  max-width: calc(100vw - 32px);
   animation: gl-toast-hud-in 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
@@ -5946,6 +5949,9 @@
 }
 
 .gl-page-dot {
+  position: relative;
+  z-index: 1;
+  flex: none;
   width: 9px;
   height: 9px;
   padding: 0;
@@ -8289,8 +8295,10 @@
 .gl-segmented-highlight{position:absolute;inset:0;border-radius:24px;background:rgba(0,0,0,.06)}
 [data-theme="dark"] .gl-segmented-highlight,.dark .gl-segmented-highlight{background:rgba(255,255,255,.14)}
 [data-glass-moving] .gl-segmented-highlight{opacity:0}
-.gl-segmented-icon{position:relative;z-index:20;display:flex}
+.gl-segmented-icon{position:relative;z-index:40;display:flex}
 .gl-segmented-icon svg{width:16px;height:16px}
+/* Selected lens is a white blob in dark mode: icon above it must be dark. */
+[data-theme="dark"] .gl-segmented-item[aria-checked="true"] .gl-segmented-icon,.dark .gl-segmented-item[aria-checked="true"] .gl-segmented-icon{color:#171717}
 .gl-segmented-label{position:relative;z-index:20;display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 
 /* SearchField — reference GlassSearch pill */

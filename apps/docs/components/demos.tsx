@@ -102,6 +102,7 @@ import {
   SidebarInset,
   ScrollArea,
   ButtonGroup,
+  ButtonGroupItem,
   Toggle,
   InputGroup,
   InputGroupAddon,
@@ -473,6 +474,23 @@ export function ButtonPropsDemo() {
   );
 }
 
+function ButtonGroupDemo() {
+  const [range, setRange] = useState("week");
+  return (
+    <ButtonGroup aria-label="Range">
+      {["Day", "Week", "Month", "Year"].map((label) => (
+        <ButtonGroupItem
+          key={label}
+          aria-pressed={range === label.toLowerCase()}
+          onClick={() => setRange(label.toLowerCase())}
+        >
+          {label}
+        </ButtonGroupItem>
+      ))}
+    </ButtonGroup>
+  );
+}
+
 export function ComponentDemo({ slug }: { slug: string }) {
   const { t } = useLanguage();
   switch (slug) {
@@ -672,11 +690,11 @@ export function ComponentDemo({ slug }: { slug: string }) {
         <SegmentedControl
           aria-label="Main"
           defaultValue="home"
+          iconsOnly
           items={[
-            { value: "home", label: t("Home"), icon: <HomeIcon width={16} height={16} /> },
-            { value: "components", label: t("Components"), icon: <ToggleRightIcon width={16} height={16} /> },
-            { value: "templates", label: t("Templates"), icon: <ComputerPhoneSyncIcon width={16} height={16} /> },
-            { value: "github", label: t("GitHub Star"), icon: <StarIcon width={16} height={16} /> },
+            { value: "home", label: t("Home"), icon: <HomeIcon width={20} height={20} /> },
+            { value: "components", label: t("Components"), icon: <ToggleRightIcon width={20} height={20} /> },
+            { value: "templates", label: t("Templates"), icon: <ComputerPhoneSyncIcon width={20} height={20} /> },
           ]}
         />
       );
@@ -826,7 +844,7 @@ export function ComponentDemo({ slug }: { slug: string }) {
 
     case "table":
       return (
-        <Table className="max-w-md">
+        <Table className="w-full max-w-md">
           <TableHeader>
             <TableRow>
               <TableHead>Platform</TableHead>
@@ -902,18 +920,11 @@ export function ComponentDemo({ slug }: { slug: string }) {
 
 
     case "button-group":
-      return (
-        <ButtonGroup variant="segmented">
-          <Button size="sm">Day</Button>
-          <Button size="sm" variant="filled">Week</Button>
-          <Button size="sm">Month</Button>
-          <Button size="sm">Year</Button>
-        </ButtonGroup>
-      );
+      return <ButtonGroupDemo />;
 
     case "toggle":
       return (
-        <div className="flex gap-3">
+        <div className="flex flex-wrap justify-center gap-3">
           <Toggle defaultPressed variant="glass">Live Photos</Toggle>
           <Toggle variant="glass">Night Mode</Toggle>
           <Toggle variant="glass">Spatial Audio</Toggle>
@@ -1090,14 +1101,14 @@ export function ComponentDemo({ slug }: { slug: string }) {
 
     case "toast":
       return (
-        <ToastProvider>
-          <Toast defaultOpen>
+        <ToastProvider duration={Infinity}>
+          <Toast defaultOpen duration={Infinity}>
             <div>
               <ToastTitle>AirPods Pro (2nd Gen)</ToastTitle>
               <ToastDescription>Connected · 98% Battery</ToastDescription>
             </div>
           </Toast>
-          <ToastViewport className="!relative !inset-auto !bottom-auto !right-auto" />
+          <ToastViewport className="!relative !inset-auto !bottom-auto !right-auto ![transform:none]" />
         </ToastProvider>
       );
 

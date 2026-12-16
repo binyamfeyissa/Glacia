@@ -222,7 +222,7 @@ body { background: var(--background); color: var(--foreground); font-family: var
   -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, #000 30%, transparent 78%);
   mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, #000 30%, transparent 78%); }
 .rd-stage-image { background-size: cover; background-position: center; }
-.rd-stage > * { position: relative; z-index: 1; }
+.rd-stage > * { position: relative; z-index: 1; max-width: 100%; min-width: 0; }
 .rd-usefor { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-top: 28px; }
 .rd-usefor > div { padding: 26px 28px; }
 .rd-usefor > div + div { border-left: 1px solid var(--border); }
@@ -238,13 +238,15 @@ body { background: var(--background); color: var(--foreground); font-family: var
 .rd-comp-cell { min-width: 0; border-right: 1px solid var(--rail); border-bottom: 1px solid var(--rail); padding: 18px; text-decoration: none; color: var(--foreground); display: block; }
 .rd-comp-cell:hover { background: var(--muted); }
 .rd-comp-stage { height: 190px; display: grid; place-items: center; position: relative; overflow: hidden; border-radius: 10px; background: var(--stage); }
-.rd-thumb-live { width: 100%; height: 100%; min-width: 0; display: grid; place-items: center; overflow: hidden; padding: 16px; box-sizing: border-box; }
-.rd-thumb-scale { width: 100%; min-width: 0; display: flex; align-items: center; justify-content: center; max-height: 100%; transform-origin: center; }
+.rd-thumb-live { position: relative; width: 100%; height: 100%; min-width: 0; display: grid; place-items: center; overflow: hidden; padding: 12px; box-sizing: border-box; }
+.rd-thumb-scale { position: absolute; left: 50%; top: 50%; min-width: 0; display: flex; align-items: center; justify-content: center; transform-origin: center; flex: none; }
 .rd-thumb-scale > * { flex: none; min-width: 0; box-sizing: border-box; }
 .rd-thumb-scale .gl-segmented { max-width: none; }
-@media (max-width: 860px) {
-  .rd-thumb-scale { transform: scale(.62) !important; }
-  .rd-thumb-scale-small { transform: scale(.48) !important; }
+/* Scale is measured per demo in component-thumb.tsx (fit both axes);
+   no blind phone scaling — that clipped tall components. */
+@media (max-width: 640px) {
+  .rd-comp-stage { height: 230px; }
+  .rd-comp-cell { padding: 14px; }
 }
 .rd-thumb-wait { width: 46%; height: 38px; border-radius: 999px; background: var(--muted); opacity: .55; }
 .rd-comp-name a { color: inherit; text-decoration: none; }
@@ -466,7 +468,8 @@ a[data-glass-host] { text-decoration: none !important; }
 .rd-hero-sub { color: rgba(255,255,255,.78); }
 [data-theme='light'] .rd-hero-sub { color: var(--muted-foreground); }
 /* No Tailwind preflight (would break Glacia demos): reset chrome controls */
-[data-glass-host] button, .rd-header button, .rd-search-dialog button { background: transparent; border: 0; font: inherit; color: inherit; }
+/* Library buttons (gl-*) keep their own paint — this reset killed PageControl dots. */
+[data-glass-host] button:not([class*='gl-']), .rd-header button, .rd-search-dialog button { background: transparent; border: 0; font: inherit; color: inherit; }
 [data-glass-host] input[type='radio'], [data-glass-host] input[type='checkbox'] { position: absolute; opacity: 0; pointer-events: none; }
 
 .rd-frameworks { grid-template-columns: repeat(6, 1fr); }

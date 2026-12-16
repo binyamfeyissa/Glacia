@@ -142,7 +142,7 @@ export const SegmentedControl = forwardRef<HTMLDivElement, SegmentedControlProps
               tint={0.08}
               swell={false}
               pull={false}
-              optics={{ borderAlpha: 0, outlineAlpha: 0 }}
+              optics={{ borderAlpha: 0, outlineAlpha: 0, bevel: 0.5, bendDepth: 0.5, rim: 0.7, rimWidth: 0.7, fresnel: 0.6, inner: 0.5 }}
             />
           </Suspense>
                 <GlassLens value={value} orientation={orientation} />

@@ -29,31 +29,47 @@ interface SurfaceProfile {
   swell?: boolean;
 }
 
+// Thin, elegant edges (user ruling 2026-12-16): the engine's default
+// bevel is sized for a pill button, so on a tall panel (Sidebar, Dialog,
+// Table…) it read as a thick black glass border. Every profile therefore
+// scales the bevel/band/rim down to the reference card's subtle level —
+// bending stays visible over a backdrop, the edge stays a hairline.
 const SURFACES: Record<GlassSurface, SurfaceProfile> = {
   panel: {
     tint: 0.35,
     blur: 1,
-    optics: { refraction: 1, dispersion: 0.12, saturation: 1.5 },
+    optics: {
+      refraction: 0.8, dispersion: 0.1, saturation: 1.5,
+      bevel: 0.3, bendDepth: 0.35, rim: 0.6, rimWidth: 0.6,
+      fresnel: 0.55, inner: 0.45, reflection: 0.55, mirror: 0.5,
+    },
   },
   control: {
     tint: 0.25,
     blur: 1,
     swell: true,
-    optics: { refraction: 1.2, dispersion: 0.18, saturation: 1.5, rim: 1.1 },
+    optics: {
+      refraction: 1, dispersion: 0.14, saturation: 1.5,
+      bevel: 0.55, bendDepth: 0.55, rim: 0.8, rimWidth: 0.7,
+    },
   },
   field: {
     tint: 0.45,
     blur: 1,
-    optics: { refraction: 0.75, dispersion: 0.07, saturation: 1.25, rim: 0.8 },
+    optics: {
+      refraction: 0.6, dispersion: 0.06, saturation: 1.25,
+      bevel: 0.4, bendDepth: 0.4, rim: 0.55, rimWidth: 0.6,
+    },
   },
   overlay: {
     tint: 0.5,
     blur: 1,
     optics: {
-      refraction: 1.1,
-      dispersion: 0.16,
+      refraction: 0.85,
+      dispersion: 0.12,
       saturation: 1.5,
-      rim: 1.15,
+      bevel: 0.32, bendDepth: 0.38, rim: 0.65, rimWidth: 0.6,
+      fresnel: 0.6, inner: 0.5, reflection: 0.6, mirror: 0.5,
       shadow: 1.4,
       shadowSoftness: 1.6,
     },
@@ -61,12 +77,18 @@ const SURFACES: Record<GlassSurface, SurfaceProfile> = {
   hint: {
     tint: 0.55,
     blur: 1,
-    optics: { refraction: 0.6, dispersion: 0.05, saturation: 1.2, rim: 0.7, shadow: 0.7 },
+    optics: {
+      refraction: 0.5, dispersion: 0.04, saturation: 1.2,
+      bevel: 0.45, bendDepth: 0.45, rim: 0.5, rimWidth: 0.6, shadow: 0.7,
+    },
   },
   rail: {
     tint: 0.2,
     blur: 1,
-    optics: { refraction: 0.9, dispersion: 0.1, saturation: 1.5 },
+    optics: {
+      refraction: 0.75, dispersion: 0.08, saturation: 1.5,
+      bevel: 0.4, bendDepth: 0.4, rim: 0.6, rimWidth: 0.6,
+    },
   },
 };
 
@@ -144,9 +166,14 @@ function optionsFor(element: HTMLElement): SnapshotAttachOptions {
     material: "clear",
     // Profile tint, not the host fill's alpha: the CSS fill (0.62 dark) is
     // the no-WebGL2 fallback look, and using it as tint made every swept
-    // surface near-opaque with no visible bend. A coloured fill still
-    // tints the glass its colour.
-    tint: profile.tint,
+    // surface near-opaque with no visible bend. A coloured fill is the
+    // exception: it is a state colour (Toggle on, destructive Badge), so
+    // the glass takes its colour at its own strength — otherwise the
+    // canvas paints neutral glass over the fill and the state is invisible
+    // ("the toggle doesn't work", 2026-12-16).
+    tint: fill.tintColor
+      ? Math.max(profile.tint, Math.min(0.9, fill.tint ?? profile.tint))
+      : profile.tint,
     blur: profile.blur,
     live: element.dataset.live === "",
     swell: profile.swell ?? false,
@@ -170,6 +197,13 @@ function signature(element: HTMLElement): string {
     element.className,
     element.getAttribute("style") ?? "",
     element.dataset.surface ?? "",
+    // State colours live in these attributes (Toggle on/off, checked,
+    // selected, open): a change must re-read the fill and repaint.
+    element.dataset.state ?? "",
+    element.getAttribute("aria-pressed") ?? "",
+    element.getAttribute("aria-checked") ?? "",
+    element.getAttribute("aria-selected") ?? "",
+    element.hasAttribute("data-selected") ? "1" : "",
     document.documentElement.getAttribute("data-theme") ?? "",
     document.documentElement.className,
   ].join("|");
@@ -234,7 +268,10 @@ export function watchGlass(): () => void {
     childList: true,
     subtree: true,
     attributes: true,
-    attributeFilter: ["class", "style", "data-surface", "data-flat", "data-refracting", "data-theme"],
+    attributeFilter: [
+      "class", "style", "data-surface", "data-flat", "data-refracting", "data-theme",
+      "data-state", "aria-pressed", "aria-checked", "aria-selected", "data-selected",
+    ],
   });
 
   const onResize = () => schedule();
