@@ -4,7 +4,7 @@ import { useLanguage } from "./i18n";
 
 export const AGENT_MARKDOWN = `# Use Glacia in this project
 
-Glacia is an open-source Liquid Glass component library: 106 web components
+Glacia is an open-source Liquid Glass component library: 100 web components
 for React, 47 React Native components, 47 templates (3 free). MIT licensed.
 Docs: https://glacia.binyamfeyissa.dev/docs/introduction
 Full catalogue for agents: https://glacia.binyamfeyissa.dev/llms.txt

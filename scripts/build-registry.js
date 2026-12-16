@@ -29,17 +29,12 @@ const FILE_OVERRIDES = {
   "line-chart": "charts/line-chart",
   "bar-chart": "charts/bar-chart",
   "area-chart": "charts/area-chart",
-  "mirror-area-chart": "charts/area-chart",
-  "pie-chart": "charts/radial-chart",
-  "funnel-chart": "charts/funnel-chart",
+  "composed-chart": "charts/composed-chart",
+  "pie-chart": "charts/pie-chart",
+  "radial-chart": "charts/radial-chart",
   "heatmap-chart": "charts/heatmap-chart",
   "radar-chart": "charts/radar-chart",
-  "waterfall-chart": "charts/waterfall-chart",
-  "candlestick-chart": "charts/candlestick-chart",
-  "bump-chart": "charts/bump-chart",
-  "polar-area-chart": "charts/polar-chart",
-  "live-line-chart": "charts/live-line-chart",
-  "plot-chart": "charts/plot-chart",
+  "sankey-chart": "charts/sankey-chart",
   // AI
   "plan": "ai/ai-primitives",
   "shimmer": "ai/ai-primitives",
@@ -58,7 +53,7 @@ const COMPONENTS = [
   "scroll-area",
   // Wave 2
   "button-group", "toggle", "input-group", "field", "form", "combobox",
-  "calendar", "chart", "empty", "item", "hover-card", "context-menu", "drawer",
+  "calendar", "empty", "item", "hover-card", "context-menu", "drawer",
   "sheet", "toast", "breadcrumb", "navigation-menu", "pagination",
   "collapsible", "data-table",
   // Wave 3
@@ -69,10 +64,9 @@ const COMPONENTS = [
   "color-picker", "list", "page-control",
   "popup-button", "stepper", "time-picker", "toolbar",
   // Wave 5 — Charts
-  "line-chart", "bar-chart", "area-chart", "mirror-area-chart",
-  "pie-chart", "funnel-chart", "heatmap-chart",
-  "radar-chart", "waterfall-chart", "candlestick-chart", "polar-area-chart", "plot-chart",
-  "bump-chart", "live-line-chart",
+  "line-chart", "bar-chart", "area-chart", "composed-chart",
+  "pie-chart", "radial-chart", "heatmap-chart",
+  "radar-chart", "sankey-chart",
   // Wave 5 — AI conversation primitives
   "plan",
   "shimmer",
@@ -103,7 +97,7 @@ function sourceFor(name) {
 
   code = code.replace(/from "(\.\.?\/)+internal\/([a-z0-9-/]+)"/g, 'from "glacia/internal/$2"');
   // Sub-directory siblings (charts/scales, ai helpers) are not shipped per item.
-  code = code.replace(/from "\.\/(scales|chart-frame|chart-tooltip|use-chart-width)"/g, 'from "glacia"');
+  code = code.replace(/from "\.\/(chart|chart-tooltip|chart-legend|chart-dot|chart-brush|chart-background)"/g, 'from "glacia"');
   // Cross-component imports resolve from the package entry point.
   code = code.replace(/from "\.\.?\/([a-z0-9-]+)(\.tsx)?"/g, (match, imported) => {
     if (imported === "internal") return match; // already handled above
@@ -133,7 +127,7 @@ for (const name of COMPONENTS) {
     $schema: "https://ui.shadcn.com/schema/registry-item.json",
     name,
     type: "registry:ui",
-    dependencies: ["glacia@^0.6.0"],
+    dependencies: ["glacia@^0.9.0"],
     registryDependencies: [`${BASE_URL}/glass.json`],
     files: [
       {
@@ -152,7 +146,7 @@ for (const name of COMPONENTS) {
   registryIndex.push({
     name,
     type: "registry:ui",
-    dependencies: ["glacia@^0.6.0"],
+    dependencies: ["glacia@^0.9.0"],
     registryDependencies: [`${BASE_URL}/glass.json`],
   });
 }
@@ -162,7 +156,7 @@ const allItem = {
   $schema: "https://ui.shadcn.com/schema/registry-item.json",
   name: "all",
   type: "registry:ui",
-  dependencies: ["glacia@^0.6.0"],
+  dependencies: ["glacia@^0.9.0"],
   registryDependencies: COMPONENTS.map((name) => `${BASE_URL}/${name}.json`),
   files: [],
 };
@@ -178,7 +172,7 @@ const baseItem = {
   $schema: "https://ui.shadcn.com/schema/registry-item.json",
   name: "base",
   type: "registry:style",
-  dependencies: ["glacia@^0.6.0"],
+  dependencies: ["glacia@^0.9.0"],
   registryDependencies: [],
   files: [],
 };

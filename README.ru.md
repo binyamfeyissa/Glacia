@@ -48,13 +48,13 @@
 - **Настоящее оптическое преломление.** Контент, прокручивающийся под стеклянной поверхностью, заметно изгибается и искажается вдоль её скруглённых краёв, как сквозь настоящее стекло, — с зеркальным бликом по краю и тонкой хроматической дисперсией. В вебе все браузеры — включая настольный Chrome — используют один и тот же движок snapshot + WebGL2.
 - **Один дизайн-язык на всех платформах.** Одни и те же компоненты, геометрия и токены в React (веб) и React Native (iOS и Android).
 - **Не привязано к самому новому iPhone.** На iOS 26+ Glacia использует настоящее нативное стекло Apple. На более ранних версиях iOS преломление отрисовывается из снимка представлений, находящихся за поверхностью. На Android 13+ используется преломление на AGSL-шейдерах; на более старых версиях оно плавно деградирует до размытия и тонировки.
-- **Всё включено.** 106 веб-компонентов, 47 компонентов React Native, дизайн-токены и 47 готовых шаблонов, полностью собранных из компонентов Glacia.
+- **Всё включено.** 100 веб-компонентов, 47 компонентов React Native, дизайн-токены и 47 готовых шаблонов, полностью собранных из компонентов Glacia.
 
 ## Что внутри
 
 | Пакет | Что это |
 | :--- | :--- |
-| [`glacia`](https://www.npmjs.com/package/glacia) | 106 компонентов Liquid Glass для React в вебе |
+| [`glacia`](https://www.npmjs.com/package/glacia) | 100 компонентов Liquid Glass для React в вебе |
 | [`glacia-native`](https://www.npmjs.com/package/glacia-native) | 47 компонентов Liquid Glass для React Native и Expo |
 | [`glacia-tokens`](https://www.npmjs.com/package/glacia-tokens) | Общие дизайн-токены: размытие, преломление, радиусы, пружины, цвета |
 
@@ -133,7 +133,7 @@ export default function App() {
 
 Всё задокументировано с живыми демо на **[glacia.binyamfeyissa.dev](https://glacia.binyamfeyissa.dev)**:
 
-- [Веб-компоненты](https://glacia.binyamfeyissa.dev/platform/web/components) — все 106, с живыми предпросмотрами и кодом
+- [Веб-компоненты](https://glacia.binyamfeyissa.dev/platform/web/components) — все 100, с живыми предпросмотрами и кодом
 - [Компоненты React Native](https://glacia.binyamfeyissa.dev/platform/mobile/components) — все 47, записанные на настоящем телефоне
 - [Шаблоны](https://glacia.binyamfeyissa.dev/templates) — 47 полноценных приложений, собранных из частей Glacia
 - [Начало работы](https://glacia.binyamfeyissa.dev/platform/web/getting-started)

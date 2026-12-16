@@ -1011,34 +1011,6 @@ export default function CalendarDemo() {
 }`
   },
   {
-    slug: "chart",
-    name: "Chart",
-    description: "Apple Health & Fitness inspired minimalist glass metrics chart with glowing SVG gradient fills and hover tooltip.",
-    category: "Showing Things",
-    appleStatus: "Apple-faithful",
-    nativeStatus: "Web first",
-    props: [
-      { name: "data", type: "ChartDataPoint[]", description: "Array of { label, value } points." },
-      { name: "type", type: "'bar' | 'line' | 'area'", default: "'bar'", description: "Chart visualization type." },
-      { name: "color", type: "string", default: "'#0088ff'", description: "Accent stroke & fill color." }
-    ],
-    codeSnippet: `import { Chart } from "glacia";
-
-const DATA = [
-  { label: "Mon", value: 34 },
-  { label: "Tue", value: 45 },
-  { label: "Wed", value: 68 },
-  { label: "Thu", value: 52 },
-  { label: "Fri", value: 89 },
-  { label: "Sat", value: 95 },
-  { label: "Sun", value: 78 }
-];
-
-export default function ChartDemo() {
-  return <Chart data={DATA} type="area" color="#34c759" valueSuffix=" bpm" />;
-}`
-  },
-  {
     slug: "empty",
     name: "Empty",
     description: "Apple empty state screen featuring glass squircle icon plate, clear headline, and action button.",
@@ -1854,302 +1826,700 @@ export default function ToolbarDemo() {
   {
     slug: "line-chart",
     name: "Line Chart",
-    description: "A continuous series over ordered categories, drawn in real pixels so strokes stay 2px and labels stay legible at any width.",
+    description: "Animated line chart with gradient, dotted and glowing variants, clickable legend and zoom brush. EvilCharts component, ported 100%.",
     category: "Charts",
     appleStatus: "Glacia extension",
-    nativeStatus: "Yes",
+    nativeStatus: "Web only",
     props: [
-      { name: "labels", type: "string[]", description: "One label per data point along the x axis." },
-      { name: "series", type: "LineSeries[]", description: "Series to draw. Each has a name, values and optional colour." },
-      { name: "height", type: "number", default: "220", description: "Height of the plot in pixels." },
-      { name: "area", type: "boolean", default: "false", description: "Fill beneath each line with a soft gradient." },
-      { name: "smooth", type: "boolean", default: "true", description: "Curve the line through the points. Off draws straight segments." },
-      { name: "dots", type: "boolean", default: "false", description: "Always show a dot at each point. Hover always shows them." },
-      { name: "format", type: "(value: number) => string", description: "Formats axis ticks and tooltip values." },
+      { name: "data", type: "object[]", description: "Rows of data; keys must match config keys." },
+      { name: "config", type: "ChartConfig", description: "Label, icon and light/dark colours per series." },
+      { name: "className", type: "string", description: "Size the chart here, e.g. h-[280px] w-full." },
+      { name: "children", type: "ReactNode", description: "Compound parts: Grid, XAxis, Tooltip, Legend, Brush and the series." },
     ],
-    codeSnippet: `import { LineChart } from "glacia";
+    codeSnippet: `"use client";
 
-<LineChart
-  labels={["Jan", "Feb", "Mar", "Apr"]}
-  series={[{ name: "Revenue", values: [42, 58, 51, 74] }]}
-/>`,
+import { EvilLineChart, type ChartConfig } from "glacia";
+
+
+const data = [
+  { month: "January", desktop: 342, mobile: 184 },
+  { month: "February", desktop: 876, mobile: 491 },
+  { month: "March", desktop: 512, mobile: 290 },
+  { month: "April", desktop: 629, mobile: 391 },
+  { month: "May", desktop: 458, mobile: 309 },
+  { month: "June", desktop: 781, mobile: 449 },
+  { month: "July", desktop: 394, mobile: 234 },
+  { month: "August", desktop: 925, mobile: 557 },
+  { month: "September", desktop: 647, mobile: 367 },
+  { month: "October", desktop: 532, mobile: 357 },
+  { month: "November", desktop: 803, mobile: 515 },
+  { month: "December", desktop: 271, mobile: 149 },
+];
+
+const chartConfig = {
+  desktop: {
+    label: "Desktop",
+    colors: {
+      light: ["#047857"],
+      dark: ["#10b981"],
+    },
+  },
+  mobile: {
+    label: "Mobile",
+    colors: {
+      light: ["#be123c"],
+      dark: ["#f43f5e"],
+    },
+  },
+} satisfies ChartConfig;
+
+export function EvilExampleLineChart() {
+  return (
+    <EvilLineChart
+      data={data}
+      config={chartConfig}
+      className="h-[280px] w-full p-4"
+      xDataKey="month"
+    >
+      <EvilLineChart.XAxis dataKey="month" tickFormatter={(value) => value.substring(0, 3)} />
+      <EvilLineChart.Brush formatLabel={(value) => String(value).substring(0, 3)} />
+      <EvilLineChart.Legend isClickable />
+      <EvilLineChart.Tooltip />
+      <EvilLineChart.Line dataKey="desktop" strokeVariant="solid" isClickable>
+        <EvilLineChart.Dot variant="border" />
+        <EvilLineChart.ActiveDot variant="colored-border" />
+      </EvilLineChart.Line>
+      <EvilLineChart.Line dataKey="mobile" strokeVariant="solid" isClickable>
+        <EvilLineChart.Dot variant="border" />
+        <EvilLineChart.ActiveDot variant="colored-border" />
+      </EvilLineChart.Line>
+    </EvilLineChart>
+  );
+}`,
   },
   {
     slug: "area-chart",
     name: "Area Chart",
-    description: "A continuous series with its area filled. Same scales, ticks and tooltip as Line Chart, so the two align when used together.",
+    description: "Animated area chart with gradient, hatched and dotted fills, stacked or expanded. EvilCharts component, ported 100%.",
     category: "Charts",
     appleStatus: "Glacia extension",
-    nativeStatus: "Yes",
+    nativeStatus: "Web only",
     props: [
-      { name: "labels", type: "string[]", description: "One label per data point." },
-      { name: "series", type: "LineSeries[]", description: "The series to fill." },
-      { name: "height", type: "number", default: "220", description: "Height of the plot in pixels." },
-      { name: "smooth", type: "boolean", default: "true", description: "Curve the line through the points." },
-      { name: "format", type: "(value: number) => string", description: "Formats axis ticks and tooltip values." },
+      { name: "data", type: "object[]", description: "Rows of data; keys must match config keys." },
+      { name: "config", type: "ChartConfig", description: "Label, icon and light/dark colours per series." },
+      { name: "className", type: "string", description: "Size the chart here, e.g. h-[280px] w-full." },
+      { name: "children", type: "ReactNode", description: "Compound parts: Grid, XAxis, Tooltip, Legend, Brush and the series." },
     ],
-    codeSnippet: `import { AreaChart } from "glacia";
+    codeSnippet: `"use client";
 
-<AreaChart
-  labels={["Jan", "Feb", "Mar", "Apr"]}
-  series={[{ name: "Revenue", values: [42, 58, 51, 74] }]}
-/>`,
+import { EvilAreaChart, type ChartConfig } from "glacia";
+
+
+const data = [
+  { month: "January", desktop: 342, mobile: 245 },
+  { month: "February", desktop: 876, mobile: 654 },
+  { month: "March", desktop: 512, mobile: 387 },
+  { month: "April", desktop: 629, mobile: 521 },
+  { month: "May", desktop: 458, mobile: 412 },
+  { month: "June", desktop: 781, mobile: 598 },
+  { month: "July", desktop: 394, mobile: 312 },
+  { month: "August", desktop: 925, mobile: 743 },
+  { month: "September", desktop: 647, mobile: 489 },
+  { month: "October", desktop: 532, mobile: 476 },
+  { month: "November", desktop: 803, mobile: 687 },
+  { month: "December", desktop: 271, mobile: 198 },
+];
+
+const chartConfig = {
+  desktop: {
+    label: "Desktop",
+    colors: {
+      light: ["#047857"],
+      dark: ["#10b981"],
+    },
   },
-  {
-    slug: "mirror-area-chart",
-    name: "Mirror Area Chart",
-    description: "Two series mirrored across a shared centre line, for comparing opposing flows such as inflow against outflow.",
-    category: "Charts",
-    appleStatus: "Glacia extension",
-    nativeStatus: "Yes",
-    props: [
-      { name: "labels", type: "string[]", description: "One label per data point." },
-      { name: "series", type: "MirrorAreaSeries", description: "An above series and a below series sharing one axis." },
-      { name: "height", type: "number", default: "220", description: "Height of the plot in pixels." },
-      { name: "aboveColor", type: "string", description: "Colour for the upward series." },
-      { name: "belowColor", type: "string", description: "Colour for the downward series." },
-    ],
-    codeSnippet: `import { MirrorAreaChart } from "glacia";
+  mobile: {
+    label: "Mobile",
+    colors: {
+      light: ["#be123c"],
+      dark: ["#f43f5e"],
+    },
+  },
+} satisfies ChartConfig;
 
-<MirrorAreaChart
-  labels={["Mon", "Tue", "Wed"]}
-  series={{ name: "Traffic", above: [32, 48, 41], below: [18, 24, 30] }}
-/>`,
+export function EvilExampleAreaChart() {
+  return (
+    <EvilAreaChart
+      data={data}
+      config={chartConfig}
+      className="h-[280px] w-full p-4"
+      stackType="stacked"
+      xDataKey="month"
+    >
+      <EvilAreaChart.Grid />
+      <EvilAreaChart.XAxis dataKey="month" tickFormatter={(value) => value.substring(0, 3)} />
+      <EvilAreaChart.Brush formatLabel={(value) => String(value).substring(0, 3)} />
+      <EvilAreaChart.Legend isClickable />
+      <EvilAreaChart.Tooltip />
+      <EvilAreaChart.Area dataKey="desktop" variant="gradient" isClickable>
+        <EvilAreaChart.Dot variant="border" />
+        <EvilAreaChart.ActiveDot variant="colored-border" />
+      </EvilAreaChart.Area>
+      <EvilAreaChart.Area dataKey="mobile" variant="gradient" isClickable>
+        <EvilAreaChart.Dot variant="border" />
+        <EvilAreaChart.ActiveDot variant="colored-border" />
+      </EvilAreaChart.Area>
+    </EvilAreaChart>
+  );
+}`,
   },
   {
     slug: "bar-chart",
     name: "Bar Chart",
-    description: "Values compared across categories, as grouped or stacked bars.",
+    description: "Animated bar chart with patterned fills, stacked bars and a zoom brush. EvilCharts component, ported 100%.",
     category: "Charts",
     appleStatus: "Glacia extension",
-    nativeStatus: "Yes",
+    nativeStatus: "Web only",
     props: [
-      { name: "labels", type: "string[]", description: "One label per category." },
-      { name: "series", type: "BarSeries[]", description: "One series per set of bars." },
-      { name: "height", type: "number", default: "220", description: "Height of the plot in pixels." },
-      { name: "stacked", type: "boolean", default: "false", description: "Stack series on top of each other instead of grouping." },
-      { name: "radius", type: "number", default: "5", description: "Corner radius of each bar." },
-      { name: "format", type: "(value: number) => string", description: "Formats axis ticks and tooltip values." },
+      { name: "data", type: "object[]", description: "Rows of data; keys must match config keys." },
+      { name: "config", type: "ChartConfig", description: "Label, icon and light/dark colours per series." },
+      { name: "className", type: "string", description: "Size the chart here, e.g. h-[280px] w-full." },
+      { name: "children", type: "ReactNode", description: "Compound parts: Grid, XAxis, Tooltip, Legend, Brush and the series." },
     ],
-    codeSnippet: `import { BarChart } from "glacia";
+    codeSnippet: `"use client";
 
-<BarChart
-  labels={["Jan", "Feb", "Mar"]}
-  series={[{ name: "Spend", values: [42, 58, 51] }]}
-/>`,
+import { EvilBarChart, type ChartConfig } from "glacia";
+
+
+const data = [
+  { month: "January", desktop: 342, mobile: 184 },
+  { month: "February", desktop: 876, mobile: 491 },
+  { month: "March", desktop: 512, mobile: 290 },
+  { month: "April", desktop: 629, mobile: 391 },
+  { month: "May", desktop: 458, mobile: 309 },
+  { month: "June", desktop: 781, mobile: 449 },
+  { month: "July", desktop: 394, mobile: 234 },
+  { month: "August", desktop: 925, mobile: 557 },
+  { month: "September", desktop: 647, mobile: 367 },
+  { month: "October", desktop: 532, mobile: 357 },
+  { month: "November", desktop: 803, mobile: 515 },
+  { month: "December", desktop: 271, mobile: 149 },
+];
+
+const chartConfig = {
+  desktop: {
+    label: "Desktop",
+    colors: {
+      light: ["#047857"],
+      dark: ["#10b981"],
+    },
+  },
+  mobile: {
+    label: "Mobile",
+    colors: {
+      light: ["#be123c"],
+      dark: ["#f43f5e"],
+    },
+  },
+} satisfies ChartConfig;
+
+export function EvilExampleBarChart() {
+  return (
+    <EvilBarChart
+      data={data}
+      config={chartConfig}
+      className="h-[280px] w-full p-4"
+      xDataKey="month"
+    >
+      <EvilBarChart.Grid />
+      <EvilBarChart.XAxis dataKey="month" tickFormatter={(value) => value.substring(0, 3)} />
+      <EvilBarChart.Brush formatLabel={(value) => String(value).substring(0, 3)} />
+      <EvilBarChart.Legend isClickable />
+      <EvilBarChart.Tooltip />
+      <EvilBarChart.Bar dataKey="desktop" variant="default" isClickable />
+      <EvilBarChart.Bar dataKey="mobile" variant="default" isClickable />
+    </EvilBarChart>
+  );
+}`,
+  },
+  {
+    slug: "composed-chart",
+    name: "Composed Chart",
+    description: "Bars and lines together in one animated chart. EvilCharts component, ported 100%.",
+    category: "Charts",
+    appleStatus: "Glacia extension",
+    nativeStatus: "Web only",
+    props: [
+      { name: "data", type: "object[]", description: "Rows of data; keys must match config keys." },
+      { name: "config", type: "ChartConfig", description: "Label, icon and light/dark colours per series." },
+      { name: "className", type: "string", description: "Size the chart here, e.g. h-[280px] w-full." },
+      { name: "children", type: "ReactNode", description: "Compound parts: Grid, XAxis, Tooltip, Legend, Brush and the series." },
+    ],
+    codeSnippet: `"use client";
+
+import { EvilComposedChart, type ChartConfig } from "glacia";
+
+
+const data = [
+  { month: "January", revenue: 4200, profit: 1800 },
+  { month: "February", revenue: 5800, profit: 2400 },
+  { month: "March", revenue: 4100, profit: 1600 },
+  { month: "April", revenue: 6200, profit: 2800 },
+  { month: "May", revenue: 5400, profit: 2200 },
+  { month: "June", revenue: 7800, profit: 3400 },
+  { month: "July", revenue: 6100, profit: 2600 },
+  { month: "August", revenue: 8200, profit: 3800 },
+  { month: "September", revenue: 5900, profit: 2500 },
+  { month: "October", revenue: 6800, profit: 3000 },
+  { month: "November", revenue: 7200, profit: 3200 },
+  { month: "December", revenue: 9100, profit: 4200 },
+];
+
+const chartConfig = {
+  revenue: {
+    label: "Revenue",
+    colors: {
+      light: ["#3b82f6"],
+      dark: ["#6A5ACD"],
+    },
+  },
+  profit: {
+    label: "Profit",
+    colors: {
+      light: ["#10b981"],
+      dark: ["#34d399"],
+    },
+  },
+} satisfies ChartConfig;
+
+export function EvilExampleComposedChart() {
+  return (
+    <EvilComposedChart
+      className="h-[280px] w-full p-4"
+      xDataKey="month"
+      data={data}
+      config={chartConfig}
+    >
+      <EvilComposedChart.Grid />
+      <EvilComposedChart.XAxis dataKey="month" tickFormatter={(value) => value.substring(0, 3)} />
+      <EvilComposedChart.Brush formatLabel={(value) => String(value).substring(0, 3)} />
+      <EvilComposedChart.Legend isClickable />
+      <EvilComposedChart.Tooltip />
+      <EvilComposedChart.Bar dataKey="revenue" isClickable />
+      <EvilComposedChart.Line dataKey="profit" isClickable>
+        <EvilComposedChart.ActiveDot variant="colored-border" />
+        <EvilComposedChart.Dot variant="default" />
+      </EvilComposedChart.Line>
+    </EvilComposedChart>
+  );
+}`,
   },
   {
     slug: "pie-chart",
     name: "Pie Chart",
-    description: "Proportional slices around a circle, with a legend so slices never have to be matched to colours by eye.",
+    description: "Pie and donut chart with gradient and glow effects. EvilCharts component, ported 100%.",
     category: "Charts",
     appleStatus: "Glacia extension",
-    nativeStatus: "Yes",
+    nativeStatus: "Web only",
     props: [
-      { name: "data", type: "Slice[]", description: "Slices with a label, value and optional colour." },
-      { name: "size", type: "number", default: "200", description: "Diameter in pixels." },
-      { name: "format", type: "(value: number) => string", description: "Formats values in the legend and tooltip." },
+      { name: "data", type: "object[]", description: "Rows of data; keys must match config keys." },
+      { name: "config", type: "ChartConfig", description: "Label, icon and light/dark colours per series." },
+      { name: "className", type: "string", description: "Size the chart here, e.g. h-[280px] w-full." },
+      { name: "children", type: "ReactNode", description: "Compound parts: Grid, XAxis, Tooltip, Legend, Brush and the series." },
     ],
-    codeSnippet: `import { PieChart } from "glacia";
+    codeSnippet: `"use client";
 
-<PieChart
-  data={[
-    { label: "Direct", value: 38 },
-    { label: "Search", value: 27 },
-    { label: "Social", value: 20 },
-  ]}
-/>`,
+import { EvilPieChart, type ChartConfig } from "glacia";
+
+
+const data = [
+  { browser: "chrome", visitors: 275 },
+  { browser: "safari", visitors: 200 },
+  { browser: "firefox", visitors: 187 },
+  { browser: "edge", visitors: 173 },
+  { browser: "other", visitors: 90 },
+];
+
+const chartConfig = {
+  chrome: {
+    label: "Chrome",
+    colors: {
+      light: ["#3b82f6"],
+      dark: ["#60a5fa"],
+    },
+  },
+  safari: {
+    label: "Safari",
+    colors: {
+      light: ["#10b981"],
+      dark: ["#34d399"],
+    },
+  },
+  firefox: {
+    label: "Firefox",
+    colors: {
+      light: ["#f59e0b"],
+      dark: ["#fbbf24"],
+    },
+  },
+  edge: {
+    label: "Edge",
+    colors: {
+      light: ["#8b5cf6"],
+      dark: ["#a78bfa"],
+    },
+  },
+  other: {
+    label: "Other",
+    colors: {
+      light: ["#6b7280"],
+      dark: ["#9ca3af"],
+    },
+  },
+} satisfies ChartConfig;
+
+export function EvilExamplePieChart() {
+  return (
+    <EvilPieChart
+      className="h-[280px] w-full p-4"
+      data={data}
+      dataKey="visitors"
+      nameKey="browser"
+      config={chartConfig}
+    >
+      <EvilPieChart.Legend isClickable />
+      <EvilPieChart.Tooltip />
+      <EvilPieChart.Pie isClickable />
+    </EvilPieChart>
+  );
+}`,
+  },
+  {
+    slug: "radial-chart",
+    name: "Radial Chart",
+    description: "Radial bar chart, full or semi-circle, with gradient colours. EvilCharts component, ported 100%.",
+    category: "Charts",
+    appleStatus: "Glacia extension",
+    nativeStatus: "Web only",
+    props: [
+      { name: "data", type: "object[]", description: "Rows of data; keys must match config keys." },
+      { name: "config", type: "ChartConfig", description: "Label, icon and light/dark colours per series." },
+      { name: "className", type: "string", description: "Size the chart here, e.g. h-[280px] w-full." },
+      { name: "children", type: "ReactNode", description: "Compound parts: Grid, XAxis, Tooltip, Legend, Brush and the series." },
+    ],
+    codeSnippet: `"use client";
+
+import { EvilRadialChart, type ChartConfig } from "glacia";
+
+
+const data = [
+  { browser: "chrome", visitors: 275 },
+  { browser: "safari", visitors: 200 },
+  { browser: "firefox", visitors: 187 },
+  { browser: "edge", visitors: 173 },
+  { browser: "other", visitors: 90 },
+];
+
+const chartConfig = {
+  chrome: {
+    label: "Chrome",
+    colors: {
+      light: ["#3b82f6"],
+      dark: ["#60a5fa"],
+    },
+  },
+  safari: {
+    label: "Safari",
+    colors: {
+      light: ["#10b981"],
+      dark: ["#34d399"],
+    },
+  },
+  firefox: {
+    label: "Firefox",
+    colors: {
+      light: ["#f59e0b"],
+      dark: ["#fbbf24"],
+    },
+  },
+  edge: {
+    label: "Edge",
+    colors: {
+      light: ["#8b5cf6"],
+      dark: ["#a78bfa"],
+    },
+  },
+  other: {
+    label: "Other",
+    colors: {
+      light: ["#6b7280"],
+      dark: ["#9ca3af"],
+    },
+  },
+} satisfies ChartConfig;
+
+export function EvilExampleRadialChart() {
+  return (
+    <EvilRadialChart
+      className="h-[280px] w-full p-4"
+      data={data}
+      nameKey="browser"
+      config={chartConfig}
+      variant="full" // [!code highlight]
+    >
+      <EvilRadialChart.Legend isClickable />
+      <EvilRadialChart.Tooltip />
+      <EvilRadialChart.RadialBar dataKey="visitors" isClickable />
+    </EvilRadialChart>
+  );
+}`,
   },
   {
     slug: "radar-chart",
     name: "Radar Chart",
-    description: "Several axes around a circle with each series as a closed shape, for comparing profiles across many dimensions.",
+    description: "Radar chart with filled and line variants, gradient colours and glow. EvilCharts component, ported 100%.",
     category: "Charts",
     appleStatus: "Glacia extension",
-    nativeStatus: "Yes",
+    nativeStatus: "Web only",
     props: [
-      { name: "axes", type: "string[]", description: "Axis names. At least three are required." },
-      { name: "series", type: "RadarSeries[]", description: "Series with one value per axis." },
-      { name: "size", type: "number", default: "240", description: "Diameter in pixels." },
-      { name: "rings", type: "number", default: "4", description: "Number of concentric reference rings." },
-      { name: "max", type: "number", description: "Fixed maximum. Defaults to the largest value." },
+      { name: "data", type: "object[]", description: "Rows of data; keys must match config keys." },
+      { name: "config", type: "ChartConfig", description: "Label, icon and light/dark colours per series." },
+      { name: "className", type: "string", description: "Size the chart here, e.g. h-[280px] w-full." },
+      { name: "children", type: "ReactNode", description: "Compound parts: Grid, XAxis, Tooltip, Legend, Brush and the series." },
     ],
-    codeSnippet: `import { RadarChart } from "glacia";
+    codeSnippet: `"use client";
 
-<RadarChart
-  axes={["Speed", "Quality", "Cost", "Support"]}
-  series={[{ name: "Current", values: [78, 84, 66, 72] }]}
-/>`,
+import { EvilRadarChart, type ChartConfig } from "glacia";
+
+
+const data = [
+  { skill: "JavaScript", desktop: 186, mobile: 80 },
+  { skill: "TypeScript", desktop: 305, mobile: 200 },
+  { skill: "React", desktop: 237, mobile: 120 },
+  { skill: "Node.js", desktop: 173, mobile: 190 },
+  { skill: "CSS", desktop: 209, mobile: 130 },
+  { skill: "Python", desktop: 214, mobile: 140 },
+];
+
+const chartConfig = {
+  desktop: {
+    label: "Desktop",
+    colors: {
+      light: ["#3b82f6"],
+      dark: ["#60a5fa"],
+    },
+  },
+  mobile: {
+    label: "Mobile",
+    colors: {
+      light: ["#10b981"],
+      dark: ["#34d399"],
+    },
+  },
+} satisfies ChartConfig;
+
+export function EvilExampleRadarChart() {
+  return (
+    <EvilRadarChart data={data} config={chartConfig} className="h-[280px] w-full p-4">
+      <EvilRadarChart.PolarGrid />
+      <EvilRadarChart.PolarAngleAxis dataKey="skill" />
+      <EvilRadarChart.Legend isClickable />
+      <EvilRadarChart.Tooltip />
+      <EvilRadarChart.Radar
+        dataKey="desktop"
+        variant="filled" // [!code highlight]
+        isClickable
+      >
+        <EvilRadarChart.Dot variant="colored-border" />
+        <EvilRadarChart.ActiveDot variant="default" />
+      </EvilRadarChart.Radar>
+      <EvilRadarChart.Radar dataKey="mobile" variant="filled" isClickable>
+        <EvilRadarChart.Dot variant="colored-border" />
+        <EvilRadarChart.ActiveDot variant="default" />
+      </EvilRadarChart.Radar>
+    </EvilRadarChart>
+  );
+}`,
+  },
+  {
+    slug: "sankey-chart",
+    name: "Sankey Chart",
+    description: "Sankey flow chart with nodes, links and gradient colours. EvilCharts component, ported 100%.",
+    category: "Charts",
+    appleStatus: "Glacia extension",
+    nativeStatus: "Web only",
+    props: [
+      { name: "data", type: "object[]", description: "Rows of data; keys must match config keys." },
+      { name: "config", type: "ChartConfig", description: "Label, icon and light/dark colours per series." },
+      { name: "className", type: "string", description: "Size the chart here, e.g. h-[280px] w-full." },
+      { name: "children", type: "ReactNode", description: "Compound parts: Grid, XAxis, Tooltip, Legend, Brush and the series." },
+    ],
+    codeSnippet: `"use client";
+
+import { EvilSankeyChart, type ChartConfig } from "glacia";
+
+
+
+// Marketing funnel - user acquisition to conversions
+const data: SankeyData = {
+  nodes: [
+    { name: "Organic" },
+    { name: "PaidAds" },
+    { name: "Social" },
+    { name: "Landing" },
+    { name: "Product" },
+    { name: "Cart" },
+    { name: "Purchase" },
+    { name: "Bounced" },
+  ],
+  links: [
+    { source: 0, target: 3, value: 42000 },
+    { source: 1, target: 3, value: 28000 },
+    { source: 2, target: 3, value: 18000 },
+    { source: 3, target: 4, value: 52000 },
+    { source: 3, target: 7, value: 36000 },
+    { source: 4, target: 5, value: 31000 },
+    { source: 4, target: 7, value: 21000 },
+    { source: 5, target: 6, value: 24000 },
+    { source: 5, target: 7, value: 7000 },
+  ],
+};
+
+const chartConfig = {
+  Organic: {
+    label: "Organic Search",
+    colors: {
+      light: ["#059669"],
+      dark: ["#34d399"],
+    },
+  },
+  PaidAds: {
+    label: "Paid Ads",
+    colors: {
+      light: ["#dc2626"],
+      dark: ["#f87171"],
+    },
+  },
+  Social: {
+    label: "Social Media",
+    colors: {
+      light: ["#7c3aed"],
+      dark: ["#a78bfa"],
+    },
+  },
+  Landing: {
+    label: "Landing Page",
+    colors: {
+      light: ["#0891b2"],
+      dark: ["#22d3ee"],
+    },
+  },
+  Product: {
+    label: "Product Page",
+    colors: {
+      light: ["#2563eb"],
+      dark: ["#60a5fa"],
+    },
+  },
+  Cart: {
+    label: "Cart",
+    colors: {
+      light: ["#ea580c"],
+      dark: ["#fb923c"],
+    },
+  },
+  Purchase: {
+    label: "Purchase",
+    colors: {
+      light: ["#16a34a"],
+      dark: ["#4ade80"],
+    },
+  },
+  Bounced: {
+    label: "Bounced",
+    colors: {
+      light: ["#f43f5e"],
+      dark: ["#fb7185"],
+    },
+  },
+} satisfies ChartConfig;
+
+export function EvilExampleSankeyChart() {
+  return (
+    <EvilSankeyChart className="h-[280px] w-full p-4" data={data} config={chartConfig}>
+      <EvilSankeyChart.Node isClickable>
+        <EvilSankeyChart.NodeLabel position="outside" showValues />
+      </EvilSankeyChart.Node>
+      <EvilSankeyChart.Link variant="source" />
+      <EvilSankeyChart.Tooltip />
+    </EvilSankeyChart>
+  );
+}`,
   },
   {
     slug: "heatmap-chart",
     name: "Heatmap Chart",
-    description: "Intensity across a grid of rows and columns, shaded by value with the exact number available on hover.",
+    description: "GitHub-style calendar heatmap, one cell per day coloured by intensity. EvilCharts component, ported 100%.",
     category: "Charts",
     appleStatus: "Glacia extension",
-    nativeStatus: "Yes",
+    nativeStatus: "Web only",
     props: [
-      { name: "rows", type: "string[]", description: "Row labels, top to bottom." },
-      { name: "columns", type: "string[]", description: "Column labels, left to right." },
-      { name: "cells", type: "HeatmapCell[]", description: "Cells addressed by row and column index." },
-      { name: "cellSize", type: "number", default: "26", description: "Size of each cell in pixels." },
-      { name: "gap", type: "number", default: "3", description: "Gap between cells." },
-      { name: "format", type: "(value: number) => string", description: "Formats the value in the tooltip." },
+      { name: "data", type: "object[]", description: "Rows of data; keys must match config keys." },
+      { name: "config", type: "ChartConfig", description: "Label, icon and light/dark colours per series." },
+      { name: "className", type: "string", description: "Size the chart here, e.g. h-[280px] w-full." },
+      { name: "children", type: "ReactNode", description: "Compound parts: Grid, XAxis, Tooltip, Legend, Brush and the series." },
     ],
-    codeSnippet: `import { HeatmapChart } from "glacia";
+    codeSnippet: `"use client";
 
-<HeatmapChart
-  rows={["Mon", "Tue"]}
-  columns={["9a", "1p", "5p"]}
-  cells={[{ x: 0, y: 0, value: 20 }, { x: 1, y: 0, value: 48 }]}
-/>`,
+import {
+  EvilHeatmapChart,
+  type ChartConfig,
+  type HeatmapDatum,
+} from "@/components/evilcharts/charts/recharts-heatmap-chart";
+
+// A year of daily contributions, seeded so the docs render the same picture every time.
+function buildContributions(seed: number): HeatmapDatum[] {
+  let state = seed;
+  const random = () => {
+    state = (state * 1664525 + 1013904223) % 4294967296;
+    return state / 4294967296;
+  };
+  const end = Date.UTC(2025, 11, 31);
+  const data: HeatmapDatum[] = [];
+  for (let i = 364; i >= 0; i--) {
+    const day = new Date(end - i * 86_400_000);
+    const weekend = day.getUTCDay() === 0 || day.getUTCDay() === 6;
+    const active = random() < (weekend ? 0.3 : 0.8);
+    if (!active) continue;
+    const value = Math.round(random() * (weekend ? 6 : 14)) + 1;
+    data.push({ date: day.toISOString().slice(0, 10), value });
+  }
+  return data;
+}
+
+const data = buildContributions(7);
+
+const chartConfig = {
+  contributions: {
+    label: "Contributions",
+    colors: {
+      light: ["#9be9a8", "#40c463", "#30a14e", "#216e39"],
+      dark: ["#0e4429", "#006d32", "#26a641", "#39d353"],
+    },
   },
-  {
-    slug: "funnel-chart",
-    name: "Funnel Chart",
-    description: "A sequence of stages where each narrows the one before it, showing share of entry and step conversion.",
-    category: "Charts",
-    appleStatus: "Glacia extension",
-    nativeStatus: "Yes",
-    props: [
-      { name: "stages", type: "FunnelStage[]", description: "Stages in order, widest first." },
-      { name: "stageHeight", type: "number", default: "44", description: "Height of each stage bar in pixels." },
-      { name: "baseline", type: "number", description: "Value the first stage is measured against. Defaults to the first stage." },
-      { name: "format", type: "(value: number) => string", description: "Formats stage values." },
-    ],
-    codeSnippet: `import { FunnelChart } from "glacia";
+} satisfies ChartConfig;
 
-<FunnelChart
-  stages={[
-    { label: "Visited", value: 12400 },
-    { label: "Signed up", value: 4210 },
-    { label: "Paid", value: 640 },
-  ]}
-/>`,
-  },
-  {
-    slug: "waterfall-chart",
-    name: "Waterfall Chart",
-    description: "How a starting value moves to an ending one through a series of changes, with the running balance visible at every step.",
-    category: "Charts",
-    appleStatus: "Glacia extension",
-    nativeStatus: "Yes",
-    props: [
-      { name: "steps", type: "WaterfallStep[]", description: "Steps with a positive or negative value, or marked as a total." },
-      { name: "height", type: "number", default: "240", description: "Height of the plot in pixels." },
-      { name: "increaseColor", type: "string", description: "Colour for positive changes." },
-      { name: "decreaseColor", type: "string", description: "Colour for negative changes." },
-      { name: "totalColor", type: "string", description: "Colour for total bars." },
-    ],
-    codeSnippet: `import { WaterfallChart } from "glacia";
-
-<WaterfallChart
-  steps={[
-    { label: "Start", total: true },
-    { label: "New", value: 480 },
-    { label: "Churn", value: -160 },
-    { label: "End", total: true },
-  ]}
-/>`,
-  },
-  {
-    slug: "candlestick-chart",
-    name: "Candlestick Chart",
-    description: "Open, high, low and close for each period, with wicks showing the full range.",
-    category: "Charts",
-    appleStatus: "Glacia extension",
-    nativeStatus: "Yes",
-    props: [
-      { name: "candles", type: "Candle[]", description: "Candles in chronological order." },
-      { name: "height", type: "number", default: "260", description: "Height of the plot in pixels." },
-      { name: "upColor", type: "string", description: "Colour when close is above open." },
-      { name: "downColor", type: "string", description: "Colour when close is below open." },
-    ],
-    codeSnippet: `import { CandlestickChart } from "glacia";
-
-<CandlestickChart
-  candles={[{ label: "Mon", open: 100, high: 112, low: 96, close: 108 }]}
-/>`,
-  },
-  {
-    slug: "bump-chart",
-    name: "Bump Chart",
-    description: "Position over time, where rank is what matters rather than magnitude. Crossings are the signal.",
-    category: "Charts",
-    appleStatus: "Glacia extension",
-    nativeStatus: "Yes",
-    props: [
-      { name: "labels", type: "string[]", description: "One label per period." },
-      { name: "series", type: "BumpSeries[]", description: "Series with a rank per period. 1 is the top." },
-      { name: "height", type: "number", default: "240", description: "Height of the plot in pixels." },
-      { name: "format", type: "(value: number) => string", description: "Formats rank labels." },
-    ],
-    codeSnippet: `import { BumpChart } from "glacia";
-
-<BumpChart
-  labels={["W1", "W2", "W3"]}
-  series={[
-    { name: "Alpha", ranks: [1, 2, 2] },
-    { name: "Beta", ranks: [2, 1, 3] },
-  ]}
-/>`,
-  },
-  {
-    slug: "polar-area-chart",
-    name: "Polar Area Chart",
-    description: "Equal-angle segments whose radius encodes the value, so magnitude is not forced into a share of a whole.",
-    category: "Charts",
-    appleStatus: "Glacia extension",
-    nativeStatus: "Yes",
-    props: [
-      { name: "segments", type: "PolarSegment[]", description: "Segments with a label and value." },
-      { name: "size", type: "number", default: "240", description: "Diameter in pixels." },
-      { name: "max", type: "number", description: "Value mapped to the full radius. Defaults to the largest segment." },
-    ],
-    codeSnippet: `import { PolarAreaChart } from "glacia";
-
-<PolarAreaChart
-  segments={[{ label: "North", value: 62 }, { label: "East", value: 48 }]}
-/>`,
-  },
-  {
-    slug: "live-line-chart",
-    name: "Live Line Chart",
-    description: "A line that keeps sampling on a real timer, with a sliding window and a pause control.",
-    category: "Charts",
-    appleStatus: "Glacia extension",
-    nativeStatus: "Yes",
-    props: [
-      { name: "initialValues", type: "number[]", description: "Starting samples, oldest first." },
-      { name: "window", type: "number", default: "40", description: "How many samples to keep in view." },
-      { name: "interval", type: "number", default: "900", description: "Sample interval in milliseconds." },
-      { name: "sample", type: "(previous: number, index: number) => number", description: "Produces the next sample." },
-      { name: "values", type: "number[]", description: "Plot external values instead of generating them." },
-      { name: "height", type: "number", default: "180", description: "Height of the plot in pixels." },
-    ],
-    codeSnippet: `import { LiveLineChart } from "glacia";
-
-<LiveLineChart window={40} interval={900} />`,
-  },
-  {
-    slug: "plot-chart",
-    name: "Plot Chart",
-    description: "A bare plotting surface where you supply the mark renderer and get pixel-accurate positions inside a real axis system.",
-    category: "Charts",
-    appleStatus: "Glacia extension",
-    nativeStatus: "Yes",
-    props: [
-      { name: "marks", type: "PlotMark[]", description: "Marks with a category and value." },
-      { name: "categories", type: "string[]", description: "Category order. Defaults to first-seen order." },
-      { name: "height", type: "number", default: "220", description: "Height of the plot in pixels." },
-      { name: "renderMark", type: "(mark, geometry) => ReactNode", description: "Draws each mark at its computed position." },
-    ],
-    codeSnippet: `import { PlotChart } from "glacia";
-
-<PlotChart
-  marks={[{ category: "Mon", value: 32 }, { category: "Tue", value: 58 }]}
-  renderMark={(_m, { x, y }) => <circle cx={x} cy={y} r={5} fill="var(--gl-chart-1)" />}
-/>`,
+export function EvilExampleHeatmapChart() {
+  return (
+    <EvilHeatmapChart className="h-[280px] w-full p-4" data={data} config={chartConfig}>
+      <EvilHeatmapChart.Cell dataKey="contributions" />
+      <EvilHeatmapChart.MonthLabel />
+      <EvilHeatmapChart.DayLabel />
+      <EvilHeatmapChart.Tooltip />
+      <EvilHeatmapChart.Legend />
+    </EvilHeatmapChart>
+  );
+}`,
   },
   {
     slug: "shimmer",

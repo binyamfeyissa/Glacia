@@ -47,7 +47,7 @@ export function Footer() {
             </Link>
             <p className="rd-footer-tag">Liquid Glass components for React and React Native.</p>
             <Link href="/platform/web/getting-started" className="rd-version-pill press">
-              <span className="dot" /> v0.8.0 · What&apos;s new
+              <span className="dot" /> v0.9.0 · What&apos;s new
             </Link>
           </div>
           <nav className="rd-footer-col" aria-label="Docs">

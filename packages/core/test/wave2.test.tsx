@@ -10,7 +10,6 @@ import {
   Form,
   Combobox,
   Calendar,
-  Chart,
   Empty,
   Item,
   Breadcrumb,
@@ -120,19 +119,6 @@ describe("Wave 2 Components & Blocks", () => {
     expect(screen.getByText("Mo")).not.toBeNull();
   });
 
-  it("renders Chart with data points", () => {
-    const data = [
-      { label: "Mon", value: 10 },
-      { label: "Tue", value: 25 },
-      { label: "Wed", value: 40 },
-    ];
-    const { container } = render(<Chart data={data} type="bar" />);
-    // The chart draws no card of its own; it sits on the caller's surface.
-    expect(container.querySelector(".gl-chart")).not.toBeNull();
-    expect(container.querySelector(".gl-chart-card")).toBeNull();
-    expect(screen.getByText("Mon")).not.toBeNull();
-    expect(screen.getByText("Wed")).not.toBeNull();
-  });
 
   it("renders Empty state with title, description, and action", () => {
     render(

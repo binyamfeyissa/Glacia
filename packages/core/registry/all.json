@@ -3,7 +3,7 @@
   "name": "all",
   "type": "registry:ui",
   "dependencies": [
-    "glacia@^0.6.0"
+    "glacia@^0.9.0"
   ],
   "registryDependencies": [
     "/r/glass.json",
@@ -46,7 +46,6 @@
     "/r/form.json",
     "/r/combobox.json",
     "/r/calendar.json",
-    "/r/chart.json",
     "/r/empty.json",
     "/r/item.json",
     "/r/hover-card.json",
@@ -81,17 +80,12 @@
     "/r/line-chart.json",
     "/r/bar-chart.json",
     "/r/area-chart.json",
-    "/r/mirror-area-chart.json",
+    "/r/composed-chart.json",
     "/r/pie-chart.json",
-    "/r/funnel-chart.json",
+    "/r/radial-chart.json",
     "/r/heatmap-chart.json",
     "/r/radar-chart.json",
-    "/r/waterfall-chart.json",
-    "/r/candlestick-chart.json",
-    "/r/polar-area-chart.json",
-    "/r/plot-chart.json",
-    "/r/bump-chart.json",
-    "/r/live-line-chart.json",
+    "/r/sankey-chart.json",
     "/r/plan.json",
     "/r/shimmer.json",
     "/r/boarding-pass.json",

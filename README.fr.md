@@ -48,13 +48,13 @@ La plupart des bibliothèques de « glassmorphism » ne sont qu'un simple `backd
 - **Une vraie réfraction optique.** Le contenu qui défile sous une surface de verre se courbe et se déforme visiblement le long de ses bords arrondis, comme à travers du vrai verre — avec une lumière spéculaire sur les bords et une subtile dispersion chromatique. Sur le web, tous les navigateurs — Chrome de bureau inclus — utilisent le même moteur snapshot + WebGL2.
 - **Un seul langage de design, toutes les plateformes.** Les mêmes composants, la même géométrie et les mêmes tokens sur React (web) et React Native (iOS et Android).
 - **Pas limité au dernier iPhone.** Sur iOS 26+, Glacia utilise le vrai verre natif d'Apple. Sur les versions antérieures d'iOS, il rend la réfraction à partir d'une capture des vues situées derrière la surface. Sur Android 13+, il utilise la réfraction par shader AGSL ; en dessous, il se dégrade en douceur vers le flou et la teinte.
-- **Tout est inclus.** 106 composants web, 47 composants React Native, des tokens de design et 47 modèles prêts à l'emploi, construits entièrement à partir de composants Glacia.
+- **Tout est inclus.** 100 composants web, 47 composants React Native, des tokens de design et 47 modèles prêts à l'emploi, construits entièrement à partir de composants Glacia.
 
 ## Ce qu'il contient
 
 | Package | Description |
 | :--- | :--- |
-| [`glacia`](https://www.npmjs.com/package/glacia) | 106 composants Liquid Glass pour React sur le web |
+| [`glacia`](https://www.npmjs.com/package/glacia) | 100 composants Liquid Glass pour React sur le web |
 | [`glacia-native`](https://www.npmjs.com/package/glacia-native) | 47 composants Liquid Glass pour React Native et Expo |
 | [`glacia-tokens`](https://www.npmjs.com/package/glacia-tokens) | Tokens de design partagés : flou, réfraction, rayons, ressorts, couleurs |
 
@@ -133,7 +133,7 @@ Quatre réglages modifient le verre web — Bend 0.45, Dispersion 0.40, Frost 1p
 
 Tout est documenté avec des démos en direct sur **[glacia.binyamfeyissa.dev](https://glacia.binyamfeyissa.dev)** :
 
-- [Composants web](https://glacia.binyamfeyissa.dev/platform/web/components) — les 106, avec aperçus en direct et code
+- [Composants web](https://glacia.binyamfeyissa.dev/platform/web/components) — les 100, avec aperçus en direct et code
 - [Composants React Native](https://glacia.binyamfeyissa.dev/platform/mobile/components) — les 47, enregistrés sur un vrai téléphone
 - [Modèles](https://glacia.binyamfeyissa.dev/templates) — 47 applications complètes construites à partir de pièces Glacia
 - [Pour commencer](https://glacia.binyamfeyissa.dev/platform/web/getting-started)

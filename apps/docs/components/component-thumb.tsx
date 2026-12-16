@@ -6,7 +6,7 @@ import { ComponentDemo } from "./demos";
 // Every card shows the exact component it names — the same live demo as
 // its detail page — and it is interactive in the card: clicks, toggles
 // and drags work inline, navigation is the title link below the stage.
-// 106 live demos at once would jank the page, so a demo mounts only
+// 100 live demos at once would jank the page, so a demo mounts only
 // when its card nears the viewport (and stays mounted, keeping state).
 //
 // Fit (2026-12-16): the demo is measured at its natural size and scaled
@@ -20,14 +20,14 @@ const WIDE = new Set([
   "sidebar", "table", "data-table", "calendar", "form", "kanban", "gantt",
   "command", "folder-tree", "list", "timeline", "plan", "questionnaire",
   "carousel", "menubar", "navigation-menu", "toolbar", "date-reel",
-  "color-picker", "time-picker", "heatmap-chart", "candlestick-chart",
+  "color-picker", "time-picker", "heatmap-chart",
   "accordion", "collapsible", "breadcrumb", "pagination", "tab-bar",
   "navigation-tabs", "toggle", "button", "search-field", "input-group",
   "field", "combobox", "select", "radio-group", "checkbox", "item",
-  "message", "attachment", "bubble", "code-block", "chart", "area-chart",
-  "bar-chart", "line-chart", "pie-chart", "donut-chart", "radar-chart",
-  "radial-chart", "scatter-chart", "funnel-chart", "treemap-chart",
-  "sankey-chart", "gauge-chart", "waterfall-chart",
+  "message", "attachment", "bubble", "code-block", "area-chart", "composed-chart",
+  "bar-chart", "line-chart", "pie-chart", "radar-chart",
+  "radial-chart",
+  "sankey-chart",
 ]);
 
 export function ComponentThumb({ slug }: { slug: string; name?: string }) {

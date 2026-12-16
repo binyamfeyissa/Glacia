@@ -112,9 +112,9 @@ export const SECTION_COPY: Copy = {
     charts: {
       title: "Charts",
       kicker: "Web · glacia",
-      description: "Data visualization rendered with the same glass material as the rest of the library.",
+      description: "EvilCharts, ported 100%: animated, interactive charts in Glacia's font.",
       body: [
-        "The charting layer is built on shared primitives — scales, axes, and a glass tooltip surface — so every chart shares geometry conventions and formatting. Charts prioritise legibility: glass is used for containers, tooltips and legends, never over the data marks themselves.",
+        "Nine chart families — area, line, bar, composed, pie, radial, radar, sankey and heatmap — with compound parts for grid, axes, tooltip, legend, dots and zoom brush. One config object carries labels and light/dark colours per series.",
       ],
     },
 

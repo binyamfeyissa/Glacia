@@ -15,7 +15,7 @@ export default function Page() {
         <li><a href="/llms.txt"><code>/llms.txt</code></a> — every component, install command, and prop summary.</li>
       </ul>
       <h2 id="install">Install</h2>
-      <p>106 web components for React, 47 React Native components, 47 templates. Install the package, or copy components into a project with the CLI. Agents should use the same commands a human would:</p>
+      <p>100 web components for React, 47 React Native components, 47 templates. Install the package, or copy components into a project with the CLI. Agents should use the same commands a human would:</p>
       <div className="rd-code"><pre><code>{`$ npm install glacia
 $ npx glacia add button
 $ npm install glacia-native`}</code></pre></div>

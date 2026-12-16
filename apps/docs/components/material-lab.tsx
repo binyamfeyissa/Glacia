@@ -8,7 +8,8 @@ import {
   Button,
   Calendar,
   Card,
-  Chart,
+  EvilLineChart,
+  type ChartConfig,
   CodeBlock,
   Form,
   Input,
@@ -42,14 +43,17 @@ export function LiquidHero() {
 }`;
 
 const CHART_DATA = [
-  { label: "Mon", value: 38 },
-  { label: "Tue", value: 65 },
-  { label: "Wed", value: 48 },
-  { label: "Thu", value: 89 },
-  { label: "Fri", value: 74 },
-  { label: "Sat", value: 92 },
-  { label: "Sun", value: 85 },
+  { day: "Mon", value: 38 },
+  { day: "Tue", value: 65 },
+  { day: "Wed", value: 48 },
+  { day: "Thu", value: 89 },
+  { day: "Fri", value: 74 },
+  { day: "Sat", value: 92 },
+  { day: "Sun", value: 85 },
 ];
+const CHART_CONFIG = {
+  value: { label: "Index", colors: { light: ["#0284c7"], dark: ["#38bdf8"] } },
+} satisfies ChartConfig;
 
 /* Performance: the interactive demos below own their own state and are
    memoised on the single `visible` prop the hub search drives. Dragging the
@@ -262,7 +266,11 @@ const ChartAndCodeDemo = memo(function ChartAndCodeDemo({
             </div>
             <Kbd size="sm">60 FPS</Kbd>
           </div>
-          <Chart data={CHART_DATA} type="line" height={125} color="#38bdf8" />
+          <EvilLineChart data={CHART_DATA} config={CHART_CONFIG} className="lab-evil-chart" xDataKey="day">
+            <EvilLineChart.XAxis dataKey="day" />
+            <EvilLineChart.Tooltip />
+            <EvilLineChart.Line dataKey="value" strokeVariant="solid" isClickable />
+          </EvilLineChart>
         </Card>
       )}
 

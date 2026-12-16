@@ -27,7 +27,7 @@ export default function DocsShowcase() {
       ]}
     >
       <p>
-        Glacia is 106 web components and 47 mobile components drawn with real
+        Glacia is 100 web components and 47 mobile components drawn with real
         optics. Each one does a single thing the others don&apos;t. Start with
         these ten.
       </p>
@@ -44,7 +44,7 @@ export default function DocsShowcase() {
       </div>
       <p id="all">
         <Link href="/platform/web/components" className="rd-btn-square press">
-          All 106 web components <ArrowRightIcon width={14} height={14} />
+          All 100 web components <ArrowRightIcon width={14} height={14} />
         </Link>{" "}
         <Link href="/platform/mobile/components" className="rd-btn-square press">
           All 47 mobile components <ArrowRightIcon width={14} height={14} />

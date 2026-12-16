@@ -5804,42 +5804,12 @@ body {
   }
 }
 
-/* Chart demos: the preview stage centres its children, which leaves a chart
-   with no intrinsic width collapsed to its narrowest content. Charts are
-   full-width by nature, so they claim the whole grid cell instead. */
-.chart-demo {
-  width: 100%;
-  min-width: 0;
-}
-
-.preview-stage > .demo-surface > .chart-demo {
-  justify-self: stretch;
-}
-
-.chart-demo .gl-chart-frame,
-.chart-demo .gl-chart-wrap,
-.chart-demo .gl-chart-funnel,
-.chart-demo .gl-chart-pyramid {
-  width: 100%;
-  min-width: 0;
-}
-
-/* The radial and polar charts are intentionally square and centred. */
-.chart-demo .gl-chart-radial,
-.chart-demo .gl-chart-legend {
-  margin-inline: auto;
-}
-
-/* Fixed-size square charts (radar, polar) render a sized .gl-chart-wrap
-   inside the full-width demo cell; centre it like the radial charts instead
-   of leaving it against the left edge of a mostly empty stage. */
-.chart-demo .gl-chart-wrap {
-  margin-inline: auto;
-}
-
-.chart-demo .gl-chart-legend {
-  max-width: 320px;
-}
+/* Chart demos (EvilCharts): full-width, fixed height so Recharts
+   ResponsiveContainer has a real box on desktop and phone. */
+.chart-demo { width: 100%; min-width: 0; }
+.preview-stage > .demo-surface > .chart-demo { justify-self: stretch; }
+.chart-evil { width: 100%; height: 280px; padding: 16px; box-sizing: border-box; }
+@media (max-width: 560px) { .chart-evil { height: 240px; padding: 8px; } }
 
 /* AI demo stage: these components size themselves, so the preview centres
    them without stretching, unlike the full-width chart demos. */
@@ -9577,3 +9547,5 @@ body { padding-bottom: var(--star-prompt-clearance, 0px); }
     transition: none;
   }
 }
+.lab-evil-chart { width: 100%; height: 150px; }
+.rd-stage > .demo-surface:has(.chart-demo) { width: 100%; }

@@ -200,9 +200,7 @@ export {
   type ComboboxProps,
 } from "./combobox";
 export { Calendar, type CalendarProps } from "./calendar";
-export { Chart, type ChartDataPoint, type ChartProps } from "./chart";
-// The chart layer: one shared set of scales, a frame and a glass tooltip,
-// with each chart shaped to its own data.
+// The chart layer: EvilCharts ported 100% (see charts/index.ts).
 export * from "./charts";
 // AI interface pieces, built on the same primitives as the rest of Glacia.
 export * from "./ai";

@@ -48,13 +48,13 @@
 - **本物の光学的屈折。** ガラス面の下をスクロールするコンテンツが、丸みを帯びた縁に沿って目に見えて曲がり歪みます。本物のガラスを通して見るのと同じように — スペキュラーなリムライトと、わずかな色収差（クロマティックディスパーション）を伴います。Web では、デスクトップ Chrome を含め、すべてのブラウザが同じ snapshot + WebGL2 エンジンを使います。
 - **1つのデザイン言語、あらゆるプラットフォーム。** React（Web）と React Native（iOS と Android）で、同じコンポーネント、同じジオメトリ、同じトークンを使えます。
 - **最新の iPhone に縛られません。** iOS 26 以降では、Glacia は Apple の本物のネイティブガラスを使います。それ以前の iOS では、面の背後にあるビューのキャプチャから屈折を描画します。Android 13 以降では AGSL シェーダーの屈折を使い、それ以下ではぼかしと色味へ滑らかにフォールバックします。
-- **必要なものはすべて入り。** Web コンポーネント 106 個、React Native コンポーネント 47 個、デザイントークン、そして Glacia コンポーネントだけで作られた既製テンプレート 47 個。
+- **必要なものはすべて入り。** Web コンポーネント 100 個、React Native コンポーネント 47 個、デザイントークン、そして Glacia コンポーネントだけで作られた既製テンプレート 47 個。
 
 ## 内容
 
 | パッケージ | 概要 |
 | :--- | :--- |
-| [`glacia`](https://www.npmjs.com/package/glacia) | Web 上の React 向け Liquid Glass コンポーネント 106 個 |
+| [`glacia`](https://www.npmjs.com/package/glacia) | Web 上の React 向け Liquid Glass コンポーネント 100 個 |
 | [`glacia-native`](https://www.npmjs.com/package/glacia-native) | React Native と Expo 向け Liquid Glass コンポーネント 47 個 |
 | [`glacia-tokens`](https://www.npmjs.com/package/glacia-tokens) | 共通のデザイントークン：ぼかし、屈折、角丸、スプリング、カラー |
 
@@ -133,7 +133,7 @@ export default function App() {
 
 すべて **[glacia.binyamfeyissa.dev](https://glacia.binyamfeyissa.dev)** にライブデモ付きでドキュメント化されています：
 
-- [Web コンポーネント](https://glacia.binyamfeyissa.dev/platform/web/components) — 全 106 個、ライブプレビューとコード付き
+- [Web コンポーネント](https://glacia.binyamfeyissa.dev/platform/web/components) — 全 100 個、ライブプレビューとコード付き
 - [React Native コンポーネント](https://glacia.binyamfeyissa.dev/platform/mobile/components) — 全 47 個、実機で録画
 - [テンプレート](https://glacia.binyamfeyissa.dev/templates) — Glacia のパーツで作られた完成アプリ 47 個
 - [はじめに](https://glacia.binyamfeyissa.dev/platform/web/getting-started)

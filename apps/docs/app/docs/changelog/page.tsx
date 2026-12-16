@@ -5,6 +5,14 @@ export const metadata: Metadata = { title: "Changelog", description: "What chang
 type Kind = "New" | "Improved" | "Fixed" | "Removed";
 const ENTRIES: { version: string; date: string; title: string; items: { kind: Kind; text: string }[] }[] = [
   {
+    version: "0.9.0", date: "16 December 2026", title: "EvilCharts replaces the chart layer",
+    items: [
+      { kind: "New", text: "All web charts are now EvilCharts (evilcharts.com, MIT), ported 100%: area, line, bar, composed, pie, radial, radar, sankey and heatmap, with compound parts, clickable legends and zoom brush. Glacia names (AreaChart, BarChart, …) alias the Evil components." },
+      { kind: "Removed", text: "Charts EvilCharts does not have are deleted: Chart, Mirror Area, Funnel, Waterfall, Candlestick, Bump, Polar Area, Live Line and Plot. The catalogue is now 100 web components, 47 native." },
+      { kind: "Improved", text: "Charts inherit the site font (Geist) and theme colours; recharts and motion are new dependencies." },
+    ],
+  },
+  {
     version: "0.8.0", date: "16 December 2026", title: "One web glass engine, redesigned website",
     items: [
       { kind: "Improved", text: "On the web, every browser — desktop Chrome included — uses the same engine: Glacia pictures what lies behind the glass and bends that picture in WebGL2." },

@@ -1,182 +1,453 @@
 "use client";
 
-import { useState } from "react";
+// Ported 100% from EvilCharts (evilcharts.com, MIT — see NOTICE).
+// Only adaptations: import paths, Tailwind utilities converted to Glacia
+// gl-ec-* classes in styles.css, and the site font inherited.
 
-import { ChartEmpty } from "./chart-frame";
-import { ChartTooltip, TooltipRow } from "./chart-tooltip";
-import { arcPath, formatValue, seriesColor } from "./scales";
+import {
+  PolarAngleAxis,
+  RadialBar as RechartsRadialBar,
+  RadialBarChart as RechartsRadialBarChart,
+  Sector,
+  type SectorProps,
+} from "recharts";
+import {
+  createContext,
+  use,
+  useCallback,
+  useEffect,
+  useId,
+  useMemo,
+  useState,
+  type ComponentProps,
+  type ReactNode,
+} from "react";
+import {
+  ChartTooltip,
+  ChartTooltipContent,
+  type TooltipRoundness,
+  type TooltipVariant,
+} from "./chart-tooltip";
+import {
+  type ChartConfig,
+  ChartContainer,
+  getColorsCount,
+  LoadingIndicator,
+} from "./chart";
+import {
+  ChartLegend,
+  ChartLegendContent,
+  type ChartLegendVariant,
+} from "./chart-legend";
+import { ChartBackground, type BackgroundVariant } from "./chart-background";
+import type { TypedDataKey } from "recharts/types/util/typedDataKey";
 
-export interface Slice {
-  label: string;
-  value: number;
-  color?: string;
-}
+// Constants
+const DEFAULT_INNER_RADIUS = "30%";
+const DEFAULT_OUTER_RADIUS = "100%";
+const DEFAULT_CORNER_RADIUS = 5;
+const DEFAULT_BAR_SIZE = 14;
+const LOADING_BARS = 5;
+const LOADING_ANIMATION_DURATION = 1500; // in milliseconds — interval between skeleton data changes
 
-interface RadialProps {
-  data: Slice[];
-  /** Outer diameter in pixels. */
-  size?: number;
-  /** Ring thickness. 0 draws a full pie; greater than 0 leaves a hole. */
-  thickness?: number;
-  format?: (value: number) => string;
-  palette?: readonly string[];
-  className?: string;
-  ariaLabel?: string;
-  /**
-   * Pixels of surface between neighbouring slices. A hairline gap reads as
-   * separate wedges instead of one continuous colour where two similar hues
-   * meet.
-   */
-  gap?: number;
-}
+type RadialBarChartProps = ComponentProps<typeof RechartsRadialBarChart>;
+type RadialBarRechartsProps = ComponentProps<typeof RechartsRadialBar>;
 
-const TAU = Math.PI * 2;
+type RadialVariant = "full" | "semi";
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Shared context
+// ─────────────────────────────────────────────────────────────────────────────
 
 /**
- * Proportional slices around a circle.
- *
- * PieChart is this with no hole and RingChart with one, so the two are
- * guaranteed to place slices identically instead of drifting apart as
- * separate implementations.
+ * Shared state for every part of the chart. Lifted into <EvilRadialChart /> so
+ * that <RadialBar />, <Tooltip />, and <Legend /> can read it without prop
+ * drilling. Sub-components are composed freely — the provider is the single
+ * source of truth.
  */
-function Radial({
-  data,
-  size = 200,
-  thickness,
-  format,
-  palette,
-  className,
-  ariaLabel,
-  gap = 2,
-}: RadialProps) {
-  const [hover, setHover] = useState<number | null>(null);
-  // A single slice should not be separated from itself by a gap.
-  const effectiveGap = data.length > 1 ? gap : 0;
+type RadialChartContextValue = {
+  config: ChartConfig; // colors + labels for every bar
+  nameKey: string; // data key holding each bar's name
+  chartId: string; // colon-free id scoping this chart's style defs
+  isLoading: boolean; // whether the chart shows its loading skeleton
+  selectedBar: string | null; // currently selected bar name, or null when none
+  selectBar: (barName: string | null, value?: number) => void; // sets the selected bar
+};
 
-  const total = data.reduce((sum, slice) => sum + Math.max(0, slice.value), 0);
-  if (data.length === 0 || total <= 0) {
-    return <ChartEmpty label="No slices to display" />;
+const RadialChartContext = createContext<RadialChartContextValue | null>(null);
+
+// Reads the chart context, throwing a helpful error when used outside <EvilRadialChart />
+function useRadialChart() {
+  const context = use(RadialChartContext);
+
+  if (!context) {
+    throw new Error(
+      "Radial chart parts (<RadialBar />, <Tooltip />, …) must be used within <EvilRadialChart />",
+    );
   }
 
-  const outer = size / 2;
-  // A thickness of 0 (or one wider than the disc) means a full pie, not a
-  // ring of zero width: the hole only exists for a positive thickness that
-  // leaves part of the disc inside it.
-  const hole =
-    thickness == null || thickness <= 0 || thickness >= outer
-      ? 0
-      : Math.max(0, outer - thickness);
-  const fmt = (value: number) => (format ? format(value) : formatValue(value, { compact: true }));
+  return context;
+}
 
-  let cursor = -Math.PI / 2;
+// ─────────────────────────────────────────────────────────────────────────────
+// Root container
+// ─────────────────────────────────────────────────────────────────────────────
+
+type EvilRadialChartBaseProps<TData extends Record<string, unknown>> = {
+  config: ChartConfig; // bar colors + labels, keyed by each bar's name
+  data: TData[]; // rows rendered by the chart — one bar per row
+  nameKey: keyof TData & string; // data key holding each bar's name
+  children: ReactNode; // composed parts — <RadialBar />, <Tooltip />, <Legend />
+  className?: string; // extra classes for the chart container
+  chartProps?: RadialBarChartProps; // escape hatch for the raw Recharts chart
+  variant?: RadialVariant; // arc shape — full circle or half circle
+  // Value a full sweep represents. Without it the scale is derived from the data,
+  // so the largest bar always fills the arc — set it (e.g. 100) for gauges, where
+  // a single value has to read against a fixed total.
+  max?: number;
+  innerRadius?: number | string; // inner radius of the radial bars
+  outerRadius?: number | string; // outer radius of the radial bars
+  defaultSelectedDataKey?: string | null; // bar selected on first render
+  onSelectionChange?: (selection: { dataKey: string; value: number } | null) => void; // fires when the selected bar changes
+  isLoading?: boolean; // shows the animated loading skeleton
+  backgroundVariant?: BackgroundVariant; // background pattern behind the chart
+};
+
+type EvilRadialChartProps<TData extends Record<string, unknown>> = EvilRadialChartBaseProps<TData>;
+
+/**
+ * Root of the composible radial chart. Owns the data, the shared context, the
+ * loading skeleton, and the chart-wide arc shape. Everything visual — the
+ * tooltip, legend, and the radial bar itself — is composed as children, so a
+ * consumer renders exactly the parts they need.
+ */
+export function EvilRadialChart<TData extends Record<string, unknown>>({
+  config,
+  data,
+  nameKey,
+  children,
+  className,
+  chartProps,
+  variant = "full",
+  max,
+  innerRadius = DEFAULT_INNER_RADIUS,
+  outerRadius = DEFAULT_OUTER_RADIUS,
+  defaultSelectedDataKey = null,
+  onSelectionChange,
+  isLoading = false,
+  backgroundVariant,
+}: EvilRadialChartProps<TData>) {
+  const chartId = useId().replace(/:/g, ""); // colon-free id keeps CSS/SVG selectors valid
+  const [selectedBar, setSelectedBar] = useState<string | null>(defaultSelectedDataKey);
+  const loadingData = useLoadingData(isLoading);
+
+  const variantConfig = getVariantConfig(variant);
+
+  // Updates selection state and notifies the parent with the bar's value
+  const selectBar = useCallback(
+    (barName: string | null, value?: number) => {
+      setSelectedBar(barName);
+      onSelectionChange?.(barName === null ? null : { dataKey: barName, value: value ?? 0 });
+    },
+    [onSelectionChange],
+  );
+
+  // Real bars paint from a per-name gradient; the skeleton keeps the raw rows
+  const preparedData = useMemo(
+    () =>
+      data.map((item) => ({
+        ...item,
+        fill: `url(#${chartId}-radial-colors-${item[nameKey] as string})`,
+      })),
+    [data, nameKey, chartId],
+  );
+
+  const contextValue = useMemo<RadialChartContextValue>(
+    () => ({
+      config,
+      nameKey,
+      chartId,
+      isLoading,
+      selectedBar,
+      selectBar,
+    }),
+    [config, nameKey, chartId, isLoading, selectedBar, selectBar],
+  );
 
   return (
-    <div className={className}>
-      <div className="gl-chart-radial" style={{ width: size, height: size }}>
-        <svg
-          viewBox={`0 0 ${size} ${size}`}
-          width={size}
-          height={size}
-          role="img"
-          aria-label={
-            ariaLabel ??
-            `Proportional chart: ${data.map((d) => `${d.label} ${fmt(d.value)}`).join(", ")}`
-          }
+    <RadialChartContext value={contextValue}>
+      <ChartContainer className={className} config={config}>
+        <LoadingIndicator isLoading={isLoading} />
+        <RechartsRadialBarChart
+          id={chartId}
+          data={isLoading ? loadingData : preparedData}
+          innerRadius={innerRadius}
+          outerRadius={outerRadius}
+          startAngle={variantConfig.startAngle}
+          endAngle={variantConfig.endAngle}
+          cx={variantConfig.cx}
+          cy={variantConfig.cy}
+          {...chartProps}
         >
-          {data.map((slice, i) => {
-            const share = Math.max(0, slice.value) / total;
-            const start = cursor;
-            const end = cursor + share * TAU;
-            cursor = end;
-            // Inset both edges by half the gap, measured as an angle so the
-            // separation is the same at the rim however many slices there are.
-            const inset = effectiveGap > 0 ? Math.min(share * TAU * 0.25, effectiveGap / outer) : 0;
-            // A solid pie (no hole, no gap) must read as one disc: extend
-            // each slice a hair past its end angle so anti-aliasing cannot
-            // leave a backdrop hairline between neighbours. The next slice
-            // paints over the extension, so boundaries do not move. Rings
-            // (hole > 0) and gapped charts are untouched.
-            const seam = hole === 0 && effectiveGap === 0 && data.length > 1 && share > 0 ? 0.002 : 0;
-            const selected = hover === i;
-
-            return (
-              <path
-                key={`${slice.label}-${i}`}
-                d={arcPath(outer, outer, outer, hole, start + inset, end - inset + seam)}
-                fill={slice.color ?? seriesColor(i, palette)}
-                opacity={hover === null || selected ? 1 : 0.45}
-                // The highlighted slice lifts very slightly out of the disc.
-                transform={selected ? `translate(${(outer / 80) * Math.cos((start + end) / 2)} ${(outer / 80) * Math.sin((start + end) / 2)})` : undefined}
-                tabIndex={0}
-                role="button"
-                aria-label={`${slice.label}: ${fmt(slice.value)}, ${Math.round(share * 100)}%`}
-                onPointerEnter={() => setHover(i)}
-                onPointerLeave={() => setHover(null)}
-                onFocus={() => setHover(i)}
-                onBlur={() => setHover(null)}
-                onKeyDown={(event) => {
-                  if (event.key === "Enter" || event.key === " ") {
-                    event.preventDefault();
-                    setHover(i);
-                  }
-                }}
-                style={{ transition: "opacity 140ms ease, transform 160ms ease", cursor: "pointer" }}
-              />
-            );
-          })}
-        </svg>
-
-        {hover === null && (
-          <div className="gl-chart-radial-centre" aria-hidden>
-            <span className="gl-chart-radial-total">{fmt(total)}</span>
-            <span className="gl-chart-radial-caption">{data.length === 1 ? "1 slice" : `${data.length} slices`}</span>
-          </div>
-        )}
-
-        <ChartTooltip visible={hover !== null} x={outer} y={outer} align="auto">
-          {hover !== null && (
-            <TooltipRow
-              color={data[hover]!.color ?? seriesColor(hover, palette)}
-              label={data[hover]!.label}
-              value={`${fmt(data[hover]!.value)} · ${Math.round((data[hover]!.value / total) * 100)}%`}
-            />
+          {/* Pinning the angle domain is what lets a single value read against a
+              fixed total instead of auto-scaling to fill the arc. */}
+          {max != null && max > 0 && (
+            <PolarAngleAxis type="number" domain={[0, max]} tick={false} axisLine={false} />
           )}
-        </ChartTooltip>
-      </div>
-
-      {/* A legend is not optional for a proportional chart: slices alone force
-          the reader to match colours by eye. */}
-      <ul className="gl-chart-legend">
-        {data.map((slice, i) => (
-          <li key={slice.label}>
-            <span
-              className="gl-chart-legend-swatch"
-              style={{ background: slice.color ?? seriesColor(i, palette) }}
-            />
-            <span className="gl-chart-legend-label">{slice.label}</span>
-            <span className="gl-chart-legend-value">{fmt(slice.value)}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
+          {backgroundVariant && <ChartBackground variant={backgroundVariant} />}
+          {children}
+          {isLoading && <LoadingRadialBar />}
+          <defs>
+            <ColorGradientStyle config={config} chartId={chartId} />
+          </defs>
+        </RechartsRadialBarChart>
+      </ChartContainer>
+    </RadialChartContext>
   );
 }
 
-export interface PieChartProps extends Omit<RadialProps, "thickness"> {}
+// ─────────────────────────────────────────────────────────────────────────────
+// Composible parts
+// ─────────────────────────────────────────────────────────────────────────────
 
-/** Proportional slices with no hole: one solid disc, slices meeting edge to edge. */
-export function PieChart({ gap = 0, ...props }: PieChartProps) {
-  // No thickness prop at all: Radial reads an absent thickness as a full
-  // pie. Passing 0 here used to invert the maths — hole = outer − 0 = the
-  // full radius — and every slice collapsed to an invisible sliver.
-  // Gap defaults to 0 (unlike the ring) so slices meet with no separation;
-  // an explicit `gap` prop is still honoured.
-  return <Radial {...props} gap={gap} />;
+type RadialBarProps = {
+  dataKey: string; // value key — determines each bar's size
+  cornerRadius?: number; // border radius of each bar's corners
+  barSize?: number; // thickness of each radial bar
+  showBackground?: boolean; // renders the unfilled track behind each bar
+  isClickable?: boolean; // lets bars be selected by clicking them
+  radialBarProps?: Omit<RadialBarRechartsProps, "dataKey">; // escape hatch for raw Recharts RadialBar props
+};
+
+/**
+ * The radial bar series. Each data row becomes one bar. Pass `isClickable` to
+ * make bars selectable.
+ */
+function RadialBar({
+  dataKey,
+  cornerRadius = DEFAULT_CORNER_RADIUS,
+  barSize = DEFAULT_BAR_SIZE,
+  showBackground = true,
+  isClickable = false,
+  radialBarProps,
+}: RadialBarProps) {
+  const { nameKey, isLoading, selectedBar, selectBar } = useRadialChart();
+
+  // The root renders the skeleton bar while loading, so the real bar steps aside
+  if (isLoading) return null;
+
+  return (
+    <RechartsRadialBar
+      dataKey={dataKey as TypedDataKey<Record<string, unknown>>}
+      cornerRadius={cornerRadius}
+      barSize={barSize}
+      background={showBackground}
+      className="gl-ec-drop-shadow-sm"
+      style={isClickable ? { cursor: "pointer" } : undefined}
+      onClick={(payload, index) => {
+        if (!isClickable) return;
+        const entry = payload as Record<string, unknown>;
+        const barName = (entry?.[nameKey] as string | undefined) ?? String(index);
+        const value = Number(entry?.[dataKey] ?? 0);
+        // Clicking the selected bar clears the selection, otherwise selects it
+        selectBar(selectedBar === barName ? null : barName, value);
+      }}
+      shape={(props: SectorProps) => {
+        const barName = (props as unknown as Record<string, unknown>)[nameKey] as string;
+        const isSelected = selectedBar === null || selectedBar === barName;
+
+        return (
+          <Sector
+            {...props}
+            opacity={isClickable && !isSelected ? 0.15 : 1}
+            className="gl-ec-transition-opacity gl-ec-duration-200"
+          />
+        );
+      }}
+      {...radialBarProps}
+    />
+  );
 }
 
-export interface RingChartProps extends RadialProps {}
+type TooltipProps = {
+  variant?: TooltipVariant; // visual style of the tooltip surface
+  roundness?: TooltipRoundness; // border-radius of the tooltip
+  defaultIndex?: number; // data index shown by default with no hover
+};
 
-/** Proportional slices as a ring, optionally with a value in the centre. */
-export function RingChart({ thickness = 22, ...props }: RingChartProps) {
-  return <Radial {...props} thickness={thickness} />;
+/**
+ * The hover tooltip. Labels each bar by its name from context. Hidden
+ * automatically while the chart is loading.
+ */
+function Tooltip({ variant, roundness, defaultIndex }: TooltipProps) {
+  const { nameKey, isLoading } = useRadialChart();
+
+  if (isLoading) return null;
+
+  return (
+    <ChartTooltip
+      defaultIndex={defaultIndex}
+      cursor={false}
+      content={
+        <ChartTooltipContent nameKey={nameKey} hideLabel roundness={roundness} variant={variant} />
+      }
+    />
+  );
 }
+
+type LegendProps = {
+  variant?: ChartLegendVariant; // visual style of the legend indicators
+  align?: "left" | "center" | "right"; // horizontal placement
+  verticalAlign?: "top" | "middle" | "bottom"; // vertical placement
+  isClickable?: boolean; // lets each entry toggle selection of its bar
+};
+
+/**
+ * The bar legend. When `isClickable` is set, each entry toggles selection of
+ * its bar, driving the shared selection state read by <RadialBar />. Hidden
+ * automatically while the chart is loading.
+ */
+function Legend({
+  variant,
+  align = "center",
+  verticalAlign = "bottom",
+  isClickable = false,
+}: LegendProps) {
+  const { nameKey, isLoading, selectedBar, selectBar } = useRadialChart();
+
+  if (isLoading) return null;
+
+  return (
+    <ChartLegend
+      verticalAlign={verticalAlign}
+      align={align}
+      content={
+        <ChartLegendContent
+          selected={selectedBar}
+          onSelectChange={selectBar}
+          isClickable={isClickable}
+          nameKey={nameKey}
+          variant={variant}
+        />
+      }
+    />
+  );
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Variant helpers
+// ─────────────────────────────────────────────────────────────────────────────
+
+// Returns the angle + center configuration for the chart's arc shape
+function getVariantConfig(variant: RadialVariant) {
+  switch (variant) {
+    case "semi":
+      return { startAngle: 180, endAngle: 0, cx: "50%", cy: "70%" };
+    case "full":
+    default:
+      return { startAngle: 90, endAngle: -270, cx: "50%", cy: "50%" };
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Style definitions — scoped to the chart's unique id
+// ─────────────────────────────────────────────────────────────────────────────
+
+/** Diagonal color gradient applied to every radial bar, one per config key. */
+const ColorGradientStyle = ({ config, chartId }: { config: ChartConfig; chartId: string }) => {
+  return (
+    <>
+      {Object.entries(config).map(([dataKey, colorConfig]) => {
+        const colorsCount = getColorsCount(colorConfig);
+
+        return (
+          <linearGradient
+            key={`${chartId}-radial-colors-${dataKey}`}
+            id={`${chartId}-radial-colors-${dataKey}`}
+            x1="0"
+            y1="0"
+            x2="1"
+            y2="1"
+          >
+            {colorsCount === 1 ? (
+              <>
+                <stop offset="0%" stopColor={`var(--color-${dataKey}-0)`} />
+                <stop offset="100%" stopColor={`var(--color-${dataKey}-0)`} />
+              </>
+            ) : (
+              Array.from({ length: colorsCount }, (_, index) => {
+                const offset = `${(index / (colorsCount - 1)) * 100}%`;
+                return (
+                  <stop
+                    key={offset}
+                    offset={offset}
+                    stopColor={`var(--color-${dataKey}-${index}, var(--color-${dataKey}-0))`}
+                  />
+                );
+              })
+            )}
+          </linearGradient>
+        );
+      })}
+    </>
+  );
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Loading skeleton
+// ─────────────────────────────────────────────────────────────────────────────
+
+// Builds random skeleton rows with values between 40 and 100
+function generateLoadingData() {
+  return Array.from({ length: LOADING_BARS }, (_, i) => ({
+    name: `loading${i}`,
+    value: 40 + Math.random() * 60,
+  }));
+}
+
+// Hook to animate the loading skeleton data at fixed intervals
+function useLoadingData(isLoading: boolean) {
+  const [tick, setTick] = useState(0);
+
+  useEffect(() => {
+    if (!isLoading) return;
+
+    const interval = setInterval(() => {
+      setTick((prev) => prev + 1);
+    }, LOADING_ANIMATION_DURATION);
+
+    return () => clearInterval(interval);
+  }, [isLoading]);
+
+  // Regenerate skeleton data whenever the interval ticks
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const loadingData = useMemo(() => generateLoadingData(), [tick]);
+
+  return loadingData;
+}
+
+/**
+ * The skeleton bar shown while the chart is loading. Rendered by the root in
+ * place of the real <RadialBar />, with animated values and a muted fill.
+ */
+const LoadingRadialBar = () => {
+  return (
+    <RechartsRadialBar
+      dataKey="value"
+      cornerRadius={DEFAULT_CORNER_RADIUS}
+      barSize={DEFAULT_BAR_SIZE}
+      background
+      isAnimationActive
+      animationDuration={LOADING_ANIMATION_DURATION}
+      animationEasing="ease-in-out"
+      shape={(props: SectorProps) => <Sector {...props} fill="currentColor" fillOpacity={0.25} />}
+    />
+  );
+};
+
+// Compound API: every part hangs off the root as a static member, so a consumer
+// writes <EvilRadialChart.RadialBar/>, <EvilRadialChart.Tooltip/>, … from a single
+// import — no colliding named marker exports when several charts share one file.
+EvilRadialChart.RadialBar = RadialBar;
+EvilRadialChart.Tooltip = Tooltip;
+EvilRadialChart.Legend = Legend;

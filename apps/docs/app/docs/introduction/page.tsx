@@ -7,7 +7,7 @@ export default function Page() {
   return (
     <DocsShell slug="introduction" title="Introduction" description="Glass components for React and React Native. Install the package, or copy components in one by one."
       toc={[{ id: "how-it-works", label: "How it works" }, { id: "browser-support", label: "Browser support" }, { id: "the-one-rule", label: "The one rule" }]}>
-      <p>Glacia is a Liquid Glass component library. 106 components for the web. 47 for React Native. One API across both.</p>
+      <p>Glacia is a Liquid Glass component library. 100 components for the web. 47 for React Native. One API across both.</p>
       <h2 id="how-it-works">How it works</h2>
       <p>On the web, every browser — desktop Chrome included — uses the same engine: Glacia pictures what lies behind the glass and bends that picture in WebGL2.</p>
       <p>Four dials edit the glass: Bend 0.45, Dispersion 0.40, Frost 1px and Rim 0.13 by default. Set them for a subtree with GlassProvider, for the page with setGlassDials, in CSS with --gl-glass-bend, --gl-glass-dispersion, --gl-glass-frost (in px) and --gl-rim-shine, or on one component with its dials prop.</p>

@@ -110,7 +110,6 @@ import {
   Form,
   Combobox,
   Calendar,
-  Chart,
   Empty,
   Item,
   HoverCard,
@@ -983,25 +982,6 @@ export function ComponentDemo({ slug }: { slug: string }) {
     case "calendar":
       return <Calendar />;
 
-    case "chart":
-      return (
-        <div className="w-full max-w-md">
-          <Chart
-            type="area"
-            color="#34c759"
-            valueSuffix=" bpm"
-            data={[
-              { label: "Mon", value: 62 },
-              { label: "Tue", value: 68 },
-              { label: "Wed", value: 85 },
-              { label: "Thu", value: 74 },
-              { label: "Fri", value: 92 },
-              { label: "Sat", value: 104 },
-              { label: "Sun", value: 78 },
-            ]}
-          />
-        </div>
-      );
 
     case "empty":
       return (

@@ -1,47 +1,50 @@
-// Glacia's chart layer.
-//
-// Charts share one set of primitives (scales, frame, tooltip) so axes, tick
-// counts, formatting and hover behaviour agree across the library. Each chart
-// exposes an API shaped to its own data rather than a generic bag of options.
+// Glacia's chart layer — EvilCharts (evilcharts.com, MIT) ported 100%.
+// Compound API: <EvilAreaChart data config><EvilAreaChart.Grid/>…</EvilAreaChart>.
+// Glacia names (AreaChart, BarChart, …) alias the same components.
 
 export {
-  linearScale,
-  niceDomain,
-  ticks,
-  bandScale,
-  smoothPath,
-  areaPath,
-  arcPath,
-  formatValue,
-  plotArea,
-  seriesColor,
-  SERIES_COLORS,
-  type Scale,
-  type Plot,
-  type Value,
-} from "./scales";
-
-export { ChartFrame, ChartEmpty, ChartLoading, type ChartFrameProps } from "./chart-frame";
-export { ChartTooltip, TooltipRow } from "./chart-tooltip";
-export { useChartWidth } from "./use-chart-width";
-
-export { LineChart, type LineChartProps, type LineSeries } from "./line-chart";
-export { BarChart, type BarChartProps, type BarSeries } from "./bar-chart";
+  ChartContainer,
+  ChartStyle,
+  axisValueToPercentFormatter,
+  LoadingIndicator,
+  getColorsCount,
+  useChart,
+  getPayloadConfigFromPayload,
+  getLoadingData,
+  type ChartConfig,
+} from "./chart";
+export { ChartTooltip, ChartTooltipContent } from "./chart-tooltip";
+export { ChartLegend, ChartLegendContent, type ChartLegendVariant } from "./chart-legend";
+export { ChartDot, type DotVariant } from "./chart-dot";
 export {
-  AreaChart,
-  MirrorAreaChart,
-  type AreaChartProps,
-  type MirrorAreaChartProps,
-  type MirrorAreaSeries,
-} from "./area-chart";
+  EvilBrush,
+  useEvilBrush,
+  type EvilBrushProps,
+  type EvilBrushRange,
+  type EvilBrushVariant,
+  type BrushProps,
+} from "./chart-brush";
+export { ChartBackground, type BackgroundVariant } from "./chart-background";
 
-export { PieChart, type PieChartProps, type Slice } from "./radial-chart";
-export { HeatmapChart, type HeatmapChartProps, type HeatmapCell } from "./heatmap-chart";
-export { RadarChart, type RadarChartProps, type RadarSeries } from "./radar-chart";
-export { FunnelChart, type FunnelChartProps, type FunnelStage } from "./funnel-chart";
-export { WaterfallChart, type WaterfallChartProps, type WaterfallStep } from "./waterfall-chart";
-export { CandlestickChart, type CandlestickChartProps, type Candle } from "./candlestick-chart";
-export { BumpChart, type BumpChartProps, type BumpSeries } from "./bump-chart";
-export { PolarAreaChart, type PolarAreaChartProps, type PolarSegment } from "./polar-chart";
-export { LiveLineChart, type LiveLineChartProps } from "./live-line-chart";
-export { PlotChart, type PlotChartProps, type PlotMark } from "./plot-chart";
+export { EvilAreaChart, EvilAreaChart as AreaChart } from "./area-chart";
+export { EvilLineChart, EvilLineChart as LineChart } from "./line-chart";
+export { EvilBarChart, EvilBarChart as BarChart } from "./bar-chart";
+export { EvilComposedChart, EvilComposedChart as ComposedChart } from "./composed-chart";
+export { EvilPieChart, EvilPieChart as PieChart } from "./pie-chart";
+export { EvilRadialChart, EvilRadialChart as RadialChart } from "./radial-chart";
+export { EvilRadarChart, EvilRadarChart as RadarChart } from "./radar-chart";
+export { EvilSankeyChart, EvilSankeyChart as SankeyChart } from "./sankey-chart";
+export {
+  EvilHeatmapChart,
+  EvilHeatmapChart as HeatmapChart,
+  type EvilHeatmapChartProps,
+  type HeatmapDatum,
+  type HeatmapRange,
+  type WeekStart,
+  type HeatmapScale,
+  type HeatmapAnimationType,
+  type TooltipPosition,
+  type HeatmapSelection,
+} from "./heatmap-chart";
+
+export type { SankeyData } from "recharts";

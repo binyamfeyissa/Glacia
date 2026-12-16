@@ -26,14 +26,14 @@ export const PACKAGES: Record<
     id: "glacia",
     name: "glacia",
     tag: "React & Next.js web",
-    summary: "All 106 liquid glass components for the web.",
+    summary: "All 100 liquid glass components for the web.",
     install: {
       npm: "npm install glacia",
       pnpm: "pnpm add glacia",
       yarn: "yarn add glacia",
       bun: "bun add glacia",
     },
-    includes: "106 components · ESM + CJS · TypeScript types · glacia/styles.css",
+    includes: "100 components · ESM + CJS · TypeScript types · glacia/styles.css",
     href: "https://www.npmjs.com/package/glacia",
   },
   "glacia-native": {
