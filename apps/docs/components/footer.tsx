@@ -10,6 +10,7 @@ const DOCS = [
 const RESOURCES = [
   { label: "Templates", href: "/templates" },
   { label: "Build report", href: "/build-report" },
+  { label: "Credits", href: "/credits" },
   { label: "GitHub", href: "https://github.com/binyamfeyissa/glacia", external: true },
   { label: "glacia on npm", href: "https://www.npmjs.com/package/glacia", external: true },
   { label: "glacia-native on npm", href: "https://www.npmjs.com/package/glacia-native", external: true },

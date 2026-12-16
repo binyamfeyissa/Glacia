@@ -53,6 +53,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/privacy", 0.5, "monthly"),
     entry("/refund", 0.5, "monthly"),
     entry("/contact", 0.5, "monthly"),
+    entry("/credits", 0.5, "monthly"),
   ];
 
   for (const platform of ["web", "mobile"] as const) {
