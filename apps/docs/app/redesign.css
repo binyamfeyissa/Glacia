@@ -523,3 +523,20 @@ a[data-glass-host] { text-decoration: none !important; }
   .rd-bottom-nav .rd-bottom-tabs > label, .rd-bottom-nav .rd-bottom-tabs > button {
     width: 54px; height: 46px; padding: 0; gap: 0; border-radius: 23px; }
 }
+
+/* out in the wild: launch boards */
+.rd-wild-grid { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--rail); }
+.rd-wild-card { display: flex; flex-direction: column; padding: 28px; text-decoration: none; color: inherit; min-height: 300px; transition: background .2s; }
+.rd-wild-card + .rd-wild-card { border-left: 1px solid var(--rail); }
+.rd-wild-card:hover { background: var(--muted); }
+.rd-wild-top { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; color: var(--muted-foreground); }
+.rd-wild-status { display: inline-flex; align-items: center; gap: 7px; }
+.rd-wild-dot { width: 7px; height: 7px; background: #3291ff; }
+.rd-wild-badge { flex: 1; display: flex; align-items: center; justify-content: center; gap: 14px; padding: 40px 0; }
+.rd-wild-badge img { width: 56px; height: 56px; border-radius: 14px; object-fit: contain; }
+.rd-wild-badge-name { font-family: var(--font-display); font-size: 26px; letter-spacing: -.02em; }
+.rd-wild-badge-sub { font-size: 11px; letter-spacing: .12em; color: var(--muted-foreground); text-transform: uppercase; }
+.rd-wild-foot { border-top: 1px solid var(--rail); padding-top: 18px; display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; color: var(--muted-foreground); text-transform: uppercase; }
+.rd-wild-card:hover .rd-wild-foot { color: var(--foreground); }
+@media (max-width: 900px) { .rd-wild-grid { grid-template-columns: repeat(2, 1fr); } .rd-wild-card:nth-child(3) { border-left: 0; } .rd-wild-card:nth-child(n+3) { border-top: 1px solid var(--rail); } }
+@media (max-width: 560px) { .rd-wild-grid { grid-template-columns: 1fr; } .rd-wild-card + .rd-wild-card { border-left: 0; border-top: 1px solid var(--rail); } .rd-wild-card { min-height: 240px; } }

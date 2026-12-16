@@ -3178,4 +3178,9 @@ export const ja: Record<string, string> = {
   "One web glass engine": "1つの Web ガラスエンジン",
   "Engine routing is gone: no browser gets a different glass engine.": "エンジンの振り分けはなくなりました。どのブラウザも異なるガラスエンジンを受け取りません。",
   "Without WebGL2 the glass falls back to CSS frost — same layout, no blank boxes. The snapshot has limits: iframes, cross-origin images, some shadows and pseudo-elements may be missing or approximate, and an animated backdrop needs live on Card so it repaints every frame.": "WebGL2 がない場合、ガラスは CSS フロストにフォールバックします。レイアウトは同じで、空白のボックスはありません。Snapshot には制限があります。iframe、クロスオリジン画像、一部の影、疑似要素が欠けたり近似になったりする場合があり、アニメーションする背景には、毎フレーム描き直すために Card の live が必要です。",
+  "Out in the wild.": "世の中へ。",
+  "Glacia is heading to the launch boards makers browse first. Find us there soon, leave an upvote, and tell us what to build next.": "Glacia は、メーカーが最初に見るローンチボードに登場します。まもなくそこで見つけて、投票して、次に作るものを教えてください。",
+  "Launching soon": "まもなく公開",
+  "Launching on": "公開先",
+  "Visit board": "ボードを見る",
 };

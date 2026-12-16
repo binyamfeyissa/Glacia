@@ -3178,4 +3178,9 @@ export const zhCN: Record<string, string> = {
   "One web glass engine": "一个 Web 玻璃引擎",
   "Engine routing is gone: no browser gets a different glass engine.": "引擎路由已消失：没有任何浏览器会得到不同的玻璃引擎。",
   "Without WebGL2 the glass falls back to CSS frost — same layout, no blank boxes. The snapshot has limits: iframes, cross-origin images, some shadows and pseudo-elements may be missing or approximate, and an animated backdrop needs live on Card so it repaints every frame.": "没有 WebGL2 时，玻璃会回退到 CSS 磨砂——布局相同，没有空白框。Snapshot 有其限制：iframe、跨域图片、部分阴影和伪元素可能缺失或只是近似；动画背景需要在 Card 上设置 live，才能每帧重绘。",
+  "Out in the wild.": "走向世界。",
+  "Glacia is heading to the launch boards makers browse first. Find us there soon, leave an upvote, and tell us what to build next.": "Glacia 即将登陆创作者们最先浏览的发布平台。很快就能在那里找到我们，投上一票，并告诉我们接下来该做什么。",
+  "Launching soon": "即将发布",
+  "Launching on": "发布于",
+  "Visit board": "访问平台",
 };

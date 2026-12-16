@@ -3178,4 +3178,9 @@ export const ptBR: Record<string, string> = {
   "One web glass engine": "Um só motor de vidro web",
   "Engine routing is gone: no browser gets a different glass engine.": "O roteamento de motor acabou: nenhum navegador recebe um motor de vidro diferente.",
   "Without WebGL2 the glass falls back to CSS frost — same layout, no blank boxes. The snapshot has limits: iframes, cross-origin images, some shadows and pseudo-elements may be missing or approximate, and an animated backdrop needs live on Card so it repaints every frame.": "Sem WebGL2, o vidro recorre ao fosco em CSS — mesmo layout, sem caixas vazias. O snapshot tem limites: iframes, imagens de outra origem, algumas sombras e pseudoelementos podem faltar ou ser aproximados, e um fundo animado precisa de live no Card para ser repintado a cada quadro.",
+  "Out in the wild.": "Lá fora, no mundo.",
+  "Glacia is heading to the launch boards makers browse first. Find us there soon, leave an upvote, and tell us what to build next.": "A Glacia está chegando às plataformas de lançamento que os makers olham primeiro. Encontre-nos em breve, deixe seu voto e diga o que construir a seguir.",
+  "Launching soon": "Lançamento em breve",
+  "Launching on": "Lançamento em",
+  "Visit board": "Visitar plataforma",
 };

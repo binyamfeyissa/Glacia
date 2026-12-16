@@ -3178,4 +3178,9 @@ export const fr: Record<string, string> = {
   "One web glass engine": "Un seul moteur de verre web",
   "Engine routing is gone: no browser gets a different glass engine.": "Le routage de moteur a disparu : aucun navigateur ne reçoit un moteur de verre différent.",
   "Without WebGL2 the glass falls back to CSS frost — same layout, no blank boxes. The snapshot has limits: iframes, cross-origin images, some shadows and pseudo-elements may be missing or approximate, and an animated backdrop needs live on Card so it repaints every frame.": "Sans WebGL2, le verre retombe sur le givre CSS — même mise en page, aucune boîte vide. Le snapshot a des limites : les iframes, les images d'une autre origine, certaines ombres et les pseudo-éléments peuvent être absents ou approximatifs, et un arrière-plan animé a besoin de live sur Card pour être repeint à chaque image.",
+  "Out in the wild.": "Dans la nature.",
+  "Glacia is heading to the launch boards makers browse first. Find us there soon, leave an upvote, and tell us what to build next.": "Glacia arrive sur les plateformes de lancement que les makers consultent en premier. Retrouvez-nous bientôt, votez et dites-nous quoi construire ensuite.",
+  "Launching soon": "Lancement bientôt",
+  "Launching on": "Lancement sur",
+  "Visit board": "Visiter la plateforme",
 };

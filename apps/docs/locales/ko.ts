@@ -3178,4 +3178,9 @@ export const ko: Record<string, string> = {
   "One web glass engine": "하나의 웹 유리 엔진",
   "Engine routing is gone: no browser gets a different glass engine.": "엔진 라우팅이 사라졌습니다. 어떤 브라우저도 다른 유리 엔진을 받지 않습니다.",
   "Without WebGL2 the glass falls back to CSS frost — same layout, no blank boxes. The snapshot has limits: iframes, cross-origin images, some shadows and pseudo-elements may be missing or approximate, and an animated backdrop needs live on Card so it repaints every frame.": "WebGL2가 없으면 유리는 CSS 프로스트로 폴백합니다. 레이아웃은 동일하고 빈 상자는 없습니다. Snapshot에는 한계가 있습니다. iframe, 교차 출처 이미지, 일부 그림자와 의사 요소가 빠지거나 근사값일 수 있으며, 애니메이션 배경은 매 프레임 다시 그리려면 Card에 live가 필요합니다.",
+  "Out in the wild.": "세상 속으로.",
+  "Glacia is heading to the launch boards makers browse first. Find us there soon, leave an upvote, and tell us what to build next.": "Glacia가 메이커들이 가장 먼저 보는 런치 보드에 등장합니다. 곧 그곳에서 만나고, 추천하고, 다음에 만들 것을 알려주세요.",
+  "Launching soon": "곧 출시",
+  "Launching on": "출시 플랫폼",
+  "Visit board": "보드 방문",
 };

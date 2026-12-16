@@ -9,6 +9,16 @@ import { FRAMEWORKS, PLATFORMS, FrameworkMark } from "../components/frameworks";
 
 const FEATURED = ["button", "segmented-control", "switch", "slider", "search-field", "tabs", "progress", "badge", "avatar"];
 
+// Launch boards. Status stays "Launching soon" and href points at the board
+// itself until Glacia is actually listed; then swap href to the listing URL
+// and status to "Live". Never claim featured/upvotes before that.
+const LAUNCH_BOARDS = [
+  { name: "Product Hunt", logo: "/launch-boards/product-hunt.png", href: "https://www.producthunt.com" },
+  { name: "LaunchNest", logo: "/launch-boards/launchnest.svg", href: "https://launchnest.io" },
+  { name: "StartupBase", logo: "/launch-boards/startupbase.svg", href: "https://startupbase.io" },
+  { name: "CodeHype", logo: "/launch-boards/codehype.png", href: "https://www.codehype.ai" },
+];
+
 export default function HomePage() {
   const featured = FEATURED.map((s) => COMPONENTS_DATA.find((c) => c.slug === s)).filter(Boolean) as typeof COMPONENTS_DATA;
   const free = TEMPLATES.filter((t) => t.kind === "Free").length;
@@ -71,6 +81,32 @@ export default function HomePage() {
               ? <Link key={f.id} href={href} className="rd-framework" style={{ textDecoration: "none", color: "inherit" }}>{inner}</Link>
               : <div key={f.id} className="rd-framework">{inner}</div>;
           })}
+        </div>
+      </section>
+
+      <section className="rd-section" aria-label="Launch boards">
+        <div className="rd-center-head">
+          <h2 className="rd-h-display">Out in the wild.</h2>
+          <p>Glacia is heading to the launch boards makers browse first. Find us there soon, leave an upvote, and tell us what to build next.</p>
+        </div>
+        <div className="rd-wild-grid">
+          {LAUNCH_BOARDS.map((b, i) => (
+            <a key={b.name} className="rd-wild-card" href={b.href} target="_blank" rel="noreferrer">
+              <div className="rd-wild-top">
+                <span>{String(i + 1).padStart(2, "0")}&nbsp;&nbsp;{b.name.toUpperCase()}</span>
+                <span className="rd-wild-status"><span className="rd-wild-dot" />Launching soon</span>
+              </div>
+              <div className="rd-wild-badge">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={b.logo} alt={`${b.name} logo`} width={56} height={56} loading="lazy" />
+                <span>
+                  <span className="rd-wild-badge-sub">Launching on</span>
+                  <span className="rd-wild-badge-name" style={{ display: "block" }}>{b.name}</span>
+                </span>
+              </div>
+              <div className="rd-wild-foot"><span>Visit board</span><span aria-hidden="true">↗</span></div>
+            </a>
+          ))}
         </div>
       </section>
 

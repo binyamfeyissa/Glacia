@@ -3178,4 +3178,9 @@ export const id: Record<string, string> = {
   "One web glass engine": "Satu mesin kaca web",
   "Engine routing is gone: no browser gets a different glass engine.": "Perutean mesin hilang: tidak ada browser yang mendapat mesin kaca berbeda.",
   "Without WebGL2 the glass falls back to CSS frost — same layout, no blank boxes. The snapshot has limits: iframes, cross-origin images, some shadows and pseudo-elements may be missing or approximate, and an animated backdrop needs live on Card so it repaints every frame.": "Tanpa WebGL2, kaca kembali ke frost CSS — tata letak sama, tanpa kotak kosong. Snapshot memiliki batas: iframe, gambar lintas asal, sebagian bayangan, dan pseudo-elemen dapat hilang atau hanya perkiraan, dan latar beranimasi memerlukan live pada Card agar digambar ulang setiap frame.",
+  "Out in the wild.": "Di luar sana.",
+  "Glacia is heading to the launch boards makers browse first. Find us there soon, leave an upvote, and tell us what to build next.": "Glacia menuju papan peluncuran yang pertama dilihat para maker. Temukan kami di sana segera, beri upvote, dan beri tahu kami apa yang harus dibuat berikutnya.",
+  "Launching soon": "Segera meluncur",
+  "Launching on": "Meluncur di",
+  "Visit board": "Kunjungi papan",
 };

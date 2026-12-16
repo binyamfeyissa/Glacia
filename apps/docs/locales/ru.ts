@@ -3178,4 +3178,9 @@ export const ru: Record<string, string> = {
   "One web glass engine": "Один веб-движок стекла",
   "Engine routing is gone: no browser gets a different glass engine.": "Маршрутизация движков исчезла: ни один браузер не получает другой движок стекла.",
   "Without WebGL2 the glass falls back to CSS frost — same layout, no blank boxes. The snapshot has limits: iframes, cross-origin images, some shadows and pseudo-elements may be missing or approximate, and an animated backdrop needs live on Card so it repaints every frame.": "Без WebGL2 стекло откатывается к матовости на CSS — та же раскладка, без пустых блоков. У снимка есть ограничения: iframe, изображения с другого источника, некоторые тени и псевдоэлементы могут отсутствовать или быть приблизительными, а анимированному фону нужен live у Card, чтобы перерисовываться каждый кадр.",
+  "Out in the wild.": "В дикой природе.",
+  "Glacia is heading to the launch boards makers browse first. Find us there soon, leave an upvote, and tell us what to build next.": "Glacia выходит на launch-площадки, которые мейкеры смотрят первыми. Скоро найдите нас там, проголосуйте и скажите, что строить дальше.",
+  "Launching soon": "Скоро запуск",
+  "Launching on": "Запуск на",
+  "Visit board": "Открыть площадку",
 };
