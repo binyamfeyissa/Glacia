@@ -49,7 +49,7 @@ export function DocsSidebar({ platform, current, activeComponent, hideFramework 
       ))}
 
       <Link href="/templates" className="rd-whatsnew">
-        <span className="dot" /> What&apos;s new <span>v0.7.0 <ArrowRightIcon width={13} height={13} /></span>
+        <span className="dot" /> What&apos;s new <span>v0.8.0 <ArrowRightIcon width={13} height={13} /></span>
       </Link>
     </nav>
     </RdSidebarScroll>

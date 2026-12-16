@@ -40,6 +40,7 @@ export const ptBR: Record<string, string> = {
   "All 106 Liquid Glass web components": "Todos os 106 componentes web Liquid Glass",
   "106 components · ESM + CJS · TypeScript types · glacia/styles.css": "106 componentes · ESM + CJS · Tipos TypeScript · glacia/styles.css",
   "Part of the 106-component web set in glacia 0.7.0.": "Parte do conjunto web de 106 componentes na glacia 0.7.0.",
+  "Part of the 106-component web set in glacia 0.8.0.": "Parte do conjunto web de 106 componentes na glacia 0.8.0.",
   "Glacia is a Liquid Glass component library. 106 components for the web. 47 for React Native. One API across both.": "A Glacia é uma biblioteca de componentes Liquid Glass. 106 componentes para a web. 47 para React Native. Uma única API para os dois.",
   "Glacia is 106 web components and 47 mobile components drawn with real optics. Each one does a single thing the others don't. Start with these ten.": "A Glacia tem 106 componentes web e 47 componentes móveis desenhados com óptica real. Cada um faz uma única coisa que os outros não fazem. Comece por estes dez.",
   "All 106 web components": "Todos os 106 componentes web",

@@ -48,13 +48,13 @@
 - **真正的光学折射。** 在玻璃表面下滚动的内容会沿着其圆角边缘明显弯曲和变形，就像透过真实玻璃看到的一样——同时带有镜面边缘高光和细腻的色散效果。在 Web 上，所有浏览器——包括桌面版 Chrome——都使用同一个 snapshot + WebGL2 引擎。
 - **一套设计语言，覆盖所有平台。** React（Web）和 React Native（iOS 与 Android）使用相同的组件、几何形状和设计令牌。
 - **不受限于最新的 iPhone。** 在 iOS 26+ 上，Glacia 使用 Apple 真正的原生玻璃效果。在更早的 iOS 版本上，它会根据表面后方视图的捕获画面渲染折射效果。在 Android 13+ 上，它使用 AGSL 着色器折射；在更低版本上则优雅降级为模糊和色调效果。
-- **开箱即用。** 105 个 Web 组件、47 个 React Native 组件、设计令牌，以及 47 个完全由 Glacia 组件构建的现成模板。
+- **开箱即用。** 106 个 Web 组件、47 个 React Native 组件、设计令牌，以及 47 个完全由 Glacia 组件构建的现成模板。
 
 ## 包含内容
 
 | 包 | 说明 |
 | :--- | :--- |
-| [`glacia`](https://www.npmjs.com/package/glacia) | 面向 Web 端 React 的 105 个 Liquid Glass 组件 |
+| [`glacia`](https://www.npmjs.com/package/glacia) | 面向 Web 端 React 的 106 个 Liquid Glass 组件 |
 | [`glacia-native`](https://www.npmjs.com/package/glacia-native) | 面向 React Native 和 Expo 的 47 个 Liquid Glass 组件 |
 | [`glacia-tokens`](https://www.npmjs.com/package/glacia-tokens) | 共享设计令牌：模糊、折射、圆角、弹簧动画、颜色 |
 
@@ -133,7 +133,7 @@ export default function App() {
 
 所有内容都在 **[glacia.binyamfeyissa.dev](https://glacia.binyamfeyissa.dev)** 上配有在线演示：
 
-- [Web 组件](https://glacia.binyamfeyissa.dev/platform/web/components)——全部 105 个，附在线预览和代码
+- [Web 组件](https://glacia.binyamfeyissa.dev/platform/web/components)——全部 106 个，附在线预览和代码
 - [React Native 组件](https://glacia.binyamfeyissa.dev/platform/mobile/components)——全部 47 个，在真实手机上录制
 - [模板](https://glacia.binyamfeyissa.dev/templates)——47 个由 Glacia 组件构建的完整应用
 - [快速开始](https://glacia.binyamfeyissa.dev/platform/web/getting-started)

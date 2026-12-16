@@ -40,6 +40,7 @@ export const zhCN: Record<string, string> = {
   "All 106 Liquid Glass web components": "全部 106 个 Liquid Glass Web 组件",
   "106 components · ESM + CJS · TypeScript types · glacia/styles.css": "106 个组件 · ESM + CJS · TypeScript 类型 · glacia/styles.css",
   "Part of the 106-component web set in glacia 0.7.0.": "glacia 0.7.0 中 106 个 Web 组件集的一部分。",
+  "Part of the 106-component web set in glacia 0.8.0.": "glacia 0.8.0 中 106 个 Web 组件集的一部分。",
   "Glacia is a Liquid Glass component library. 106 components for the web. 47 for React Native. One API across both.": "Glacia 是一个 Liquid Glass 组件库。106 个用于 Web。47 个用于 React Native。两者共用一套 API。",
   "Glacia is 106 web components and 47 mobile components drawn with real optics. Each one does a single thing the others don't. Start with these ten.": "Glacia 包含 106 个 Web 组件和 47 个移动组件，均以真实光学效果绘制。每个组件只做一件其他组件做不到的事。从这十个开始。",
   "All 106 web components": "全部 106 个 Web 组件",

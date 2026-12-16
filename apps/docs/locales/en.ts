@@ -40,6 +40,7 @@ export const en: Record<string, string> = {
   "All 106 liquid glass components for the web.": "All 106 liquid glass components for the web.",
   "106 components · ESM + CJS · TypeScript types · glacia/styles.css": "106 components · ESM + CJS · TypeScript types · glacia/styles.css",
   "Part of the 106-component web set in glacia 0.7.0.": "Part of the 106-component web set in glacia 0.7.0.",
+  "Part of the 106-component web set in glacia 0.8.0.": "Part of the 106-component web set in glacia 0.8.0.",
   "Glacia is a Liquid Glass component library. 106 components for the web. 47 for React Native. One API across both.": "Glacia is a Liquid Glass component library. 106 components for the web. 47 for React Native. One API across both.",
   "Glacia is 106 web components and 47 mobile components drawn with real optics. Each one does a single thing the others don't. Start with these ten.": "Glacia is 106 web components and 47 mobile components drawn with real optics. Each one does a single thing the others don't. Start with these ten.",
   "All 106 web components": "All 106 web components",

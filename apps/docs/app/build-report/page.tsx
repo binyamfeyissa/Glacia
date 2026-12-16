@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 // Published npm versions, verified against the registry for this status page.
 const PACKAGES = [
-  { name: "glacia", version: "0.7.0", description: "Liquid Glass components for React on the web.", install: "npm install glacia", href: "https://www.npmjs.com/package/glacia" },
+  { name: "glacia", version: "0.8.0", description: "Liquid Glass components for React on the web.", install: "npm install glacia", href: "https://www.npmjs.com/package/glacia" },
   { name: "glacia-native", version: "0.7.0", description: "Liquid Glass components for React Native and Expo.", install: "npx expo install glacia-native", href: "https://www.npmjs.com/package/glacia-native" },
   { name: "glacia-tokens", version: "0.5.2", description: "Shared design tokens for blur, refraction, radii, springs, and colour.", install: "npm install glacia-tokens", href: "https://www.npmjs.com/package/glacia-tokens" },
 ] as const;

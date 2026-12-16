@@ -5,11 +5,14 @@ export const metadata: Metadata = { title: "Changelog", description: "What chang
 type Kind = "New" | "Improved" | "Fixed" | "Removed";
 const ENTRIES: { version: string; date: string; title: string; items: { kind: Kind; text: string }[] }[] = [
   {
-    version: "Unreleased", date: "15 December 2026", title: "One web glass engine",
+    version: "0.8.0", date: "16 December 2026", title: "One web glass engine, redesigned website",
     items: [
       { kind: "Improved", text: "On the web, every browser — desktop Chrome included — uses the same engine: Glacia pictures what lies behind the glass and bends that picture in WebGL2." },
-      { kind: "New", text: "Four dials edit the glass: Bend 0.45, Dispersion 0.40, Frost 1px and Rim 0.13 by default. Set them for a subtree with GlassProvider, for the page with setGlassDials, in CSS with --gl-glass-bend, --gl-glass-dispersion, --gl-glass-frost (in px) and --gl-rim-shine, or on one component with its dials prop." },
+      { kind: "New", text: "Four dials edit the glass: Bend, Dispersion, Frost and Rim. Set them for a subtree with GlassProvider, for the page with setGlassDials, in CSS with --gl-glass-bend, --gl-glass-dispersion, --gl-glass-frost (in px) and --gl-rim-shine, or on one component with its dials prop." },
       { kind: "Removed", text: "Engine routing is gone: no browser gets a different glass engine." },
+      { kind: "New", text: "Date Reel joins the catalogue: 106 web components, 47 native. Button, Search, Tabs, Card, Slider, Switch, Checkbox and Button Group were rebuilt on the new glass; Segmented Control is now a 3-item icons-only control in the demo." },
+      { kind: "Improved", text: "Every web glass surface adopts the Glass component optics exactly: clean edges, no thick flashlight rim, bending visible on phone and desktop." },
+      { kind: "Improved", text: "Website redesigned in the new Liquid Glass design language, with interactive component cards and phone-fit demos." },
       { kind: "Fixed", text: "Without WebGL2 the glass falls back to CSS frost — same layout, no blank boxes. The snapshot has limits: iframes, cross-origin images, some shadows and pseudo-elements may be missing or approximate, and an animated backdrop needs live on Card so it repaints every frame." },
     ],
   },

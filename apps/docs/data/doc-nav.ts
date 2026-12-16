@@ -52,7 +52,7 @@ const SUMMARIES: Record<Platform, Record<string, string>> = {
   web: {
     "getting-started": "Render your first Liquid Glass surface in a browser.",
     installation: "Install the glacia package and import its stylesheet.",
-    components: "The 105-component web catalogue.",
+    components: "The 106-component web catalogue.",
     charts: "Data visualization built on shared chart primitives.",
     hooks: "Fifteen hooks for clipboard, layout, theme and scroll.",
     theming: "Light, dark and custom themes through --gl-* tokens.",

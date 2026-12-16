@@ -78,7 +78,7 @@ export function Header() {
           <Link href="/" className="rd-brand" aria-label="Glacia home">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/glacia-logo.png" alt="" width={30} height={30} />
-            <span><span className="rd-brand-name">Glacia</span><span className="rd-brand-sub">v0.7.0</span></span>
+            <span><span className="rd-brand-name">Glacia</span><span className="rd-brand-sub">v0.8.0</span></span>
           </Link>
           <nav className="rd-nav-pill" aria-label="Main">
             <span className="rd-docs-menu" onMouseEnter={() => setDocsOpen(true)} onMouseLeave={() => setDocsOpen(false)}>
