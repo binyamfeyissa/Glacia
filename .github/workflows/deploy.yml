@@ -53,11 +53,11 @@ jobs:
       - name: 🚀 Deploy to cPanel via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: ${{ secrets.CPANEL_FTP_SERVER || secrets.FTP_SERVER }}
-          username: ${{ secrets.CPANEL_FTP_USERNAME || secrets.FTP_USERNAME }}
-          password: ${{ secrets.CPANEL_FTP_PASSWORD || secrets.FTP_PASSWORD }}
-          port: ${{ secrets.CPANEL_FTP_PORT || secrets.FTP_PORT || 21 }}
-          protocol: ${{ secrets.CPANEL_FTP_PROTOCOL || secrets.FTP_PROTOCOL || 'ftp' }}
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          port: 21
+          protocol: ftp
           local-dir: ./apps/docs/out/
-          server-dir: ${{ secrets.CPANEL_FTP_DIR || secrets.FTP_TARGET_DIR || '/' }}
+          server-dir: /
           dangerous-clean-slate: false
