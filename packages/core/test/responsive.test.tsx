@@ -5,7 +5,8 @@ import { resolve } from "node:path";
 const css = readFileSync(resolve(__dirname, "../src/styles.css"), "utf-8");
 
 function rule(selector: string, from = 0): string {
-  const start = css.indexOf(`\n${selector} {`, from);
+  const match = new RegExp(`\\n${selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} ?\\{`).exec(css.slice(from));
+  const start = match ? from + match.index : -1;
   if (start === -1) throw new Error(`no rule for ${selector}`);
   return css.slice(start, css.indexOf("}", start) + 1);
 }
@@ -33,16 +34,20 @@ function inMedia(query: string, selector: string): boolean {
 // cut them off.
 describe("Responsive behaviour", () => {
   describe("tabs", () => {
-    it("lets a long tab list scroll instead of clipping", () => {
+    it("never scrolls the tab track on either axis", () => {
+      // Reference GlassTabs: the lens canvas paints past the track while
+      // travelling; a scrollable track made the tab texts scroll on Y.
       const list = rule(".gl-tabs-list");
-      expect(list).toContain("max-width: 100%");
-      expect(list).toContain("overflow-x: auto");
+      expect(list).toContain("max-width:100%");
+      expect(list).toContain("overflow:visible");
+      expect(list).not.toContain("overflow-x: auto");
     });
 
-    it("keeps every trigger on one line", () => {
-      const trigger = rule(".gl-tabs-trigger");
-      expect(trigger).toContain("white-space: nowrap");
-      expect(trigger).toContain("flex: none");
+    it("keeps every trigger on one line, shrinking instead of clipping", () => {
+      const trigger = rule(".gl-tabs-list .gl-tabs-trigger");
+      expect(trigger).toContain("white-space:nowrap");
+      expect(trigger).toContain("flex:0 1 auto");
+      expect(trigger).toContain("min-width:0");
     });
   });
 

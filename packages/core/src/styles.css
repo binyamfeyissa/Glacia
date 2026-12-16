@@ -1051,28 +1051,33 @@
   width: 100%;
   box-sizing: border-box;
   min-height: 84px;
-  padding: 10px 14px;
-  border: 0;
   border-radius: 18px;
   color: var(--gl-foreground);
+  transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+.gl-textarea-field {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 84px;
+  box-sizing: border-box;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
   font: inherit;
   font-size: 15px;
   line-height: 1.45;
   resize: vertical;
   outline: none;
-  transition: background-color 200ms ease, box-shadow 200ms ease;
 }
-
-.gl-textarea:focus-visible {
+.gl-textarea-field::placeholder { color: var(--gl-muted); }
+.gl-textarea:focus-within {
   outline: 2px solid var(--gl-ring);
   outline-offset: 2px;
 }
-
-.gl-textarea:disabled {
-  opacity: 0.38;
-  cursor: default;
-}
-
+.gl-textarea[data-disabled] { opacity: 0.38; cursor: default; }
 .gl-textarea[data-error] {
   box-shadow: inset 0 0 0 1px var(--gl-destructive);
 }
@@ -1447,66 +1452,6 @@
   margin: 4px 6px;
 }
 
-/* Tabs */
-.gl-tabs {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.gl-tabs-list {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px;
-  border-radius: var(--gl-pill);
-  align-self: flex-start;
-  /* A long list scrolls inside its own track rather than widening the page.
-     Without this the triggers overflowed the viewport on a phone. */
-  max-width: 100%;
-  overflow-x: auto;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  overscroll-behavior-x: contain;
-  -webkit-overflow-scrolling: touch;
-}
-
-.gl-tabs-list::-webkit-scrollbar {
-  display: none;
-}
-
-.gl-tabs-trigger {
-  padding: 6px 14px;
-  font-size: 13px;
-  font-weight: 500;
-  flex: none;
-  white-space: nowrap;
-  border: 0;
-  border-radius: var(--gl-pill);
-  background: transparent;
-  color: var(--gl-muted);
-  cursor: pointer;
-  outline: none;
-  transition: background-color 150ms ease, color 150ms ease;
-}
-
-.gl-tabs-trigger:hover {
-  color: var(--gl-foreground);
-}
-
-.gl-tabs-trigger[data-state="active"] {
-  background-color: var(--gl-selection);
-  color: var(--gl-foreground);
-}
-
-.gl-tabs-trigger:focus-visible {
-  outline: 2px solid var(--gl-ring);
-  outline-offset: 2px;
-}
-
-.gl-tabs-content {
-  outline: none;
-}
 
 /* Accordion */
 .gl-accordion-item {
@@ -8297,21 +8242,38 @@
 .gl-card[data-glass-tone="dark"] { color: rgb(255 255 255); }
 .gl-card[data-glass-tone="light"] { color: rgb(23 23 23); }
 
-/* Tabs — reference GlassTabs track + lens (overrides above) */
-.gl-tabs-list{position:relative;isolation:isolate;background:rgba(0,0,0,.05);border:0;box-shadow:none}
+/* Tabs — the reference GlassTabs, exact: frosted track, pill items, lens.
+   The track never scrolls (no overflow either axis): the lens canvas paints
+   past the track while travelling and must not make the texts scrollable. */
+.gl-tabs{display:flex;flex-direction:column;gap:16px}
+.gl-tabs[data-orientation="vertical"]{flex-direction:row}
+.gl-tabs-list{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:4px;padding:4px;border-radius:999px;background:rgba(0,0,0,.05);border:0;box-shadow:none;align-self:flex-start;max-width:100%;box-sizing:border-box;overflow:visible}
 [data-theme="dark"] .gl-tabs-list,.dark .gl-tabs-list{background:rgba(255,255,255,.08)}
-.gl-tabs-trigger{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 14px;font-size:13px;font-weight:600;color:#737373}
-[data-theme="dark"] .gl-tabs-trigger,.dark .gl-tabs-trigger{color:#a3a3a3}
-.gl-tabs-trigger:hover{color:var(--gl-foreground)}
-.gl-tabs-trigger[data-state="active"]{background:transparent;color:#171717}
-[data-theme="dark"] .gl-tabs-trigger[data-state="active"],.dark .gl-tabs-trigger[data-state="active"]{color:#fff}
-[data-glass-traveling] .gl-tabs-trigger[data-state="active"]{color:#737373}
+.gl-tabs-list[data-orientation="vertical"]{flex-direction:column;align-items:stretch;border-radius:20px}
+.gl-tabs-list[data-orientation="vertical"][data-size="sm"]{border-radius:18px}
+.gl-tabs-list[data-orientation="vertical"][data-size="lg"]{border-radius:24px}
+.gl-tabs-list .gl-tabs-trigger{position:relative;display:inline-flex;flex:0 1 auto;min-width:0;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 14px;border:0;border-radius:999px;background:transparent;font-family:inherit;font-size:13px;line-height:1;font-weight:600;letter-spacing:normal;color:#737373;white-space:nowrap;cursor:pointer;outline:none;user-select:none;-webkit-user-select:none;transition:color 200ms ease}
+[data-theme="dark"] .gl-tabs-list .gl-tabs-trigger,.dark .gl-tabs-list .gl-tabs-trigger{color:#a3a3a3}
+.gl-tabs-list[data-size="sm"] .gl-tabs-trigger{height:28px;padding:0 12px;font-size:12px;gap:6px}
+.gl-tabs-list[data-size="lg"] .gl-tabs-trigger{height:40px;padding:0 16px;font-size:14px;gap:8px}
+.gl-tabs-list .gl-tabs-trigger:hover{color:#171717}
+[data-theme="dark"] .gl-tabs-list .gl-tabs-trigger:hover,.dark .gl-tabs-list .gl-tabs-trigger:hover{color:#fff}
+.gl-tabs-list .gl-tabs-trigger[data-state="active"]{background:transparent;color:#171717}
+[data-theme="dark"] .gl-tabs-list .gl-tabs-trigger[data-state="active"],.dark .gl-tabs-list .gl-tabs-trigger[data-state="active"]{color:#fff}
+.gl-tabs-list[data-glass-traveling] .gl-tabs-trigger[data-state="active"]{color:#737373}
+[data-theme="dark"] .gl-tabs-list[data-glass-traveling] .gl-tabs-trigger[data-state="active"],.dark .gl-tabs-list[data-glass-traveling] .gl-tabs-trigger[data-state="active"]{color:#a3a3a3}
+.gl-tabs-list[data-glass-moving] .gl-tabs-trigger{transition:none}
+.gl-tabs-list .gl-tabs-trigger:focus-visible{outline:2px solid #3291ff;outline-offset:0}
+.gl-tabs-list .gl-tabs-trigger:disabled{opacity:.4;cursor:not-allowed}
 .gl-tabs-highlight{position:absolute;inset:0;border-radius:999px;background:#fff}
 [data-theme="dark"] .gl-tabs-highlight,.dark .gl-tabs-highlight{background:#404040}
 [data-glass-moving] .gl-tabs-highlight{opacity:0}
-.gl-tabs-icon{position:relative;z-index:20;display:flex}
-.gl-tabs-icon svg{width:16px;height:16px}
-.gl-tabs-label{position:relative;z-index:20}
+.gl-tabs-icon{position:relative;z-index:20;display:flex;flex:none}
+.gl-tabs-icon svg{width:16px;height:16px;flex:none}
+.gl-tabs-list[data-size="sm"] .gl-tabs-icon svg{width:14px;height:14px}
+.gl-tabs-label{position:relative;z-index:20;overflow:hidden;text-overflow:ellipsis}
+.gl-tabs-radio{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.gl-tabs-content{outline:none}
 
 /* SegmentedControl — website bottom-nav glass pill */
 .gl-segmented{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:4px;padding:4px;border-radius:30px;border:1px solid transparent;color:var(--gl-foreground);max-width:100%;box-sizing:border-box}

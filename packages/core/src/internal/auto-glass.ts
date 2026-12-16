@@ -142,7 +142,11 @@ function optionsFor(element: HTMLElement): SnapshotAttachOptions {
   const fill = fillOf(element);
   return {
     material: "clear",
-    tint: fill.tint ?? profile.tint,
+    // Profile tint, not the host fill's alpha: the CSS fill (0.62 dark) is
+    // the no-WebGL2 fallback look, and using it as tint made every swept
+    // surface near-opaque with no visible bend. A coloured fill still
+    // tints the glass its colour.
+    tint: profile.tint,
     blur: profile.blur,
     live: element.dataset.live === "",
     swell: profile.swell ?? false,

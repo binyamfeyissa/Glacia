@@ -462,7 +462,9 @@ export default function SelectDemo() {
     props: [
       { name: "value / defaultValue / onValueChange", type: "string", description: "Active tab, controlled or not." },
       { name: "orientation", type: "'horizontal' | 'vertical'", default: "'horizontal'", description: "Track direction; the lens follows." },
+      { name: "TabsList size", type: "'sm' | 'md' | 'lg'", default: "'md'", description: "Item height: 28, 32 or 40px." },
       { name: "TabsTrigger icon", type: "ReactNode", description: "Icon before the label, inside the lens." },
+      { name: "GlassTabs options", type: "{ value, label, icon?, aria-label? }[]", description: "The reference options form: no panels, radiogroup behaviour, name submits with a form." },
     ],
     codeSnippet: `import { Tabs, TabsList, TabsTrigger, TabsContent } from "glacia";
 

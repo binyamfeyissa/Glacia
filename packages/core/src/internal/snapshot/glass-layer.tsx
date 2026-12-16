@@ -254,6 +254,14 @@ export type GlassLayerProps = {
   restHeight?: number
   /** Fine-tuning: tint colour, a rim line, frost mix, bend, light and shadow (see GlassOptics). */
   optics?: GlassOptics
+  /**
+   * The glass host, when the canvas is not its direct child. The `.gl-glass`
+   * sweep renders this layer inside a `display: contents` holder prepended
+   * to the host; without this the layer would measure the holder (0×0) and
+   * never draw. Component-owned glass omits it: its canvas's parent is the
+   * host, exactly as in the reference.
+   */
+  host?: HTMLElement
 }
 
 /** Size of the hover/press response. Matches the kit's Button. */
@@ -569,6 +577,7 @@ export function GlassLayer({
   pull = true,
   restHeight,
   optics,
+  host: hostOverride,
 }: GlassLayerProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   // The droplet mode changes without rebuilding the glass, so the change itself animates.
@@ -604,7 +613,7 @@ export function GlassLayer({
 
   useEffect(() => {
     const canvas = canvasRef.current
-    const host = canvas?.parentElement
+    const host = hostOverride ?? canvas?.parentElement
     const ctx = canvas?.getContext('2d')
     const engine = disabled ? null : getGlassEngine()
     if (!canvas || !host || !ctx || !engine) return
@@ -1372,7 +1381,7 @@ export function GlassLayer({
       nodRef.current = null
       unlit()
     }
-  }, [material, backdrop, live, roomX, roomY, fixedWidth, except, trigger, disabled, swell, pull])
+  }, [material, backdrop, live, roomX, roomY, fixedWidth, except, trigger, disabled, swell, pull, hostOverride])
 
   return (
     <>

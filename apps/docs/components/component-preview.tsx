@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CodeBlock } from "./code-block";
 import { InstallTabs } from "./install-tabs";
 import { GlassSwitch } from "./liquid-glass/glass-switch";
@@ -13,6 +13,12 @@ export interface ComponentPreviewProps {
 export function ComponentPreview({ name, slug, children, code, pkg = "glacia", fileName, showInstallation = true }: ComponentPreviewProps) {
   const [tab, setTab] = useState<"preview" | "code">("preview");
   const [backdrop, setBackdrop] = useState<"grid" | "image">("grid");
+  // The glass pictures what lies behind it; when the backdrop changes the
+  // picture is stale until the engine is told to repaint.
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => window.dispatchEvent(new Event("glacia:glass-update")));
+    return () => cancelAnimationFrame(frame);
+  }, [backdrop, tab]);
   return (
     <div>
       <div className="rd-preview">

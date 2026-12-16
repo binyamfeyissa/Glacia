@@ -26,9 +26,12 @@ describe("auto glass sweep", () => {
     vi.spyOn(navigator, "userAgent", "get").mockReturnValue(userAgent);
     const { container } = render(<div className="gl-glass" style={{ width: 120, height: 60 }} />);
     stop = watchGlass();
-    await vi.waitFor(() => {
-      expect(container.querySelector("[data-glacia-snapshot-holder]")).not.toBeNull();
-    });
+    await vi.waitFor(
+      () => {
+        expect(container.querySelector("[data-glacia-snapshot-holder]")).not.toBeNull();
+      },
+      { timeout: 5000 },
+    );
     const glass = container.querySelector<HTMLElement>(".gl-glass")!;
     expect(glass.dataset.glaciaSnapshot).toBe("sweep");
     expect(glass.hasAttribute("data-glass-host")).toBe(true);

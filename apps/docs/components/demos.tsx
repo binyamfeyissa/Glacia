@@ -658,11 +658,11 @@ export function ComponentDemo({ slug }: { slug: string }) {
 
     case "tabs":
       return (
-        <Tabs defaultValue="overview" className="w-full max-w-sm">
-          <TabsList>
-            <TabsTrigger value="overview">Overview</TabsTrigger>
-            <TabsTrigger value="features">Features</TabsTrigger>
-            <TabsTrigger value="specs">Specs</TabsTrigger>
+        <Tabs defaultValue="week">
+          <TabsList aria-label="Range">
+            <TabsTrigger value="day">Day</TabsTrigger>
+            <TabsTrigger value="week">Week</TabsTrigger>
+            <TabsTrigger value="month">Month</TabsTrigger>
           </TabsList>
         </Tabs>
       );

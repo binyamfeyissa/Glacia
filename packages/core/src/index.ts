@@ -74,7 +74,8 @@ export { Spinner, type SpinnerProps } from "./spinner";
 export { Progress } from "./progress";
 
 // 6. Navigation & Layout
-export { Tabs, TabsList, TabsTrigger, TabsContent } from "./tabs";
+export { Tabs, TabsList, TabsTrigger, TabsContent, GlassTabs } from "./tabs";
+export type { TabsSize, TabsListProps, TabsTriggerProps, GlassTabOption, GlassTabsProps } from "./tabs";
 export {
   SegmentedControl,
   type SegmentedControlItem,

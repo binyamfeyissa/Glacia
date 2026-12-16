@@ -29,9 +29,14 @@ export interface SnapshotAttachOptions {
   optics?: GlassOptics;
 }
 
-function render(root: Root, options: SnapshotAttachOptions): void {
+function render(root: Root, element: HTMLElement, options: SnapshotAttachOptions): void {
   root.render(
     createElement(GlassLayer, {
+      // The canvas lives in a `display: contents` holder, so the layer must
+      // be told its real host or it measures the holder (0×0) and never
+      // draws — flat frost, no bending. This is the fix the Glass primitive
+      // proved on iPhone, applied to every swept surface.
+      host: element,
       material: options.material ?? "clear",
       tint: options.tint ?? 0.1,
       blur: options.blur ?? 1,
@@ -50,7 +55,7 @@ export function attachSnapshotGlass(
 ): () => void {
   const existing = roots.get(element);
   if (existing) {
-    render(existing.root, options);
+    render(existing.root, element, options);
     return () => detachSnapshotGlass(element);
   }
   ensureStyles();
@@ -63,7 +68,7 @@ export function attachSnapshotGlass(
   element.prepend(holder);
   const root = createRoot(holder);
   roots.set(element, { root, holder });
-  render(root, options);
+  render(root, element, options);
   return () => detachSnapshotGlass(element);
 }
 
