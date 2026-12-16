@@ -1,7 +1,27 @@
 import { render } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { watchGlass } from "../src/internal/auto-glass";
+import { glassSurfaceOptions, watchGlass, type GlassSurface } from "../src/internal/auto-glass";
+import { GLASS_BLUR, GLASS_TINT, glassOptics } from "../src/internal/glass-optics";
+
+describe("glass surface options", () => {
+  it.each(["panel", "control", "field", "overlay", "hint", "rail"] as GlassSurface[])(
+    "%s is exactly the Glass component's glass",
+    (surface) => {
+      const options = glassSurfaceOptions(surface);
+      expect(options.tint).toBe(GLASS_TINT);
+      expect(options.blur).toBe(GLASS_BLUR);
+      expect(options.swell).toBe(false);
+      expect(options.optics).toEqual(glassOptics());
+      expect(options.optics?.bendMode).toBe("radial");
+      expect(options.optics?.light).toBe(0);
+      expect(options.optics?.cursorLight).toBe(false);
+      expect(options.optics?.rim).toBeUndefined();
+      expect(options.optics?.fresnel).toBeUndefined();
+      expect(options.optics?.bevel).toBeUndefined();
+    },
+  );
+});
 
 describe("auto glass sweep", () => {
   let stop: (() => void) | null = null;

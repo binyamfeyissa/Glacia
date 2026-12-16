@@ -22,6 +22,7 @@ import { cx } from "./internal/cx";
 import { usePress } from "./internal/press";
 import { useControllable } from "./internal/controllable";
 import { glassDialStyle, type GlassDials } from "./glass-dials";
+import { GLASS_BLUR, GLASS_TINT, glassOptics } from "./internal/glass-optics";
 
 const SnapshotGlassLayer = lazy(async () => {
   const { GlassLayer } = await import("./internal/snapshot/glass-layer");
@@ -111,11 +112,10 @@ export const Toggle: ForwardRefExoticComponent<
         <Suspense fallback={null}>
           <SnapshotGlassLayer
             material={tinted ? "tinted" : "clear"}
-            tint={tinted ? undefined : 0.25}
-            optics={{
-              bevel: 0.55, bendDepth: 0.55, rim: 0.8, rimWidth: 0.7,
-              fresnel: 0.65, inner: 0.55, dispersion: 0.14, saturation: 1.5,
-            }}
+            tint={tinted ? undefined : GLASS_TINT}
+            blur={GLASS_BLUR}
+            swell={false}
+            optics={glassOptics()}
           />
         </Suspense>
         {icon && <span className="gl-toggle-icon">{icon}</span>}

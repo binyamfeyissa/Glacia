@@ -15,6 +15,7 @@ import {
 import { glassDialStyle, type GlassDials } from "./glass-dials";
 import { cx } from "./internal/cx";
 import type { GlassSurface } from "./internal/glass-surface";
+import { GLASS_BLUR, GLASS_DARK, GLASS_TINT, glassOptics } from "./internal/glass-optics";
 import type { GlassOptics } from "./internal/snapshot/glass-layer";
 
 // Glass — the liquid glass primitive, replaced with the reference
@@ -51,35 +52,10 @@ export interface GlassProps extends HTMLAttributes<HTMLDivElement> {
   dials?: Partial<GlassDials>;
 }
 
-// The reference card optics, unchanged: the rim pulls the backdrop towards
-// the centre by 6.5% of the viewport, fading as (1 − d / (0.7 × half))^12,
-// so the bend stays close to the edge; then a 3px frost over the bent
-// picture, 1.5 times as saturated, under an 85% white tint (62% of
-// rgb(40 40 40) on a dark page). Dark glass has a white line at 45% just
-// inside its rim and a faint black outline on the very edge.
-const GLASS_OPTICS: GlassOptics = {
-  bendMode: "radial",
-  borderColor: "#000000",
-  borderAlpha: 0,
-  borderWidth: 0.95,
-  outlineColor: "#000000",
-  outlineAlpha: 0,
-  outlineWidth: 0.1,
-  frostMix: 1,
-  frostEdge: 1,
-  saturation: 1.5,
-  refraction: 1,
-  bendDepth: 0.7,
-  bendCurve: 12,
-  dispersion: 0,
-  magnify: 0,
-  light: 0,
-  cursorLight: false,
-  shadow: 0,
-};
-const TINT = 0.3;
-const DARK = { tintColor: "#282828", tint: 0.18, borderColor: "#ffffff", borderAlpha: 0.45, outlineColor: "#000000", outlineAlpha: 0.17 };
-const BLUR = 0;
+// The optics are THE glass (internal/glass-optics): every web surface
+// adopts these exact values, so no component grows a thicker edge than
+// this one. Tint 0.3 light / 0.18 dark, blur 0 — clear enough that the
+// bend reads.
 
 // Lazily loaded: the WebGL engine downloads when the first glass mounts.
 const SnapshotGlassLayer = lazy(async () => {
@@ -95,26 +71,11 @@ export const Glass: ForwardRefExoticComponent<GlassProps & RefAttributes<HTMLDiv
     const ref = useRef<HTMLDivElement>(null);
     useImperativeHandle(forwardedRef, () => ref.current!);
 
-    const lightTint = tint ?? TINT;
-    const darkTint = tint ?? DARK.tint;
-    const frost = blur ?? BLUR;
+    const lightTint = tint ?? GLASS_TINT;
+    const darkTint = tint ?? GLASS_DARK.tint;
+    const frost = blur ?? GLASS_BLUR;
 
-    const glass = useMemo<GlassOptics>(
-      () => ({
-        ...GLASS_OPTICS,
-        ...optics,
-        dark: {
-          tintColor: DARK.tintColor,
-          tint: darkTint,
-          borderColor: optics?.borderColor ?? DARK.borderColor,
-          borderAlpha: optics?.borderAlpha ?? DARK.borderAlpha,
-          outlineColor: optics?.outlineColor ?? DARK.outlineColor,
-          outlineAlpha: optics?.outlineAlpha ?? DARK.outlineAlpha,
-          ...optics?.dark,
-        },
-      }),
-      [optics, darkTint],
-    );
+    const glass = useMemo<GlassOptics>(() => glassOptics(optics, darkTint), [optics, darkTint]);
 
     return (
       <div
