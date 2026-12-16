@@ -33,6 +33,10 @@
   🇷🇺 <a href="README.ru.md">Русский</a>
 </p>
 
+<p align="center">
+  <a href="assets/glacia-demo.mp4"><img src="assets/glacia-demo.gif" alt="Компоненты Liquid Glass от Glacia в действии" width="960" /></a>
+</p>
+
 ---
 
 ### [Документация и живые демо](https://glacia.binyamfeyissa.dev) | [Веб-компоненты](https://glacia.binyamfeyissa.dev/platform/web/components) | [Компоненты React Native](https://glacia.binyamfeyissa.dev/platform/mobile/components) | [Шаблоны](https://glacia.binyamfeyissa.dev/templates)
