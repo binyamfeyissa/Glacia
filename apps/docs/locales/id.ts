@@ -3183,4 +3183,6 @@ export const id: Record<string, string> = {
   "Launching soon": "Segera meluncur",
   "Launching on": "Meluncur di",
   "Visit board": "Kunjungi papan",
+  "Liquid Glass screens your AI agent can build.": "Layar Liquid Glass yang bisa dibuat agen AI Anda.",
+  "Paste into Claude Code, Cursor or Codex. Real mobile templates, real glass, one prompt.": "Tempel ke Claude Code, Cursor, atau Codex. Template mobile asli, kaca asli, satu prompt.",
 };

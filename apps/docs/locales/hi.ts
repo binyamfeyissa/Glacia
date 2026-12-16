@@ -3183,4 +3183,6 @@ export const hi: Record<string, string> = {
   "Launching soon": "जल्द लॉन्च",
   "Launching on": "लॉन्च होगा",
   "Visit board": "बोर्ड देखें",
+  "Liquid Glass screens your AI agent can build.": "Liquid Glass स्क्रीन जो आपका AI एजेंट बना सकता है।",
+  "Paste into Claude Code, Cursor or Codex. Real mobile templates, real glass, one prompt.": "Claude Code, Cursor या Codex में पेस्ट करें। असली मोबाइल टेम्पलेट, असली ग्लास, एक प्रॉम्प्ट।",
 };

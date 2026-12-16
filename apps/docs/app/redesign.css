@@ -540,3 +540,41 @@ a[data-glass-host] { text-decoration: none !important; }
 .rd-wild-card:hover .rd-wild-foot { color: var(--foreground); }
 @media (max-width: 900px) { .rd-wild-grid { grid-template-columns: repeat(2, 1fr); } .rd-wild-card:nth-child(3) { border-left: 0; } .rd-wild-card:nth-child(n+3) { border-top: 1px solid var(--rail); } }
 @media (max-width: 560px) { .rd-wild-grid { grid-template-columns: 1fr; } .rd-wild-card + .rd-wild-card { border-left: 0; border-top: 1px solid var(--rail); } .rd-wild-card { min-height: 240px; } }
+
+/* agent phones: tilted phones + typing terminal, blue glow */
+.rd-agent-stage { position: relative; height: 760px; max-width: 1100px; margin: 0 auto; }
+.rd-agent-glow { position: absolute; width: 560px; height: 560px; border-radius: 50%; filter: blur(90px); opacity: .55; pointer-events: none; background: radial-gradient(circle, rgba(37,99,235,.75), rgba(37,99,235,0) 65%); }
+.rd-agent-glow-l { left: -260px; top: -80px; }
+.rd-agent-glow-r { right: -260px; top: 120px; }
+.rd-agent-phone { position: absolute; border: 10px solid #232326; border-radius: 52px; overflow: hidden; background: #000; box-shadow: 0 40px 90px rgba(0,0,0,.5); }
+.rd-agent-phone img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.rd-agent-phone-l { width: 300px; height: 620px; left: 9%; top: 90px; transform: rotate(-4deg); }
+.rd-agent-phone-r { width: 300px; height: 620px; right: 9%; top: 90px; transform: rotate(4deg); }
+.rd-agent-phone-c { width: 330px; height: 690px; left: 50%; top: 10px; transform: translateX(-50%); z-index: 2; }
+.rd-agent-term { position: absolute; z-index: 3; left: 2%; bottom: 0; width: 480px; max-width: 92%; background: #101012; border: 1px solid rgba(255,255,255,.12); border-radius: 16px; box-shadow: 0 40px 90px rgba(0,0,0,.55); color: #e8e8ea; font-family: var(--font-mono); overflow: hidden; }
+.rd-agent-term-head { display: flex; align-items: center; gap: 8px; padding: 12px 16px; background: #1b1b1e; }
+.rd-agent-dot { width: 12px; height: 12px; border-radius: 50%; }
+.rd-agent-term-title { margin-left: 90px; font-size: 13px; color: #a7a7ad; }
+.rd-agent-term-body { height: 210px; }
+.rd-agent-term-input { margin: 0 14px; border: 1px solid rgba(255,255,255,.18); border-radius: 10px; padding: 12px 14px; font-size: 14px; min-height: 46px; display: flex; align-items: center; white-space: nowrap; overflow: hidden; }
+.rd-agent-caret { display: inline-block; width: 8px; height: 17px; background: #d6d6da; margin-left: 2px; animation: rd-agent-blink 1s steps(1) infinite; flex: none; }
+@keyframes rd-agent-blink { 50% { opacity: 0; } }
+.rd-agent-term-foot { padding: 10px 18px 14px; font-size: 12.5px; color: #77777f; }
+@media (max-width: 900px) {
+  .rd-agent-stage { height: 640px; }
+  .rd-agent-phone-l { width: 210px; height: 440px; left: 0; top: 110px; }
+  .rd-agent-phone-r { width: 210px; height: 440px; right: 0; top: 110px; }
+  .rd-agent-phone-c { width: 240px; height: 500px; }
+  .rd-agent-term { left: 50%; transform: translateX(-50%); width: 420px; }
+  .rd-agent-term-body { height: 90px; }
+  .rd-agent-term-title { margin-left: 30px; }
+}
+@media (prefers-reduced-motion: reduce) { .rd-agent-caret { animation: none; } }
+
+/* launch banner */
+.rd-banner { position: relative; display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; padding: 10px 48px; font-size: 14.5px; color: #f5ecec; background: radial-gradient(600px 120px at 50% 50%, rgba(255,97,84,.38), rgba(20,8,10,1) 75%); border-bottom: 1px solid rgba(255,255,255,.09); text-align: center; }
+.rd-banner-ph { color: #ff8a7a; font-weight: 600; }
+.rd-banner-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); background: rgba(0,0,0,.45); color: #fff; text-decoration: none; font-size: 13.5px; font-weight: 600; }
+.rd-banner-btn:hover { border-color: rgba(255,255,255,.7); }
+.rd-banner-x { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); border: 0; background: transparent; color: rgba(255,255,255,.65); font-size: 20px; cursor: pointer; line-height: 1; padding: 6px; }
+.rd-banner-x:hover { color: #fff; }

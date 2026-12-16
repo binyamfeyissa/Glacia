@@ -6,6 +6,7 @@ import { HomeHero } from "../components/home-hero";
 import { InstallTabs } from "../components/install-tabs";
 import { ComponentThumb } from "../components/component-thumb";
 import { FRAMEWORKS, PLATFORMS, FrameworkMark } from "../components/frameworks";
+import { AgentPhones } from "../components/agent-phones";
 
 const FEATURED = ["button", "segmented-control", "switch", "slider", "search-field", "tabs", "progress", "badge", "avatar"];
 
@@ -47,6 +48,14 @@ export default function HomePage() {
             </div>
           ))}
         </div>
+      </section>
+
+      <section className="rd-section" aria-label="Build with your AI agent" style={{ overflow: "hidden" }}>
+        <div className="rd-center-head">
+          <h2 className="rd-h-display">Liquid Glass screens your AI agent can build.</h2>
+          <p>Paste into Claude Code, Cursor or Codex. Real mobile templates, real glass, one prompt.</p>
+        </div>
+        <AgentPhones />
       </section>
 
       <section className="rd-section" id="components">

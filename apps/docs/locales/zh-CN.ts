@@ -3183,4 +3183,6 @@ export const zhCN: Record<string, string> = {
   "Launching soon": "即将发布",
   "Launching on": "发布于",
   "Visit board": "访问平台",
+  "Liquid Glass screens your AI agent can build.": "你的 AI 智能体能构建的 Liquid Glass 界面。",
+  "Paste into Claude Code, Cursor or Codex. Real mobile templates, real glass, one prompt.": "粘贴到 Claude Code、Cursor 或 Codex。真实的移动模板，真实的玻璃效果，一个提示词。",
 };

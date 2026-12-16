@@ -3183,4 +3183,6 @@ export const de: Record<string, string> = {
   "Launching soon": "Startet bald",
   "Launching on": "Startet auf",
   "Visit board": "Board besuchen",
+  "Liquid Glass screens your AI agent can build.": "Liquid-Glass-Screens, die dein KI-Agent bauen kann.",
+  "Paste into Claude Code, Cursor or Codex. Real mobile templates, real glass, one prompt.": "Füge es in Claude Code, Cursor oder Codex ein. Echte mobile Templates, echtes Glas, ein Prompt.",
 };

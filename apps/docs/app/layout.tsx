@@ -9,6 +9,7 @@ import "./redesign.css";
 import { SITE_URL, SITE_NAME, SOCIAL_IMAGE } from "../lib/seo";
 import { SiteStructuredData } from "../components/structured-data";
 import { Header } from "../components/header";
+import { LaunchBanner } from "../components/launch-banner";
 import { Footer } from "../components/footer";
 import { LanguageProvider } from "../components/i18n";
 import { GlassDials } from "../components/glass-dials";
@@ -106,6 +107,7 @@ export default function RootLayout({
       <body>
         <LanguageProvider>
         <SiteStructuredData />
+        <LaunchBanner />
         <Header />
         <GlassDials />
         <main className="site-main">{children}</main>

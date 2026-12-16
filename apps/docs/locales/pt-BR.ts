@@ -3183,4 +3183,6 @@ export const ptBR: Record<string, string> = {
   "Launching soon": "Lançamento em breve",
   "Launching on": "Lançamento em",
   "Visit board": "Visitar plataforma",
+  "Liquid Glass screens your AI agent can build.": "Telas Liquid Glass que seu agente de IA pode construir.",
+  "Paste into Claude Code, Cursor or Codex. Real mobile templates, real glass, one prompt.": "Cole no Claude Code, Cursor ou Codex. Templates mobile reais, vidro real, um prompt.",
 };

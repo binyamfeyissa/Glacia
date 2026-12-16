@@ -3183,4 +3183,6 @@ export const ja: Record<string, string> = {
   "Launching soon": "まもなく公開",
   "Launching on": "公開先",
   "Visit board": "ボードを見る",
+  "Liquid Glass screens your AI agent can build.": "AIエージェントが作れる Liquid Glass スクリーン。",
+  "Paste into Claude Code, Cursor or Codex. Real mobile templates, real glass, one prompt.": "Claude Code、Cursor、Codex に貼り付けるだけ。本物のモバイルテンプレート、本物のガラス、プロンプトは1つ。",
 };

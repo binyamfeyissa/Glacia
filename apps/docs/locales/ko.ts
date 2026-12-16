@@ -3183,4 +3183,6 @@ export const ko: Record<string, string> = {
   "Launching soon": "곧 출시",
   "Launching on": "출시 플랫폼",
   "Visit board": "보드 방문",
+  "Liquid Glass screens your AI agent can build.": "AI 에이전트가 만들 수 있는 Liquid Glass 화면.",
+  "Paste into Claude Code, Cursor or Codex. Real mobile templates, real glass, one prompt.": "Claude Code, Cursor, Codex에 붙여넣으세요. 실제 모바일 템플릿, 실제 글래스, 프롬프트 하나.",
 };
