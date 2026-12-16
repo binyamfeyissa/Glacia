@@ -50,14 +50,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="rd-section" aria-label="Build with your AI agent" style={{ overflow: "hidden" }}>
-        <div className="rd-center-head">
-          <h2 className="rd-h-display">Liquid Glass screens your AI agent can build.</h2>
-          <p>Paste into Claude Code, Cursor or Codex. Real mobile templates, real glass, one prompt.</p>
-        </div>
-        <AgentPhones />
-      </section>
-
       <section className="rd-section" id="components">
         <div className="rd-names">
           <h2 className="rd-h-display">The components. <span className="rd-grey">Each one bends the page behind it, or it does not ship.</span></h2>
@@ -75,6 +67,14 @@ export default function HomePage() {
             </div>
           ))}
         </div>
+      </section>
+
+      <section className="rd-section" aria-label="Build with your AI agent" style={{ overflow: "hidden" }}>
+        <div className="rd-center-head">
+          <h2 className="rd-h-display">Liquid Glass screens your AI agent can build.</h2>
+          <p>Paste into Claude Code, Cursor or Codex. Real mobile templates, real glass, one prompt.</p>
+        </div>
+        <AgentPhones />
       </section>
 
       <section aria-label="Platforms">

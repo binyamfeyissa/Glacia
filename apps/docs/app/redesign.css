@@ -543,9 +543,7 @@ a[data-glass-host] { text-decoration: none !important; }
 
 /* agent phones: tilted phones + typing terminal, blue glow */
 .rd-agent-stage { position: relative; height: 760px; max-width: 1100px; margin: 0 auto; }
-.rd-agent-glow { position: absolute; width: 560px; height: 560px; border-radius: 50%; filter: blur(90px); opacity: .55; pointer-events: none; background: radial-gradient(circle, rgba(37,99,235,.75), rgba(37,99,235,0) 65%); }
-.rd-agent-glow-l { left: -260px; top: -80px; }
-.rd-agent-glow-r { right: -260px; top: 120px; }
+.rd-agent-blob { position: absolute; inset: 18% -12% -18% -12%; overflow: hidden; pointer-events: none; }
 .rd-agent-phone { position: absolute; border: 10px solid #232326; border-radius: 52px; overflow: hidden; background: #000; box-shadow: 0 40px 90px rgba(0,0,0,.5); }
 .rd-agent-phone img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .rd-agent-phone-l { width: 300px; height: 620px; left: 9%; top: 90px; transform: rotate(-4deg); }

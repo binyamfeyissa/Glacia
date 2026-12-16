@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { HeroWaves } from "./gradient-waves";
 
 const PROMPTS = [
   "Use Glacia to build my app home screen",
@@ -30,8 +31,7 @@ export function AgentPhones() {
 
   return (
     <div className="rd-agent-stage">
-      <div className="rd-agent-glow rd-agent-glow-l" aria-hidden="true" />
-      <div className="rd-agent-glow rd-agent-glow-r" aria-hidden="true" />
+      <div className="rd-agent-blob" aria-hidden="true"><HeroWaves /></div>
       <div className="rd-agent-phone rd-agent-phone-l">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/template-shots/fit/1.jpg" alt="Glacia Fit mobile template" loading="lazy" />
