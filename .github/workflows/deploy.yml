@@ -55,7 +55,10 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq lftp
           lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "ftp://$FTP_SERVER" <<'EOF'
           set ftp:passive-mode true
-          set ftp:ssl-allow false
+          set ftp:ssl-allow true
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set ssl:verify-certificate no
           set net:timeout 30
           set net:max-retries 10
           set net:reconnect-interval-base 5
