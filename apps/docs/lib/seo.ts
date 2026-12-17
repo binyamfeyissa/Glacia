@@ -4,7 +4,7 @@ export const SITE_URL = "https://glacia.binyamfeyissa.dev";
 export const SITE_NAME = "Glacia";
 
 export const SOCIAL_IMAGE = {
-  url: `${SITE_URL}/og-hero-2026-12-17.png`,
+  url: `${SITE_URL}/og-hero-2026-12-17-v2.png`,
   width: 1200,
   height: 630,
   alt: "Glacia — Liquid Glass components for React and React Native",
