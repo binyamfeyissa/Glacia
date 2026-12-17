@@ -3215,8 +3215,7 @@ export const ja: Record<string, string> = {
   "Native blur fallback": "ネイティブブラーのフォールバック",
   "Website component variants": "Webサイトコンポーネントのバリアント",
   "Full license notices ship with the packages in their NOTICE files. Glacia itself is MIT licensed.": "完全なライセンス表示はパッケージのNOTICEファイルに含まれます。Glacia自体はMITライセンスです。",
-  "Launching Dec 22 on": "12月22日に",
-  ", support us.": "で公開、応援してください。",
-  "View launch": "公開ページを見る",
+  "Upvote us on Product Hunt": "Product Huntで私たちに投票してください",
+  "Upvote": "投票",
   "Dismiss banner": "バナーを閉じる",
 };

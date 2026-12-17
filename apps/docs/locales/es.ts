@@ -3215,8 +3215,7 @@ export const es: Record<string, string> = {
   "Native blur fallback": "Respaldo de desenfoque nativo",
   "Website component variants": "Variantes de componentes web",
   "Full license notices ship with the packages in their NOTICE files. Glacia itself is MIT licensed.": "Los avisos completos de licencia se incluyen en los archivos NOTICE de los paquetes. Glacia tiene licencia MIT.",
-  "Launching Dec 22 on": "Lanzamiento el 22 de diciembre en",
-  ", support us.": ", apóyanos.",
-  "View launch": "Ver lanzamiento",
+  "Upvote us on Product Hunt": "Vótanos en Product Hunt",
+  "Upvote": "Votar",
   "Dismiss banner": "Cerrar aviso",
 };

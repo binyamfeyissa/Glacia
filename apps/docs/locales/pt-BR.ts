@@ -3215,8 +3215,7 @@ export const ptBR: Record<string, string> = {
   "Native blur fallback": "Fallback de blur nativo",
   "Website component variants": "Variantes de componentes do site",
   "Full license notices ship with the packages in their NOTICE files. Glacia itself is MIT licensed.": "Os avisos completos de licença acompanham os pacotes nos arquivos NOTICE. A Glacia é licenciada MIT.",
-  "Launching Dec 22 on": "Lançamento em 22 de dezembro no",
-  ", support us.": ", apoie-nos.",
-  "View launch": "Ver lançamento",
+  "Upvote us on Product Hunt": "Vote em nós no Product Hunt",
+  "Upvote": "Votar",
   "Dismiss banner": "Fechar aviso",
 };
