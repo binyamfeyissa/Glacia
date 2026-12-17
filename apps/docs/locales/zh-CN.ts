@@ -3215,4 +3215,8 @@ export const zhCN: Record<string, string> = {
   "Native blur fallback": "原生模糊后备",
   "Website component variants": "网站组件变体",
   "Full license notices ship with the packages in their NOTICE files. Glacia itself is MIT licensed.": "完整许可声明随包附带于 NOTICE 文件。Glacia 本身采用 MIT 许可。",
+  "Launching Dec 22 on": "12月22日在",
+  ", support us.": "上线，支持我们。",
+  "View launch": "查看发布",
+  "Dismiss banner": "关闭横幅",
 };

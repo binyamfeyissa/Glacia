@@ -3215,4 +3215,8 @@ export const id: Record<string, string> = {
   "Native blur fallback": "Cadangan blur asli",
   "Website component variants": "Varian komponen situs",
   "Full license notices ship with the packages in their NOTICE files. Glacia itself is MIT licensed.": "Pemberitahuan lisensi lengkap ada di berkas NOTICE paket. Glacia sendiri berlisensi MIT.",
+  "Launching Dec 22 on": "Meluncur 22 Desember di",
+  ", support us.": ", dukung kami.",
+  "View launch": "Lihat peluncuran",
+  "Dismiss banner": "Tutup banner",
 };

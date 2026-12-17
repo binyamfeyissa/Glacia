@@ -3215,4 +3215,8 @@ export const ko: Record<string, string> = {
   "Native blur fallback": "네이티브 블러 폴백",
   "Website component variants": "웹사이트 컴포넌트 변형",
   "Full license notices ship with the packages in their NOTICE files. Glacia itself is MIT licensed.": "전체 라이선스 고지는 패키지의 NOTICE 파일에 있습니다. Glacia 자체는 MIT 라이선스입니다.",
+  "Launching Dec 22 on": "12월 22일",
+  ", support us.": "에서 출시, 응원해 주세요.",
+  "View launch": "출시 보기",
+  "Dismiss banner": "배너 닫기",
 };
