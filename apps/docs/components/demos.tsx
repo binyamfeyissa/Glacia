@@ -609,7 +609,10 @@ export function ComponentDemo({ slug }: { slug: string }) {
 
     case "slider":
       return (
-        <div className="w-full max-w-sm">
+        // Definite width: the preview stage is shrink-to-fit (grid
+        // place-items: center) and every Slider child is absolutely
+        // positioned, so w-full here collapses the demo to 0px.
+        <div style={{ width: "min(384px, calc(100vw - 96px))" }}>
           <Slider aria-label="Refraction strength" defaultValue={65} />
         </div>
       );

@@ -536,6 +536,10 @@
 .gl-slider {
   position: relative;
   width: 100%;
+  /* Every child is absolutely positioned, so in a shrink-to-fit parent
+     (grid/flex centering) the slider has no intrinsic width and would
+     collapse to 0. Never let it vanish. */
+  min-width: 160px;
   height: 40px;
 }
 
