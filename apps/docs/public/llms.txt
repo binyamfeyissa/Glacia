@@ -24,88 +24,88 @@ npx glacia add all
 \`\`\`
 
 Registry URL base:
-https://glacia.dev/r/{component}.json
-Full registry catalog index: https://glacia.dev/r/index.json
-All-in-one bundle: https://glacia.dev/r/all.json
+https://glacia.binyamfeyissa.dev/r/{component}.json
+Full registry catalog index: https://glacia.binyamfeyissa.dev/r/registry.json (shadcn registry; install with `npx shadcn@latest add https://glacia.binyamfeyissa.dev/r/{component}.json`)
+All-in-one bundle: https://glacia.binyamfeyissa.dev/r/all.json
 
 ## Wave 1 Components (33 Shipped)
 
-1. Glass (primitive): https://glacia.dev/components/glass
-2. Button: https://glacia.dev/components/button
-3. Text: https://glacia.dev/components/text
-4. Input: https://glacia.dev/components/input
-5. Textarea: https://glacia.dev/components/textarea
-6. Label: https://glacia.dev/components/label
-7. Card: https://glacia.dev/components/card
-8. Badge: https://glacia.dev/components/badge
-9. Avatar: https://glacia.dev/components/avatar
-10. Separator: https://glacia.dev/components/separator
-11. Skeleton: https://glacia.dev/components/skeleton
-12. Spinner: https://glacia.dev/components/spinner
-13. Progress: https://glacia.dev/components/progress
-14. Switch: https://glacia.dev/components/switch
-15. Slider: https://glacia.dev/components/slider
-16. SearchField: https://glacia.dev/components/search-field
-17. Checkbox: https://glacia.dev/components/checkbox
-18. RadioGroup: https://glacia.dev/components/radio-group
-19. Select: https://glacia.dev/components/select
-20. Tabs: https://glacia.dev/components/tabs
-21. SegmentedControl: https://glacia.dev/components/segmented-control
-22. TabBar: https://glacia.dev/components/tab-bar
-23. Accordion: https://glacia.dev/components/accordion
-24. Dialog: https://glacia.dev/components/dialog
-25. AlertDialog: https://glacia.dev/components/alert-dialog
-26. Popover: https://glacia.dev/components/popover
-27. DropdownMenu: https://glacia.dev/components/dropdown-menu
-28. Menu: https://glacia.dev/components/menu
-29. Tooltip: https://glacia.dev/components/tooltip
-30. Sonner (Toast): https://glacia.dev/components/sonner
-31. Table: https://glacia.dev/components/table
-32. Sidebar: https://glacia.dev/components/sidebar
-33. ScrollArea: https://glacia.dev/components/scroll-area
+1. Glass (primitive): https://glacia.binyamfeyissa.dev/components/glass
+2. Button: https://glacia.binyamfeyissa.dev/components/button
+3. Text: https://glacia.binyamfeyissa.dev/components/text
+4. Input: https://glacia.binyamfeyissa.dev/components/input
+5. Textarea: https://glacia.binyamfeyissa.dev/components/textarea
+6. Label: https://glacia.binyamfeyissa.dev/components/label
+7. Card: https://glacia.binyamfeyissa.dev/components/card
+8. Badge: https://glacia.binyamfeyissa.dev/components/badge
+9. Avatar: https://glacia.binyamfeyissa.dev/components/avatar
+10. Separator: https://glacia.binyamfeyissa.dev/components/separator
+11. Skeleton: https://glacia.binyamfeyissa.dev/components/skeleton
+12. Spinner: https://glacia.binyamfeyissa.dev/components/spinner
+13. Progress: https://glacia.binyamfeyissa.dev/components/progress
+14. Switch: https://glacia.binyamfeyissa.dev/components/switch
+15. Slider: https://glacia.binyamfeyissa.dev/components/slider
+16. SearchField: https://glacia.binyamfeyissa.dev/components/search-field
+17. Checkbox: https://glacia.binyamfeyissa.dev/components/checkbox
+18. RadioGroup: https://glacia.binyamfeyissa.dev/components/radio-group
+19. Select: https://glacia.binyamfeyissa.dev/components/select
+20. Tabs: https://glacia.binyamfeyissa.dev/components/tabs
+21. SegmentedControl: https://glacia.binyamfeyissa.dev/components/segmented-control
+22. TabBar: https://glacia.binyamfeyissa.dev/components/tab-bar
+23. Accordion: https://glacia.binyamfeyissa.dev/components/accordion
+24. Dialog: https://glacia.binyamfeyissa.dev/components/dialog
+25. AlertDialog: https://glacia.binyamfeyissa.dev/components/alert-dialog
+26. Popover: https://glacia.binyamfeyissa.dev/components/popover
+27. DropdownMenu: https://glacia.binyamfeyissa.dev/components/dropdown-menu
+28. Menu: https://glacia.binyamfeyissa.dev/components/menu
+29. Tooltip: https://glacia.binyamfeyissa.dev/components/tooltip
+30. Sonner (Toast): https://glacia.binyamfeyissa.dev/components/sonner
+31. Table: https://glacia.binyamfeyissa.dev/components/table
+32. Sidebar: https://glacia.binyamfeyissa.dev/components/sidebar
+33. ScrollArea: https://glacia.binyamfeyissa.dev/components/scroll-area
 
 ## Wave 2 Components (21 Shipped)
 
-34. ButtonGroup: https://glacia.dev/components/button-group
-35. Toggle: https://glacia.dev/components/toggle
-36. InputGroup: https://glacia.dev/components/input-group
-37. Field: https://glacia.dev/components/field
-38. Form: https://glacia.dev/components/form
-39. Combobox: https://glacia.dev/components/combobox
-40. Calendar: https://glacia.dev/components/calendar
-41. Chart: https://glacia.dev/components/chart
-42. Empty: https://glacia.dev/components/empty
-43. Item: https://glacia.dev/components/item
-44. HoverCard: https://glacia.dev/components/hover-card
-45. ContextMenu: https://glacia.dev/components/context-menu
-46. Drawer: https://glacia.dev/components/drawer
-47. Sheet: https://glacia.dev/components/sheet
-48. Toast: https://glacia.dev/components/toast
-49. Breadcrumb: https://glacia.dev/components/breadcrumb
-50. NavigationMenu: https://glacia.dev/components/navigation-menu
-51. Pagination: https://glacia.dev/components/pagination
-52. Collapsible: https://glacia.dev/components/collapsible
-53. DataTable: https://glacia.dev/components/data-table
-54. NativeSelect: https://glacia.dev/components/native-select
+34. ButtonGroup: https://glacia.binyamfeyissa.dev/components/button-group
+35. Toggle: https://glacia.binyamfeyissa.dev/components/toggle
+36. InputGroup: https://glacia.binyamfeyissa.dev/components/input-group
+37. Field: https://glacia.binyamfeyissa.dev/components/field
+38. Form: https://glacia.binyamfeyissa.dev/components/form
+39. Combobox: https://glacia.binyamfeyissa.dev/components/combobox
+40. Calendar: https://glacia.binyamfeyissa.dev/components/calendar
+41. Chart: https://glacia.binyamfeyissa.dev/components/chart
+42. Empty: https://glacia.binyamfeyissa.dev/components/empty
+43. Item: https://glacia.binyamfeyissa.dev/components/item
+44. HoverCard: https://glacia.binyamfeyissa.dev/components/hover-card
+45. ContextMenu: https://glacia.binyamfeyissa.dev/components/context-menu
+46. Drawer: https://glacia.binyamfeyissa.dev/components/drawer
+47. Sheet: https://glacia.binyamfeyissa.dev/components/sheet
+48. Toast: https://glacia.binyamfeyissa.dev/components/toast
+49. Breadcrumb: https://glacia.binyamfeyissa.dev/components/breadcrumb
+50. NavigationMenu: https://glacia.binyamfeyissa.dev/components/navigation-menu
+51. Pagination: https://glacia.binyamfeyissa.dev/components/pagination
+52. Collapsible: https://glacia.binyamfeyissa.dev/components/collapsible
+53. DataTable: https://glacia.binyamfeyissa.dev/components/data-table
+54. NativeSelect: https://glacia.binyamfeyissa.dev/components/native-select
 
 ## Wave 3 Components (16 Shipped)
 
-55. ToggleGroup: https://glacia.dev/components/toggle-group
-56. InputOTP: https://glacia.dev/components/input-otp
-57. Command: https://glacia.dev/components/command
-58. Carousel: https://glacia.dev/components/carousel
-59. AspectRatio: https://glacia.dev/components/aspect-ratio
-60. Kbd: https://glacia.dev/components/kbd
-61. CodeBlock: https://glacia.dev/components/code-block
-62. Marker: https://glacia.dev/components/marker
-63. Menubar: https://glacia.dev/components/menubar
-64. Resizable: https://glacia.dev/components/resizable
-65. Message: https://glacia.dev/components/message
-66. MessageScroller: https://glacia.dev/components/message-scroller
-67. Attachment: https://glacia.dev/components/attachment
-68. Questionnaire: https://glacia.dev/components/questionnaire
-69. Trace: https://glacia.dev/components/trace
-70. Direction: https://glacia.dev/components/direction
+55. ToggleGroup: https://glacia.binyamfeyissa.dev/components/toggle-group
+56. InputOTP: https://glacia.binyamfeyissa.dev/components/input-otp
+57. Command: https://glacia.binyamfeyissa.dev/components/command
+58. Carousel: https://glacia.binyamfeyissa.dev/components/carousel
+59. AspectRatio: https://glacia.binyamfeyissa.dev/components/aspect-ratio
+60. Kbd: https://glacia.binyamfeyissa.dev/components/kbd
+61. CodeBlock: https://glacia.binyamfeyissa.dev/components/code-block
+62. Marker: https://glacia.binyamfeyissa.dev/components/marker
+63. Menubar: https://glacia.binyamfeyissa.dev/components/menubar
+64. Resizable: https://glacia.binyamfeyissa.dev/components/resizable
+65. Message: https://glacia.binyamfeyissa.dev/components/message
+66. MessageScroller: https://glacia.binyamfeyissa.dev/components/message-scroller
+67. Attachment: https://glacia.binyamfeyissa.dev/components/attachment
+68. Questionnaire: https://glacia.binyamfeyissa.dev/components/questionnaire
+69. Trace: https://glacia.binyamfeyissa.dev/components/trace
+70. Direction: https://glacia.binyamfeyissa.dev/components/direction
 
 ## Build Report
-- https://glacia.dev/build-report
+- https://glacia.binyamfeyissa.dev/build-report

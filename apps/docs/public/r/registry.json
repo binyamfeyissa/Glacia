@@ -1,0 +1,1945 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "glacia",
+  "homepage": "https://glacia.binyamfeyissa.dev",
+  "items": [
+    {
+      "name": "glass",
+      "type": "registry:ui",
+      "title": "Glass",
+      "description": "Glacia glass — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/glass.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Glacia button — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "text",
+      "type": "registry:ui",
+      "title": "Text",
+      "description": "Glacia text — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Glacia input — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Glacia textarea — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "Glacia label — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Glacia card — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Glacia badge — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "Glacia avatar — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "Glacia separator — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/separator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Glacia skeleton — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "Glacia spinner — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "Glacia progress — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Glacia switch — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Glacia slider — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "search-field",
+      "type": "registry:ui",
+      "title": "Search Field",
+      "description": "Glacia search-field — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/search-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "Glacia checkbox — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "description": "Glacia radio-group — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Glacia select — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Glacia tabs — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "title": "Segmented Control",
+      "description": "Glacia segmented-control — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/segmented-control.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tab-bar",
+      "type": "registry:ui",
+      "title": "Tab Bar",
+      "description": "Glacia tab-bar — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/tab-bar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Glacia accordion — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "Glacia dialog — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert Dialog",
+      "description": "Glacia alert-dialog — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/alert-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Glacia popover — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "Glacia dropdown-menu — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "menu",
+      "type": "registry:ui",
+      "title": "Menu",
+      "description": "Glacia menu — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Glacia tooltip — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sonner",
+      "type": "registry:ui",
+      "title": "Sonner",
+      "description": "Glacia sonner — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/sonner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Glacia table — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "Glacia sidebar — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/sidebar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll Area",
+      "description": "Glacia scroll-area — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/scroll-area.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button Group",
+      "description": "Glacia button-group — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/button-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "Glacia toggle — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/toggle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input Group",
+      "description": "Glacia input-group — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/input-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Glacia field — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "form",
+      "type": "registry:ui",
+      "title": "Form",
+      "description": "Glacia form — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/form.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "Glacia combobox — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/combobox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "Glacia calendar — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "Empty",
+      "description": "Glacia empty — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/empty.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "item",
+      "type": "registry:ui",
+      "title": "Item",
+      "description": "Glacia item — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/item.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "Hover Card",
+      "description": "Glacia hover-card — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/hover-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context Menu",
+      "description": "Glacia context-menu — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/context-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "Glacia drawer — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/drawer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "Glacia sheet — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Glacia toast — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/toast.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "Glacia breadcrumb — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "title": "Navigation Menu",
+      "description": "Glacia navigation-menu — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/navigation-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Glacia pagination — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/pagination.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "Glacia collapsible — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "Data Table",
+      "description": "Glacia data-table — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/data-table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle Group",
+      "description": "Glacia toggle-group — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/toggle-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-otp",
+      "type": "registry:ui",
+      "title": "Input Otp",
+      "description": "Glacia input-otp — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/input-otp.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command",
+      "description": "Glacia command — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/command.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Glacia carousel — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/carousel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "Glacia kbd — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code Block",
+      "description": "Glacia code-block — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/code-block.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "marker",
+      "type": "registry:ui",
+      "title": "Marker",
+      "description": "Glacia marker — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/marker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "menubar",
+      "type": "registry:ui",
+      "title": "Menubar",
+      "description": "Glacia menubar — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/menubar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "message",
+      "type": "registry:ui",
+      "title": "Message",
+      "description": "Glacia message — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/message.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bubble",
+      "type": "registry:ui",
+      "title": "Bubble",
+      "description": "Glacia bubble — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/bubble.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "attachment",
+      "type": "registry:ui",
+      "title": "Attachment",
+      "description": "Glacia attachment — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/attachment.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "questionnaire",
+      "type": "registry:ui",
+      "title": "Questionnaire",
+      "description": "Glacia questionnaire — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/questionnaire.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "color-picker",
+      "type": "registry:ui",
+      "title": "Color Picker",
+      "description": "Glacia color-picker — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/color-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "list",
+      "type": "registry:ui",
+      "title": "List",
+      "description": "Glacia list — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "page-control",
+      "type": "registry:ui",
+      "title": "Page Control",
+      "description": "Glacia page-control — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/page-control.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popup-button",
+      "type": "registry:ui",
+      "title": "Popup Button",
+      "description": "Glacia popup-button — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/popup-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stepper",
+      "type": "registry:ui",
+      "title": "Stepper",
+      "description": "Glacia stepper — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/stepper.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "time-picker",
+      "type": "registry:ui",
+      "title": "Time Picker",
+      "description": "Glacia time-picker — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/time-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toolbar",
+      "type": "registry:ui",
+      "title": "Toolbar",
+      "description": "Glacia toolbar — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/toolbar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "line-chart",
+      "type": "registry:ui",
+      "title": "Line Chart",
+      "description": "Glacia line-chart — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/line-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bar-chart",
+      "type": "registry:ui",
+      "title": "Bar Chart",
+      "description": "Glacia bar-chart — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/bar-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "area-chart",
+      "type": "registry:ui",
+      "title": "Area Chart",
+      "description": "Glacia area-chart — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/area-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "composed-chart",
+      "type": "registry:ui",
+      "title": "Composed Chart",
+      "description": "Glacia composed-chart — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/composed-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pie-chart",
+      "type": "registry:ui",
+      "title": "Pie Chart",
+      "description": "Glacia pie-chart — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/pie-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radial-chart",
+      "type": "registry:ui",
+      "title": "Radial Chart",
+      "description": "Glacia radial-chart — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/radial-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "heatmap-chart",
+      "type": "registry:ui",
+      "title": "Heatmap Chart",
+      "description": "Glacia heatmap-chart — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/heatmap-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radar-chart",
+      "type": "registry:ui",
+      "title": "Radar Chart",
+      "description": "Glacia radar-chart — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/radar-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sankey-chart",
+      "type": "registry:ui",
+      "title": "Sankey Chart",
+      "description": "Glacia sankey-chart — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/sankey-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "plan",
+      "type": "registry:ui",
+      "title": "Plan",
+      "description": "Glacia plan — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/plan.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "shimmer",
+      "type": "registry:ui",
+      "title": "Shimmer",
+      "description": "Glacia shimmer — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/shimmer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "boarding-pass",
+      "type": "registry:ui",
+      "title": "Boarding Pass",
+      "description": "Glacia boarding-pass — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/boarding-pass.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "activity",
+      "type": "registry:ui",
+      "title": "Activity",
+      "description": "Glacia activity — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/activity.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "icon-button",
+      "type": "registry:ui",
+      "title": "Icon Button",
+      "description": "Glacia icon-button — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/icon-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "banner",
+      "type": "registry:ui",
+      "title": "Banner",
+      "description": "Glacia banner — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/banner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "backdrop-switcher",
+      "type": "registry:ui",
+      "title": "Backdrop Switcher",
+      "description": "Glacia backdrop-switcher — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/backdrop-switcher.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "link-card",
+      "type": "registry:ui",
+      "title": "Link Card",
+      "description": "Glacia link-card — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/link-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "cover-plate",
+      "type": "registry:ui",
+      "title": "Cover Plate",
+      "description": "Glacia cover-plate — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/cover-plate.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "search-trigger",
+      "type": "registry:ui",
+      "title": "Search Trigger",
+      "description": "Glacia search-trigger — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/search-trigger.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "folder-tree",
+      "type": "registry:ui",
+      "title": "Folder Tree",
+      "description": "Glacia folder-tree — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/folder-tree.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "file-tile",
+      "type": "registry:ui",
+      "title": "File Tile",
+      "description": "Glacia file-tile — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/file-tile.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dropzone",
+      "type": "registry:ui",
+      "title": "Dropzone",
+      "description": "Glacia dropzone — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/dropzone.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kanban",
+      "type": "registry:ui",
+      "title": "Kanban",
+      "description": "Glacia kanban — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/kanban.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "gantt",
+      "type": "registry:ui",
+      "title": "Gantt",
+      "description": "Glacia gantt — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/gantt.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "uptime-strip",
+      "type": "registry:ui",
+      "title": "Uptime Strip",
+      "description": "Glacia uptime-strip — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/uptime-strip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "lesson-list-row",
+      "type": "registry:ui",
+      "title": "Lesson List Row",
+      "description": "Glacia lesson-list-row — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/lesson-list-row.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-block",
+      "type": "registry:ui",
+      "title": "Date Block",
+      "description": "Glacia date-block — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/date-block.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "timeline",
+      "type": "registry:ui",
+      "title": "Timeline",
+      "description": "Glacia timeline — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/timeline.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "success-state",
+      "type": "registry:ui",
+      "title": "Success State",
+      "description": "Glacia success-state — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/success-state.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ticket-entry",
+      "type": "registry:ui",
+      "title": "Ticket Entry",
+      "description": "Glacia ticket-entry — Liquid Glass component for React, copied into your project.",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/ticket-entry.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "base",
+      "type": "registry:style",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [],
+      "files": []
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "all",
+      "type": "registry:ui",
+      "dependencies": [
+        "glacia@^0.9.0"
+      ],
+      "registryDependencies": [
+        "/r/glass.json",
+        "/r/button.json",
+        "/r/text.json",
+        "/r/input.json",
+        "/r/textarea.json",
+        "/r/label.json",
+        "/r/card.json",
+        "/r/badge.json",
+        "/r/avatar.json",
+        "/r/separator.json",
+        "/r/skeleton.json",
+        "/r/spinner.json",
+        "/r/progress.json",
+        "/r/switch.json",
+        "/r/slider.json",
+        "/r/search-field.json",
+        "/r/checkbox.json",
+        "/r/radio-group.json",
+        "/r/select.json",
+        "/r/tabs.json",
+        "/r/segmented-control.json",
+        "/r/tab-bar.json",
+        "/r/accordion.json",
+        "/r/dialog.json",
+        "/r/alert-dialog.json",
+        "/r/popover.json",
+        "/r/dropdown-menu.json",
+        "/r/menu.json",
+        "/r/tooltip.json",
+        "/r/sonner.json",
+        "/r/table.json",
+        "/r/sidebar.json",
+        "/r/scroll-area.json",
+        "/r/button-group.json",
+        "/r/toggle.json",
+        "/r/input-group.json",
+        "/r/field.json",
+        "/r/form.json",
+        "/r/combobox.json",
+        "/r/calendar.json",
+        "/r/empty.json",
+        "/r/item.json",
+        "/r/hover-card.json",
+        "/r/context-menu.json",
+        "/r/drawer.json",
+        "/r/sheet.json",
+        "/r/toast.json",
+        "/r/breadcrumb.json",
+        "/r/navigation-menu.json",
+        "/r/pagination.json",
+        "/r/collapsible.json",
+        "/r/data-table.json",
+        "/r/toggle-group.json",
+        "/r/input-otp.json",
+        "/r/command.json",
+        "/r/carousel.json",
+        "/r/kbd.json",
+        "/r/code-block.json",
+        "/r/marker.json",
+        "/r/menubar.json",
+        "/r/message.json",
+        "/r/bubble.json",
+        "/r/attachment.json",
+        "/r/questionnaire.json",
+        "/r/color-picker.json",
+        "/r/list.json",
+        "/r/page-control.json",
+        "/r/popup-button.json",
+        "/r/stepper.json",
+        "/r/time-picker.json",
+        "/r/toolbar.json",
+        "/r/line-chart.json",
+        "/r/bar-chart.json",
+        "/r/area-chart.json",
+        "/r/composed-chart.json",
+        "/r/pie-chart.json",
+        "/r/radial-chart.json",
+        "/r/heatmap-chart.json",
+        "/r/radar-chart.json",
+        "/r/sankey-chart.json",
+        "/r/plan.json",
+        "/r/shimmer.json",
+        "/r/boarding-pass.json",
+        "/r/activity.json",
+        "/r/icon-button.json",
+        "/r/banner.json",
+        "/r/backdrop-switcher.json",
+        "/r/link-card.json",
+        "/r/cover-plate.json",
+        "/r/search-trigger.json",
+        "/r/folder-tree.json",
+        "/r/file-tile.json",
+        "/r/dropzone.json",
+        "/r/kanban.json",
+        "/r/gantt.json",
+        "/r/uptime-strip.json",
+        "/r/lesson-list-row.json",
+        "/r/date-block.json",
+        "/r/timeline.json",
+        "/r/success-state.json",
+        "/r/ticket-entry.json"
+      ],
+      "files": []
+    }
+  ]
+}

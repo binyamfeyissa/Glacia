@@ -217,7 +217,7 @@ async function addComponent(name, targetDir) {
   if (!registryItem) {
     // Registries are served from the docs site. Set GLACIA_REGISTRY_URL to point
     // at a self-hosted one; it defaults to the published docs host.
-    const base = (process.env.GLACIA_REGISTRY_URL || "https://glacia.dev/r").replace(/\/+$/, "");
+    const base = (process.env.GLACIA_REGISTRY_URL || "https://glacia.binyamfeyissa.dev/r").replace(/\/+$/, "");
     const registryUrl = `${base}/${normName}.json`;
     try {
       registryItem = await fetchJson(registryUrl);

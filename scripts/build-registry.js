@@ -11,6 +11,10 @@ import path from "node:path";
 // Registry dependency URLs. Relative to the registry root so the CLI can
 // resolve them against whichever host actually serves the registry.
 const BASE_URL = "/r";
+const HOMEPAGE = "https://glacia.binyamfeyissa.dev";
+// Pin items to the current package version so the registry never goes stale.
+const VERSION = JSON.parse(fs.readFileSync(path.resolve("packages/core/package.json"), "utf-8")).version;
+const DEP = `glacia@^${VERSION}`;
 
 const SRC = path.resolve("packages/core/src");
 const registryDir = path.resolve("registry/new-york");
@@ -95,7 +99,9 @@ function sourceFor(name) {
   }
   let code = fs.readFileSync(file, "utf-8");
 
-  code = code.replace(/from "(\.\.?\/)+internal\/([a-z0-9-/]+)"/g, 'from "glacia/internal/$2"');
+  // Static and dynamic (lazy) internal imports alike: copied files have no
+  // ./internal folder, helpers resolve from the package.
+  code = code.replace(/(["'])(\.\.?\/)+internal\/([a-zA-Z0-9-/]+)\1/g, '"glacia/internal/$3"');
   // Sub-directory siblings (charts/scales, ai helpers) are not shipped per item.
   code = code.replace(/from "\.\/(chart|chart-tooltip|chart-legend|chart-dot|chart-brush|chart-background)"/g, 'from "glacia"');
   // Cross-component imports resolve from the package entry point.
@@ -127,8 +133,8 @@ for (const name of COMPONENTS) {
     $schema: "https://ui.shadcn.com/schema/registry-item.json",
     name,
     type: "registry:ui",
-    dependencies: ["glacia@^0.9.0"],
-    registryDependencies: [`${BASE_URL}/glass.json`],
+    dependencies: [DEP],
+    registryDependencies: name === "glass" ? [] : [`${BASE_URL}/glass.json`],
     files: [
       {
         path: `components/ui/${name}.tsx`,
@@ -146,8 +152,11 @@ for (const name of COMPONENTS) {
   registryIndex.push({
     name,
     type: "registry:ui",
-    dependencies: ["glacia@^0.9.0"],
-    registryDependencies: [`${BASE_URL}/glass.json`],
+    title: name.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" "),
+    description: `Glacia ${name} — Liquid Glass component for React, copied into your project.`,
+    dependencies: [DEP],
+    registryDependencies: name === "glass" ? [] : [`${BASE_URL}/glass.json`],
+    files: [{ path: `components/ui/${name}.tsx`, type: "registry:ui" }],
   });
 }
 
@@ -156,7 +165,7 @@ const allItem = {
   $schema: "https://ui.shadcn.com/schema/registry-item.json",
   name: "all",
   type: "registry:ui",
-  dependencies: ["glacia@^0.9.0"],
+  dependencies: [DEP],
   registryDependencies: COMPONENTS.map((name) => `${BASE_URL}/${name}.json`),
   files: [],
 };
@@ -172,7 +181,7 @@ const baseItem = {
   $schema: "https://ui.shadcn.com/schema/registry-item.json",
   name: "base",
   type: "registry:style",
-  dependencies: ["glacia@^0.9.0"],
+  dependencies: [DEP],
   registryDependencies: [],
   files: [],
 };
@@ -186,10 +195,14 @@ if (fs.existsSync(packageRegistryDir)) {
 const fullRegistry = {
   $schema: "https://ui.shadcn.com/schema/registry.json",
   name: "glacia",
-  homepage: "https://glacia.dev",
+  homepage: HOMEPAGE,
   items: [...registryIndex, baseItem, allItem],
 };
-fs.writeFileSync(path.resolve("registry/registry.json"), JSON.stringify(fullRegistry, null, 2), "utf-8");
-fs.writeFileSync(path.join(docsPublicRDir, "index.json"), JSON.stringify(fullRegistry, null, 2), "utf-8");
+const fullRegistryJson = JSON.stringify(fullRegistry, null, 2);
+fs.writeFileSync(path.resolve("registry/registry.json"), fullRegistryJson, "utf-8");
+// shadcn registry directory expects a flat /r/registry.json index next to the
+// item files; index.json is kept for existing links (llms.txt, AI agents).
+fs.writeFileSync(path.join(docsPublicRDir, "registry.json"), fullRegistryJson, "utf-8");
+fs.writeFileSync(path.join(docsPublicRDir, "index.json"), fullRegistryJson, "utf-8");
 
 console.log(`Registry built: ${COMPONENTS.length} components with real source.`);
