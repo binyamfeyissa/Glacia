@@ -1,5 +1,3 @@
-# Glacia
-
 <p align="center">
   <img src="apps/docs/public/glacia-logo.png" alt="Glacia Logo" width="120" height="120" style="border-radius: 28px;" />
 </p>
@@ -8,15 +6,21 @@
 
 <p align="center">
   <strong>Liquid Glass components for React and React Native.</strong><br>
-  Real optical refraction, specular rim light, and depth — on the web, on older iPhones, and on Android, not only on the newest devices.
+  <strong>100 web + 47 React Native components</strong> with real optical refraction — on the web, on older iPhones, and on Android, not only on the newest devices.
 </p>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/glacia"><img src="https://img.shields.io/npm/v/glacia.svg?label=glacia&color=0284c7" alt="glacia npm version"></a>
   <a href="https://www.npmjs.com/package/glacia-native"><img src="https://img.shields.io/npm/v/glacia-native.svg?label=glacia-native&color=6366f1" alt="glacia-native npm version"></a>
   <a href="https://www.npmjs.com/package/glacia-tokens"><img src="https://img.shields.io/npm/v/glacia-tokens.svg?label=glacia-tokens&color=059669" alt="glacia-tokens npm version"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT%20%2B%20brand%20terms-blue.svg" alt="License: MIT with brand terms"></a>
+  <a href="https://github.com/binyamfeyissa/glacia/stargazers"><img src="https://img.shields.io/github/stars/binyamfeyissa/glacia?style=social" alt="GitHub stars"></a>
   <a href="https://glacia.binyamfeyissa.dev"><img src="https://img.shields.io/badge/Docs-glacia.binyamfeyissa.dev-black.svg" alt="Documentation"></a>
+</p>
+
+<p align="center">
+  <strong><a href="https://glacia.binyamfeyissa.dev">Live demo</a> · <code>npm install glacia</code> · <code>npx expo install glacia-native</code></strong><br>
+  If Glacia saves you building glass from scratch, <a href="https://github.com/binyamfeyissa/glacia">star the repo ⭐</a> — it is how other developers find it.
 </p>
 
 <p align="center">
