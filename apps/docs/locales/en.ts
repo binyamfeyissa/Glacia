@@ -1152,7 +1152,7 @@ export const en: Record<string, string> = {
   "Glacia Wallet": "Glacia Wallet",
   "Glacia extension": "Glacia extension",
   "Glacia home": "Glacia home",
-  "Glacia is MIT licensed with anti-plagiarism and brand-protection terms. You may use it in personal, commercial, and open-source applications; you may not re-host or re-brand it as a competing component library.": "Glacia is MIT licensed with anti-plagiarism and brand-protection terms. You may use it in personal, commercial, and open-source applications; you may not re-host or re-brand it as a competing component library.",
+  "Glacia is open source under the MIT License. Use it in personal, commercial, and open-source projects. Paid templates are sold under separate terms and are not MIT licensed.": "Glacia is open source under the MIT License. Use it in personal, commercial, and open-source projects. Paid templates are sold under separate terms and are not MIT licensed.",
   "Glacia is an independent Liquid Glass component library for React and React Native. It aims for real optical behaviour — refraction, specular rim light, and depth — on the web, older iPhones, and Android, not only on the newest devices.": "Glacia is an independent Liquid Glass component library for React and React Native. It aims for real optical behaviour — refraction, specular rim light, and depth — on the web, older iPhones, and Android, not only on the newest devices.",
   "Glacia is built on the shoulders of open-source work.": "Glacia is built on the shoulders of open-source work.",
   "Glacia is distributed two ways. The npm package gives you the whole library as a dependency:": "Glacia is distributed two ways. The npm package gives you the whole library as a dependency:",

@@ -1151,7 +1151,7 @@ export const zhCN: Record<string, string> = {
   "Glacia Wallet": "Glacia Wallet",
   "Glacia extension": "Glacia 扩展",
   "Glacia home": "Glacia 主页",
-  "Glacia is MIT licensed with anti-plagiarism and brand-protection terms. You may use it in personal, commercial, and open-source applications; you may not re-host or re-brand it as a competing component library.": "Glacia 采用 MIT 许可证，附反抄袭和品牌保护条款。你可以在个人、商业和开源应用中使用它；不得将其重新托管或重新品牌化为竞争性的组件库。",
+  "Glacia is open source under the MIT License. Use it in personal, commercial, and open-source projects. Paid templates are sold under separate terms and are not MIT licensed.": "Glacia 是开源软件，采用 MIT 许可证。可以在个人、商业和开源项目中使用。付费模板按单独条款出售，不属于 MIT 许可证。",
   "Glacia is an independent Liquid Glass component library for React and React Native. It aims for real optical behaviour — refraction, specular rim light, and depth — on the web, older iPhones, and Android, not only on the newest devices.": "Glacia 是一个独立的 Liquid Glass 组件库，面向 React 和 React Native。它追求真实的光学效果——折射、镜面边缘光和深度——不仅适用于最新设备，也适用于 Web、较旧的 iPhone 和 Android。",
   "Glacia is built on the shoulders of open-source work.": "Glacia 建立在开源工作的肩膀上。",
   "Glacia is distributed two ways. The npm package gives you the whole library as a dependency:": "Glacia 以两种方式分发。npm 包将整个库作为依赖提供给你：",

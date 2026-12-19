@@ -158,8 +158,8 @@ Glacia 由 **[Binyam Feyissa](https://github.com/binyamfeyissa)** 创建并维�
 
 ## 许可证
 
-Glacia 是开源软件，采用[附带反抄袭与品牌保护条款的 MIT License](LICENSE)。
+Glacia 是开源软件，采用 [MIT License](LICENSE)。
 
-你可以在自己的个人、商业和开源应用中自由使用 Glacia 组件和包。你不得将本仓库或其组件注册表重新托管、重新品牌化或重新分发为竞争性的独立 UI 库，也不得声称自己是原创作者。“Glacia”及其标志是 Binyam Feyissa 的商标。
+你可以在个人、商业和开源项目中自由使用 Glacia 组件和包。付费模板按单独条款出售，不属于 MIT 许可证。
 
 Copyright © 2026 **Binyam Feyissa**。

@@ -13,7 +13,7 @@
   <a href="https://www.npmjs.com/package/glacia"><img src="https://img.shields.io/npm/v/glacia.svg?label=glacia&color=0284c7" alt="glacia npm version"></a>
   <a href="https://www.npmjs.com/package/glacia-native"><img src="https://img.shields.io/npm/v/glacia-native.svg?label=glacia-native&color=6366f1" alt="glacia-native npm version"></a>
   <a href="https://www.npmjs.com/package/glacia-tokens"><img src="https://img.shields.io/npm/v/glacia-tokens.svg?label=glacia-tokens&color=059669" alt="glacia-tokens npm version"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT%20%2B%20brand%20terms-blue.svg" alt="License: MIT with brand terms"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
   <a href="https://github.com/binyamfeyissa/glacia/stargazers"><img src="https://img.shields.io/github/stars/binyamfeyissa/glacia?style=social" alt="GitHub stars"></a>
   <a href="https://glacia.binyamfeyissa.dev"><img src="https://img.shields.io/badge/Docs-glacia.binyamfeyissa.dev-black.svg" alt="Documentation"></a>
 </p>
@@ -162,8 +162,8 @@ Glacia is created and maintained by **[Binyam Feyissa](https://github.com/binyam
 
 ## License
 
-Glacia is open source under the [MIT License with Anti-Plagiarism & Brand Protection Terms](LICENSE).
+Glacia is open source under the [MIT License](LICENSE).
 
-You may use Glacia components and packages freely in your own personal, commercial, and open-source applications. You may not re-host, re-brand, or redistribute this repository or its component registry as a competing standalone UI library, and you may not claim original authorship. "Glacia" and its logo are trademarks of Binyam Feyissa.
+Use Glacia components and packages freely in personal, commercial, and open-source projects. Paid templates are sold under separate terms and are not MIT licensed.
 
 Copyright © 2026 **Binyam Feyissa**.

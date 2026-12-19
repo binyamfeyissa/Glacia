@@ -1151,7 +1151,7 @@ export const ko: Record<string, string> = {
   "Glacia Wallet": "Glacia Wallet",
   "Glacia extension": "Glacia 확장",
   "Glacia home": "Glacia 홈",
-  "Glacia is MIT licensed with anti-plagiarism and brand-protection terms. You may use it in personal, commercial, and open-source applications; you may not re-host or re-brand it as a competing component library.": "Glacia는 표절 방지 및 브랜드 보호 조항이 포함된 MIT 라이선스를 따릅니다. 개인, 상업, 오픈 소스 애플리케이션에 사용할 수 있지만, 경쟁 컴포넌트 라이브러리로 다시 호스팅하거나 리브랜딩할 수는 없습니다.",
+  "Glacia is open source under the MIT License. Use it in personal, commercial, and open-source projects. Paid templates are sold under separate terms and are not MIT licensed.": "Glacia는 MIT 라이선스 하의 오픈 소스입니다. 개인, 상업 및 오픈 소스 프로젝트에서 사용하세요. 유료 템플릿은 별도 조건으로 판매되며 MIT 라이선스가 아닙니다.",
   "Glacia is an independent Liquid Glass component library for React and React Native. It aims for real optical behaviour — refraction, specular rim light, and depth — on the web, older iPhones, and Android, not only on the newest devices.": "Glacia는 React와 React Native를 위한 독립적인 Liquid Glass 컴포넌트 라이브러리입니다. 최신 기기에서만이 아니라 웹, 구형 iPhone, Android에서도 굴절, 반사 테두리 빛, 깊이감을 갖춘 실제 광학 동작을 목표로 합니다.",
   "Glacia is built on the shoulders of open-source work.": "Glacia는 오픈 소스 작업의 어깨 위에 세워졌습니다.",
   "Glacia is distributed two ways. The npm package gives you the whole library as a dependency:": "Glacia는 두 가지 방식으로 배포됩니다. npm 패키지는 전체 라이브러리를 의존성으로 제공합니다:",

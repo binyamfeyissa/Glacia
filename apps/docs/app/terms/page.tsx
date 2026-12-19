@@ -37,7 +37,8 @@ export default function TermsPage() {
         <h2>The library</h2>
         <p>
           The templates are built with Glacia, an open-source component library released under
-          the MIT license.
+          the MIT license. The paid templates themselves are not MIT licensed; they are sold
+          under the template license above.
         </p>
         <h2>Changes to these terms</h2>
         <p>

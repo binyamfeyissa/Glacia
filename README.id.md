@@ -158,8 +158,8 @@ Glacia dibuat dan dipelihara oleh **[Binyam Feyissa](https://github.com/binyamfe
 
 ## Lisensi
 
-Glacia adalah open source di bawah [Lisensi MIT dengan Ketentuan Anti-Plagiarisme & Perlindungan Merek](LICENSE).
+Glacia adalah open source di bawah [Lisensi MIT](LICENSE).
 
-Anda dapat menggunakan komponen dan paket Glacia secara bebas dalam aplikasi pribadi, komersial, dan open-source Anda sendiri. Anda tidak boleh menghosting ulang, mengganti merek, atau mendistribusikan ulang repositori ini atau registri komponennya sebagai pustaka UI mandiri yang bersaing, dan Anda tidak boleh mengklaim kepengarangan asli. "Glacia" dan logonya adalah merek dagang Binyam Feyissa.
+Gunakan komponen dan paket Glacia secara bebas dalam proyek pribadi, komersial, dan open-source. Template berbayar dijual dengan ketentuan terpisah dan tidak berlisensi MIT.
 
 Copyright © 2026 **Binyam Feyissa**.

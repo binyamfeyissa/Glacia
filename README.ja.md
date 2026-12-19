@@ -158,8 +158,8 @@ Glacia は **[Binyam Feyissa](https://github.com/binyamfeyissa)** によって�
 
 ## ライセンス
 
-Glacia は [MIT License with Anti-Plagiarism & Brand Protection Terms](LICENSE) のもとでオープンソースです。
+Glacia は [MIT License](LICENSE) のもとでオープンソースです。
 
-Glacia のコンポーネントとパッケージは、ご自身の個人用、商用、オープンソースのアプリケーションで自由に使用できます。このリポジトリやそのコンポーネントレジストリを、競合する単体の UI ライブラリとして再ホスト、リブランド、再配布することはできず、原著作者であると主張することもできません。「Glacia」とそのロゴは Binyam Feyissa の商標です。
+Glacia のコンポーネントとパッケージは、個人用、商用、オープンソースのプロジェクトで自由に使用できます。有料テンプレートは別条件で販売されており、MIT ライセンスではありません。
 
 Copyright © 2026 **Binyam Feyissa**.

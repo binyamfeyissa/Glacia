@@ -158,8 +158,8 @@ Glacia é criado e mantido por **[Binyam Feyissa](https://github.com/binyamfeyis
 
 ## Licença
 
-Glacia é de código aberto sob a [MIT License com Termos Anti-Plágio e de Proteção de Marca](LICENSE).
+Glacia é de código aberto sob a [licença MIT](LICENSE).
 
-Você pode usar os componentes e pacotes Glacia livremente em seus próprios aplicativos pessoais, comerciais e de código aberto. Você não pode rehospedar, renomear a marca ou redistribuir este repositório ou seu registro de componentes como uma biblioteca de UI independente concorrente, nem reivindicar autoria original. "Glacia" e seu logotipo são marcas registradas de Binyam Feyissa.
+Use os componentes e pacotes Glacia livremente em projetos pessoais, comerciais e de código aberto. Os templates pagos são vendidos sob termos separados e não têm licença MIT.
 
 Copyright © 2026 **Binyam Feyissa**.
